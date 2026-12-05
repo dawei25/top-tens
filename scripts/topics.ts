@@ -5451,6 +5451,42 @@ export const TOPICS: Topic[] = [
     // Australia and Saudi Arabia (the page's planned or abandoned programmes) have none.
     unlistedValue: "none",
   },
+  // Dec 5: candidates for Today's list in the week of Dec 14-20.
+  {
+    id: "rail-countries",
+    debut: true,
+    category: "Geography",
+    title: "Countries with the longest rail networks",
+    noun: "countries",
+    prompt: "Name the 10 countries with the longest railway networks (total length of line, in km)",
+    page: "List of countries by rail transport network size",
+    // Each country's latest figure (its own data year: Brazil's is 2014, India's 2026). The European Union's row is
+    // no country.
+    tables: [0],
+    name: "Country/Territory",
+    value: "Length (km) / Total",
+    metric: "Railway network length",
+    unit: " km",
+    dataAsOf: "2014–2026, each country's latest figure",
+    // Sovereign states only: Hong Kong, Macau and Puerto Rico (the table's) are free.
+    skip: ["World", "European Union", ...DEPENDENCIES],
+    universe: "countries",
+    // The page's two other tables: countries whose railways all closed, and the eleven that never had one. A guess
+    // shows why it has no figure, rather than a bare "outside the top 147" that reads like a near miss.
+    notes: Object.fromEntries([
+      ...[
+        "Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Burundi", "Cabo Verde", "Central African Republic",
+        "Comoros", "Cyprus", "Dominica", "Equatorial Guinea", "Gambia", "Grenada", "Guinea-Bissau", "Haiti", "Iceland",
+        "Jordan", "Kiribati", "Lebanon", "Libya", "Malta", "Micronesia", "Nicaragua", "Oman", "Palau",
+        "Papua New Guinea", "Rwanda", "Saint Lucia", "Samoa", "San Marino", "Sao Tome and Principe", "Solomon Islands",
+        "Somalia", "Tonga", "Trinidad and Tobago", "Vanuatu", "Yemen",
+      ].map((n) => [n, "none in use, its railways closed"]),
+      ...[
+        "Andorra", "Bahrain", "Bhutan", "Chad", "East Timor", "Kuwait", "Maldives", "Marshall Islands",
+        "Saint Vincent and the Grenadines", "Seychelles", "Tuvalu",
+      ].map((n) => [n, "none, it never had a railway"]),
+    ]),
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

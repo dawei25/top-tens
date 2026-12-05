@@ -2052,6 +2052,36 @@ describe("aliases as built: what players type", () => {
       expect(read(guess)).toBe(want);
     });
   });
+
+  describe("Dec 5 candidates (week of Dec 14-20)", () => {
+    // What players type on the new lists, judged with the committed lexicon. "known": a real name the list leaves out.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => {
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+      return [...p.answers, ...p.extras].find((e) => e.name === name);
+    };
+    it.each([
+      // The usual short forms; Japan is the near miss (#11, 172 km behind France).
+      ["rail-countries", "usa", "correct United States"],
+      ["rail-countries", "america", "correct United States"],
+      ["rail-countries", "uk", "near United Kingdom"],
+      ["rail-countries", "japan", "near Japan"],
+      // A territory is no country here: free.
+      ["rail-countries", "hong kong", "known"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it("rail-countries: a country with no railway says so, not a bare rank", () => {
+      expect(entry("rail-countries", "Kuwait")?.value).toBe("none, it never had a railway");
+      expect(entry("rail-countries", "Iceland")?.value).toBe("none in use, its railways closed");
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {
