@@ -5487,6 +5487,46 @@ export const TOPICS: Topic[] = [
       ].map((n) => [n, "none, it never had a railway"]),
     ]),
   },
+  {
+    id: "japan-cities",
+    debut: true,
+    category: "Geography",
+    title: "Largest cities in Japan",
+    noun: "cities",
+    placesIn: "Japan",
+    prompt: "Name the 10 most populous cities in Japan (Tokyo's 23 special wards count as one city)",
+    page: "List of cities in Japan",
+    // Every city (市) and the 23 special wards of Tokyo as one row, as the census counts them. The page gives no date
+    // for its figures; they agree with the 2020 census within a few percent (Kawasaki has passed Kobe since 2017).
+    // The wards themselves (区: Shinjuku, Shibuya, Setagaya) are parts of Tokyo here, so not answers.
+    tables: [1],
+    name: "City",
+    value: "Population",
+    metric: "Population (city proper)",
+    dataAsOf: "2020s estimates",
+    where: { col: "Japanese", match: /(市|特別区部)$/ },
+    // Hakata is Fukuoka's old port town, now its ward and main station; Saitama was made in 2001 from Urawa and Ōmiya.
+    aliases: { Fukuoka: ["Hakata"], Saitama: ["Urawa", "Ōmiya", "Omiya"] },
+    // Redirects that name a bay, a plain, a palace, a street or a port, not the city.
+    junkAliases: [
+      "Tokyo Plain", "Yokohama Bay", "Naniwa-no-miya", "Naniwanomiya", "Iwaoka, Hyogo", "Ōwada Anchorage", "Hyōgo Port",
+      "Port of Hakata", "Imadegawa",
+      // The article titles of cities named like their prefecture ("Chiba, Chiba"): the name twice, which validate.ts
+      // reads as a sort key. The bare name is the entry's.
+      ...[
+        "Saitama", "Chiba", "Niigata", "Shizuoka", "Kagoshima", "Ōita", "Nagasaki", "Gifu", "Nara", "Nagano", "Kōchi",
+        "Akita", "Fukushima", "Tokushima", "Yamagata", "Saga", "Okinawa", "Tochigi", "Yamanashi",
+      ].map((n) => `${n}, ${n}`),
+    ],
+    // Tokyo's wards and famous districts: real names, free.
+    knownNames: [
+      "Adachi", "Arakawa", "Bunkyō", "Chiyoda", "Edogawa", "Itabashi", "Katsushika", "Kōtō", "Meguro", "Minato", "Nakano",
+      "Nerima", "Setagaya", "Shibuya", "Shinagawa", "Shinjuku", "Suginami", "Sumida", "Taitō", "Toshima", "Akihabara",
+      "Ginza", "Harajuku", "Roppongi", "Asakusa", "Ikebukuro", "Odaiba", "Shimokitazawa",
+      // Regions and islands, not cities.
+      "Kansai", "Kanto", "Kantō", "Kyushu", "Kyūshū", "Shikoku", "Honshu", "Honshū", "Tohoku", "Tōhoku",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

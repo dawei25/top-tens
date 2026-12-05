@@ -2074,6 +2074,16 @@ describe("aliases as built: what players type", () => {
       ["rail-countries", "japan", "near Japan"],
       // A territory is no country here: free.
       ["rail-countries", "hong kong", "known"],
+      // Tokyo's 23 wards are one city; a ward or a region is free, a famous smaller city the near miss it is.
+      ["japan-cities", "tokyo", "correct Tokyo"],
+      ["japan-cities", "shinjuku", "known"],
+      ["japan-cities", "kyushu", "known"],
+      ["japan-cities", "hakata", "correct Fukuoka"],
+      ["japan-cities", "hiroshima", "near Hiroshima"],
+      ["japan-cities", "kioto", "correct Kyoto"],
+      // A palace and a street among the redirects.
+      ["japan-cities", "naniwanomiya", "unknown"],
+      ["japan-cities", "imadegawa", "unknown"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });

@@ -216,6 +216,14 @@ export const DIVISIONS = {
     "New South Wales", "Victoria", "Queensland", "Western Australia", "South Australia", "Tasmania",
     "Australian Capital Territory", "Northern Territory", "Jervis Bay Territory",
   ],
+  // The 47 prefectures, as the table names them (most share their capital's name: Osaka, Kyoto, Hiroshima).
+  Japan: [
+    "Hokkaido", "Aomori", "Iwate", "Miyagi", "Akita", "Yamagata", "Fukushima", "Ibaraki", "Tochigi", "Gunma", "Saitama",
+    "Chiba", "Tokyo", "Kanagawa", "Niigata", "Toyama", "Ishikawa", "Fukui", "Yamanashi", "Nagano", "Gifu", "Shizuoka",
+    "Aichi", "Mie", "Shiga", "Kyoto", "Osaka", "Hyōgo", "Nara", "Wakayama", "Tottori", "Shimane", "Okayama",
+    "Hiroshima", "Yamaguchi", "Tokushima", "Kagawa", "Ehime", "Kōchi", "Fukuoka", "Saga", "Nagasaki", "Kumamoto", "Ōita",
+    "Miyazaki", "Kagoshima", "Okinawa",
+  ],
 } satisfies Record<string, string[]>;
 
 export type DivisionCountry = keyof typeof DIVISIONS;

@@ -824,5 +824,12 @@
   "category": "Geography",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "japan-cities",
+  "title": "Largest cities in Japan",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]
