@@ -5750,6 +5750,8 @@ export const TOPICS: Topic[] = [
       "Ashmore and Cartier Islands", ...DEPENDENCIES,
     ],
     universe: "countries",
+    // A redirect to France that is the ocean liner's name (SS France), not the country's.
+    junkAliases: ["Le France"],
     // The peak, as the table names it, beside its height: a miss reads "Chile: 6,893 m (Ojos del Salado)".
     notes: {
       China: "Mount Everest", Nepal: "Mount Everest", Pakistan: "K2", India: "Kangchenjunga", Bhutan: "Gangkhar Puensum",
