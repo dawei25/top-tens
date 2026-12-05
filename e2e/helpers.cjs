@@ -136,8 +136,47 @@ async function logoClearance(page) {
   });
 }
 
+/**
+ * Whether texts fit a text box whole: each one's width as the box lays it out, in its own font and letter-spacing (the
+ * placeholder in the ::placeholder's), against the room for text inside the box's padding and border, taken from its
+ * layout width. Not from clientWidth: Chromium 158 reports a text input's clientWidth without its padding (the editor
+ * inside it), so `clientWidth - padding` counted the padding twice (Dec 5). Not from canvas measureText alone: it
+ * leaves out letter-spacing (0.88px a letter here), which let "Dhaulagiri I" pass while it lost its last letter.
+ * `texts`: the strings to measure, null for the box's placeholder. Returns { room, texts: [{ text, width, fits }] }.
+ * e2e/fit.e2e.cjs holds it to the browser's own overflow, on boxes 1px too narrow and 1px wider than a text.
+ */
+async function textFit(box, texts = [null]) {
+  await box.evaluate(() => document.fonts.ready);
+  return box.evaluate((el, texts) => {
+    const px = (v) => parseFloat(v) || 0;
+    const s = getComputedStyle(el);
+    const inset = px(s.paddingLeft) + px(s.paddingRight) + px(s.borderLeftWidth) + px(s.borderRightWidth);
+    const room = px(s.width) - (s.boxSizing === "border-box" ? inset : 0);
+    const COPY = ["fontFamily", "fontSize", "fontWeight", "fontStyle", "fontStretch", "fontVariant", "fontKerning", "fontFeatureSettings", "fontVariationSettings", "letterSpacing", "wordSpacing", "textTransform"];
+    const width = (text, cs) => {
+      const probe = document.createElement("span");
+      probe.textContent = text;
+      Object.assign(probe.style, { position: "absolute", left: "0", top: "0", visibility: "hidden", whiteSpace: "pre" });
+      for (const k of COPY) probe.style[k] = cs[k];
+      document.body.append(probe);
+      const w = probe.getBoundingClientRect().width;
+      probe.remove();
+      return w;
+    };
+    return {
+      room,
+      texts: texts.map((t) => {
+        const text = t ?? el.placeholder;
+        const w = width(text, t == null ? getComputedStyle(el, "::placeholder") : s);
+        return { text, width: w, fits: w <= room };
+      }),
+    };
+  }, texts);
+}
+
 module.exports = {
   chromium,
+  textFit,
   offlineFonts,
   VIEWPORTS,
   NOW,

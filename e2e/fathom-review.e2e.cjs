@@ -17,7 +17,7 @@ const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { chromium, VIEWPORTS, open } = require("./helpers.cjs");
+const { chromium, VIEWPORTS, open, textFit } = require("./helpers.cjs");
 const { textLines } = require("./fathom-lib.cjs");
 
 const REAL = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "fathom", "questions.json"), "utf8")).questions;
@@ -70,15 +70,9 @@ test("the unit never squeezes the field: placeholder whole, unit one line, the t
       await input.waitFor();
       assert.equal(await page.getByTestId("fathom-question").getAttribute("data-question"), q.id);
       const where = `${width}px, ${q.unit}`;
-      // The placeholder, measured in the field's own font, fits the field's room for text.
-      const room = await input.evaluate((el) => {
-        const s = getComputedStyle(el);
-        const c = document.createElement("canvas").getContext("2d");
-        c.font = `${s.fontSize} ${s.fontFamily}`;
-        const text = c.measureText(el.placeholder).width + el.placeholder.length * parseFloat(s.letterSpacing || "0");
-        return { text, box: el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) };
-      });
-      if (room.text > room.box + 0.5) fails.push(`${where}: placeholder ${Math.round(room.text)}px in ${Math.round(room.box)}px`);
+      // The placeholder, measured in the field's own font and spacing, fits the field's room for text.
+      const { room, texts: [ph] } = await textFit(input);
+      if (!ph.fits) fails.push(`${where}: placeholder ${Math.round(ph.width)}px in ${Math.round(room)}px`);
       const unit = page.getByTestId("fathom-unit");
       if ((await unit.textContent()).trim()) {
         const seen = await textLines(unit);
