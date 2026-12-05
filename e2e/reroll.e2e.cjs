@@ -249,11 +249,12 @@ for (const vp of VIEWPORTS) {
 }
 
 // Every width the layout changes at: phones (the pill) down to 320, the stack under it, the floating box from 700px,
-// the control card from 1100px; and the narrowest width of each step of the guess box's type beside it (340, 360, 380,
-// 390: at 340 and 380 "Dhaulagiri I" lost its last letter before Nov 7). Each shows the box right of the panel (or
-// above it), and the panel takes the room once play starts.
+// the control card from 1100px; and the narrowest width of each step of the guess box's type beside it (320, 340, 360,
+// 380, 390, 400: at 340 and 380 "Dhaulagiri I" lost its last letter before Nov 7, and at 320, 340, 380 and 390 until
+// Dec 5, when the check was found to leave out letter-spacing). Each shows the box right of the panel (or above it),
+// and the panel takes the room once play starts.
 test("the roll box beside the guess panel, and the panel taking its room, at every layout", async () => {
-  for (const width of [300, 320, 340, 360, 375, 380, 390, 430, 700, 768, 1024, 1100, 1280]) {
+  for (const width of [300, 320, 340, 360, 375, 380, 390, 400, 430, 700, 768, 1024, 1100, 1280]) {
     for (const mode of ["list", "blitz"]) {
       const phone = width < 700;
       const vp = { viewport: { width, height: phone ? 844 : 900 }, isMobile: phone, hasTouch: phone };

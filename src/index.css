@@ -2219,10 +2219,17 @@ a {
     letter-spacing: 0.1em;
   }
 }
-/* A step narrower than 390px, the typed name a step smaller beside the box (it would lose its last letter). */
-@media (min-width: 380px) and (max-width: 389px) {
+/* Under 400px the typed name steps down beside the box, so a typical long name fits it whole: "Dhaulagiri I" is 12
+   letters at VT323's 0.4em plus the 0.88px letter-spacing. Until Dec 5 it lost its last letter at 390 (28px), 380
+   (26px), 340 (22px) and 320 (20px): the check that passed it left the letter-spacing out (helpers.cjs textFit). */
+@media (min-width: 390px) and (max-width: 399px) {
   .guess[data-roll="on"] .guess-row input {
     font-size: 26px;
+  }
+}
+@media (min-width: 380px) and (max-width: 389px) {
+  .guess[data-roll="on"] .guess-row input {
+    font-size: 24px;
   }
 }
 /* From 700px: beside the floating box, level with its row (the form's bottom padding under it), one line; the pair
@@ -2486,13 +2493,13 @@ a {
 @media (max-width: 359px) {
   .guess[data-roll="on"] .guess-row input {
     padding: 0 12px;
-    font-size: 22px;
+    font-size: 20px;
   }
 }
 @media (max-width: 339px) {
   .guess[data-roll="on"] .guess-row input {
     padding: 0 8px;
-    font-size: 20px;
+    font-size: 18px;
   }
 }
 /* Under 320px there's no room beside the pill for a name: the box goes directly above the guess panel, full width,
