@@ -5662,6 +5662,66 @@ export const TOPICS: Topic[] = [
       "It's the Most Wonderful Time of the Year": ["Most Wonderful Time of the Year", "Most Wonderful Time", "Its the Most Wonderful Time of the Year"],
     },
   },
+  {
+    id: "international-goals",
+    debut: true,
+    category: "Sports",
+    title: "Top scorers in men's international football",
+    noun: "footballers",
+    prompt: "Name the 10 men who have scored the most goals for their national football team (all time)",
+    page: "List of men's footballers with 50 or more international goals",
+    // The 86 men with 50 or more goals for their national team (FIFA, RSSSF and IFFHS counts), as of 17 November 2026.
+    tables: [1],
+    name: "Player",
+    value: "Goals",
+    metric: "International goals (men's)",
+    unit: " goals",
+    dataAsOf: "17 November 2026",
+    people: true,
+    // Each country's all-time top scorer, with his goals: famous names under 50 show their figure (Gareth Bale 41).
+    also: [{ page: "List of top international men's football goalscorers by country", tables: [0, 2], name: "Player", value: "Goals" }],
+    // Famous players whose international goals no table here gives: real names, free.
+    knownOnly: [
+      { page: "List of footballers with 500 or more goals", tables: [0, 1], name: "Player" },
+      { page: "Ballon d'Or", tables: [2], name: "Player" },
+    ],
+    knownNames: [
+      "Zinedine Zidane", "Diego Maradona", "David Beckham", "Ronaldinho", "Kaká", "Rivaldo", "Steven Gerrard",
+      "Frank Lampard", "Michael Owen", "Alan Shearer", "Gary Lineker", "Bobby Charlton", "Raúl", "Fernando Torres",
+      "Karim Benzema", "Antoine Griezmann", "Thomas Müller", "Sergio Agüero", "Gonzalo Higuaín", "Ángel Di María",
+      "Vinícius Júnior", "Jude Bellingham", "Bukayo Saka", "Lamine Yamal", "Lautaro Martínez", "Julián Álvarez",
+      "Paulo Dybala", "Francesco Totti", "Roberto Baggio", "Paolo Rossi", "Andrea Pirlo", "Johan Cruyff",
+      "Marco van Basten", "Dennis Bergkamp", "Eusébio", "Luís Figo", "Andrés Iniesta", "Xavi", "Sergio Ramos",
+      "Kevin De Bruyne", "Eden Hazard", "Luka Modrić", "Gareth Bale", "Christian Pulisic", "Mia Hamm", "Abby Wambach",
+      "Christine Sinclair", "Marta", "Alex Morgan", "Carli Lloyd",
+    ],
+    // Ranks 11 and below have no redirects (cache only): the names fans use, by hand.
+    aliases: {
+      "Harry Kane": ["Kane"],
+      "Robert Lewandowski": ["Lewy"],
+      Neymar: ["Neymar Jr", "Neymar Junior", "Neymar da Silva Santos Júnior"],
+      Pelé: ["Edson Arantes do Nascimento"],
+      "Gerd Müller": ["Gerd Mueller", "Der Bomber"],
+      Ronaldo: ["Ronaldo Nazário", "Ronaldo Luís Nazário de Lima", "R9", "Brazilian Ronaldo", "Ronaldo Fenômeno", "Il Fenomeno"],
+      "Zlatan Ibrahimović": ["Zlatan", "Ibra"],
+      "Kylian Mbappé": ["Kylian"],
+      "Erling Haaland": ["Erling Braut Haaland"],
+      "Son Heung-min": ["Heung-min Son", "Sonny"],
+      "Thierry Henry": ["Henry", "Titi"],
+      "Almoez Ali": ["Almoez"],
+      "Lajos Tichy": ["Tichy"],
+      "Gabriel Batistuta": ["Batigol"],
+      "Javier Hernández": ["Chicharito"],
+      "Robin van Persie": ["van Persie"],
+      "Kazuyoshi Miura": ["King Kazu"],
+    },
+    // A company and people that redirect to a player; "Bolingoli" alone is Boli Bolingoli, another Belgian player; given
+    // names the surname rule took ("Heung-min" is Son's).
+    junkAliases: [
+      "Daei Sport", "Daei Sportswear Company", "Daei Sport's Wears & Equipments", "Katie Goodland", "Kim Hogg", "The Body",
+      "Bolingoli", "David", "Mohamed", "Hussein", "Heung-min", "Bum-kun", "Sun-hong",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

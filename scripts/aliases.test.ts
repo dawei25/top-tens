@@ -2105,6 +2105,24 @@ describe("aliases as built: what players type", () => {
       // Artists are no songs (as on spotify-songs); the songwriter among the redirects is gone.
       ["christmas-songs", "mariah carey", "known"],
       ["christmas-songs", "joseph carleton beal", "unknown"],
+      // Surnames and nicknames; "ronaldo" offers both Ronaldos; the hand-added names below #10 (no redirects there).
+      ["international-goals", "cr7", "correct Cristiano Ronaldo"],
+      ["international-goals", "ronaldo", "choose Cristiano Ronaldo | Ronaldo"],
+      ["international-goals", "puskas", "correct Ferenc Puskás"],
+      ["international-goals", "kane", "correct Harry Kane"],
+      ["international-goals", "lewy", "correct Robert Lewandowski"],
+      ["international-goals", "r9", "near Ronaldo"],
+      ["international-goals", "pele", "near Pelé"],
+      ["international-goals", "zlatan", "near Zlatan Ibrahimović"],
+      ["international-goals", "henry", "near Thierry Henry"],
+      ["international-goals", "chicharito", "near Javier Hernández"],
+      // Under 50, a country's top scorer still shows his goals; a famous name with no figure is free.
+      ["international-goals", "gareth bale", "near Gareth Bale"],
+      ["international-goals", "zidane", "known"],
+      ["international-goals", "david beckham", "known"],
+      // Kane's wife and Daei's sportswear company among the redirects.
+      ["international-goals", "katie goodland", "unknown"],
+      ["international-goals", "daei sport", "unknown"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });

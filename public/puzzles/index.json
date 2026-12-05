@@ -845,5 +845,12 @@
   "category": "Entertainment",
   "blitz": false,
   "debut": true
+ },
+ {
+  "id": "international-goals",
+  "title": "Top scorers in men's international football",
+  "category": "Sports",
+  "blitz": true,
+  "debut": true
  }
 ]
