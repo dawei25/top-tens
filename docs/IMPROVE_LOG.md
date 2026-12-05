@@ -2,6 +2,20 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-04, weekly cycle (Fri)
+
+- Notes and ratings since Nov 27: none. Plays all time: 210 across 97 lists. Fathom: 1 player in the week.
+- Missed guesses: 21, each typed in only one browser, all handled as meant. A car brand on car-models asks which
+  model; generic words on farm-products stay free; a misspelling of Istanbul on europe-cities is too far from the name
+  to match; names outside the ranking on youtube-videos and game-franchises are free and say so. No change.
+- populous-islands re-judged as a daily list (casual player 8 of 10, fan 10). Queued: Luzon's and Mindanao's figures
+  look like island-group totals (only #4 and #5 could swap), and three country typos that don't open its islands.
+- New container: the Wikipedia cache is gone, so new lists fetch every page and ranks 11+ need hand aliases. The
+  browser suite fails 8 placeholder-fit checks on unchanged main under this container's newer Chromium; a frontend
+  agent is on it, and nothing merges until verify passes again. One push (cba6cef, a verdict and docs only) went out
+  before I read verify's log; the failure predates it. Pushes now wait on verify's own exit code.
+- The Dec 14-20 lineup: a data agent is building debut lists (two earlier attempts stopped on an account error).
+
 ## 2026-11-27, weekly cycle (Fri)
 
 - No new week to plan: Dec 7-13 was scheduled last Friday. The next lineup (Fri Dec 4) plans Dec 14-20.
