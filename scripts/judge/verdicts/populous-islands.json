@@ -1,28 +1,25 @@
 {
   "id": "populous-islands",
-  "judgedAt": "2026-11-20",
-  "decision": "fix-first",
-  "alsoBlitz": false,
+  "judgedAt": "2026-12-05",
+  "decision": "daily-list",
+  "alsoBlitz": true,
   "priority": 7,
-  "scores": { "recognizability": 4, "curve": 4, "fairness": 3, "data": 3, "fun": 4, "blitzDepth": 5 },
-  "casual": { "found": 6, "livesLost": 5, "guesses": 14 },
-  "fan": { "found": 9, "livesLost": 5, "guesses": 14 },
-  "blitzCasual": { "scored": 26, "named": 28 },
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 16 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 25, "named": 26 },
   "difficulty": 3,
   "tags": ["geography", "islands", "population"],
   "audience": "anyone",
-  "summary": "A good geography daily: Great Britain, Honshu and Madagascar come fast, and typing Indonesia or the Philippines opens their islands. One fix first: Salsette's #9 figure is unsourced and bigger than Wikipedia's figure for all of greater Mumbai, so Hispaniola should be #10.",
+  "summary": "Fixed and ready. Great Britain, Madagascar and Taiwan come fast, typing Japan, Indonesia or the Philippines opens their islands, and Sri Lanka at #11 is the near miss everyone will hit.",
   "reasons": [
-    "Casual: Great Britain, Honshu (from the 'japan' choices), Madagascar, Taiwan, Java and Luzon (from the country choices), then lives on Ireland #19, Cuba #17, Sri Lanka #12, Iceland #101 and Manhattan #43: 6/10. A player who also takes the other names in the choices (Sumatra, Mindanao) gets 8. Fan: 9/10, lives on Sri Lanka, Hispaniola, Sulawesi, New Guinea and Cuba.",
-    "Every figure matches the source, but Salsette's 23,729,378 is tagged 'citation needed' on its own article (since Jan 2022). The Mumbai article gives Greater Mumbai 12.4 million (2011) and the whole metropolitan region, seven times the island's area, 'over 20 million'. The number is almost certainly too high, and it decides who is #10.",
-    "The builder's questions: 'uk' (and england, scotland, wales) giving Great Britain and 'haiti' giving Hispaniola are what players mean. 'mumbai' giving Salsette is fair: knowing Mumbai is on an island is the whole insight, as with 'manhattan' or 'singapore'. 'india' offers four choices instead of handing it over, and the fact names Mumbai. Tokyo, Jakarta and Manila are correctly free.",
-    "Not a weaker copy of Largest islands (daily Oct 25): five answers repeat, but Java, Luzon, Mindanao and Taiwan replace Baffin, Victoria and Ellesmere. Put it late in Dec 6-13, as far as possible from island-countries (Nov 25). Blitz: 26 of 28 casual names score, so it qualifies once the data is fixed."
+    "Casual: uk, taiwan, madagascar, java and borneo, plus Honshu, Sumatra and Luzon tapped from the japan, indonesia and philippines choices: 8/10. Lives went on Sri Lanka #11, Cuba #17, Ireland #19, Iceland #101 and Manhattan #43, each shown with its figure. par.ts puts the crowd average near 5.9, the top of the 5 to 6 target. Fan: 10/10 in 12 guesses, lives on Sulawesi #12 and Sri Lanka #11.",
+    "The Nov 20 fixes are all in. Salsette is #13 at 15,138,692 (2011 census of its cities). Hispaniola is #10, its fact names Haiti and the Dominican Republic, and typing either country finds it. 'australia' is free, 'zanzibar' is Unguja, and 'united states' gets the same four choices as 'usa'.",
+    "#10 against #11 is Hispaniola 22,278,000 against Sri Lanka 22,000,000. The gap is small, but newer figures make it bigger: Sri Lanka's 2024 census is about 21.8 million, and Haiti plus the Dominican Republic is above 22 million. I could not open the page today to confirm that neither cell is tagged 'citation needed'. The Nov 20 judge, who had the page, flagged only Salsette's.",
+    "Every fact names the country and agrees with the figure shown and its quote. Not a weaker Largest islands (daily Oct 25): five answers repeat, but Java, Luzon, Mindanao, Taiwan and Hispaniola replace Greenland, New Guinea, Baffin, Victoria and Ellesmere. Blitz: 25 of 26 casual names score."
   ],
   "fixes": [
-    "Salsette (#9): replace the table's 23,729,378 (unsourced: 'citation needed' on Salsette Island's article, and above the Mumbai article's 'over 20 million' for the whole 4,355 km² metropolitan region) with a sourced figure via `overrides`. The latest one found is the 2011 census for the cities the list's own note says the island holds: Greater Mumbai 12,442,373 plus Thane and Mira-Bhayandar, about 15 million, an upper bound since Thane's municipal area runs past the island. Salsette then falls to about #13, Hispaniola (22,278,000) becomes #10 and Sri Lanka (22,000,000) #11. That is not a tie.",
-    "Once Hispaniola is in the top 10, it needs a fun fact that names Haiti and the Dominican Republic, since players will reach it by typing 'haiti'.",
-    "'australia' puts Tasmania (#78) in the box to confirm. Like the table's other unranked landmasses (and as the topic's own comment intends), it should be free, with no island suggested.",
-    "'zanzibar' isn't recognized. The table names that row 'Unguja (Zanzibar)', so keep Zanzibar and Zanzibar Island as aliases of Unguja (#47).",
-    "'united states' says it isn't an answer, while 'usa' and 'america' offer Long Island / Manhattan Island / Oʻahu / Puerto Rico; it should get the same choices. 'indonesa' and 'indonsia' don't reach Indonesia's choices either (free, but the choices never open)."
+    "Non-blocking, check when the page can be fetched: Luzon's 64,301,558 and Mindanao's 27,384,138 look like island-group totals. The 19 Philippine islands in the pool add up to 116.3 million, more than the whole country's 2024 census (about 112.7 million), and Mindoro (#49), Palawan, Masbate and Basilan are also counted on their own. Luzon by itself would be about 60 million, level with Sumatra (#5). The top 10 stays the same either way; only #4 and #5 could swap.",
+    "Non-blocking, src/game (left over from Nov 20): 'indonesa', 'indonsia' and 'japn' cost nothing, but they never open their country's choices the way 'phillipines' does."
   ]
 }

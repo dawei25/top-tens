@@ -10,6 +10,11 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
 
 ## Pending
 
+- [ ] **populous-islands, Luzon and Mindanao figures** (judge, Dec 5; re-judged daily list): Luzon's 64.3 million and
+      Mindanao's 27.4 million look like whole island-group totals (the list's 19 Philippine islands add up to more than
+      the country). Check against the page at its next fetch; the top 10 holds either way, only #4 and #5 might swap.
+      Also in `src/game`: the typos "indonesa", "indonsia" and "japn" cost nothing but don't open the country's islands.
+
 - [x] **populous-islands, fix first** (judge, Nov 20; fixed Nov 20, Salsette 15.1 million from the 2011 census, Hispaniola #10; needs a quick re-judge): Salsette's 23.7 million is tagged "citation needed" in its own
       article and decides #10. Override it with a sourced figure (the 2011 census total for the island's cities, about
       15 million), which makes Hispaniola #10 and Sri Lanka #11 (no tie); give Hispaniola a fun fact naming Haiti and
