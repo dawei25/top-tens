@@ -2123,6 +2123,18 @@ describe("aliases as built: what players type", () => {
       // Kane's wife and Daei's sportswear company among the redirects.
       ["international-goals", "katie goodland", "unknown"],
       ["international-goals", "daei sport", "unknown"],
+      // Countries as people type them; the Andes are the near misses; a peak or a territory is free.
+      ["peak-countries", "tadjikistan", "correct Tajikistan"],
+      ["peak-countries", "kirghizstan", "correct Kyrgyzstan"],
+      ["peak-countries", "prc", "correct China"],
+      ["peak-countries", "chile", "near Chile"],
+      ["peak-countries", "usa", "near United States"],
+      ["peak-countries", "drc", "near Democratic Republic of the Congo"],
+      ["peak-countries", "congo", "choose Democratic Republic of the Congo | Republic of the Congo"],
+      ["peak-countries", "east timor", "near Timor-Leste"],
+      ["peak-countries", "everest", "known"],
+      ["peak-countries", "tibet", "known"],
+      ["peak-countries", "greenland", "known"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2141,6 +2153,11 @@ describe("aliases as built: what players type", () => {
     it("rail-countries: a country with no railway says so, not a bare rank", () => {
       expect(entry("rail-countries", "Kuwait")?.value).toBe("none, it never had a railway");
       expect(entry("rail-countries", "Iceland")?.value).toBe("none in use, its railways closed");
+    });
+    it("peak-countries: a height reads like every other list's, with its peak (the table writes \"8849 m\")", () => {
+      expect(entry("peak-countries", "Nepal")?.value).toBe("8,849 m (Mount Everest)");
+      expect(entry("peak-countries", "Chile")?.value).toBe("6,893 m (Ojos del Salado)");
+      expect(entry("peak-countries", "Maldives")?.value).toBe("5 m");
     });
   });
 });

@@ -45,6 +45,8 @@ export interface Topic {
   metric: string;
   /** Appended to the displayed value, e.g. " km²". */
   unit?: string;
+  /** The table writes figures with no thousands separator ("8849 m"): show them with one ("8,849 m"). */
+  commas?: boolean;
   /**
    * Header text or column index saying which part of the named thing a row is ("Season 2"): the rows are parts,
    * named "Squid Game (Season 2)". The thing's own name and article go to its highest-ranked part only, so
@@ -5451,7 +5453,9 @@ export const TOPICS: Topic[] = [
     // Australia and Saudi Arabia (the page's planned or abandoned programmes) have none.
     unlistedValue: "none",
   },
-  // Dec 5: candidates for Today's list in the week of Dec 14-20.
+  // Dec 5: candidates for Today's list in the week of Dec 14-20. Dropped before building: airlines by passengers
+  // (still ten airline groups and no #11), the largest employers (a top 10 only, mixing armies, the NHS and
+  // companies) and the UK's largest cities (a second city list in a week that has japan-cities).
   {
     id: "rail-countries",
     debut: true,
@@ -5721,6 +5725,50 @@ export const TOPICS: Topic[] = [
       "Daei Sport", "Daei Sportswear Company", "Daei Sport's Wears & Equipments", "Katie Goodland", "Kim Hogg", "The Body",
       "Bolingoli", "David", "Mohamed", "Hussein", "Heung-min", "Bum-kun", "Sun-hong",
     ],
+  },
+  {
+    id: "peak-countries",
+    debut: true,
+    category: "Geography",
+    title: "Countries with the highest peaks",
+    noun: "countries",
+    prompt: "Name the 10 countries whose highest point is the highest above sea level (Everest counts for Nepal and China)",
+    page: "List of elevation extremes by country",
+    // Every country's highest point. Peaks on a border count for each side: Everest (Nepal, China), Mont Blanc (France,
+    // Italy), Mount Stanley (DR Congo, Uganda). Pakistan's is K2, which China also shares.
+    tables: [0],
+    name: "Country or region",
+    value: "Maximum elevation",
+    metric: "Highest point",
+    unit: " m",
+    commas: true,
+    // Sovereign states only: the Earth's row, Antarctica, territories and Bir Tawil (no one's land) are free.
+    skip: [
+      "Earth", "Bir Tawil", "Sahrawi Republic", "Saint Helena, Ascension and Tristan da Cunha",
+      "French Southern and Antarctic Lands", "United States Virgin Islands", "Saint Barthélemy", "Clipperton Island",
+      "Coral Sea Islands", "United States Minor Outlying Islands", "Cocos Islands", "Spratly Islands",
+      "Ashmore and Cartier Islands", ...DEPENDENCIES,
+    ],
+    universe: "countries",
+    // The peak, as the table names it, beside its height: a miss reads "Chile: 6,893 m (Ojos del Salado)".
+    notes: {
+      China: "Mount Everest", Nepal: "Mount Everest", Pakistan: "K2", India: "Kangchenjunga", Bhutan: "Gangkhar Puensum",
+      Tajikistan: "Ismoil Somoni Peak", Afghanistan: "Noshaq", Kyrgyzstan: "Jengish Chokusu", Kazakhstan: "Khan Tengri",
+      Argentina: "Aconcagua", Chile: "Ojos del Salado", Peru: "Huascarán", Bolivia: "Sajama", Ecuador: "Chimborazo",
+      "United States": "Denali", Canada: "Mount Logan", Tanzania: "Kilimanjaro", Myanmar: "Hkakabo Razi",
+      Colombia: "Pico Cristóbal Colón", Russia: "Mount Elbrus", Mexico: "Pico de Orizaba", Iran: "Damavand",
+      Georgia: "Shkhara", Kenya: "Mount Kenya", Turkey: "Mount Ararat", "Democratic Republic of the Congo": "Mount Stanley",
+      Uganda: "Mount Stanley", Venezuela: "Pico Bolívar", Indonesia: "Puncak Jaya", France: "Mont Blanc",
+      Italy: "Mont Blanc", Switzerland: "Dufourspitze", Ethiopia: "Ras Dejen", "Papua New Guinea": "Mount Wilhelm",
+      Mongolia: "Khüiten Peak", Morocco: "Toubkal", Malaysia: "Kinabalu", Japan: "Mount Fuji", "New Zealand": "Aoraki / Mount Cook",
+      Spain: "Teide", Austria: "Grossglockner", "South Africa": "Mafadi", Vietnam: "Fansipan", Brazil: "Pico da Neblina",
+      Germany: "Zugspitze", Philippines: "Mount Apo", Greece: "Mount Olympus", "North Korea": "Paektu-san",
+      Egypt: "Mount Catherine", Thailand: "Doi Inthanon", Poland: "Rysy", Norway: "Galdhøpiggen", Nigeria: "Chappal Waddi",
+      Portugal: "Mount Pico, in the Azores", Jamaica: "Blue Mountain Peak", Australia: "Mount Kosciuszko",
+      Iceland: "Hvannadalshnúkur", Sweden: "Kebnekaise", Cuba: "Pico Turquino", "South Korea": "Hallasan",
+      "United Kingdom": "Ben Nevis", Finland: "Halti", Ireland: "Carrauntoohil", Netherlands: "Mount Scenery, on Saba",
+      Belgium: "Signal de Botrange", Denmark: "Møllehøj", Singapore: "Bukit Timah Hill",
+    },
   },
 ];
 

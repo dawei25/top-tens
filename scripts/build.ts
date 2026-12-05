@@ -555,6 +555,8 @@ export async function readRows(topic: Topic): Promise<Row[]> {
   if (worded.length && worded.length < rows.length / 2) {
     for (const r of worded) r.valueText = (r.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(r.value).toLocaleString("en-US");
   }
+  // The table writes no thousands separator ("8849 m"): shown as every other list writes it ("8,849 m").
+  if (topic.commas) for (const r of rows) r.valueText = r.valueText.replace(/\d{4,}(?![\d.])/g, (d) => Number(d).toLocaleString("en-US"));
   return distinctRows(topic, rows);
 }
 

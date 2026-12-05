@@ -852,5 +852,12 @@
   "category": "Sports",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "peak-countries",
+  "title": "Countries with the highest peaks",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]
