@@ -12,7 +12,7 @@
 //   a tap, and stays clear of a notch, from 320px up.
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { chromium, open, go, puzzle, guess, giveUp } = require("./helpers.cjs");
+const { chromium, open, go, puzzle, guess, giveUp, textFit } = require("./helpers.cjs");
 const { BACKEND_ENV } = require("./backend-env.cjs");
 const { serveBuild, opener, FRESH: BACKEND_FRESH } = require("./backend-lib.cjs");
 
@@ -225,18 +225,8 @@ test("the guess box shows its whole placeholder (phones: a list, a rolled list, 
     const fits = async (where) => {
       const box = page.getByLabel("Your guess");
       await box.waitFor();
-      const m = await box.evaluate((el) => {
-        const s = getComputedStyle(el);
-        const probe = document.createElement("span");
-        probe.textContent = el.placeholder;
-        Object.assign(probe.style, { position: "absolute", visibility: "hidden", whiteSpace: "pre", font: s.font, letterSpacing: s.letterSpacing });
-        document.body.append(probe);
-        const text = probe.getBoundingClientRect().width;
-        probe.remove();
-        const room = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
-        return { text: Math.ceil(text), room: Math.floor(room), placeholder: el.placeholder };
-      });
-      assert.ok(m.text <= m.room, `${width}px ${where}: "${m.placeholder}" needs ${m.text}px, the box has ${m.room}`);
+      const { room, texts: [t] } = await textFit(box);
+      assert.ok(t.fits, `${width}px ${where}: "${t.text}" needs ${t.width}px, the box has ${room}`);
     };
     await go(page, "#p-mountains");
     await fits("a list");

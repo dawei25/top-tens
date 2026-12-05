@@ -9,7 +9,7 @@
 // was, and nothing else moves. Never on a daily, a daily's own Blitz or a list opened directly.
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { chromium, VIEWPORTS, open, go, hash, puzzle, guess, todaysDaily } = require("./helpers.cjs");
+const { chromium, VIEWPORTS, open, go, hash, puzzle, guess, todaysDaily, textFit } = require("./helpers.cjs");
 
 let browser;
 before(async () => (browser = await chromium.launch()));
@@ -25,8 +25,8 @@ const top = async (loc) => Math.round((await loc.boundingBox()).y);
  * panel's outer frame: the form (phones and from 700px) or the control card (from 1100px). `label` is how the roll
  * box sets its words: their lines, size, letter-spacing and line height, and the extent of the lines.
  */
-const layout = (page, typical = TYPICAL) =>
-  page.evaluate((typical) => {
+const layout = async (page, typical = TYPICAL) => ({
+  ...(await page.evaluate(() => {
     const box = (el) => {
       if (!el) return null;
       const b = el.getBoundingClientRect();
@@ -35,11 +35,6 @@ const layout = (page, typical = TYPICAL) =>
     const input = document.querySelector('input[aria-label="Your guess"]');
     const form = input.closest("form");
     const vw = innerWidth;
-    const cs = getComputedStyle(input);
-    // The placeholder and a typical answer, in the box's own font, against the room inside its padding and border.
-    const ctx = document.createElement("canvas").getContext("2d");
-    ctx.font = `${cs.fontSize} ${cs.fontFamily}`;
-    const room = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const roll = document.querySelector('[data-testid="reroll"]');
     let label = null;
     if (roll) {
@@ -68,11 +63,12 @@ const layout = (page, typical = TYPICAL) =>
       roll: box(roll),
       label,
       header: box(document.querySelector(".game-head")),
-      placeholderFits: ctx.measureText(input.placeholder).width <= room,
-      typicalFits: ctx.measureText(typical).width <= room,
       viewport: vw,
     };
-  }, typical);
+  })),
+  // The placeholder and a typical answer, as the box sets them (its font and letter-spacing), against its room for text.
+  fit: await textFit(page.getByLabel("Your guess"), [null, typical]),
+});
 
 const near = (a, b, by = 0.5) => Math.abs(a - b) <= by;
 
@@ -107,8 +103,9 @@ async function besidePanel(page, where = "") {
   assert.ok(t.spacing >= spacing - 1e-6, `${at}: the roll box's label keeps a key's letter-spacing (${t.spacing.toFixed(3)}em)`);
   assert.ok(t.leading >= 1.1 - 1e-6, `${at}: the roll box's lines aren't pressed together (line height ${t.leading.toFixed(2)})`);
   assert.ok(t.x >= l.roll.x && t.r <= l.roll.r && t.y >= l.roll.y && t.b <= l.roll.b, `${at}: the roll box's label stays inside it`);
-  assert.ok(l.placeholderFits, `${at}: the placeholder fits the guess box`);
-  assert.ok(l.typicalFits, `${at}: "${TYPICAL}" fits the guess box (${l.input.w}px)`);
+  const [placeholder, typical] = l.fit.texts;
+  assert.ok(placeholder.fits, `${at}: the placeholder "${placeholder.text}" (${placeholder.width}px) fits the guess box (${l.fit.room}px)`);
+  assert.ok(typical.fits, `${at}: "${typical.text}" (${typical.width}px) fits the guess box (${l.fit.room}px)`);
   return l;
 }
 
@@ -252,11 +249,12 @@ for (const vp of VIEWPORTS) {
 }
 
 // Every width the layout changes at: phones (the pill) down to 320, the stack under it, the floating box from 700px,
-// the control card from 1100px; and the narrowest width of each step of the guess box's type beside it (340, 360, 380,
-// 390: at 340 and 380 "Dhaulagiri I" lost its last letter before Nov 7). Each shows the box right of the panel (or
-// above it), and the panel takes the room once play starts.
+// the control card from 1100px; and the narrowest width of each step of the guess box's type beside it (320, 340, 360,
+// 380, 390, 400: at 340 and 380 "Dhaulagiri I" lost its last letter before Nov 7, and at 320, 340, 380 and 390 until
+// Dec 5, when the check was found to leave out letter-spacing). Each shows the box right of the panel (or above it),
+// and the panel takes the room once play starts.
 test("the roll box beside the guess panel, and the panel taking its room, at every layout", async () => {
-  for (const width of [300, 320, 340, 360, 375, 380, 390, 430, 700, 768, 1024, 1100, 1280]) {
+  for (const width of [300, 320, 340, 360, 375, 380, 390, 400, 430, 700, 768, 1024, 1100, 1280]) {
     for (const mode of ["list", "blitz"]) {
       const phone = width < 700;
       const vp = { viewport: { width, height: phone ? 844 : 900 }, isMobile: phone, hasTouch: phone };
