@@ -2094,12 +2094,31 @@ describe("aliases as built: what players type", () => {
       // "Α Lyrae" (a Greek capital) normalized to "lyrae": no constellation's genitive alone names a star.
       ["brightest-stars", "lyrae", "unknown"],
       ["brightest-stars", "orionis", "unknown"],
+      // Long titles as people say them; a famous song with a rank elsewhere is the near miss that shows it.
+      ["christmas-songs", "let it snow", "correct Let It Snow! Let It Snow! Let It Snow!"],
+      ["christmas-songs", "all i want for christmas", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "rocking around the christmas tree", "correct Rockin' Around the Christmas Tree"],
+      ["christmas-songs", "most wonderful time of the year", "correct It's the Most Wonderful Time of the Year"],
+      ["christmas-songs", "white christmas", "near White Christmas"],
+      ["christmas-songs", "santa claus is coming to town", "near Santa Claus Is Comin' to Town"],
+      ["christmas-songs", "happy xmas war is over", "near Happy Xmas"],
+      // Artists are no songs (as on spotify-songs); the songwriter among the redirects is gone.
+      ["christmas-songs", "mariah carey", "known"],
+      ["christmas-songs", "joseph carleton beal", "unknown"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
     it("brightest-stars: Proxima Centauri (too faint to see) is free, never Alpha Centauri in the box", () => {
       // "known" once the lexicon is retrained with scripts/known/brightest-stars.json; "unknown" before.
       expect(read("brightest-stars", "proxima centauri")).toMatch(/^(known|unknown)$/);
+    });
+    it("christmas-songs: a Christmas song with no figure anywhere is free, never another song in the box", () => {
+      // "known" once the lexicon is retrained with scripts/known/christmas-songs.json; "unknown" before.
+      for (const g of ["jingle bells", "silent night", "deck the halls"]) expect(read("christmas-songs", g), g).toMatch(/^(known|unknown)$/);
+    });
+    it("christmas-songs: every answer outside the ten shows a rank or figure from its source", () => {
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "christmas-songs.json"), "utf8"));
+      expect(p.extras.filter((e) => !e.value).map((e) => e.name)).toEqual([]);
     });
     it("rail-countries: a country with no railway says so, not a bare rank", () => {
       expect(entry("rail-countries", "Kuwait")?.value).toBe("none, it never had a railway");

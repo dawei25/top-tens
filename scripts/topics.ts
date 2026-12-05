@@ -5601,6 +5601,67 @@ export const TOPICS: Topic[] = [
       "UY Scuti", "Eta Carinae", "Vega Lyrae",
     ],
   },
+  {
+    id: "christmas-songs",
+    debut: true,
+    category: "Entertainment",
+    title: "Christmas songs with the most Spotify streams in a day",
+    noun: "songs",
+    prompt: "Name the 10 Christmas songs with the most Spotify streams in a single day (their best day, usually Christmas Eve)",
+    page: "List of Spotify streaming records",
+    // The ten Christmas songs with the most streams in one day on Spotify's Global Daily chart, as of 25 December 2025
+    // (each one's record day: 24 December 2023, 2024 or 2025). The page ranks only ten.
+    tables: [7],
+    name: "Song",
+    value: "Streams",
+    metric: "Spotify streams in one day",
+    unit: " streams",
+    dataAsOf: "25 December 2025",
+    works: true,
+    rename: { "All I Want For Christmas Is You": "All I Want for Christmas Is You" },
+    // Christmas songs with a rank or figure elsewhere are answers that show it: ASCAP's 30 most-performed of 2015,
+    // PRS for Music's ten most played in the UK (2008-2012), and the ten best-selling downloads in the US.
+    also: [
+      { page: "Christmas music", tables: [0], name: "Song", dated: { rank: "Rank", label: "the most-performed of 2015", source: "ASCAP" } },
+      ...["2012 rank", "2010 rank", "2009 rank", "2008 rank"].map((col) => ({
+        page: "Christmas music",
+        tables: [1],
+        name: "Song title",
+        dated: { rank: col, label: "the UK's most played, {year}", source: "PRS for Music" },
+      })),
+      {
+        page: "List of best-selling Christmas singles in the United States",
+        tables: [0],
+        name: "Title",
+        value: "Digital downloads",
+        dated: { rank: "Rank", label: "US downloads", unit: " downloads" },
+      },
+    ],
+    // Every other Christmas single that charted in the US (Billboard's lists, A to Z): real names, free, since no
+    // figure says how they compare ("Jingle Bells", "Silent Night", "Santa Baby").
+    knownOnly: [{ page: "List of popular Christmas singles in the United States", tables: range(0, 22), name: "Title", nameStrip: /["“”]/g }],
+    knownNames: ["Mary, Did You Know?", "Christmas (Baby Please Come Home)", "O Come, All Ye Faithful", "Hark! The Herald Angels Sing"],
+    fullPool: "every Christmas song with a rank or figure on Wikipedia; the rest are free",
+    // A songwriter, a cover and a fragment among the redirects.
+    junkAliases: ["Joseph Carleton Beal", "Crazy Frog Last Christmas", "Last christmas at"],
+    // How players type the long titles (ranks 11+ get no redirects).
+    aliases: {
+      "Santa Claus Is Comin' to Town": ["Santa Claus Is Coming to Town", "Santa Claus Is Comin to Town"],
+      "Happy Xmas": ["Happy Xmas (War Is Over)", "War Is Over", "Happy Christmas (War Is Over)", "Happy Christmas War Is Over"],
+      "Rudolph the Red-Nosed Reindeer": ["Rudolph", "Rudolph the Red Nosed Reindeer"],
+      "Frosty the Snowman": ["Frosty"],
+      "A Holly Jolly Christmas": ["Holly Jolly Christmas", "Have a Holly Jolly Christmas"],
+      "I Wish It Could Be Christmas Everyday": ["I Wish It Could Be Christmas Every Day"],
+      "All I Want for Christmas Is You": ["All I Want for Christmas"],
+      "Let It Snow! Let It Snow! Let It Snow!": ["Let It Snow"],
+      "Rockin' Around the Christmas Tree": ["Rocking Around the Christmas Tree", "Rockin Around the Christmas Tree"],
+      "It's Beginning to Look a Lot Like Christmas": [
+        "Beginning to Look a Lot Like Christmas", "Looks a Lot Like Christmas", "Look a Lot Like Christmas",
+        "Its Beginning to Look Alot Like Christmas",
+      ],
+      "It's the Most Wonderful Time of the Year": ["Most Wonderful Time of the Year", "Most Wonderful Time", "Its the Most Wonderful Time of the Year"],
+    },
+  },
 ];
 
 /** Table indexes from..to, inclusive. */
