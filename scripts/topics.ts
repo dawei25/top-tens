@@ -5671,7 +5671,7 @@ export const TOPICS: Topic[] = [
     debut: true,
     category: "Sports",
     title: "Top scorers in men's international football",
-    noun: "footballers",
+    noun: "players",
     prompt: "Name the 10 men who have scored the most goals for their national football team (all time)",
     page: "List of men's footballers with 50 or more international goals",
     // The 86 men with 50 or more goals for their national team (FIFA, RSSSF and IFFHS counts), as of 17 November 2026.
