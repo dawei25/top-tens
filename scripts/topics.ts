@@ -5527,6 +5527,80 @@ export const TOPICS: Topic[] = [
       "Kansai", "Kanto", "Kantō", "Kyushu", "Kyūshū", "Shikoku", "Honshu", "Honshū", "Tohoku", "Tōhoku",
     ],
   },
+  {
+    id: "brightest-stars",
+    debut: true,
+    category: "Science",
+    title: "Brightest stars in the night sky",
+    noun: "stars",
+    prompt: "Name the 10 brightest stars in the night sky, as seen from Earth (not counting the Sun)",
+    page: "List of brightest stars",
+    // Every star of apparent magnitude 2.50 or brighter, by its visual magnitude (the smaller, the brighter; Sirius's
+    // is below zero). A double that looks like one point of light to the eye is one row (Alpha Centauri, Acrux).
+    tables: [2],
+    name: "Proper name",
+    value: "Visual magnitude",
+    metric: "Apparent magnitude (smaller is brighter)",
+    signed: true,
+    lowerIsBetter: true,
+    dataAsOf: "2026",
+    // The Sun is no star of the night sky; four stars have no proper name, only a Greek letter ("–").
+    skip: ["Sun", "Sun (Sol)", "–", "—"],
+    // The Bayer names (Greek letter and constellation) written in Latin letters, and the other names players use
+    // (ranks 11+ get no redirects). The top 10's come from their articles' redirects.
+    aliases: {
+      "Alpha Centauri": ["Rigil Kentaurus", "Rigil Kent", "Toliman", "Alpha Cen"],
+      Sirius: ["Dog Star", "Alpha Canis Majoris"],
+      Hadar: ["Beta Centauri", "Agena"],
+      Altair: ["Alpha Aquilae"],
+      Acrux: ["Alpha Crucis"],
+      Aldebaran: ["Alpha Tauri"],
+      Antares: ["Alpha Scorpii"],
+      Spica: ["Alpha Virginis"],
+      Pollux: ["Beta Geminorum"],
+      Fomalhaut: ["Alpha Piscis Austrini"],
+      Deneb: ["Alpha Cygni"],
+      Mimosa: ["Beta Crucis", "Becrux"],
+      Regulus: ["Alpha Leonis"],
+      Adhara: ["Epsilon Canis Majoris"],
+      Castor: ["Alpha Geminorum"],
+      Shaula: ["Lambda Scorpii"],
+      Gacrux: ["Gamma Crucis"],
+      Bellatrix: ["Gamma Orionis"],
+      Elnath: ["Beta Tauri"],
+      Miaplacidus: ["Beta Carinae"],
+      Alnilam: ["Epsilon Orionis"],
+      Alnair: ["Alpha Gruis"],
+      Alnitak: ["Zeta Orionis"],
+      Alioth: ["Epsilon Ursae Majoris"],
+      Dubhe: ["Alpha Ursae Majoris"],
+      Mirfak: ["Alpha Persei"],
+      Wezen: ["Delta Canis Majoris"],
+      Polaris: ["North Star", "Pole Star", "Northern Star", "Alpha Ursae Minoris"],
+      Mintaka: ["Delta Orionis"],
+      Algol: ["Demon Star", "Beta Persei"],
+      Mizar: ["Zeta Ursae Majoris"],
+      Saiph: ["Kappa Orionis"],
+      Denebola: ["Beta Leonis"],
+    },
+    // Redirects that write the Greek letter itself ("Α Lyrae"): the matcher drops it, which left "lyrae" naming Vega
+    // and "orionis" both Rigel and Betelgeuse. Their Latin forms ("Alpha Lyrae") stay. Also a planet of a star, an
+    // event, and "Alpha" alone (Alpha Centauri).
+    junkAliases: [
+      "Α Canis Majoris", "Α CMa", "Α Canis Majoris A", "Α Car", "Α Carinae", "Α-Centauri", "Α Cen", "Α Centauri B",
+      "Α Centauri A", "Α Cen B", "Α Cen A", "Α Centaurus", "Α Boo", "Α Bootes", "Α Bootis", "Α Lyr", "Α of Lyra",
+      "Α Lyrae", "Α Aur", "Α Aurigae", "Β Orionis", "Β Ori", "Β Orionis A", "Β Ori A", "Α Canis Minoris", "Α CMi", "Α Eri",
+      "Α Eridani", "Alpha", "Red Sirius anomaly", "Sirius supercluster", "Vega b", "Alpha Centauri Bc", "Betelgeuse supernova",
+      "Great Dimming", "Great Dimming event", "Betelbuddy",
+    ],
+    // What else shines in the night sky, and famous stars too faint for the list: real names, free.
+    knownNames: [
+      "Sun", "Moon", "Venus", "Jupiter", "Mars", "Saturn", "Mercury", "Uranus", "Neptune", "International Space Station",
+      "Proxima Centauri", "Barnard's Star", "Pleiades", "Seven Sisters", "Orion", "Orion's Belt", "Big Dipper",
+      "Little Dipper", "Southern Cross", "Andromeda", "Andromeda Galaxy", "Milky Way", "Halley's Comet", "VY Canis Majoris",
+      "UY Scuti", "Eta Carinae", "Vega Lyrae",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

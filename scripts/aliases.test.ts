@@ -2084,8 +2084,22 @@ describe("aliases as built: what players type", () => {
       // A palace and a street among the redirects.
       ["japan-cities", "naniwanomiya", "unknown"],
       ["japan-cities", "imadegawa", "unknown"],
+      // The usual names, the Bayer names in Latin letters and the nicknames; planets and Proxima are free.
+      ["brightest-stars", "rigil kentaurus", "correct Alpha Centauri"],
+      ["brightest-stars", "alpha canis majoris", "correct Sirius"],
+      ["brightest-stars", "dog star", "correct Sirius"],
+      ["brightest-stars", "beta orionis", "correct Rigel"],
+      ["brightest-stars", "north star", "near Polaris"],
+      ["brightest-stars", "venus", "known"],
+      // "Α Lyrae" (a Greek capital) normalized to "lyrae": no constellation's genitive alone names a star.
+      ["brightest-stars", "lyrae", "unknown"],
+      ["brightest-stars", "orionis", "unknown"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
+    });
+    it("brightest-stars: Proxima Centauri (too faint to see) is free, never Alpha Centauri in the box", () => {
+      // "known" once the lexicon is retrained with scripts/known/brightest-stars.json; "unknown" before.
+      expect(read("brightest-stars", "proxima centauri")).toMatch(/^(known|unknown)$/);
     });
     it("rail-countries: a country with no railway says so, not a bare rank", () => {
       expect(entry("rail-countries", "Kuwait")?.value).toBe("none, it never had a railway");

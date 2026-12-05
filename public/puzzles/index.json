@@ -831,5 +831,12 @@
   "category": "Geography",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "brightest-stars",
+  "title": "Brightest stars in the night sky",
+  "category": "Science",
+  "blitz": false,
+  "debut": true
  }
 ]
