@@ -1,0 +1,52 @@
+{
+  "Nasdaq": {
+    "text": "The world's first fully electronic stock market, opened in 1971. Its MarketSite is in Times Square.",
+    "source": "https://en.wikipedia.org/wiki/Nasdaq",
+    "evidence": "On February 8, 1971, the Nasdaq Stock Market commenced operations as the world's first fully electronic stock market. ... The Nasdaq MarketSite is located in Times Square."
+  },
+  "New York Stock Exchange": {
+    "text": "It goes back to 1792, when 24 brokers signed the Buttonwood Agreement. Nicknamed the Big Board.",
+    "source": "https://en.wikipedia.org/wiki/New_York_Stock_Exchange",
+    "evidence": "The New York Stock Exchange (NYSE, nicknamed \"the Big Board\") ... On May 17, 1792, twenty-four brokers signed the Buttonwood Agreement"
+  },
+  "Shanghai Stock Exchange": {
+    "text": "Asia's biggest stock exchange, yet still not fully open to foreign investors.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_Stock_Exchange",
+    "evidence": "It is also Asia's biggest stock exchange. Unlike the Hong Kong Stock Exchange, the Shanghai Stock Exchange is still not entirely open to foreign investors"
+  },
+  "Euronext": {
+    "text": "It runs the stock exchanges of eight countries, Paris, Amsterdam and Milan among them, and a market for fish.",
+    "source": "https://en.wikipedia.org/wiki/Euronext",
+    "evidence": "It operates major stock exchanges in eight countries: France (Euronext Paris), the Netherlands (Euronext Amsterdam), Belgium (Euronext Brussels), Ireland (Euronext Dublin), Portugal (Euronext Lisbon), Italy (Borsa Italiana), Greece (Euronext Athens) and Norway (Euronext Oslo Børs). ... offering markets for power through Nord Pool and for fish through Fish Pool"
+  },
+  "Tokyo Stock Exchange": {
+    "text": "On 1 October 2020 a glitch stopped trading in every share for a whole day, a first since it went all electronic.",
+    "source": "https://en.wikipedia.org/wiki/Tokyo_Stock_Exchange",
+    "evidence": "On October 1, 2020, for the first time in its history as an all electronic exchange, the Tokyo Stock Exchange had to suspend trading in all shares for a whole day due to a technical glitch"
+  },
+  "Shenzhen Stock Exchange": {
+    "text": "Founded in 1990 amid political controversy; Deng Xiaoping argued China should try stock markets out and see.",
+    "source": "https://en.wikipedia.org/wiki/Shenzhen_Stock_Exchange",
+    "evidence": "On 1 December 1990, Shenzhen Stock Exchange was founded. As an idea adapted from the capitalist countries, it was politically controversial in China. ... Deng contended that China must try them out and reserve judgment"
+  },
+  "Hong Kong Stock Exchange": {
+    "text": "About 57% of Hong Kong adults had money in the stock market (a 2021 poll). Tsingtao Brewery was the first mainland company to list there, in 1993.",
+    "source": "https://en.wikipedia.org/wiki/Hong_Kong_Stock_Exchange",
+    "evidence": "A 2021 poll reported that approximately 57% of Hong Kong adults had money invested in the stock market. ... On 15 July 1993, the Tsingtao Brewery became the first Chinese enterprise to list its H shares on the exchange."
+  },
+  "Bombay Stock Exchange": {
+    "text": "Asia's oldest stock exchange (1875). It began with five brokers meeting under a banyan tree.",
+    "source": "https://en.wikipedia.org/wiki/Bombay_Stock_Exchange",
+    "evidence": "Established in 1875, it is the oldest stock exchange in Asia ... In the 1850s, stock trading in Bombay was conducted informally by a small group of five brokers ... who gathered under a banyan tree in front of the Bombay Town Hall."
+  },
+  "National Stock Exchange of India": {
+    "text": "The world's largest derivatives exchange by number of contracts traded.",
+    "source": "https://en.wikipedia.org/wiki/National_Stock_Exchange_of_India",
+    "evidence": "As of 2024, it is the world's largest derivatives exchange by number of contracts traded"
+  },
+  "Taiwan Stock Exchange": {
+    "text": "Its headquarters are in the Taipei 101 skyscraper. It began trading in 1962.",
+    "source": "https://en.wikipedia.org/wiki/Taiwan_Stock_Exchange",
+    "evidence": "The Taiwan Stock Exchange Corporation (TWSE; Chinese: 臺灣證券交易所) is a financial institution, headquartered at Taipei 101, in Taipei, Taiwan. The TWSE was established in 1961 and began operating as a stock exchange on 9 February 1962."
+  }
+}

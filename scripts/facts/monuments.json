@@ -1,0 +1,52 @@
+{
+  "Forbidden City": {
+    "text": "Home to 24 Ming and Qing emperors, it is the largest preserved royal palace complex in the world. In Beijing, China.",
+    "source": "https://en.wikipedia.org/wiki/Forbidden_City",
+    "evidence": "The Forbidden City is the imperial palace complex in the center of the Imperial City in Beijing, China. It was the residence of twenty-four Ming and Qing dynasty Emperors ... is the largest preserved royal palace complex still standing in the world."
+  },
+  "St. Peter's Basilica": {
+    "text": "The largest church in the world inside, it took 120 years to build (1506 to 1626). In Vatican City, within Rome.",
+    "source": "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica",
+    "evidence": "is a church of the Italian Renaissance located in Vatican City, an independent microstate enclaved within the city of Rome, Italy. ... Construction of the present basilica began on 18 April 1506 and was completed on 18 November 1626. ... is the largest church in the world by interior measure."
+  },
+  "Palace of Versailles": {
+    "text": "About 2,300 rooms. The king and his court lived there from 1682 until October 1789. In Versailles, near Paris, France.",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+    "evidence": "is a château and historic monument in Versailles in the Yvelines department of France, southwest of Paris. ... The king, the court, and the royal government lived there permanently from 6 May 1682 until 6 October 1789 ... contains roughly 2,300 rooms"
+  },
+  "Lincoln Memorial": {
+    "text": "Martin Luther King Jr. gave his \"I Have a Dream\" speech there in 1963. In Washington, D.C., United States.",
+    "source": "https://en.wikipedia.org/wiki/Lincoln_Memorial",
+    "evidence": "located on the western end of the National Mall of Washington, D.C. ... The memorial has been the site of many famous speeches, including Martin Luther King Jr.'s \"I Have a Dream\" speech delivered on August 28, 1963"
+  },
+  "Colosseum": {
+    "text": "The largest amphitheatre ever built: crowds averaged some 65,000. In Rome, Italy.",
+    "source": "https://en.wikipedia.org/wiki/Colosseum",
+    "evidence": "is an elliptical amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum. It is the largest ancient amphitheatre ever built ... having an average audience of some 65,000"
+  },
+  "Acropolis": {
+    "text": "The Parthenon on top was wrecked in 1687, when a Venetian shell hit gunpowder the Turks kept inside. In Athens, Greece.",
+    "source": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
+    "evidence": "is an ancient citadel located on a rocky outcrop above the city of Athens, Greece ... The Parthenon and the other buildings were seriously damaged during the 1687 siege by the Venetians during the Morean War when gunpowder being stored by the Turkish rulers in the Parthenon was hit by a Venetian bombardment and exploded."
+  },
+  "Eiffel Tower": {
+    "text": "The tallest structure in the world for 41 years, until New York's Chrysler Building in 1930. In Paris, France.",
+    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "evidence": "is a lattice tower on the Champ de Mars in Paris, France. ... the Eiffel Tower surpassed the Washington Monument to become by far the tallest human-made structure in the world, a title it held for 41 years until the Chrysler Building in New York City was finished in 1930."
+  },
+  "Taj Mahal": {
+    "text": "More than 20,000 workers and artisans built it; the complex was finished in 1653. In Agra, India.",
+    "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
+    "evidence": "Location: Agra, Uttar Pradesh, India ... The Taj Mahal complex is believed to have been completed in its entirety in 1653 ... The construction project employed more than 20,000 workers and artisans"
+  },
+  "Hagia Sophia": {
+    "text": "Finished in 537, it was the world's largest church for more than 500 years. A mosque again since 2020, in Istanbul, Turkey.",
+    "source": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+    "evidence": "is a mosque and a major cultural and historical site in Istanbul, Turkey. ... it was completed in AD 537 ... The site became a museum in 1935, and was redesignated as a mosque in 2020. ... it remained the world's largest church for more than five hundred years"
+  },
+  "Cologne Cathedral": {
+    "text": "Begun in 1248 and finished in 1880, when it was the tallest building in the world. In Cologne, Germany.",
+    "source": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+    "evidence": "Construction of Cologne Cathedral began in 1248 ... Work on Cologne Cathedral was finished in 1880. At that time, the cathedral had a height of 157 metres (515 ft), making it the tallest building in the world – after a total of 632 years of construction."
+  }
+}

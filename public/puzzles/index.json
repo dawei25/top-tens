@@ -856,5 +856,26 @@
   "category": "Geography",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "countries-exports",
+  "title": "Countries that export the most",
+  "category": "Business",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "monuments",
+  "title": "Most visited monuments and palaces",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "stock-exchanges",
+  "title": "Largest stock exchanges",
+  "category": "Business",
+  "blitz": false,
+  "debut": true
  }
 ]

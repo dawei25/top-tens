@@ -5795,6 +5795,218 @@ export const TOPICS: Topic[] = [
       Yemen: "Jabal An-Nabi Shu'ayb", Iraq: "Cheekha Dar", Lesotho: "Thabana Ntlenyana", Panama: "Volcán Barú",
     },
   },
+  // Dec 6: candidates for Today's list, Business and Culture first. Dropped before building: FIFA's men's ranking
+  // (seven of its top 10 are on world-cup-wins and on ballon-dor-countries: a third list of football nations), F1
+  // drivers by Grand Prix wins (Clark and Lauda tie at #10 with 25), the World Athletics Championships medal table (a
+  // third "countries with the most medals"), theme parks (the owner dropped them, Nov 8).
+  {
+    id: "countries-exports",
+    debut: true,
+    category: "Business",
+    title: "Countries that export the most",
+    noun: "countries",
+    prompt: "Name the 10 countries that export the most (goods and services together, in US dollars, 2025)",
+    page: "List of countries by exports",
+    // The World Bank's exports of goods and services, 2025 for every country near the top (an earlier year for some
+    // small ones: the table's Year column). Re-exports count, as the page says of the Netherlands and Singapore.
+    tables: [0],
+    name: "Country",
+    value: "Exports",
+    metric: "Exports of goods and services (US$ millions)",
+    dataAsOf: "2025 (some small economies earlier)",
+    // Sovereign states only: Hong Kong (#12 by its figure), Macau, Puerto Rico and the table's other territories are
+    // free.
+    skip: ["World", ...DEPENDENCIES],
+    universe: "countries",
+  },
+  {
+    id: "monuments",
+    debut: true,
+    category: "Culture",
+    title: "Most visited monuments and palaces",
+    noun: "monuments",
+    placesIn: "world",
+    prompt: "Name the 10 most visited monuments and palaces in the world (cathedrals and ancient sites count, museums don't)",
+    page: "List of most visited palaces and monuments",
+    // Visitors per year as each site last reported them (2016 to 2024, most of them 2018). Every column's header
+    // starts with the table's title, which says "visitors per year": columns by index.
+    tables: [0],
+    name: 0,
+    value: 2,
+    metric: "Visitors per year",
+    dataAsOf: "2016 to 2024, each site's latest reported year",
+    // Rows that join two or three sites on one ticket go by the one players name: the Colosseum's circuit takes in the
+    // Roman Forum and the Palatine Hill, the Acropolis has the Parthenon, St. Peter's the Apostolic Palace.
+    rename: {
+      "The Forbidden City": "Forbidden City",
+      "Forum Romanum": "Colosseum",
+      "Acropolis of Athens": "Acropolis",
+      "Statue of Liberty National Monument": "Statue of Liberty",
+      "Ciudad de las Artes y las Ciencias": "City of Arts and Sciences",
+      "Battle of Stalingrad": "Battle of Stalingrad State Museum-Reserve",
+      "Royal Castle": "Royal Castle, Warsaw",
+      Neuschwanstein: "Neuschwanstein Castle",
+    },
+    articles: { "Forbidden City": "Forbidden City", Colosseum: "Colosseum" },
+    aliases: {
+      "Forbidden City": ["Palace Museum", "Beijing Palace Museum", "Palace Museum Beijing", "Gugong"],
+      "St. Peter's Basilica": ["Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican"],
+      "Palace of Versailles": ["Versailles", "Chateau de Versailles", "Château de Versailles", "Versailles Palace"],
+      Colosseum: ["Coliseum", "Roman Colosseum", "Colosseo", "Roman Forum", "Forum Romanum", "Palatine Hill", "Palatine"],
+      Acropolis: ["Acropolis of Athens", "Athens Acropolis", "Parthenon", "The Parthenon"],
+      "Independence National Historical Park": ["Independence Hall", "Liberty Bell"],
+      "Statue of Liberty": ["Lady Liberty", "Statue of Liberty National Monument"],
+      "Moscow Kremlin": ["Kremlin", "The Kremlin"],
+      "Sagrada Família": ["Sagrada Familia", "La Sagrada Familia"],
+      // Three letters: the matcher reads no word that short inside a longer name.
+      "Taj Mahal": ["Taj", "The Taj"],
+      // Ranks 11+ only get redirects already cached: their usual short forms by hand.
+      "Peterhof Palace": ["Peterhof"],
+      "Vietnam Veterans Memorial": ["Vietnam Memorial", "Vietnam War Memorial", "Vietnam Wall"],
+      "World War II Memorial": ["WWII Memorial", "World War 2 Memorial", "WW2 Memorial"],
+      "Tsarskoe Selo State Museum-Reserve": ["Tsarskoye Selo", "Tsarskoe Selo", "Catherine Palace"],
+      "Schönbrunn Palace": ["Schönbrunn", "Schoenbrunn", "Schoenbrunn Palace"],
+      "Topkapı Palace": ["Topkapı", "Topkapi"],
+      "Chichén Itzá": ["Chichen Itza"],
+      "Chapultepec Castle": ["Chapultepec"],
+      "Battle of Stalingrad State Museum-Reserve": ["Mamayev Kurgan", "The Motherland Calls", "Stalingrad"],
+      "Auschwitz-Birkenau Memorial and Museum": ["Auschwitz", "Auschwitz-Birkenau", "Auschwitz Museum"],
+      "Mosque–Cathedral of Córdoba": ["Mezquita", "Great Mosque of Córdoba", "Cordoba Mosque", "Mezquita of Córdoba"],
+      "Royal Alcázar of Seville": ["Alcázar of Seville", "Seville Alcázar", "Real Alcázar"],
+      "Wawel Castle": ["Wawel"],
+      "Royal Palace of Madrid": ["Palacio Real", "Madrid Royal Palace", "Palacio Real de Madrid"],
+      "Neuschwanstein Castle": ["Neuschwanstein"],
+      "Castillo San Felipe del Morro": ["El Morro", "San Felipe del Morro"],
+      "Royal Castle, Warsaw": ["Warsaw Royal Castle", "Royal Castle in Warsaw"],
+    },
+    // Redirects that name a city, a court, rooms, chapels, restaurants, a road, a square, a pun, a cathedral's chapter, a
+    // column, gardens, a conspiracy theory, a website and the light show: parts and neighbours, not the place.
+    junkAliases: [
+      "City of Versailles", "Court of Versailles", "Ambassador's staircase", "Galerie de Versailles", "Versailles Garden",
+      "Parc du château de Versailles", "Linkin' Memorial", "Lincoln Memorial Circle", "Lincoln Memorial undercroft",
+      "Chapel of Saint Sebastian", "Chapel of the Confession", "Holy See of Saint Peter", "Basilica of Rome",
+      "Basilicasanpietro.va", "Altitude 95", "Jules Verne", "Eiffel Tower lighting", "300-metre tower", "300-meter tower",
+      "300m tower", "Tejomahal", "The Sweaty Column", "Roncalliplatz", "Cologne Cathedral Chapter", "Acropoleis in Greece",
+      // The imperial court (an institution), Taipei's National Palace Museum's name, a bare "Former Palace", the table's
+      // bare "Royal Castle" and the battle the Volgograd museum is about.
+      "Chinese imperial court", "Imperial court of China", "National Palace Museum Beijing", "Former Palace", "Royal Castle",
+      "Battle of Stalingrad",
+    ],
+    // Each figure's year, from the table's "Year reported" column (2016 to 2024), and what its joined rows count.
+    // The Forbidden City and the Statue of Unity are "17,000,000+" and "5,000,000+" there.
+    notes: {
+      "Forbidden City": "in 2018, at least", "St. Peter's Basilica": "in 2018, with the Apostolic Palace",
+      "Palace of Versailles": "in 2018", "Lincoln Memorial": "in 2018",
+      Colosseum: "in 2018, with the Roman Forum and the Palatine Hill", Acropolis: "in 2016",
+      "Eiffel Tower": "in 2017", "Taj Mahal": "in 2019", "Hagia Sophia": "in 2024", "Cologne Cathedral": "in 2018",
+      "Peterhof Palace": "in 2016", "Statue of Unity": "in 2023, at least", "Łazienki Palace": "in 2019",
+      "Vietnam Veterans Memorial": "in 2018", "World War II Memorial": "in 2018",
+      "Independence National Historical Park": "in 2018", "Sagrada Família": "in 2018",
+      "Statue of Liberty": "in 2018", Teotihuacán: "in 2018", "Mysore Palace": "in 2019",
+      "Tsarskoe Selo State Museum-Reserve": "in 2016", Pompeii: "in 2018", "Topkapı Palace": "in 2023",
+      "Wilanów Palace": "in 2019", "Royal Castle, Warsaw": "in 2024", "Schönbrunn Palace": "in 2017",
+      "Kazan Kremlin": "in 2016", "Tower of London": "in 2018", Alhambra: "in 2018", "Chichén Itzá": "in 2018",
+      "Chapultepec Castle": "in 2018", "City of Arts and Sciences": "in 2018", "Moscow Kremlin": "in 2016",
+      "Battle of Stalingrad State Museum-Reserve": "in 2016", Tulum: "in 2018",
+      "Auschwitz-Birkenau Memorial and Museum": "in 2016", "Edinburgh Castle": "in 2018",
+      "Mosque–Cathedral of Córdoba": "in 2018", "Royal Alcázar of Seville": "in 2018", "Wawel Castle": "in 2019",
+      "Arc de Triomphe": "in 2017", "Royal Palace of Madrid": "in 2018", "Dolmabahçe Palace": "in 2022",
+      "Neuschwanstein Castle": "in 2017", "Machu Picchu": "in 2017", "Castillo San Felipe del Morro": "in 2016",
+    },
+    // Famous landmarks the page doesn't rank: free, and real names, never corrected into an answer.
+    knownNames: [
+      "Great Wall of China", "Great Wall", "Notre-Dame de Paris", "Notre Dame", "Sacré-Cœur", "Sacre Coeur",
+      "Louvre", "Big Ben", "Buckingham Palace", "Westminster Abbey", "Stonehenge", "Christ the Redeemer",
+      "Pyramids of Giza", "Great Pyramid of Giza", "Pyramids", "Giza pyramids", "Egyptian pyramids", "Petra", "Angkor Wat", "Leaning Tower of Pisa", "Golden Gate Bridge",
+      "Mount Rushmore", "Washington Monument", "Empire State Building", "Burj Khalifa", "Sydney Opera House",
+      "Brandenburg Gate", "Trevi Fountain", "Pantheon", "Red Square", "Times Square", "Gateway of India",
+      "St. Paul's Cathedral", "Milan Cathedral", "Duomo", "Vatican Museums", "Sistine Chapel",
+      "Blue Mosque", "Alcatraz", "Space Needle", "CN Tower", "Tokyo Tower", "Tokyo Skytree", "Kinkaku-ji",
+      "Potala Palace", "Terracotta Army", "Summer Palace", "Temple of Heaven", "Grand Palace", "Borobudur",
+      "Golden Temple", "Qutb Minar", "Red Fort", "India Gate", "Hampi", "Hollywood Sign", "Arlington National Cemetery",
+    ],
+  },
+  {
+    id: "stock-exchanges",
+    debut: true,
+    category: "Business",
+    title: "Largest stock exchanges",
+    noun: "stock exchanges",
+    prompt: "Name the 10 largest stock exchanges, by the total value of the companies listed on them (September 2026)",
+    page: "List of major stock exchanges",
+    // The "$1 Trillion Club": every exchange or exchange group whose listed companies are worth over US$1 trillion,
+    // as of September 2026 (the table isn't in order: Korea sits above Toronto).
+    tables: [0],
+    name: "Stock exchange",
+    value: "Market cap",
+    metric: "Market capitalization (September 2026)",
+    // Each exchange's country, for the matcher: "india" offers Bombay's and the National Stock Exchange to choose from,
+    // "china" Shanghai's and Shenzhen's (Euronext's row says Europe: no country).
+    countryCol: "Region",
+    prefix: "$",
+    unit: " trillion",
+    dataAsOf: "September 2026",
+    // The names players use: Tokyo's exchange for its group, Frankfurt's for Deutsche Börse's.
+    rename: {
+      "Japan Exchange Group": "Tokyo Stock Exchange",
+      "German Stock Exchange": "Frankfurt Stock Exchange",
+      "National Stock Exchange": "National Stock Exchange of India",
+    },
+    aliases: {
+      "New York Stock Exchange": ["NYSE", "Wall Street", "Big Board", "New York Stock Exchange (NYSE)"],
+      Nasdaq: ["NASDAQ", "Nasdaq Stock Market", "The Nasdaq Stock Market"],
+      "Shanghai Stock Exchange": ["SSE"],
+      // Its exchanges in each city, as players call them (Milan's Borsa Italiana since 2021, Oslo Børs since 2019).
+      Euronext: [
+        "Euronext Paris", "Paris Stock Exchange", "Paris Bourse", "Euronext Amsterdam", "Amsterdam Stock Exchange",
+        "Euronext Brussels", "Brussels Stock Exchange", "Euronext Lisbon", "Lisbon Stock Exchange", "Euronext Dublin",
+        "Irish Stock Exchange", "Borsa Italiana", "Milan Stock Exchange", "Euronext Milan", "Oslo Børs", "Oslo Bors",
+        "Oslo Stock Exchange", "Euronext Athens", "Athens Stock Exchange",
+      ],
+      "Tokyo Stock Exchange": ["Japan Exchange Group", "JPX", "TSE", "Tokyo Exchange", "Japan Stock Exchange"],
+      "Shenzhen Stock Exchange": ["SZSE"],
+      "Hong Kong Stock Exchange": ["HKEX", "Hong Kong Exchange", "Hong Kong Exchanges and Clearing", "SEHK"],
+      "Bombay Stock Exchange": ["BSE", "Mumbai Stock Exchange", "BSE India"],
+      "National Stock Exchange of India": ["NSE", "NSE India"],
+      "Taiwan Stock Exchange": ["TWSE"],
+      "Korea Exchange": ["KRX", "Korea Stock Exchange", "Seoul Stock Exchange", "Korean Stock Exchange"],
+      "Toronto Stock Exchange": ["TSX"],
+      "London Stock Exchange": ["LSE", "London Exchange"],
+      "Frankfurt Stock Exchange": ["Deutsche Börse", "Deutsche Borse", "German Stock Exchange", "Frankfurt Exchange"],
+      "Saudi Exchange": ["Tadawul", "Saudi Stock Exchange"],
+      "Australian Securities Exchange": ["ASX", "Australian Stock Exchange"],
+      "SIX Swiss Exchange": ["Swiss Exchange", "Swiss Stock Exchange", "Zurich Stock Exchange", "SIX"],
+      "Johannesburg Stock Exchange": ["JSE"],
+      B3: ["Brasil Bolsa Balcão", "BM&F Bovespa", "BM&FBovespa", "Bovespa", "São Paulo Stock Exchange", "Sao Paulo Stock Exchange"],
+      "Tel Aviv Stock Exchange": ["TASE"],
+      "Nasdaq Nordic and Baltic Exchanges": [
+        "Nasdaq Nordic", "Nasdaq Stockholm", "Stockholm Stock Exchange", "Nasdaq Copenhagen", "Copenhagen Stock Exchange",
+        "Nasdaq Helsinki", "Helsinki Stock Exchange", "Nasdaq Iceland", "Nasdaq Baltic",
+      ],
+    },
+    // Redirects that name a quote service, a chairwoman, a ceremony, an index, a TV channel, a clearing house, a
+    // trading system and a futures exchange Euronext sold (LIFFE, now ICE's). "Chinese stock market" is Shenzhen's too.
+    junkAliases: [
+      "NASDAQ Level II", "Level 2", "Sharon Bowen", "NYSE trading bell", "Chinese stock market", "BSE Broadcast", "BSE 500",
+      "NSE Clearing", "National Exchange for Automated Trading", "NYSE Liffe", "Euronext.liffe", "CC&G",
+      "Compagnie des Agents de Change",
+    ],
+    // Exchanges under the trillion: free, and real names. Not "Taipei Exchange" or the Canadian Securities Exchange
+    // as aliases: other exchanges (Taipei's over-the-counter market, a small Toronto one).
+    knownNames: [
+      "Moscow Exchange", "Singapore Exchange", "Bolsa de Madrid", "Madrid Stock Exchange", "Mexican Stock Exchange",
+      "Bursa Malaysia", "Indonesia Stock Exchange", "Stock Exchange of Thailand", "Philippine Stock Exchange",
+      "Borsa Istanbul", "Dubai Financial Market", "Abu Dhabi Securities Exchange", "Vienna Stock Exchange",
+      "Warsaw Stock Exchange", "Chicago Stock Exchange", "Chicago Mercantile Exchange", "Cboe", "NYSE American",
+      "American Stock Exchange", "London Metal Exchange", "Qatar Stock Exchange", "Kuwait Stock Exchange",
+      "Santiago Stock Exchange", "Buenos Aires Stock Exchange", "Bolsa de Valores de Colombia", "Lima Stock Exchange",
+      "New Zealand Exchange", "Nigerian Exchange", "Egyptian Exchange", "Karachi Stock Exchange", "Pakistan Stock Exchange",
+      "Dhaka Stock Exchange", "Colombo Stock Exchange", "Ho Chi Minh City Stock Exchange", "Hanoi Stock Exchange",
+      "Budapest Stock Exchange", "Prague Stock Exchange", "Bucharest Stock Exchange", "Luxembourg Stock Exchange",
+      "Nagoya Stock Exchange", "Beijing Stock Exchange", "Shanghai Futures Exchange", "Taipei Exchange",
+      "Canadian Securities Exchange", "Sydney Stock Exchange",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */
