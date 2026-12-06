@@ -2319,6 +2319,18 @@ describe("aliases as built: what players type", () => {
       ["christmas-songs", "buble", "correct It's Beginning to Look a Lot Like Christmas"],
       ["christmas-songs", "sia", "correct Snowman"],
       ["christmas-songs", "andy williams", "correct It's the Most Wonderful Time of the Year"],
+      // A language's own name and other common names ("masri" offered Māori, #190).
+      ["wikipedia-languages", "masri", "near Egyptian Arabic"],
+      // A demonym is no alias of a language without a Wikipedia of that name (it would be one on languages-countries
+      // too, test above): "egyptian" reaches Egyptian Arabic by its word, to confirm.
+      ["wikipedia-languages", "egyptian", "near? Egyptian Arabic"],
+      ["wikipedia-languages", "svenska", "correct Swedish"],
+      ["wikipedia-languages", "nederlands", "correct Dutch"],
+      ["wikipedia-languages", "polski", "correct Polish"],
+      ["wikipedia-languages", "slovenian", "near Slovene"],
+      ["wikipedia-languages", "bahasa indonesia", "near Indonesian"],
+      ["wikipedia-languages", "bokmal", "near Norwegian"],
+      ["wikipedia-languages", "hindhi", "near Hindi"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });

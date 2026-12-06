@@ -4977,7 +4977,7 @@ export const TOPICS: Topic[] = [
     value: "Articles",
     metric: "Articles in that language's Wikipedia",
     unit: " articles",
-    dataAsOf: "November 2026",
+    dataAsOf: "December 2026",
     // The edition's own name ("English Wikipedia") is an alias, with its redirects ("enwiki").
     aliasCols: [0],
     // The names players use for a language, which its redirects lack (list judge, Nov 20): "bisaya" was offered as
@@ -4985,13 +4985,38 @@ export const TOPICS: Topic[] = [
     // Most Cebuano speakers call it Bisaya or Binisaya (Cebuano language); the Southern Min edition "mainly uses the
     // Taiwanese Hokkien dialect" (Southern Min Wikipedia).
     aliases: {
-      Chinese: ["Mandarin", "Mandarin Chinese"],
+      Chinese: ["Mandarin", "Mandarin Chinese", "Putonghua", "Zhongwen"],
       Cebuano: ["Bisaya", "Binisaya"],
-      Dutch: ["Flemish"],
+      Dutch: ["Flemish", "Nederlands"],
       Persian: ["Farsi"],
       Tagalog: ["Filipino"],
       Spanish: ["Castilian", "Castellano", "Español"],
       "Southern Min": ["Hokkien", "Taiwanese Hokkien", "Min Nan", "Minnan"],
+      // Their names in the language itself and other common names (the week's audit, Dec 6: "masri" offered Māori,
+      // "slovenian", "bahasa indonesia" and "bokmal" found nothing, "svenska" and "polski" weren't answers).
+      "Egyptian Arabic": ["Masri", "Masry"],
+      Swedish: ["Svenska"],
+      Polish: ["Polski"],
+      Russian: ["Russkiy"],
+      Waray: ["Waray-Waray"],
+      Portuguese: ["Português", "Portugues", "Brazilian Portuguese"],
+      Indonesian: ["Bahasa Indonesia"],
+      Norwegian: ["Bokmål", "Bokmal", "Norwegian Bokmål", "Norsk"],
+      Finnish: ["Suomi"],
+      Hungarian: ["Magyar"],
+      Japanese: ["Nihongo"],
+      Czech: ["Čeština", "Cestina"],
+      Turkish: ["Türkçe", "Turkce"],
+      Catalan: ["Català"],
+      Basque: ["Euskara"],
+      Galician: ["Galego"],
+      Welsh: ["Cymraeg"],
+      Irish: ["Gaeilge"],
+      Slovene: ["Slovenian"],
+      // Their redirects' names and misspellings (ranks 11+ take only cached redirects, and this container's cache has
+      // none for them; their other redirects named speakers, a religion and "Indian language").
+      Hindi: ["Hindi language", "Hindhi", "Hindee", "Standard Hindi", "Modern Standard Hindi"],
+      Urdu: ["Urdu language", "Urdoo", "Standard Urdu"],
     },
     // Three second editions in a language are told apart only in brackets ("Norwegian (Nynorsk)"), which a row's name
     // loses, so they merge into the first (Bokmål's Norwegian, #28). Their own names are free, and never corrected
