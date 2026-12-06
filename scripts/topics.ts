@@ -5630,6 +5630,9 @@ export const TOPICS: Topic[] = [
     tables: [7],
     name: "Song",
     value: "Streams",
+    // Players name the singer: "mariah carey" is All I Want for Christmas Is You, "wham" Last Christmas (the week's audit,
+    // Dec 6: each top-10 singer was no answer), as on concert-tours.
+    aliasCols: [2],
     metric: "Spotify streams in one day",
     unit: " streams",
     dataAsOf: "25 December 2025",
@@ -5670,7 +5673,7 @@ export const TOPICS: Topic[] = [
       "A Holly Jolly Christmas": ["Holly Jolly Christmas", "Have a Holly Jolly Christmas"],
       "I Wish It Could Be Christmas Everyday": ["I Wish It Could Be Christmas Every Day"],
       // "Xmas" for "Christmas", as people write it (list judge, Dec 6: "all i want for xmas" wasn't an answer).
-      "All I Want for Christmas Is You": ["All I Want for Christmas", "All I Want for Xmas", "All I Want for Xmas Is You"],
+      "All I Want for Christmas Is You": ["All I Want for Christmas", "All I Want for Xmas", "All I Want for Xmas Is You", "Mariah"],
       "Let It Snow! Let It Snow! Let It Snow!": ["Let It Snow"],
       "Rockin' Around the Christmas Tree": [
         "Rocking Around the Christmas Tree", "Rockin Around the Christmas Tree", "Rockin Around the Xmas Tree",
@@ -5679,6 +5682,7 @@ export const TOPICS: Topic[] = [
       "It's Beginning to Look a Lot Like Christmas": [
         "Beginning to Look a Lot Like Christmas", "Looks a Lot Like Christmas", "Look a Lot Like Christmas",
         "Its Beginning to Look Alot Like Christmas", "It's Beginning to Look a Lot Like Xmas", "Beginning to Look a Lot Like Xmas",
+        "Bublé",
       ],
       // How people misremember Sia's title, and the Christmas Song's first line (its subtitle).
       "Underneath the Tree": ["Underneath the Christmas Tree"],

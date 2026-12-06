@@ -2102,8 +2102,8 @@ describe("aliases as built: what players type", () => {
       ["christmas-songs", "white christmas", "near White Christmas"],
       ["christmas-songs", "santa claus is coming to town", "near Santa Claus Is Comin' to Town"],
       ["christmas-songs", "happy xmas war is over", "near Happy Xmas"],
-      // Artists are no songs (as on spotify-songs); the songwriter among the redirects is gone.
-      ["christmas-songs", "mariah carey", "known"],
+      // The songwriter among the redirects is gone. (A top-10 singer names the song since the week's audit, Dec 6, as on
+      // concert-tours: "mariah carey" is All I Want for Christmas Is You, below.)
       ["christmas-songs", "joseph carleton beal", "unknown"],
       // Surnames and nicknames; "ronaldo" offers both Ronaldos; the hand-added names below #10 (no redirects there).
       ["international-goals", "cr7", "correct Cristiano Ronaldo"],
@@ -2311,6 +2311,14 @@ describe("aliases as built: what players type", () => {
       ["japan-cities", "umeda", "known"],
       ["japan-cities", "niseko", "known"],
       ["japan-cities", "miyajima", "known"],
+      // The singer names the song, as on concert-tours (each top-10 singer was no answer).
+      ["christmas-songs", "mariah carey", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "mariah", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "wham", "correct Last Christmas"],
+      ["christmas-songs", "brenda lee", "correct Rockin' Around the Christmas Tree"],
+      ["christmas-songs", "buble", "correct It's Beginning to Look a Lot Like Christmas"],
+      ["christmas-songs", "sia", "correct Snowman"],
+      ["christmas-songs", "andy williams", "correct It's the Most Wonderful Time of the Year"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
