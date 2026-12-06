@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "Everest's summit is on its border with Nepal. On the Tibetan side, most climbers drive straight to the North Base Camp.",
+    "source": "https://en.wikipedia.org/wiki/Mount_Everest",
+    "evidence": "It lies in the Mahalangur Himal sub-range of the Himalayas and marks part of the China–Nepal border at its summit. ... On the Tibetan side, most climbers drive directly to the North Base Camp."
+  },
+  "Nepal": {
+    "text": "Everest is Sagarmāthā in Nepali. A joint Nepalese and Chinese survey measured it at 8,848.86 m in 2020.",
+    "source": "https://en.wikipedia.org/wiki/Mount_Everest",
+    "evidence": "Mount Everest (known in Nepali as Sagarmāthā, in Sherpa as Chamolangma, and in Tibetan as Jomolangma/Čhomolangma) ... Its height was most recently measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m"
+  },
+  "Pakistan": {
+    "text": "K2 is the \"Savage Mountain\". Before 2021, about one climber died on it for every four who reached the top.",
+    "source": "https://en.wikipedia.org/wiki/K2",
+    "evidence": "K2 became known as the Savage Mountain after George Bell ... said, \"It's a savage mountain that tries to kill you.\" ... prior to 2021, approximately one person had died on the mountain for every four who reached the summit."
+  },
+  "India": {
+    "text": "Kangchenjunga, on the Nepal border, was thought to be the world's highest mountain until 1852. Its Indian side is closed to climbers.",
+    "source": "https://en.wikipedia.org/wiki/Kangchenjunga",
+    "evidence": "It lies in the border region between Koshi Province of Nepal and Sikkim state of India ... Until 1852, Kangchenjunga was assumed to be the highest mountain in the world. ... The Indian side of the mountain is off limits to climbers."
+  },
+  "Bhutan": {
+    "text": "Gangkhar Puensum is the highest unclimbed mountain in the world. Bhutan has banned all mountaineering since 2003.",
+    "source": "https://en.wikipedia.org/wiki/Gangkhar_Puensum",
+    "evidence": "Gangkhar Puensum ... is the highest mountain in Bhutan and the highest unclimbed mountain in the world ... In 1994, Bhutan banned the climbing of peaks over 6,000 metres (20,000 ft) and since 2003, all mountaineering has been banned in Bhutan."
+  },
+  "Tajikistan": {
+    "text": "Ismoil Somoni Peak was the Soviet Union's highest mountain: Stalin Peak from 1933, then Communism Peak from 1962. It got its name in 1998.",
+    "source": "https://en.wikipedia.org/wiki/Ismoil_Somoni_Peak",
+    "evidence": "is the highest mountain in Tajikistan, as well as the former Russian Empire and Soviet Union ... in 1933 the new peak ... was named Stalin Peak ... In 1962 ... the name was changed to Communism Peak ... The name Communism Peak was officially dropped in 1998 in favour of the current name"
+  },
+  "Afghanistan": {
+    "text": "Noshaq, in the Hindu Kush on the Pakistan border, is the westernmost 7,000 m peak in the world.",
+    "source": "https://en.wikipedia.org/wiki/Noshaq",
+    "evidence": "Noshaq is a 7,492 m (24,580 ft) high peak in the Hindu Kush lying on the border of Afghanistan and Pakistan. It is the highest mountain in Afghanistan ... It is also the westernmost 7,000 m (22,966 ft) peak in the world."
+  },
+  "Kyrgyzstan": {
+    "text": "Jengish Chokusu, on the China border, means \"Victory Peak\". It is the highest mountain of the Tian Shan.",
+    "source": "https://en.wikipedia.org/wiki/Jengish_Chokusu",
+    "evidence": "The Jengish Chokusu is the highest mountain in the Tian Shan mountain system in Central Asia at 7,439 metres (24,406 ft). It lies on the China–Kyrgyzstan border ... both names translating as “Victory Peak.”"
+  },
+  "Kazakhstan": {
+    "text": "Khan Tengri's rock stops at 6,995 m; its ice cap takes it to 7,010 m. It is the most northern 7,000 m peak in the world.",
+    "source": "https://en.wikipedia.org/wiki/Khan_Tengri",
+    "evidence": "Its geologic elevation is 6,995 m (22,949 ft), but its glacial icecap rises to 7,010 m (22,999 ft). ... Khan Tengri is the highest point in Kazakhstan ... It is also the world's most northern 7,000-metre peak"
+  },
+  "Argentina": {
+    "text": "Aconcagua is the highest mountain outside Asia. Its normal route needs no ropes or special gear; the altitude is the hard part.",
+    "source": "https://en.wikipedia.org/wiki/Aconcagua",
+    "evidence": "With a summit elevation of 6,967.15 metres (22,858.1 feet), it is the highest mountain outside Asia. ... From the north via the normal route, Aconcagua is considered technically straightforward and is often described as the highest non-technical mountain in the world, requiring no ropes or specialized equipment. Nevertheless, the extreme altitude ... means altitude sickness affects most climbers"
+  }
+}

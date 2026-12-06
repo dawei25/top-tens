@@ -1,0 +1,52 @@
+{
+  "United States": {
+    "text": "Its network was at its longest in 1917: 428,180 km, almost twice today's.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_rail_transport_network_size",
+    "evidence": "Countries with largest railway networks: United States | Length (km) / Total 220,044 | Historical peak length (km) 428,180 (1917)"
+  },
+  "China": {
+    "text": "More than 50,000 km of its lines are high-speed rail, the longest high-speed network in the world.",
+    "source": "https://en.wikipedia.org/wiki/Rail_transport_in_China",
+    "evidence": "China had more than 50,000 kilometres (31,069 miles) of high-speed rail (HSR), the longest HSR network in the world."
+  },
+  "Russia": {
+    "text": "It has the longest railway line in the world: the Trans-Siberian, over 9,289 km from Moscow to Vladivostok.",
+    "source": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+    "evidence": "The Trans-Siberian Railway ... is a network of railways connecting European Russia to the Russian Far East. Spanning a length of over 9,289 kilometers (5,772 miles), it is the longest railway line in the world."
+  },
+  "India": {
+    "text": "99.8% of its network is electrified: 70,459 of 70,591 km.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_rail_transport_network_size",
+    "evidence": "Countries with largest railway networks: India | Length (km) / Total 70,591 | Electrified 70,459 | % of the total electrified 99.8% | Data year 2026"
+  },
+  "Canada": {
+    "text": "Only 129 km of its 49,422 km are electrified (0.2%), the smallest share in this top 10.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_rail_transport_network_size",
+    "evidence": "Countries with largest railway networks: Canada | 49,422 | Electrified 129 | 0.20%. The other nine: United States 0.97%, China 74.40%, Russia 53%, India 99.8%, Germany 53.1%, South Africa 81.13%, Australia 10.47%, Brazil 1.6%, France 58.46%."
+  },
+  "Germany": {
+    "text": "Its network was at its longest in 1910: 61,498 km, half as long again as today's.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_rail_transport_network_size",
+    "evidence": "Countries with largest railway networks: Germany | Length (km) / Total 39,773 | Historical peak length (km) 61,498 (1910)"
+  },
+  "South Africa": {
+    "text": "It has the longest railway network in Africa, and all its major cities are connected by rail.",
+    "source": "https://en.wikipedia.org/wiki/Rail_transport_in_South_Africa",
+    "evidence": "All major cities are connected by rail, and at 36,000 km, the South African railway system is the longest and most highly developed in Africa."
+  },
+  "Australia": {
+    "text": "Its Trans-Australian Railway has the longest straight stretch of track in the world: 478 km across the Nullarbor Plain.",
+    "source": "https://en.wikipedia.org/wiki/Trans-Australian_Railway",
+    "evidence": "Although there are several hundred curves and gradients on the line, the route includes the longest length of straight track in the world, at 478.193 kilometres (297.135 miles)."
+  },
+  "Brazil": {
+    "text": "Its railways mostly carry freight: only two intercity passenger lines survive, both run by the mining company Vale.",
+    "source": "https://en.wikipedia.org/wiki/Rail_transport_in_Brazil",
+    "evidence": "Most railways in Brazil are for freight transportation or urban passenger transportation. Only two inter-city passenger railways survive: the Carajás Railway (connecting Pará and Maranhão) and the Vitória-Minas Railway (connecting Espírito Santo and Minas Gerais), both operated by Vale S.A."
+  },
+  "France": {
+    "text": "A French TGV holds the speed record for a train on wheels: 574.8 km/h, in a 2007 test run.",
+    "source": "https://en.wikipedia.org/wiki/TGV",
+    "evidence": "A specially modified TGV high-speed train known as Project V150, weighing only 265 tonnes, set the world record for the fastest wheeled train, reaching 574.8 km/h (357.2 mph) during a test run on 3 April 2007."
+  }
+}

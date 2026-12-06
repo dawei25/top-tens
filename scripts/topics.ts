@@ -45,6 +45,8 @@ export interface Topic {
   metric: string;
   /** Appended to the displayed value, e.g. " km²". */
   unit?: string;
+  /** The table writes figures with no thousands separator ("8849 m"): show them with one ("8,849 m"). */
+  commas?: boolean;
   /**
    * Header text or column index saying which part of the named thing a row is ("Season 2"): the rows are parts,
    * named "Squid Game (Season 2)". The thing's own name and article go to its highest-ranked part only, so
@@ -4975,7 +4977,7 @@ export const TOPICS: Topic[] = [
     value: "Articles",
     metric: "Articles in that language's Wikipedia",
     unit: " articles",
-    dataAsOf: "November 2026",
+    dataAsOf: "December 2026",
     // The edition's own name ("English Wikipedia") is an alias, with its redirects ("enwiki").
     aliasCols: [0],
     // The names players use for a language, which its redirects lack (list judge, Nov 20): "bisaya" was offered as
@@ -4983,13 +4985,38 @@ export const TOPICS: Topic[] = [
     // Most Cebuano speakers call it Bisaya or Binisaya (Cebuano language); the Southern Min edition "mainly uses the
     // Taiwanese Hokkien dialect" (Southern Min Wikipedia).
     aliases: {
-      Chinese: ["Mandarin", "Mandarin Chinese"],
+      Chinese: ["Mandarin", "Mandarin Chinese", "Putonghua", "Zhongwen"],
       Cebuano: ["Bisaya", "Binisaya"],
-      Dutch: ["Flemish"],
+      Dutch: ["Flemish", "Nederlands"],
       Persian: ["Farsi"],
       Tagalog: ["Filipino"],
       Spanish: ["Castilian", "Castellano", "Español"],
       "Southern Min": ["Hokkien", "Taiwanese Hokkien", "Min Nan", "Minnan"],
+      // Their names in the language itself and other common names (the week's audit, Dec 6: "masri" offered Māori,
+      // "slovenian", "bahasa indonesia" and "bokmal" found nothing, "svenska" and "polski" weren't answers).
+      "Egyptian Arabic": ["Masri", "Masry"],
+      Swedish: ["Svenska"],
+      Polish: ["Polski"],
+      Russian: ["Russkiy"],
+      Waray: ["Waray-Waray"],
+      Portuguese: ["Português", "Portugues", "Brazilian Portuguese"],
+      Indonesian: ["Bahasa Indonesia"],
+      Norwegian: ["Bokmål", "Bokmal", "Norwegian Bokmål", "Norsk"],
+      Finnish: ["Suomi"],
+      Hungarian: ["Magyar"],
+      Japanese: ["Nihongo"],
+      Czech: ["Čeština", "Cestina"],
+      Turkish: ["Türkçe", "Turkce"],
+      Catalan: ["Català"],
+      Basque: ["Euskara"],
+      Galician: ["Galego"],
+      Welsh: ["Cymraeg"],
+      Irish: ["Gaeilge"],
+      Slovene: ["Slovenian"],
+      // Their redirects' names and misspellings (ranks 11+ take only cached redirects, and this container's cache has
+      // none for them; their other redirects named speakers, a religion and "Indian language").
+      Hindi: ["Hindi language", "Hindhi", "Hindee", "Standard Hindi", "Modern Standard Hindi"],
+      Urdu: ["Urdu language", "Urdoo", "Standard Urdu"],
     },
     // Three second editions in a language are told apart only in brackets ("Norwegian (Nynorsk)"), which a row's name
     // loses, so they merge into the first (Bokmål's Norwegian, #28). Their own names are free, and never corrected
@@ -5450,6 +5477,583 @@ export const TOPICS: Topic[] = [
     // The table lists every country with a power reactor in use, or building its first: North Korea, Israel,
     // Australia and Saudi Arabia (the page's planned or abandoned programmes) have none.
     unlistedValue: "none",
+  },
+  // Dec 5: candidates for Today's list in the week of Dec 14-20. Dropped before building: airlines by passengers
+  // (still ten airline groups and no #11), the largest employers (a top 10 only, mixing armies, the NHS and
+  // companies) and the UK's largest cities (a second city list in a week that has japan-cities).
+  {
+    id: "rail-countries",
+    category: "Geography",
+    title: "Countries with the longest rail networks",
+    noun: "countries",
+    prompt: "Name the 10 countries with the longest railway networks (total length of line, in km)",
+    page: "List of countries by rail transport network size",
+    // Each country's latest figure (its own data year: Brazil's is 2014, India's 2026). The European Union's row is
+    // no country.
+    tables: [0],
+    name: "Country/Territory",
+    value: "Length (km) / Total",
+    metric: "Railway network length",
+    unit: " km",
+    dataAsOf: "2014–2026, each country's latest figure",
+    // Sovereign states only: Hong Kong, Macau and Puerto Rico (the table's) are free.
+    skip: ["World", "European Union", ...DEPENDENCIES],
+    universe: "countries",
+    // The page's two other tables: countries whose railways all closed, and the eleven that never had one. A guess
+    // shows why it has no figure, rather than a bare "outside the top 147" that reads like a near miss.
+    notes: Object.fromEntries([
+      ...[
+        "Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Burundi", "Cabo Verde", "Central African Republic",
+        "Comoros", "Cyprus", "Dominica", "Equatorial Guinea", "Gambia", "Grenada", "Guinea-Bissau", "Haiti", "Iceland",
+        "Jordan", "Kiribati", "Lebanon", "Libya", "Malta", "Micronesia", "Nicaragua", "Oman", "Palau",
+        "Papua New Guinea", "Rwanda", "Saint Lucia", "Samoa", "San Marino", "Sao Tome and Principe", "Solomon Islands",
+        "Somalia", "Tonga", "Trinidad and Tobago", "Vanuatu", "Yemen",
+      ].map((n) => [n, "none in use, its railways closed"]),
+      ...[
+        "Andorra", "Bahrain", "Bhutan", "Chad", "East Timor", "Kuwait", "Maldives", "Marshall Islands",
+        "Saint Vincent and the Grenadines", "Seychelles", "Tuvalu",
+      ].map((n) => [n, "none, it never had a railway"]),
+    ]),
+  },
+  {
+    id: "japan-cities",
+    debut: true,
+    category: "Geography",
+    title: "Largest cities in Japan",
+    noun: "cities",
+    placesIn: "Japan",
+    prompt: "Name the 10 most populous cities in Japan (Tokyo's 23 special wards count as one city)",
+    page: "List of cities in Japan",
+    // Every city (市) and the 23 special wards of Tokyo as one row, as the census counts them. The page gives no date
+    // for its figures, and they are from different years: Osaka's 2,691,185 is its 2015 census count (2.75 million in
+    // 2020), others are later estimates. None is far from the 2020 census (Kawasaki has passed Kobe since 2017).
+    // The wards themselves (区: Shinjuku, Shibuya, Setagaya) are parts of Tokyo here, so not answers.
+    tables: [1],
+    name: "City",
+    value: "Population",
+    metric: "Population (city proper)",
+    dataAsOf: "undated, mixed years (about 2015 to 2020)",
+    where: { col: "Japanese", match: /(市|特別区部)$/ },
+    // Hakata is Fukuoka's old port town, now its ward and main station; Saitama was made in 2001 from Urawa and Ōmiya;
+    // Edo was renamed Tokyo in 1868.
+    aliases: { Fukuoka: ["Hakata"], Saitama: ["Urawa", "Ōmiya", "Omiya"], Tokyo: ["Edo"] },
+    // Redirects that name a bay, a plain, a palace, a street, a port or a metro employment area, not the city.
+    junkAliases: [
+      "Tokyo Plain", "Yokohama Bay", "Naniwa-no-miya", "Naniwanomiya", "Iwaoka, Hyogo", "Ōwada Anchorage", "Hyōgo Port",
+      "Port of Hakata", "Imadegawa", "Sapporo MEA", "Kobe MEA",
+      // The article titles of cities named like their prefecture ("Chiba, Chiba"): the name twice, which validate.ts
+      // reads as a sort key. The bare name is the entry's.
+      ...[
+        "Saitama", "Chiba", "Niigata", "Shizuoka", "Kagoshima", "Ōita", "Nagasaki", "Gifu", "Nara", "Nagano", "Kōchi",
+        "Akita", "Fukushima", "Tokushima", "Yamagata", "Saga", "Okinawa", "Tochigi", "Yamanashi",
+      ].map((n) => `${n}, ${n}`),
+    ],
+    // Tokyo's wards and famous districts: real names, free.
+    knownNames: [
+      "Adachi", "Arakawa", "Bunkyō", "Chiyoda", "Edogawa", "Itabashi", "Katsushika", "Kōtō", "Meguro", "Minato", "Nakano",
+      "Nerima", "Setagaya", "Shibuya", "Shinagawa", "Shinjuku", "Suginami", "Sumida", "Taitō", "Toshima", "Akihabara",
+      "Ginza", "Harajuku", "Roppongi", "Asakusa", "Ikebukuro", "Odaiba", "Shimokitazawa",
+      // Regions and islands, not cities. The prefectures are known names for every list (scripts/lexicon.ts
+      // SUBDIVISIONS): "kanagawa" is no Kanazawa, "ishikawa" no Ichikawa.
+      "Kansai", "Kanto", "Kantō", "Kyushu", "Kyūshū", "Shikoku", "Honshu", "Honshū", "Tohoku", "Tōhoku",
+      // Famous towns, villages, resorts, islands and districts that are no cities: never corrected into one (the week's
+      // audit, Dec 6: "hakuba" offered Fukuoka by its alias Hakata, "hakone" Hikone, "yakushima" Yasu, "umeda" Ueda).
+      "Hakone", "Hakuba", "Niseko", "Karuizawa", "Naoshima", "Yakushima", "Shirakawa-go", "Miyajima", "Itsukushima",
+      "Arima", "Arima Onsen", "Kusatsu Onsen", "Nozawa Onsen", "Yufuin", "Kōyasan", "Koyasan", "Mount Kōya", "Umeda",
+      "Namba", "Dōtonbori", "Dotonbori", "Gion", "Arashiyama", "Shin-Osaka",
+    ],
+    // "okinawa" most often means the island or the prefecture, whose capital and biggest city is Naha (list judge, Dec 6).
+    notes: { Okinawa: "Okinawa City; the prefecture's capital is Naha" },
+  },
+  {
+    id: "brightest-stars",
+    category: "Science",
+    title: "Brightest stars in the night sky",
+    noun: "stars",
+    prompt: "Name the 10 brightest stars in the night sky, as seen from Earth (not counting the Sun)",
+    page: "List of brightest stars",
+    // Every star of apparent magnitude 2.50 or brighter, by its visual magnitude (the smaller, the brighter; Sirius's
+    // is below zero). A double that looks like one point of light to the eye is one row (Alpha Centauri, Acrux).
+    tables: [2],
+    name: "Proper name",
+    value: "Visual magnitude",
+    metric: "Apparent magnitude (smaller is brighter)",
+    signed: true,
+    lowerIsBetter: true,
+    dataAsOf: "2026",
+    // The Sun is no star of the night sky; four stars have no proper name, only a Greek letter ("–").
+    skip: ["Sun", "Sun (Sol)", "–", "—"],
+    // The Bayer names (Greek letter and constellation) written in Latin letters, and the other names players use
+    // (ranks 11+ get no redirects). The top 10's come from their articles' redirects.
+    aliases: {
+      "Alpha Centauri": ["Rigil Kentaurus", "Rigil Kent", "Toliman", "Alpha Cen"],
+      Sirius: ["Dog Star", "Alpha Canis Majoris"],
+      Hadar: ["Beta Centauri", "Agena"],
+      Altair: ["Alpha Aquilae"],
+      Acrux: ["Alpha Crucis"],
+      Aldebaran: ["Alpha Tauri"],
+      Antares: ["Alpha Scorpii"],
+      Spica: ["Alpha Virginis"],
+      Pollux: ["Beta Geminorum"],
+      Fomalhaut: ["Alpha Piscis Austrini"],
+      Deneb: ["Alpha Cygni"],
+      Mimosa: ["Beta Crucis", "Becrux"],
+      Regulus: ["Alpha Leonis"],
+      Adhara: ["Epsilon Canis Majoris"],
+      Castor: ["Alpha Geminorum"],
+      Shaula: ["Lambda Scorpii"],
+      Gacrux: ["Gamma Crucis"],
+      Bellatrix: ["Gamma Orionis"],
+      Elnath: ["Beta Tauri"],
+      Miaplacidus: ["Beta Carinae"],
+      Alnilam: ["Epsilon Orionis"],
+      Alnair: ["Alpha Gruis"],
+      Alnitak: ["Zeta Orionis"],
+      Alioth: ["Epsilon Ursae Majoris"],
+      Dubhe: ["Alpha Ursae Majoris"],
+      Mirfak: ["Alpha Persei"],
+      Wezen: ["Delta Canis Majoris"],
+      Polaris: ["North Star", "Pole Star", "Northern Star", "Alpha Ursae Minoris"],
+      Mintaka: ["Delta Orionis"],
+      Algol: ["Demon Star", "Beta Persei"],
+      Mizar: ["Zeta Ursae Majoris"],
+      Saiph: ["Kappa Orionis"],
+      Denebola: ["Beta Leonis"],
+    },
+    // Redirects that write the Greek letter itself ("Α Lyrae"): the matcher drops it, which left "lyrae" naming Vega
+    // and "orionis" both Rigel and Betelgeuse. Their Latin forms ("Alpha Lyrae") stay. Also a planet of a star, an
+    // event, and "Alpha" alone (Alpha Centauri).
+    junkAliases: [
+      "Α Canis Majoris", "Α CMa", "Α Canis Majoris A", "Α Car", "Α Carinae", "Α-Centauri", "Α Cen", "Α Centauri B",
+      "Α Centauri A", "Α Cen B", "Α Cen A", "Α Centaurus", "Α Boo", "Α Bootes", "Α Bootis", "Α Lyr", "Α of Lyra",
+      "Α Lyrae", "Α Aur", "Α Aurigae", "Β Orionis", "Β Ori", "Β Orionis A", "Β Ori A", "Α Canis Minoris", "Α CMi", "Α Eri",
+      "Α Eridani", "Alpha", "Red Sirius anomaly", "Sirius supercluster", "Vega b", "Alpha Centauri Bc", "Betelgeuse supernova",
+      "Great Dimming", "Great Dimming event", "Betelbuddy",
+      // Flamsteed numbers with the constellation: they made the constellation's name offer the star ("bootes" Arcturus,
+      // "auriga" Capella: list judge, Dec 6), as planet numbers did on moons. The Bayer names ("Alpha Aurigae") stay.
+      "16 Boötes", "16 Boötis", "16 Boo", "13 Aurigae", "13 Aur", "3 Lyrae", "3 Lyr", "9 Canis Majoris", "9 CMa",
+      "10 Canis Minoris", "10 CMi", "19 Orionis", "19 Ori", "58 Orionis", "58 Ori",
+    ],
+    // What else shines in the night sky, and famous stars too faint for the list: real names, free.
+    knownNames: [
+      "Sun", "Moon", "Venus", "Jupiter", "Mars", "Saturn", "Mercury", "Uranus", "Neptune", "International Space Station",
+      "Proxima Centauri", "Barnard's Star", "Pleiades", "Seven Sisters", "Orion", "Orion's Belt", "Big Dipper",
+      "Little Dipper", "Southern Cross", "Andromeda", "Andromeda Galaxy", "Milky Way", "Halley's Comet", "VY Canis Majoris",
+      "UY Scuti", "Eta Carinae", "Vega Lyrae",
+    ],
+  },
+  {
+    id: "christmas-songs",
+    debut: true,
+    category: "Entertainment",
+    title: "Christmas songs with the most Spotify streams in a day",
+    noun: "songs",
+    prompt: "Name the 10 Christmas songs with the most Spotify streams in a single day (their best day, usually Christmas Eve)",
+    page: "List of Spotify streaming records",
+    // The ten Christmas songs with the most streams in one day on Spotify's Global Daily chart, as of 25 December 2025
+    // (each one's record day: 24 December 2023, 2024 or 2025). The page ranks only ten.
+    tables: [7],
+    name: "Song",
+    value: "Streams",
+    // Players name the singer: "mariah carey" is All I Want for Christmas Is You, "wham" Last Christmas (the week's audit,
+    // Dec 6: each top-10 singer was no answer), as on concert-tours.
+    aliasCols: [2],
+    metric: "Spotify streams in one day",
+    unit: " streams",
+    dataAsOf: "25 December 2025",
+    works: true,
+    rename: { "All I Want For Christmas Is You": "All I Want for Christmas Is You" },
+    // Christmas songs with a rank or figure elsewhere are answers that show it: ASCAP's 30 most-performed of 2015,
+    // PRS for Music's ten most played in the UK (2008-2012), and the ten best-selling downloads in the US.
+    also: [
+      { page: "Christmas music", tables: [0], name: "Song", dated: { rank: "Rank", label: "the most-performed of 2015", source: "ASCAP" } },
+      ...["2012 rank", "2010 rank", "2009 rank", "2008 rank"].map((col) => ({
+        page: "Christmas music",
+        tables: [1],
+        name: "Song title",
+        dated: { rank: col, label: "the UK's most played, {year}", source: "PRS for Music" },
+      })),
+      {
+        page: "List of best-selling Christmas singles in the United States",
+        tables: [0],
+        name: "Title",
+        value: "Digital downloads",
+        dated: { rank: "Rank", label: "US downloads", unit: " downloads" },
+      },
+    ],
+    // Every other Christmas single that charted in the US (Billboard's lists, A to Z): real names, free, since no
+    // figure says how they compare ("Jingle Bells", "Silent Night", "Santa Baby").
+    knownOnly: [{ page: "List of popular Christmas singles in the United States", tables: range(0, 22), name: "Title", nameStrip: /["“”]/g }],
+    knownNames: ["Mary, Did You Know?", "Christmas (Baby Please Come Home)", "O Come, All Ye Faithful", "Hark! The Herald Angels Sing"],
+    fullPool: "every Christmas song with a rank or figure on Wikipedia; the rest are free",
+    // A songwriter, a cover and a fragment among the redirects; "Christmas Eve" alone is a phrase from the prompt and
+    // the title of other songs, not the Trans-Siberian Orchestra's (its other half, "Sarajevo 12/24", stays).
+    junkAliases: ["Joseph Carleton Beal", "Crazy Frog Last Christmas", "Last christmas at", "Christmas Eve"],
+    // How players type the long titles (ranks 11+ get no redirects).
+    aliases: {
+      "Santa Claus Is Comin' to Town": ["Santa Claus Is Coming to Town", "Santa Claus Is Comin to Town"],
+      "Happy Xmas": ["Happy Xmas (War Is Over)", "War Is Over", "Happy Christmas (War Is Over)", "Happy Christmas War Is Over"],
+      "Rudolph the Red-Nosed Reindeer": ["Rudolph", "Rudolph the Red Nosed Reindeer"],
+      "Frosty the Snowman": ["Frosty"],
+      "A Holly Jolly Christmas": ["Holly Jolly Christmas", "Have a Holly Jolly Christmas"],
+      "I Wish It Could Be Christmas Everyday": ["I Wish It Could Be Christmas Every Day"],
+      // "Xmas" for "Christmas", as people write it (list judge, Dec 6: "all i want for xmas" wasn't an answer).
+      "All I Want for Christmas Is You": ["All I Want for Christmas", "All I Want for Xmas", "All I Want for Xmas Is You", "Mariah"],
+      "Let It Snow! Let It Snow! Let It Snow!": ["Let It Snow"],
+      "Rockin' Around the Christmas Tree": [
+        "Rocking Around the Christmas Tree", "Rockin Around the Christmas Tree", "Rockin Around the Xmas Tree",
+        "Rocking Around the Xmas Tree",
+      ],
+      "It's Beginning to Look a Lot Like Christmas": [
+        "Beginning to Look a Lot Like Christmas", "Looks a Lot Like Christmas", "Look a Lot Like Christmas",
+        "Its Beginning to Look Alot Like Christmas", "It's Beginning to Look a Lot Like Xmas", "Beginning to Look a Lot Like Xmas",
+        "Bublé",
+      ],
+      // How people misremember Sia's title, and the Christmas Song's first line (its subtitle).
+      "Underneath the Tree": ["Underneath the Christmas Tree"],
+      "The Christmas Song": ["Chestnuts Roasting on an Open Fire", "Chestnuts Roasting"],
+      "White Christmas": ["White Xmas"],
+      "Have Yourself a Merry Little Christmas": ["Have Yourself a Merry Little Xmas", "Merry Little Christmas"],
+      "It's the Most Wonderful Time of the Year": ["Most Wonderful Time of the Year", "Most Wonderful Time", "Its the Most Wonderful Time of the Year"],
+    },
+  },
+  {
+    id: "international-goals",
+    category: "Sports",
+    title: "Top scorers in men's international football",
+    noun: "players",
+    prompt: "Name the 10 men who have scored the most goals for their national football team (all time)",
+    page: "List of men's footballers with 50 or more international goals",
+    // The 86 men with 50 or more goals for their national team (FIFA, RSSSF and IFFHS counts), as of 17 November 2026.
+    tables: [1],
+    name: "Player",
+    value: "Goals",
+    metric: "International goals (men's)",
+    unit: " goals",
+    dataAsOf: "17 November 2026",
+    people: true,
+    // Each country's all-time top scorer, with his goals: famous names under 50 show their figure (Gareth Bale 41).
+    also: [{ page: "List of top international men's football goalscorers by country", tables: [0, 2], name: "Player", value: "Goals" }],
+    // Famous players whose international goals no table here gives: real names, free.
+    knownOnly: [
+      { page: "List of footballers with 500 or more goals", tables: [0, 1], name: "Player" },
+      { page: "Ballon d'Or", tables: [2], name: "Player" },
+    ],
+    knownNames: [
+      "Zinedine Zidane", "Diego Maradona", "David Beckham", "Ronaldinho", "Kaká", "Rivaldo", "Steven Gerrard",
+      "Frank Lampard", "Michael Owen", "Alan Shearer", "Gary Lineker", "Bobby Charlton", "Raúl", "Fernando Torres",
+      "Karim Benzema", "Antoine Griezmann", "Thomas Müller", "Sergio Agüero", "Gonzalo Higuaín", "Ángel Di María",
+      "Vinícius Júnior", "Jude Bellingham", "Bukayo Saka", "Lamine Yamal", "Lautaro Martínez", "Julián Álvarez",
+      "Paulo Dybala", "Francesco Totti", "Roberto Baggio", "Paolo Rossi", "Andrea Pirlo", "Johan Cruyff",
+      "Marco van Basten", "Dennis Bergkamp", "Eusébio", "Luís Figo", "Andrés Iniesta", "Xavi", "Sergio Ramos",
+      "Kevin De Bruyne", "Eden Hazard", "Luka Modrić", "Gareth Bale", "Christian Pulisic", "Mia Hamm", "Abby Wambach",
+      "Christine Sinclair", "Marta", "Alex Morgan", "Carli Lloyd",
+    ],
+    // Ranks 11 and below have no redirects (cache only): the names fans use, by hand.
+    aliases: {
+      "Harry Kane": ["Kane"],
+      "Robert Lewandowski": ["Lewy"],
+      Neymar: ["Neymar Jr", "Neymar Junior", "Neymar da Silva Santos Júnior"],
+      Pelé: ["Edson Arantes do Nascimento"],
+      "Gerd Müller": ["Gerd Mueller", "Der Bomber"],
+      Ronaldo: ["Ronaldo Nazário", "Ronaldo Luís Nazário de Lima", "R9", "Brazilian Ronaldo", "Ronaldo Fenômeno", "Il Fenomeno"],
+      "Zlatan Ibrahimović": ["Zlatan", "Ibra"],
+      "Kylian Mbappé": ["Kylian"],
+      "Erling Haaland": ["Erling Braut Haaland"],
+      "Son Heung-min": ["Heung-min Son", "Sonny"],
+      "Thierry Henry": ["Henry", "Titi"],
+      "Almoez Ali": ["Almoez"],
+      "Lajos Tichy": ["Tichy"],
+      "Gabriel Batistuta": ["Batigol"],
+      "Javier Hernández": ["Chicharito"],
+      "Robin van Persie": ["van Persie"],
+      "Kazuyoshi Miura": ["King Kazu"],
+      "Mokhtar Dahari": ["Supermokh"],
+    },
+    // A company and people that redirect to a player; "Bolingoli" alone is Boli Bolingoli, another Belgian player; given
+    // names the surname rule took ("Heung-min" is Son's).
+    junkAliases: [
+      "Daei Sport", "Daei Sportswear Company", "Daei Sport's Wears & Equipments", "Katie Goodland", "Kim Hogg", "The Body",
+      "Bolingoli", "David", "Mohamed", "Hussein", "Heung-min", "Bum-kun", "Sun-hong",
+      // A match and a nickname that redirect to Messi; surnames from the by-country table that are a city and a first
+      // name ("glasgow" was Omari Glasgow of Guyana, "charles" Ricky Charles of Grenada: list judge, Dec 6).
+      "Argentina v Benin", "El Último Tango", "Glasgow", "Charles",
+    ],
+  },
+  {
+    id: "peak-countries",
+    debut: true,
+    category: "Geography",
+    title: "Countries with the highest peaks",
+    noun: "countries",
+    prompt: "Name the 10 countries whose highest point is the highest above sea level (Everest counts for Nepal and China)",
+    page: "List of elevation extremes by country",
+    // Every country's highest point. Peaks on a border count for each side: Everest (Nepal, China), Mont Blanc (France,
+    // Italy), Mount Stanley (DR Congo, Uganda). Pakistan's is K2, which China also shares.
+    tables: [0],
+    name: "Country or region",
+    value: "Maximum elevation",
+    metric: "Highest point",
+    unit: " m",
+    commas: true,
+    // Sovereign states only: the Earth's row, Antarctica, territories and Bir Tawil (no one's land) are free.
+    skip: [
+      "Earth", "Bir Tawil", "Sahrawi Republic", "Saint Helena, Ascension and Tristan da Cunha",
+      "French Southern and Antarctic Lands", "United States Virgin Islands", "Saint Barthélemy", "Clipperton Island",
+      "Coral Sea Islands", "United States Minor Outlying Islands", "Cocos Islands", "Spratly Islands",
+      "Ashmore and Cartier Islands", ...DEPENDENCIES,
+    ],
+    universe: "countries",
+    // A redirect to France that is the ocean liner's name (SS France), not the country's.
+    junkAliases: ["Le France"],
+    // The peak, as the table names it, beside its height: a miss reads "Chile: 6,893 m (Ojos del Salado)".
+    notes: {
+      China: "Mount Everest", Nepal: "Mount Everest", Pakistan: "K2", India: "Kangchenjunga", Bhutan: "Gangkhar Puensum",
+      Tajikistan: "Ismoil Somoni Peak", Afghanistan: "Noshaq", Kyrgyzstan: "Jengish Chokusu", Kazakhstan: "Khan Tengri",
+      Argentina: "Aconcagua", Chile: "Ojos del Salado", Peru: "Huascarán", Bolivia: "Sajama", Ecuador: "Chimborazo",
+      "United States": "Denali", Canada: "Mount Logan", Tanzania: "Kilimanjaro", Myanmar: "Hkakabo Razi",
+      Colombia: "Pico Cristóbal Colón", Russia: "Mount Elbrus", Mexico: "Pico de Orizaba", Iran: "Damavand",
+      Georgia: "Shkhara", Kenya: "Mount Kenya", Turkey: "Mount Ararat", "Democratic Republic of the Congo": "Mount Stanley",
+      Uganda: "Mount Stanley", Venezuela: "Pico Bolívar", Indonesia: "Puncak Jaya", France: "Mont Blanc",
+      Italy: "Mont Blanc", Switzerland: "Dufourspitze", Ethiopia: "Ras Dejen", "Papua New Guinea": "Mount Wilhelm",
+      Mongolia: "Khüiten Peak", Morocco: "Toubkal", Malaysia: "Kinabalu", Japan: "Mount Fuji", "New Zealand": "Aoraki / Mount Cook",
+      Spain: "Teide", Austria: "Grossglockner", "South Africa": "Mafadi", Vietnam: "Fansipan", Brazil: "Pico da Neblina",
+      Germany: "Zugspitze", Philippines: "Mount Apo", Greece: "Mount Olympus", "North Korea": "Paektu-san",
+      Egypt: "Mount Catherine", Thailand: "Doi Inthanon", Poland: "Rysy", Norway: "Galdhøpiggen", Nigeria: "Chappal Waddi",
+      Portugal: "Mount Pico, in the Azores", Jamaica: "Blue Mountain Peak", Australia: "Mount Kosciuszko",
+      Iceland: "Hvannadalshnúkur", Sweden: "Kebnekaise", Cuba: "Pico Turquino", "South Korea": "Hallasan",
+      "United Kingdom": "Ben Nevis", Finland: "Halti", Ireland: "Carrauntoohil", Netherlands: "Mount Scenery, on Saba",
+      Belgium: "Signal de Botrange", Denmark: "Møllehøj", Singapore: "Bukit Timah Hill",
+      // The table's peaks for the other misses down to 4,000 m and below (list judge, Dec 6: Taiwan showed no peak).
+      Uzbekistan: "Khazret Sultan", Rwanda: "Mount Karisimbi", Azerbaijan: "Mount Bazardüzü", Guatemala: "Volcán Tajumulco",
+      Armenia: "Mount Aragats", Cameroon: "Mount Cameroon", Taiwan: "Yu Shan", "Costa Rica": "Cerro Chirripó",
+      Yemen: "Jabal An-Nabi Shu'ayb", Iraq: "Cheekha Dar", Lesotho: "Thabana Ntlenyana", Panama: "Volcán Barú",
+    },
+  },
+  // Dec 6: candidates for Today's list, Business and Culture first. Dropped before building: FIFA's men's ranking
+  // (seven of its top 10 are on world-cup-wins and on ballon-dor-countries: a third list of football nations), F1
+  // drivers by Grand Prix wins (Clark and Lauda tie at #10 with 25), the World Athletics Championships medal table (a
+  // third "countries with the most medals"), theme parks (the owner dropped them, Nov 8).
+  {
+    id: "countries-exports",
+    debut: true,
+    category: "Business",
+    title: "Countries that export the most",
+    noun: "countries",
+    prompt: "Name the 10 countries that export the most (goods and services together, in US dollars, 2025)",
+    page: "List of countries by exports",
+    // The World Bank's exports of goods and services, 2025 for every country near the top (an earlier year for some
+    // small ones: the table's Year column). Re-exports count, as the page says of the Netherlands and Singapore.
+    tables: [0],
+    name: "Country",
+    value: "Exports",
+    metric: "Exports of goods and services (US$ millions)",
+    dataAsOf: "2025 (some small economies earlier)",
+    // Sovereign states only: Hong Kong (#12 by its figure), Macau, Puerto Rico and the table's other territories are
+    // free.
+    skip: ["World", ...DEPENDENCIES],
+    universe: "countries",
+  },
+  {
+    id: "monuments",
+    debut: true,
+    category: "Culture",
+    title: "Most visited monuments and palaces",
+    noun: "monuments",
+    placesIn: "world",
+    prompt: "Name the 10 most visited monuments and palaces in the world (cathedrals and ancient sites count, museums don't)",
+    page: "List of most visited palaces and monuments",
+    // Visitors per year as each site last reported them (2016 to 2024, most of them 2018). Every column's header
+    // starts with the table's title, which says "visitors per year": columns by index.
+    tables: [0],
+    name: 0,
+    value: 2,
+    metric: "Visitors per year",
+    dataAsOf: "2016 to 2024, each site's latest reported year",
+    // Rows that join two or three sites on one ticket go by the one players name: the Colosseum's circuit takes in the
+    // Roman Forum and the Palatine Hill, the Acropolis has the Parthenon, St. Peter's the Apostolic Palace.
+    rename: {
+      "The Forbidden City": "Forbidden City",
+      "Forum Romanum": "Colosseum",
+      "Acropolis of Athens": "Acropolis",
+      "Statue of Liberty National Monument": "Statue of Liberty",
+      "Ciudad de las Artes y las Ciencias": "City of Arts and Sciences",
+      "Battle of Stalingrad": "Battle of Stalingrad State Museum-Reserve",
+      "Royal Castle": "Royal Castle, Warsaw",
+      Neuschwanstein: "Neuschwanstein Castle",
+    },
+    articles: { "Forbidden City": "Forbidden City", Colosseum: "Colosseum" },
+    aliases: {
+      "Forbidden City": ["Palace Museum", "Beijing Palace Museum", "Palace Museum Beijing", "Gugong"],
+      "St. Peter's Basilica": ["Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican"],
+      "Palace of Versailles": ["Versailles", "Chateau de Versailles", "Château de Versailles", "Versailles Palace"],
+      Colosseum: ["Coliseum", "Roman Colosseum", "Colosseo", "Roman Forum", "Forum Romanum", "Palatine Hill", "Palatine"],
+      Acropolis: ["Acropolis of Athens", "Athens Acropolis", "Parthenon", "The Parthenon"],
+      "Independence National Historical Park": ["Independence Hall", "Liberty Bell"],
+      "Statue of Liberty": ["Lady Liberty", "Statue of Liberty National Monument"],
+      "Moscow Kremlin": ["Kremlin", "The Kremlin"],
+      "Sagrada Família": ["Sagrada Familia", "La Sagrada Familia"],
+      // Three letters: the matcher reads no word that short inside a longer name.
+      "Taj Mahal": ["Taj", "The Taj"],
+      // Ranks 11+ only get redirects already cached: their usual short forms by hand.
+      "Peterhof Palace": ["Peterhof"],
+      "Vietnam Veterans Memorial": ["Vietnam Memorial", "Vietnam War Memorial", "Vietnam Wall"],
+      "World War II Memorial": ["WWII Memorial", "World War 2 Memorial", "WW2 Memorial"],
+      "Tsarskoe Selo State Museum-Reserve": ["Tsarskoye Selo", "Tsarskoe Selo", "Catherine Palace"],
+      "Schönbrunn Palace": ["Schönbrunn", "Schoenbrunn", "Schoenbrunn Palace"],
+      "Topkapı Palace": ["Topkapı", "Topkapi"],
+      "Chichén Itzá": ["Chichen Itza"],
+      "Chapultepec Castle": ["Chapultepec"],
+      "Battle of Stalingrad State Museum-Reserve": ["Mamayev Kurgan", "The Motherland Calls", "Stalingrad"],
+      "Auschwitz-Birkenau Memorial and Museum": ["Auschwitz", "Auschwitz-Birkenau", "Auschwitz Museum"],
+      "Mosque–Cathedral of Córdoba": ["Mezquita", "Great Mosque of Córdoba", "Cordoba Mosque", "Mezquita of Córdoba"],
+      "Royal Alcázar of Seville": ["Alcázar of Seville", "Seville Alcázar", "Real Alcázar"],
+      "Wawel Castle": ["Wawel"],
+      "Royal Palace of Madrid": ["Palacio Real", "Madrid Royal Palace", "Palacio Real de Madrid"],
+      "Neuschwanstein Castle": ["Neuschwanstein"],
+      "Castillo San Felipe del Morro": ["El Morro", "San Felipe del Morro"],
+      "Royal Castle, Warsaw": ["Warsaw Royal Castle", "Royal Castle in Warsaw"],
+    },
+    // Redirects that name a city, a court, rooms, chapels, restaurants, a road, a square, a pun, a cathedral's chapter, a
+    // column, gardens, a conspiracy theory, a website and the light show: parts and neighbours, not the place.
+    junkAliases: [
+      "City of Versailles", "Court of Versailles", "Ambassador's staircase", "Galerie de Versailles", "Versailles Garden",
+      "Parc du château de Versailles", "Linkin' Memorial", "Lincoln Memorial Circle", "Lincoln Memorial undercroft",
+      "Chapel of Saint Sebastian", "Chapel of the Confession", "Holy See of Saint Peter", "Basilica of Rome",
+      "Basilicasanpietro.va", "Altitude 95", "Jules Verne", "Eiffel Tower lighting", "300-metre tower", "300-meter tower",
+      "300m tower", "Tejomahal", "The Sweaty Column", "Roncalliplatz", "Cologne Cathedral Chapter", "Acropoleis in Greece",
+      // The imperial court (an institution), Taipei's National Palace Museum's name, a bare "Former Palace", the table's
+      // bare "Royal Castle" and the battle the Volgograd museum is about.
+      "Chinese imperial court", "Imperial court of China", "National Palace Museum Beijing", "Former Palace", "Royal Castle",
+      "Battle of Stalingrad",
+    ],
+    // Each figure's year, from the table's "Year reported" column (2016 to 2024), and what its joined rows count.
+    // The Forbidden City and the Statue of Unity are "17,000,000+" and "5,000,000+" there.
+    notes: {
+      "Forbidden City": "in 2018, at least", "St. Peter's Basilica": "in 2018, with the Apostolic Palace",
+      "Palace of Versailles": "in 2018", "Lincoln Memorial": "in 2018",
+      Colosseum: "in 2018, with the Roman Forum and the Palatine Hill", Acropolis: "in 2016",
+      "Eiffel Tower": "in 2017", "Taj Mahal": "in 2019", "Hagia Sophia": "in 2024", "Cologne Cathedral": "in 2018",
+      "Peterhof Palace": "in 2016", "Statue of Unity": "in 2023, at least", "Łazienki Palace": "in 2019",
+      "Vietnam Veterans Memorial": "in 2018", "World War II Memorial": "in 2018",
+      "Independence National Historical Park": "in 2018", "Sagrada Família": "in 2018",
+      "Statue of Liberty": "in 2018", Teotihuacán: "in 2018", "Mysore Palace": "in 2019",
+      "Tsarskoe Selo State Museum-Reserve": "in 2016", Pompeii: "in 2018", "Topkapı Palace": "in 2023",
+      "Wilanów Palace": "in 2019", "Royal Castle, Warsaw": "in 2024", "Schönbrunn Palace": "in 2017",
+      "Kazan Kremlin": "in 2016", "Tower of London": "in 2018", Alhambra: "in 2018", "Chichén Itzá": "in 2018",
+      "Chapultepec Castle": "in 2018", "City of Arts and Sciences": "in 2018", "Moscow Kremlin": "in 2016",
+      "Battle of Stalingrad State Museum-Reserve": "in 2016", Tulum: "in 2018",
+      "Auschwitz-Birkenau Memorial and Museum": "in 2016", "Edinburgh Castle": "in 2018",
+      "Mosque–Cathedral of Córdoba": "in 2018", "Royal Alcázar of Seville": "in 2018", "Wawel Castle": "in 2019",
+      "Arc de Triomphe": "in 2017", "Royal Palace of Madrid": "in 2018", "Dolmabahçe Palace": "in 2022",
+      "Neuschwanstein Castle": "in 2017", "Machu Picchu": "in 2017", "Castillo San Felipe del Morro": "in 2016",
+    },
+    // Famous landmarks the page doesn't rank: free, and real names, never corrected into an answer.
+    knownNames: [
+      "Great Wall of China", "Great Wall", "Notre-Dame de Paris", "Notre Dame", "Sacré-Cœur", "Sacre Coeur",
+      "Louvre", "Big Ben", "Buckingham Palace", "Westminster Abbey", "Stonehenge", "Christ the Redeemer",
+      "Pyramids of Giza", "Great Pyramid of Giza", "Pyramids", "Giza pyramids", "Egyptian pyramids", "Petra", "Angkor Wat", "Leaning Tower of Pisa", "Golden Gate Bridge",
+      "Mount Rushmore", "Washington Monument", "Empire State Building", "Burj Khalifa", "Sydney Opera House",
+      "Brandenburg Gate", "Trevi Fountain", "Pantheon", "Red Square", "Times Square", "Gateway of India",
+      "St. Paul's Cathedral", "Milan Cathedral", "Duomo", "Vatican Museums", "Sistine Chapel",
+      "Blue Mosque", "Alcatraz", "Space Needle", "CN Tower", "Tokyo Tower", "Tokyo Skytree", "Kinkaku-ji",
+      "Potala Palace", "Terracotta Army", "Summer Palace", "Temple of Heaven", "Grand Palace", "Borobudur",
+      "Golden Temple", "Qutb Minar", "Red Fort", "India Gate", "Hampi", "Hollywood Sign", "Arlington National Cemetery",
+    ],
+  },
+  {
+    id: "stock-exchanges",
+    category: "Business",
+    title: "Largest stock exchanges",
+    noun: "stock exchanges",
+    prompt: "Name the 10 largest stock exchanges, by the total value of the companies listed on them (2026)",
+    page: "List of major stock exchanges",
+    // The "$1 Trillion Club": every exchange or exchange group whose listed companies are worth over US$1 trillion
+    // (the table isn't in order: Korea sits above Toronto). September 2026 is the caption's date, not the figures':
+    // they cite pages from different months of 2026, or nothing (list judge, Dec 6). #10 Taiwan (June) and #11 Toronto
+    // come from different sources: recheck the two at every rebuild.
+    tables: [0],
+    name: "Stock exchange",
+    value: "Market cap",
+    metric: "Market capitalization (2026)",
+    // Each exchange's country, for the matcher: "india" offers Bombay's and the National Stock Exchange to choose from,
+    // "china" Shanghai's and Shenzhen's (Euronext's row says Europe: no country).
+    countryCol: "Region",
+    prefix: "$",
+    unit: " trillion",
+    dataAsOf: "2026, figures from different months",
+    // The names players use: Tokyo's exchange for its group, Frankfurt's for Deutsche Börse's.
+    rename: {
+      "Japan Exchange Group": "Tokyo Stock Exchange",
+      "German Stock Exchange": "Frankfurt Stock Exchange",
+      "National Stock Exchange": "National Stock Exchange of India",
+    },
+    aliases: {
+      // A city or a country with two of them offers both (list judge, Dec 6: "mumbai", "nyc" and "united states" found
+      // nothing, "india" only the NSE); a city with one is that exchange, so a misspelt city ("toyko", "shangai")
+      // finds it too.
+      "New York Stock Exchange": [
+        "NYSE", "Wall Street", "Big Board", "New York Stock Exchange (NYSE)", "New York City", "NYC", "United States",
+      ],
+      Nasdaq: ["NASDAQ", "Nasdaq Stock Market", "The Nasdaq Stock Market", "New York City", "NYC", "United States"],
+      "Shanghai Stock Exchange": ["SSE", "Shanghai"],
+      // Its exchanges in each city, as players call them (Milan's Borsa Italiana since 2021, Oslo Børs since 2019),
+      // and their cities and countries.
+      Euronext: [
+        "Paris", "Amsterdam", "Brussels", "Lisbon", "Porto", "Dublin", "Milan", "Oslo", "Athens", "France", "Netherlands",
+        "Belgium", "Portugal", "Ireland", "Italy", "Norway", "Greece",
+        "Euronext Paris", "Paris Stock Exchange", "Paris Bourse", "Euronext Amsterdam", "Amsterdam Stock Exchange",
+        "Euronext Brussels", "Brussels Stock Exchange", "Euronext Lisbon", "Lisbon Stock Exchange", "Euronext Dublin",
+        "Irish Stock Exchange", "Borsa Italiana", "Milan Stock Exchange", "Euronext Milan", "Oslo Børs", "Oslo Bors",
+        "Oslo Stock Exchange", "Euronext Athens", "Athens Stock Exchange",
+      ],
+      "Tokyo Stock Exchange": ["Japan Exchange Group", "JPX", "TSE", "Tokyo Exchange", "Japan Stock Exchange", "Tokyo"],
+      "Shenzhen Stock Exchange": ["SZSE", "Shenzhen"],
+      "Hong Kong Stock Exchange": ["HKEX", "Hong Kong Exchange", "Hong Kong Exchanges and Clearing", "SEHK"],
+      "Bombay Stock Exchange": ["BSE", "Mumbai Stock Exchange", "BSE India", "Mumbai", "India"],
+      "National Stock Exchange of India": ["NSE", "NSE India", "Mumbai", "India"],
+      "Taiwan Stock Exchange": ["TWSE", "Taipei"],
+      "Korea Exchange": ["KRX", "Korea Stock Exchange", "Seoul Stock Exchange", "Korean Stock Exchange", "Seoul", "Busan"],
+      "Toronto Stock Exchange": ["TSX", "Toronto"],
+      "London Stock Exchange": ["LSE", "London Exchange", "London"],
+      "Frankfurt Stock Exchange": ["Deutsche Börse", "Deutsche Borse", "German Stock Exchange", "Frankfurt Exchange", "Frankfurt"],
+      "Saudi Exchange": ["Tadawul", "Saudi Stock Exchange", "Riyadh"],
+      "Australian Securities Exchange": ["ASX", "Australian Stock Exchange", "Sydney"],
+      "SIX Swiss Exchange": ["Swiss Exchange", "Swiss Stock Exchange", "Zurich Stock Exchange", "SIX", "Zurich"],
+      "Johannesburg Stock Exchange": ["JSE", "Johannesburg"],
+      B3: [
+        "Brasil Bolsa Balcão", "BM&F Bovespa", "BM&FBovespa", "Bovespa", "São Paulo Stock Exchange", "Sao Paulo Stock Exchange",
+        "São Paulo",
+      ],
+      "Tel Aviv Stock Exchange": ["TASE", "Tel Aviv"],
+      "Nasdaq Nordic and Baltic Exchanges": [
+        "Nasdaq Nordic", "Nasdaq Stockholm", "Stockholm Stock Exchange", "Nasdaq Copenhagen", "Copenhagen Stock Exchange",
+        "Nasdaq Helsinki", "Helsinki Stock Exchange", "Nasdaq Iceland", "Nasdaq Baltic", "Stockholm", "Copenhagen", "Helsinki",
+        "Reykjavik", "Sweden", "Denmark", "Finland", "Iceland",
+      ],
+    },
+    // Redirects that name a quote service, a chairwoman, a ceremony, an index, a TV channel, a clearing house, a
+    // trading system and a futures exchange Euronext sold (LIFFE, now ICE's). "Chinese stock market" is Shenzhen's too.
+    junkAliases: [
+      "NASDAQ Level II", "Level 2", "Sharon Bowen", "NYSE trading bell", "Chinese stock market", "BSE Broadcast", "BSE 500",
+      "NSE Clearing", "National Exchange for Automated Trading", "NYSE Liffe", "Euronext.liffe", "CC&G",
+      "Compagnie des Agents de Change",
+    ],
+    // Exchanges under the trillion: free, and real names. Not "Taipei Exchange" or the Canadian Securities Exchange
+    // as aliases: other exchanges (Taipei's over-the-counter market, a small Toronto one).
+    knownNames: [
+      "Moscow Exchange", "Singapore Exchange", "Bolsa de Madrid", "Madrid Stock Exchange", "Mexican Stock Exchange",
+      "Bursa Malaysia", "Indonesia Stock Exchange", "Stock Exchange of Thailand", "Philippine Stock Exchange",
+      "Borsa Istanbul", "Dubai Financial Market", "Abu Dhabi Securities Exchange", "Vienna Stock Exchange",
+      "Warsaw Stock Exchange", "Chicago Stock Exchange", "Chicago Mercantile Exchange", "Cboe", "NYSE American",
+      "American Stock Exchange", "London Metal Exchange", "Qatar Stock Exchange", "Kuwait Stock Exchange",
+      "Santiago Stock Exchange", "Buenos Aires Stock Exchange", "Bolsa de Valores de Colombia", "Lima Stock Exchange",
+      "New Zealand Exchange", "Nigerian Exchange", "Egyptian Exchange", "Karachi Stock Exchange", "Pakistan Stock Exchange",
+      "Dhaka Stock Exchange", "Colombo Stock Exchange", "Ho Chi Minh City Stock Exchange", "Hanoi Stock Exchange",
+      "Budapest Stock Exchange", "Prague Stock Exchange", "Bucharest Stock Exchange", "Luxembourg Stock Exchange",
+      "Nagoya Stock Exchange", "Beijing Stock Exchange", "Shanghai Futures Exchange", "Taipei Exchange",
+      "Canadian Securities Exchange", "Sydney Stock Exchange",
+    ],
   },
 ];
 

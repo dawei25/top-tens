@@ -2052,6 +2052,289 @@ describe("aliases as built: what players type", () => {
       expect(read(guess)).toBe(want);
     });
   });
+
+  describe("Dec 5 candidates (week of Dec 14-20)", () => {
+    // What players type on the new lists, judged with the committed lexicon. "known": a real name the list leaves out.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => {
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+      return [...p.answers, ...p.extras].find((e) => e.name === name);
+    };
+    it.each([
+      // The usual short forms; Japan is the near miss (#11, 172 km behind France).
+      ["rail-countries", "usa", "correct United States"],
+      ["rail-countries", "america", "correct United States"],
+      ["rail-countries", "uk", "near United Kingdom"],
+      ["rail-countries", "japan", "near Japan"],
+      // A territory is no country here: free.
+      ["rail-countries", "hong kong", "known"],
+      // Tokyo's 23 wards are one city; a ward or a region is free, a famous smaller city the near miss it is.
+      ["japan-cities", "tokyo", "correct Tokyo"],
+      ["japan-cities", "shinjuku", "known"],
+      ["japan-cities", "kyushu", "known"],
+      ["japan-cities", "hakata", "correct Fukuoka"],
+      ["japan-cities", "hiroshima", "near Hiroshima"],
+      ["japan-cities", "kioto", "correct Kyoto"],
+      // A palace and a street among the redirects.
+      ["japan-cities", "naniwanomiya", "unknown"],
+      ["japan-cities", "imadegawa", "unknown"],
+      // The usual names, the Bayer names in Latin letters and the nicknames; planets and Proxima are free.
+      ["brightest-stars", "rigil kentaurus", "correct Alpha Centauri"],
+      ["brightest-stars", "alpha canis majoris", "correct Sirius"],
+      ["brightest-stars", "dog star", "correct Sirius"],
+      ["brightest-stars", "beta orionis", "correct Rigel"],
+      ["brightest-stars", "north star", "near Polaris"],
+      ["brightest-stars", "venus", "known"],
+      // "Α Lyrae" (a Greek capital) normalized to "lyrae": no constellation's genitive alone names a star.
+      ["brightest-stars", "lyrae", "unknown"],
+      ["brightest-stars", "orionis", "unknown"],
+      // Long titles as people say them; a famous song with a rank elsewhere is the near miss that shows it.
+      ["christmas-songs", "let it snow", "correct Let It Snow! Let It Snow! Let It Snow!"],
+      ["christmas-songs", "all i want for christmas", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "rocking around the christmas tree", "correct Rockin' Around the Christmas Tree"],
+      ["christmas-songs", "most wonderful time of the year", "correct It's the Most Wonderful Time of the Year"],
+      ["christmas-songs", "white christmas", "near White Christmas"],
+      ["christmas-songs", "santa claus is coming to town", "near Santa Claus Is Comin' to Town"],
+      ["christmas-songs", "happy xmas war is over", "near Happy Xmas"],
+      // The songwriter among the redirects is gone. (A top-10 singer names the song since the week's audit, Dec 6, as on
+      // concert-tours: "mariah carey" is All I Want for Christmas Is You, below.)
+      ["christmas-songs", "joseph carleton beal", "unknown"],
+      // Surnames and nicknames; "ronaldo" offers both Ronaldos; the hand-added names below #10 (no redirects there).
+      ["international-goals", "cr7", "correct Cristiano Ronaldo"],
+      ["international-goals", "ronaldo", "choose Cristiano Ronaldo | Ronaldo"],
+      ["international-goals", "puskas", "correct Ferenc Puskás"],
+      ["international-goals", "kane", "correct Harry Kane"],
+      ["international-goals", "lewy", "correct Robert Lewandowski"],
+      ["international-goals", "r9", "near Ronaldo"],
+      ["international-goals", "pele", "near Pelé"],
+      ["international-goals", "zlatan", "near Zlatan Ibrahimović"],
+      ["international-goals", "henry", "near Thierry Henry"],
+      ["international-goals", "chicharito", "near Javier Hernández"],
+      // Under 50, a country's top scorer still shows his goals; a famous name with no figure is free.
+      ["international-goals", "gareth bale", "near Gareth Bale"],
+      ["international-goals", "zidane", "known"],
+      ["international-goals", "david beckham", "known"],
+      // Kane's wife and Daei's sportswear company among the redirects.
+      ["international-goals", "katie goodland", "unknown"],
+      ["international-goals", "daei sport", "unknown"],
+      // Countries as people type them; the Andes are the near misses; a peak or a territory is free.
+      ["peak-countries", "tadjikistan", "correct Tajikistan"],
+      ["peak-countries", "kirghizstan", "correct Kyrgyzstan"],
+      ["peak-countries", "prc", "correct China"],
+      ["peak-countries", "chile", "near Chile"],
+      ["peak-countries", "usa", "near United States"],
+      ["peak-countries", "drc", "near Democratic Republic of the Congo"],
+      ["peak-countries", "congo", "choose Democratic Republic of the Congo | Republic of the Congo"],
+      ["peak-countries", "east timor", "near Timor-Leste"],
+      ["peak-countries", "everest", "known"],
+      ["peak-countries", "tibet", "known"],
+      ["peak-countries", "greenland", "known"],
+      // The list judges' fixes (Dec 6). Xmas for Christmas; how people misremember Sia's title and the Christmas Song's.
+      ["christmas-songs", "all i want for xmas", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "all i want for xmas is you", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "rockin around the xmas tree", "correct Rockin' Around the Christmas Tree"],
+      ["christmas-songs", "its beginning to look a lot like xmas", "correct It's Beginning to Look a Lot Like Christmas"],
+      ["christmas-songs", "underneath the christmas tree", "correct Underneath the Tree"],
+      ["christmas-songs", "chestnuts roasting on an open fire", "near The Christmas Song"],
+      ["christmas-songs", "white xmas", "near White Christmas"],
+      // "Christmas Eve" alone is no name of the Trans-Siberian Orchestra's song: never a life at once, only a choice to
+      // confirm (other songs share the title); its other half still names it.
+      ["christmas-songs", "christmas eve", "near? Christmas Eve/Sarajevo 12/24"],
+      ["christmas-songs", "sarajevo 12/24", "near Christmas Eve/Sarajevo 12/24"],
+      // Metro employment areas among the redirects; the prefecture's capital is in the note on Okinawa City.
+      ["japan-cities", "kobe mea", "correct? Kobe"],
+      // A constellation's name is no star: its Flamsteed-numbered redirects ("16 Boötes") are gone. The Bayer names stay.
+      ["brightest-stars", "bootes", "unknown"],
+      ["brightest-stars", "boötes", "unknown"],
+      ["brightest-stars", "bootis", "unknown"],
+      ["brightest-stars", "auriga", "unknown"],
+      ["brightest-stars", "alpha bootis", "correct Arcturus"],
+      ["brightest-stars", "alpha aurigae", "correct Capella"],
+      // A match redirect is no name of Messi; a city or a first name alone is no one's surname alias, only a choice.
+      ["international-goals", "argentina v benin", "unknown"],
+      ["international-goals", "glasgow", "near? Omari Glasgow"],
+      ["international-goals", "charles", "near? Ricky Charles"],
+      ["international-goals", "supermokh", "correct Mokhtar Dahari"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it("Dec 6 judges: no junk redirect ships, and misses name their peak or say what the place is", () => {
+      const junk: [string, string, string][] = [
+        ["peak-countries", "Bhutan", "Bhutan, demography"],
+        ["peak-countries", "Afghanistan", "Afghanistan-Central Asia"],
+        ["peak-countries", "Argentina", "Argentina.gob.ar"],
+        ["japan-cities", "Sapporo", "Sapporo MEA"],
+        ["japan-cities", "Kobe", "Kobe MEA"],
+        ["brightest-stars", "Arcturus", "16 Boötes"],
+        ["brightest-stars", "Capella", "13 Aurigae"],
+        ["international-goals", "Lionel Messi", "El Último Tango"],
+        ["christmas-songs", "Christmas Eve/Sarajevo 12/24", "Christmas Eve"],
+      ];
+      for (const [id, name, alias] of junk) expect(entry(id, name)?.aliases, `${id}: ${alias}`).not.toContain(alias);
+      expect(entry("peak-countries", "Taiwan")?.value).toBe("3,952 m (Yu Shan)");
+      expect(entry("japan-cities", "Okinawa")?.value).toMatch(/\(Okinawa City; the prefecture's capital is Naha\)$/);
+    });
+    it("brightest-stars: Proxima Centauri (too faint to see) is free, never Alpha Centauri in the box", () => {
+      // "known" once the lexicon is retrained with scripts/known/brightest-stars.json; "unknown" before.
+      expect(read("brightest-stars", "proxima centauri")).toMatch(/^(known|unknown)$/);
+    });
+    it("christmas-songs: a Christmas song with no figure anywhere is free, never another song in the box", () => {
+      // "known" once the lexicon is retrained with scripts/known/christmas-songs.json; "unknown" before.
+      for (const g of ["jingle bells", "silent night", "deck the halls"]) expect(read("christmas-songs", g), g).toMatch(/^(known|unknown)$/);
+    });
+    it("christmas-songs: every answer outside the ten shows a rank or figure from its source", () => {
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "christmas-songs.json"), "utf8"));
+      expect(p.extras.filter((e) => !e.value).map((e) => e.name)).toEqual([]);
+    });
+    it("rail-countries: a country with no railway says so, not a bare rank", () => {
+      expect(entry("rail-countries", "Kuwait")?.value).toBe("none, it never had a railway");
+      expect(entry("rail-countries", "Iceland")?.value).toBe("none in use, its railways closed");
+    });
+    it("peak-countries: a height reads like every other list's, with its peak (the table writes \"8849 m\")", () => {
+      expect(entry("peak-countries", "Nepal")?.value).toBe("8,849 m (Mount Everest)");
+      expect(entry("peak-countries", "Chile")?.value).toBe("6,893 m (Ojos del Salado)");
+      expect(entry("peak-countries", "Maldives")?.value).toBe("5 m");
+    });
+  });
+
+  describe("Dec 6 candidates", () => {
+    // What players type on the new lists. "known|unknown": a real name the list leaves out, known once the lexicon is
+    // retrained with the list's scripts/known file.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => {
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+      return [...p.answers, ...p.extras].find((e) => e.name === name);
+    };
+    it.each([
+      // The usual short forms; India (#11) and Italy (#12) are the near misses.
+      ["countries-exports", "usa", "correct United States"],
+      ["countries-exports", "uk", "correct United Kingdom"],
+      ["countries-exports", "holland", "correct Netherlands"],
+      ["countries-exports", "korea", "correct South Korea"],
+      ["countries-exports", "india", "near India"],
+      ["countries-exports", "italy", "near Italy"],
+      // Rows that join sites go by the one players name; the Parthenon is on the Acropolis.
+      ["monuments", "colosseum", "correct Colosseum"],
+      ["monuments", "coliseum", "correct Colosseum"],
+      ["monuments", "roman forum", "correct Colosseum"],
+      ["monuments", "parthenon", "correct Acropolis"],
+      ["monuments", "versailles", "correct Palace of Versailles"],
+      ["monuments", "st peters", "correct St. Peter's Basilica"],
+      ["monuments", "taj", "correct Taj Mahal"],
+      ["monuments", "statue of liberty", "near Statue of Liberty"],
+      ["monuments", "sagrada familia", "near Sagrada Família"],
+      ["monuments", "kremlin", "near Moscow Kremlin"],
+      // Exchanges by their letters, their street and their owner's name.
+      ["stock-exchanges", "nyse", "correct New York Stock Exchange"],
+      ["stock-exchanges", "wall street", "correct New York Stock Exchange"],
+      ["stock-exchanges", "jpx", "correct Tokyo Stock Exchange"],
+      ["stock-exchanges", "hkex", "correct Hong Kong Stock Exchange"],
+      ["stock-exchanges", "bse", "correct Bombay Stock Exchange"],
+      ["stock-exchanges", "nse", "correct National Stock Exchange of India"],
+      ["stock-exchanges", "borsa italiana", "correct Euronext"],
+      ["stock-exchanges", "deutsche borse", "near Frankfurt Stock Exchange"],
+      ["stock-exchanges", "lse", "near London Stock Exchange"],
+      // A country offers its exchanges; a quote service and a chairwoman are no names of these.
+      ["stock-exchanges", "china", "choose Shanghai Stock Exchange | Shenzhen Stock Exchange"],
+      ["stock-exchanges", "usa", "choose Nasdaq | New York Stock Exchange"],
+      ["stock-exchanges", "level 2", "unknown"],
+      ["stock-exchanges", "sharon bowen", "unknown"],
+      // A city or country with two of them offers both, one with one is that exchange, a misspelt city too (list judge,
+      // Dec 6: "mumbai", "nyc", "united states", "paris" and "shenzen" found nothing, "india" only the NSE).
+      ["stock-exchanges", "india", "choose Bombay Stock Exchange | National Stock Exchange of India"],
+      ["stock-exchanges", "mumbai", "choose Bombay Stock Exchange | National Stock Exchange of India"],
+      ["stock-exchanges", "united states", "choose Nasdaq | New York Stock Exchange"],
+      ["stock-exchanges", "nyc", "choose Nasdaq | New York Stock Exchange"],
+      ["stock-exchanges", "new york city", "choose Nasdaq | New York Stock Exchange"],
+      ["stock-exchanges", "taipei", "correct Taiwan Stock Exchange"],
+      ["stock-exchanges", "paris", "correct Euronext"],
+      ["stock-exchanges", "italy", "correct Euronext"],
+      ["stock-exchanges", "amsterdam", "correct Euronext"],
+      ["stock-exchanges", "shenzen", "correct? Shenzhen Stock Exchange"],
+      ["stock-exchanges", "shangai", "correct? Shanghai Stock Exchange"],
+      ["stock-exchanges", "toyko", "correct? Tokyo Stock Exchange"],
+      ["stock-exchanges", "stockholm", "near Nasdaq Nordic and Baltic Exchanges"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it.each([
+      // Territories are no countries here; landmarks and exchanges the pages don't rank are free.
+      ["countries-exports", "hong kong"],
+      ["countries-exports", "macau"],
+      ["monuments", "great wall of china"],
+      ["monuments", "big ben"],
+      ["monuments", "stonehenge"],
+      // A restaurant in the Eiffel Tower and Taipei's museum: no names of these (they were redirects).
+      ["monuments", "jules verne"],
+      ["monuments", "national palace museum"],
+      ["stock-exchanges", "singapore exchange"],
+      ["stock-exchanges", "moscow exchange"],
+    ])("%s: %s is free", (id, guess) => {
+      expect(read(id, guess)).toMatch(/^(known|unknown)$/);
+    });
+    it("monuments: every figure says its year, and what a joined row counts", () => {
+      expect(entry("monuments", "Colosseum")?.value).toBe("7,650,519 (in 2018, with the Roman Forum and the Palatine Hill)");
+      expect(entry("monuments", "Forbidden City")?.value).toBe("17,000,000 (in 2018, at least)");
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "monuments.json"), "utf8"));
+      expect([...p.answers, ...p.extras].filter((e) => !/\(in 20\d\d\b/.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
+    });
+  });
+
+  describe("the week's audit, Dec 6", () => {
+    // What players type on the week's lists (japan-cities, nuclear-countries, populous-islands, wikipedia-languages,
+    // countries-exports, peak-countries, christmas-songs), with the lexicon retrained.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      return r.kind === "unknown" && r.known ? "known" : r.kind;
+    };
+    it.each([
+      // Tokyo's old name; famous towns, resorts and districts are no cities, never corrected into one ("hakuba" offered
+      // Fukuoka by its alias Hakata, "hakone" Hikone, "yakushima" Yasu, "umeda" Ueda, "niseko" Nikkō or Nishio).
+      ["japan-cities", "edo", "correct Tokyo"],
+      ["japan-cities", "hakuba", "known"],
+      ["japan-cities", "hakone", "known"],
+      ["japan-cities", "yakushima", "known"],
+      ["japan-cities", "umeda", "known"],
+      ["japan-cities", "niseko", "known"],
+      ["japan-cities", "miyajima", "known"],
+      // The singer names the song, as on concert-tours (each top-10 singer was no answer).
+      ["christmas-songs", "mariah carey", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "mariah", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "wham", "correct Last Christmas"],
+      ["christmas-songs", "brenda lee", "correct Rockin' Around the Christmas Tree"],
+      ["christmas-songs", "buble", "correct It's Beginning to Look a Lot Like Christmas"],
+      ["christmas-songs", "sia", "correct Snowman"],
+      ["christmas-songs", "andy williams", "correct It's the Most Wonderful Time of the Year"],
+      // A language's own name and other common names ("masri" offered Māori, #190).
+      ["wikipedia-languages", "masri", "near Egyptian Arabic"],
+      // A demonym is no alias of a language without a Wikipedia of that name (it would be one on languages-countries
+      // too, test above): "egyptian" reaches Egyptian Arabic by its word, to confirm.
+      ["wikipedia-languages", "egyptian", "near? Egyptian Arabic"],
+      ["wikipedia-languages", "svenska", "correct Swedish"],
+      ["wikipedia-languages", "nederlands", "correct Dutch"],
+      ["wikipedia-languages", "polski", "correct Polish"],
+      ["wikipedia-languages", "slovenian", "near Slovene"],
+      ["wikipedia-languages", "bahasa indonesia", "near Indonesian"],
+      ["wikipedia-languages", "bokmal", "near Norwegian"],
+      ["wikipedia-languages", "hindhi", "near Hindi"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {

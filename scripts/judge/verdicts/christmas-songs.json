@@ -1,0 +1,29 @@
+{
+  "id": "christmas-songs",
+  "judgedAt": "2026-12-06",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 9,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 5, "blitzDepth": 0 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["music", "christmas", "spotify"],
+  "audience": "anyone, in December",
+  "summary": "A seasonal daily nearly everyone can play: most of the ten are songs every adult knows, and the misses (White Christmas, Feliz Navidad) start arguments. Run it as close to Christmas as the week allows.",
+  "reasons": [
+    "Pop-minded casual found 8 before running out (crowd average about 6.0, the top of the target); a casual who leans on old standards finds 5.",
+    "Good spread: Mariah, Wham!, Brenda Lee and Jingle Bell Rock are gimmes; Underneath the Tree and Sia's Snowman are the fair stretches.",
+    "Fun reveals: Mariah beats Wham! by about 300,000 streams, and White Christmas, Feliz Navidad and Holly Jolly miss the ten.",
+    "Lives go fast on famous standards (40 cost a life), and their misses show ASCAP 2015 or UK airplay ranks, not a Spotify place. Carols like Jingle Bells and Silent Night are free.",
+    "Source table is clean and current (Christmas Eve 2025); #10 is cited; every fact names the artist and matches the table."
+  ],
+  "fixes": [
+    "Add Xmas spellings of the top-10 titles as aliases: \"All I Want for Xmas\", \"All I Want for Xmas Is You\", \"Rockin Around the Xmas Tree\", \"It's Beginning to Look a Lot Like Xmas\". Today \"all i want for xmas\" is told the #1 song isn't an answer.",
+    "\"this christmas\" (Donny Hathaway's famous song) is corrected to Lonely This Christmas and costs a life if confirmed: make \"This Christmas\" a free known name that is never corrected.",
+    "Add \"Underneath the Christmas Tree\" as an alias of Underneath the Tree (a common misremembering; today it is told it isn't an answer).",
+    "Drop the bare \"Christmas Eve\" alias on Christmas Eve/Sarajevo 12/24: it is a phrase from the prompt itself and the title of other songs, and it costs a life. Keep \"Sarajevo 12/24\".",
+    "Minor: add \"Chestnuts Roasting on an Open Fire\" as an alias of The Christmas Song (its subtitle; today it is unrecognized)."
+  ]
+}

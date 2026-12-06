@@ -1,0 +1,62 @@
+{
+  "Tokyo": {
+    "text": "Its 23 special wards were Tokyo City until 1943. Each now has its own elected mayor, and with 39 towns and cities to the west they make up Tokyo Metropolis.",
+    "source": "https://en.wikipedia.org/wiki/Special_wards_of_Tokyo",
+    "where": "Tokyo",
+    "evidence": "Tokyo's 23 special wards unite with 39 ordinary municipalities (cities, towns and villages) to their west to form the Tokyo Metropolitan Prefecture. Without the ordinary municipalities, the special wards account for what was the core Tokyo City, before it was abolished in 1943 ... autonomy was restored to Tokyo City by means of the special wards, each being given a directly elected mayor and assembly"
+  },
+  "Yokohama": {
+    "text": "Kanagawa's capital opened to trade with the West in 1859, when Japan's long seclusion ended, and grew into its great port city.",
+    "source": "https://en.wikipedia.org/wiki/Yokohama",
+    "where": "Kanagawa",
+    "evidence": "It is the capital and most populous city in Kanagawa Prefecture ... Yokohama was one of the cities to open for trade with the West following the end of the policy of seclusion in 1859"
+  },
+  "Osaka": {
+    "text": "The capital of Osaka Prefecture served briefly as Japan's imperial capital in the seventh and eighth centuries.",
+    "source": "https://en.wikipedia.org/wiki/Osaka",
+    "where": "Osaka",
+    "evidence": "It is the capital of and most populous city in Osaka Prefecture ... in the seventh and eighth centuries it served briefly as the imperial capital."
+  },
+  "Nagoya": {
+    "text": "Aichi's capital hosted the 2026 Asian Games, the third Japanese city to do so after Tokyo (1958) and Hiroshima (1994).",
+    "source": "https://en.wikipedia.org/wiki/Nagoya",
+    "where": "Aichi",
+    "evidence": "Nagoya ... is the capital and most populous city of Aichi Prefecture in Japan. ... Nagoya hosted the 2026 Asian Games, making it the third Japanese city to do so after Tokyo in 1958 and Hiroshima in 1994."
+  },
+  "Sapporo": {
+    "text": "Hokkaido's capital hosted the 1972 Winter Olympics, the first Winter Games held in Asia.",
+    "source": "https://en.wikipedia.org/wiki/Sapporo",
+    "where": "Hokkaido",
+    "evidence": "Sapporo is the capital of Hokkaido Prefecture ... Sapporo hosted the 1972 Winter Olympics, the first Winter Olympics ever held in Asia"
+  },
+  "Fukuoka": {
+    "text": "In 2011 the capital of Fukuoka Prefecture passed Kyoto: the first time since 794 that a city west of Kansai outgrew it.",
+    "source": "https://en.wikipedia.org/wiki/Fukuoka",
+    "where": "Fukuoka",
+    "evidence": "... the capital city of Fukuoka Prefecture. ... In July 2011, Fukuoka surpassed the population of Kyoto. Since the founding of Kyoto in 794, this marks the first time that a city west of the Kansai region has had a larger population than Kyoto."
+  },
+  "Kawasaki": {
+    "text": "It is the only Japanese city of over a million people that isn't a prefectural capital: Kanagawa's capital is its neighbour Yokohama.",
+    "source": "https://en.wikipedia.org/wiki/Kawasaki,_Kanagawa",
+    "where": "Kanagawa",
+    "evidence": "Kawasaki ... is a city in Kanagawa Prefecture ... It is the second most populated city in Kanagawa Prefecture after Yokohama ... Kawasaki is the only city in Japan with more than one million inhabitants that is not a prefectural capital."
+  },
+  "Kobe": {
+    "text": "The capital of Hyōgo Prefecture gave its name to Kobe beef.",
+    "source": "https://en.wikipedia.org/wiki/Kobe",
+    "where": "Hyōgo",
+    "evidence": "Kobe ... is the capital city of Hyōgo Prefecture, Japan. ... The city is the point of origin and namesake of Kobe beef"
+  },
+  "Kyoto": {
+    "text": "The capital of Kyoto Prefecture was the seat of Japan's emperors for eleven centuries, from 794 until 1869.",
+    "source": "https://en.wikipedia.org/wiki/Kyoto",
+    "where": "Kyoto",
+    "evidence": "Kyoto is one of the oldest municipalities in Japan, having been chosen in 794 as the new seat of Japan's imperial court by Emperor Kanmu. ... The emperors of Japan ruled from Kyoto in the following eleven centuries until 1869."
+  },
+  "Saitama": {
+    "text": "Saitama Prefecture's capital, formed in 2001 from Urawa, Ōmiya and Yono, is the only prefectural capital whose name is always written in hiragana.",
+    "source": "https://en.wikipedia.org/wiki/Saitama,_Saitama",
+    "where": "Saitama",
+    "evidence": "Saitama ... is the capital and largest city of Saitama Prefecture, Japan. ... With the 2001 merger of Urawa, Ōmiya, and Yono ... It is the only prefectural capital in Japan whose name is always written in hiragana"
+  }
+}

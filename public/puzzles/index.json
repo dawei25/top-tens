@@ -817,5 +817,64 @@
   "category": "Science",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "rail-countries",
+  "title": "Countries with the longest rail networks",
+  "category": "Geography",
+  "blitz": true
+ },
+ {
+  "id": "japan-cities",
+  "title": "Largest cities in Japan",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "brightest-stars",
+  "title": "Brightest stars in the night sky",
+  "category": "Science",
+  "blitz": false
+ },
+ {
+  "id": "christmas-songs",
+  "title": "Christmas songs with the most Spotify streams in a day",
+  "category": "Entertainment",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "international-goals",
+  "title": "Top scorers in men's international football",
+  "category": "Sports",
+  "blitz": true
+ },
+ {
+  "id": "peak-countries",
+  "title": "Countries with the highest peaks",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "countries-exports",
+  "title": "Countries that export the most",
+  "category": "Business",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "monuments",
+  "title": "Most visited monuments and palaces",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "stock-exchanges",
+  "title": "Largest stock exchanges",
+  "category": "Business",
+  "blitz": false
  }
 ]

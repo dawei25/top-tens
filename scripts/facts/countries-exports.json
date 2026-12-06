@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "Its top goods export is broadcasting equipment.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: China | 4,136,835 | 2025 | Broadcasting equipment"
+  },
+  "United States": {
+    "text": "Its top goods export is petroleum.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: United States | 3,429,815 | 2025 | Petroleum"
+  },
+  "Germany": {
+    "text": "Its top goods export is cars.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: Germany | 2,047,926 | 2025 | Cars"
+  },
+  "United Kingdom": {
+    "text": "Its top goods export is gold.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: United Kingdom | 1,225,513 | 2025 | Gold"
+  },
+  "France": {
+    "text": "Its top goods export is packaged medicines.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: France | 1,136,323 | 2025 | Packaged medications"
+  },
+  "Netherlands": {
+    "text": "Its figure is high for its size because much of it is re-exports, goods passing through. Its top goods export is petroleum.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Some countries have significantly high export figures relative to their economy's size (i.e. Netherlands, Singapore and UAE) due to their high amount of re-exports. | Exports of goods and services (US$ million) by country: Netherlands | 1,079,499 | 2025 | Petroleum"
+  },
+  "Singapore": {
+    "text": "Re-exports make its figure high for its size. Its top goods export is integrated circuits (chips).",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Some countries have significantly high export figures relative to their economy's size (i.e. Netherlands, Singapore and UAE) due to their high amount of re-exports. | Exports of goods and services (US$ million) by country: Singapore | 1,073,991 | 2025 | Integrated circuits"
+  },
+  "Japan": {
+    "text": "Its top goods export is cars.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: Japan | 971,285 | 2025 | Cars"
+  },
+  "Ireland": {
+    "text": "Its top goods export is serums and vaccines.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: Ireland | 961,839 | 2025 | Serums and vaccines"
+  },
+  "South Korea": {
+    "text": "Its top goods export is integrated circuits (chips).",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_exports",
+    "evidence": "Exports of goods and services (US$ million) by country: South Korea | 869,086 | 2025 | Integrated circuits"
+  }
+}

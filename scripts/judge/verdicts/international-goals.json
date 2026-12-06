@@ -1,0 +1,51 @@
+{
+  "id": "international-goals",
+  "judgedAt": "2026-12-06",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 2,
+  "scores": {
+    "recognizability": 3,
+    "curve": 2,
+    "fairness": 2,
+    "data": 4,
+    "fun": 3,
+    "blitzDepth": 4
+  },
+  "casual": {
+    "found": 4,
+    "livesLost": 5,
+    "guesses": 9
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 3,
+    "guesses": 13
+  },
+  "blitzCasual": {
+    "scored": 17,
+    "named": 26
+  },
+  "difficulty": 4,
+  "tags": [
+    "sports",
+    "soccer",
+    "records"
+  ],
+  "audience": "football fans",
+  "summary": "Ronaldo, Messi, Kane and Lewandowski come fast, then every other famous striker (Pelé, Neymar, Mbappé, Haaland, Zlatan) costs a life, and four of the top 10 are Asian football legends a typical player has never heard of. Clean and current: a good free-play list for fans, too hard for Today's list.",
+  "reasons": [
+    "Casual found 4 (Ronaldo via the 'ronaldo' offer, Messi, Kane, Lewandowski) and was out of lives by guess 9: Pelé #14, Neymar #11, Mbappé #33, Haaland #29, Zlatan #38. A UK player found 4 (Rooney #68 cost a life too) and a US player 3 (Landon Donovan and Clint Dempsey, both #52). The crowd would average about 4, under the 5 to 6 target.",
+    "Recognizability 3, curve 2: two real gimmes, Kane, Lewandowski and Lukaku gettable, then Puskás and Daei, Chhetri, Dahari and Mabkhout, which a casual player can't reason toward. The fan found all 10 for 3 lives (Neymar, Kocsis, Pelé), so it rewards real knowledge.",
+    "Fairness 2: the prompt invites every famous striker and nearly all of them cost a life, including each country's top scorer under 50 (Bale 41, Weah 18). Every miss shows its rank or goals, and Neymar at #11 above Pelé is a good near miss, but lives go in under ten guesses.",
+    "Data matches the page as of 17 November 2026 (Ronaldo 146 after retiring, Lukaku 94, Kane 93, Lewandowski 92). Puskás 84 (#10) and Neymar 80 (#11) are cited, with no citation-needed tags, and all ten facts agree with their figures and quoted evidence and name the country. Women (Sinclair, Marta), Zidane, Beckham, Maradona, countries and 'football' are free. Spellings such as chetri, mabkout, lewandowsky, pushkas and cr7 work.",
+    "Blitz plays well (17 of 26 quick names score), but recognizability 3 keeps it out of Blitz under the brief's rule. Closest list in the bank, premier-league-goals, shares only Kane, so this isn't a weaker copy of it.",
+    "Judge's note: the packet prints the top 10 before the prediction step. The casual guesses are the famous strikers anyone types. The fan's recall of Dahari and Mabkhout may be generous."
+  ],
+  "fixes": [
+    "Debut flag: remove `debut: true` from international-goals in scripts/topics.ts. Judged free play, it would otherwise wait out of random play for good.",
+    "'raul' and 'raúl' ask \"did you mean Raúl Díaz Arce?\" (El Salvador, 39 goals, costs a life if confirmed), though Raúl, Spain's striker, is in this topic's knownNames and should be free. That turns a famous non-answer into an answer. The first-name correction should give way to an exact known name (src/game/match.ts, coordinator), or the topic should stop 'Raúl' alone from reaching Raúl Díaz Arce.",
+    "Junk aliases on Lionel Messi: 'Argentina v Benin' (a match redirect) and 'El Último Tango' are not his names. Add both to the topic's junkAliases.",
+    "Surname aliases from the by-country table that are a city and a first name, each costing a life when typed alone: 'Glasgow' (Omari Glasgow, Guyana) and 'Charles' (Ricky Charles, Grenada). Drop both. Optional: add 'Supermokh' to Mokhtar Dahari, since his fact uses the nickname."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "brightest-stars",
+  "judgedAt": "2026-12-06",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 2,
+  "scores": {
+    "recognizability": 2,
+    "curve": 3,
+    "fairness": 3,
+    "data": 4,
+    "fun": 3,
+    "blitzDepth": 0
+  },
+  "casual": {
+    "found": 5,
+    "livesLost": 4,
+    "guesses": 14
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 3,
+    "guesses": 13
+  },
+  "blitzCasual": null,
+  "difficulty": 4,
+  "tags": ["science", "space", "astronomy"],
+  "audience": "stargazers",
+  "summary": "A clean, well-sourced list with a great trap (the North Star is only #45). But most players know three of these stars at most, and Canopus, Capella, Procyon and Achernar are names only fans know. Free play, not a daily.",
+  "reasons": [
+    "Casual (guesses written before reading the key): 5/10 in 14 guesses, 4 lives lost. Found Sirius, Betelgeuse (typed 'betelguese'), Alpha Centauri, Vega and Rigel. Lost lives on North Star (Polaris #45), Antares #15, Bellatrix #25 and Altair #12. The Sun, Proxima Centauri, Orion, Venus and Andromeda were free. That casual is on the generous side, and still puts the crowd average near 4.5, under the 5 to 6 target.",
+    "Fan: 10/10 in 13 guesses, 3 lives lost (Altair #12, Aldebaran #14, Antares #15).",
+    "Fails the daily bar on recognizability. After Sirius, Betelgeuse and Alpha Centauri, most players are guessing. Canopus and Achernar can't even be seen from most of the US and Europe. Each miss is a real near miss with a rank and a magnitude, but pop-culture star names (Polaris, Antares, Deneb, Bellatrix, Regulus) use up lives fast.",
+    "The data matches the page (V-band magnitudes; the prompt leaves out the Sun and says so). #10 Betelgeuse (0.50) beats #11 Hadar (0.61) on figures the page sources, with no citation-needed tags. Spelling variants work: beetlejuice, dog star, rigil kent, alpha centuri, capela, procion, achenar. All 10 facts name the constellation and agree with the table.",
+    "Two constellation names hand over answers through 'did you mean': bootes, boötes and bootis offer Arcturus, and auriga offers Capella. Orion, lyra, carina, canis major and eridanus are correctly free."
+  ],
+  "fixes": [
+    "Debut list sent to free play: remove `debut: true` from brightest-stars in scripts/topics.ts. Otherwise it stays out of random play for good.",
+    "Add 'Flamsteed number + constellation' redirects to junkAliases: '16 Boötes' and '16 Boötis' (Arcturus), and '13 Aurigae' (Capella). Removing them in a scratch replay makes 'bootes', 'boötes', 'bootis' and 'auriga' free, while 'alpha bootis' and 'alpha aurigae' still work. Also drop the other numbered forms, for consistency: '16 Boo', '13 Aur', '3 Lyrae', '3 Lyr', '9 Canis Majoris', '9 CMa', '10 Canis Minoris', '10 CMi', '19 Orionis', '19 Ori', '58 Orionis', '58 Ori'. This is the same problem as the planet-number aliases on moons.",
+    "Not blocking. 'alpha' typed alone still offers Alpha Centauri ('did you mean'), even though 'Alpha' is in junkAliases: the matcher treats it as part of the name. It is a Greek letter shared by most of the list, so the coordinator should decide in src/game/match.ts whether a bare Bayer letter counts as partial knowledge.",
+    "Optional. The Betelgeuse fact could mention that it varies (0.0 to 1.6 in the table, and it dimmed sharply in 2019-20). Players who remember that dimming will wonder why it is #10, and the answer is its average brightness."
+  ]
+}
