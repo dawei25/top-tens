@@ -1,0 +1,22 @@
+{
+  "id": "stock-exchanges",
+  "by": "builder",
+  "judgedAt": "2026-12-06",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 4,
+  "scores": { "recognizability": 3, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 0 },
+  "casual": { "found": 5, "livesLost": 3, "guesses": 13 },
+  "fan": { "found": 9, "livesLost": 2, "guesses": 14 },
+  "blitzCasual": null,
+  "difficulty": 4,
+  "tags": ["business", "finance"],
+  "audience": "finance fans",
+  "summary": "Nasdaq and the NYSE come first, then Shanghai, Euronext and Tokyo; London (#13), Toronto (#11) and Frankfurt (#14) are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual found 5 (the NYSE, Nasdaq, Tokyo, Hong Kong, Shanghai) and lost lives on London, Frankfurt and Toronto.",
+    "Only the 21 exchanges worth over US$1 trillion (September 2026) are answers; smaller ones are free real names.",
+    "Cities and countries help: \"tokyo\" is its exchange, \"china\" offers Shanghai's and Shenzhen's. Euronext's cities (Paris, Amsterdam, Milan) find it only by their exchanges' names."
+  ],
+  "fixes": []
+}

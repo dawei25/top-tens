@@ -1,0 +1,23 @@
+{
+  "id": "countries-exports",
+  "by": "builder",
+  "judgedAt": "2026-12-06",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 22, "named": 22 },
+  "difficulty": 2,
+  "tags": ["business", "countries", "trade"],
+  "audience": "anyone",
+  "summary": "China, the US, Germany, Japan, the UK and France come first; Singapore, Ireland and the Netherlands are the surprises, and India (#11) and Italy (#12) the near misses.",
+  "reasons": [
+    "Builder's own replay. A casual found 8 and lost lives on India, Italy, Canada, Mexico and Russia, each with its figure.",
+    "The World Bank's goods and services exports, 2025 for every country near the top. Re-exports count, which lifts Singapore and the Netherlands (the page and their facts say so).",
+    "Every country is an answer with a figure; Hong Kong (#12 by its figure) and the other territories are free.",
+    "Six of its top 10 are on countries-gdp: the same big economies, but the order and the surprises differ."
+  ],
+  "fixes": []
+}

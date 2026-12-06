@@ -1,0 +1,23 @@
+{
+  "id": "monuments",
+  "by": "builder",
+  "judgedAt": "2026-12-06",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 3, "fun": 5, "blitzDepth": 3 },
+  "casual": { "found": 6, "livesLost": 3, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 4, "guesses": 15 },
+  "blitzCasual": { "scored": 14, "named": 18 },
+  "difficulty": 3,
+  "tags": ["culture", "places", "travel"],
+  "audience": "anyone",
+  "summary": "The Eiffel Tower, the Colosseum, the Taj Mahal and the Forbidden City come first; the Lincoln Memorial (#4) and Cologne Cathedral (#10) surprise, and the Statue of Liberty (#18) and the Sagrada Familia (#17) are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual found 6 and lost lives on the Statue of Liberty, Machu Picchu and the Sagrada Familia, each with its figure and year.",
+    "Each site's latest reported year (2016 to 2024), shown beside every figure. Joined rows go by the name players use (the Colosseum's ticket takes in the Roman Forum).",
+    "Famous landmarks the page leaves out (the Great Wall, Notre-Dame, Big Ben, the pyramids) are free, never a life: the data score's caveat.",
+    "Category words alone: \"cathedral\" and \"memorial\" put Cologne Cathedral and the Lincoln Memorial in the box to confirm (a matcher change, reported)."
+  ],
+  "fixes": []
+}
