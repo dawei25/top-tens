@@ -804,6 +804,25 @@ describe("coverage audit readings", () => {
     expect(judgeGuess("ncis la", tv, new Set())).toMatchObject({ kind: "near", corrected: false, entry: { name: "NCIS: Los Angeles" } });
   });
 
+  // List judge, Dec 6 (japan-cities): "mt fuji" was read as "fuji" and cost a life as Fuji, the city (#98). A peak
+  // goes by its name alone only on a list of mountains ("mt denali" is Denali there).
+  it("reads a mountain by its bare name only on a list of mountains", () => {
+    const cities: Puzzle = {
+      ...puzzle,
+      id: "cities-fuji",
+      noun: "cities",
+      answers: puzzle.answers,
+      extras: [v(98, "Fuji"), v(120, "Fujinomiya")],
+    };
+    expect(judgeGuess("mt fuji", cities, new Set())).toMatchObject({ kind: "unknown" });
+    expect(judgeGuess("mount fuji", cities, new Set())).toMatchObject({ kind: "unknown" });
+    expect(judgeGuess("fuji", cities, new Set())).toMatchObject({ kind: "near", entry: { name: "Fuji" } });
+    const peaks: Puzzle = { ...puzzle, id: "peaks-denali", noun: "mountains", extras: [v(30, "Denali"), v(40, "Mount Fuji")] };
+    expect(judgeGuess("mt denali", peaks, new Set())).toMatchObject({ kind: "near", entry: { name: "Denali" } });
+    expect(judgeGuess("mount denali", peaks, new Set())).toMatchObject({ kind: "near", entry: { name: "Denali" } });
+    expect(judgeGuess("mt fuji", peaks, new Set())).toMatchObject({ kind: "near", entry: { name: "Mount Fuji" } });
+  });
+
   it("a franchise and a number is the franchise, on a list of franchises (class 8)", () => {
     const franchises: Puzzle = {
       ...puzzle,

@@ -892,8 +892,11 @@ export function readings(guess: string, puzzle: Pick<Puzzle, "noun">): { text: s
   let combos: string[][] = [[]];
   for (const o of options) combos = combos.flatMap((c) => o.map((w) => [...c, w])).slice(0, 32);
   for (const c of combos) add(c.join(" "), false);
-  // "mt denali", "mount denali": the peak goes by its name alone.
-  if (words.length > 1 && ["mt", "mount", "mtn"].includes(words[0])) add(words.slice(1).join(" "), true);
+  // "mt denali", "mount denali": the peak goes by its name alone, on a list of mountains only. Elsewhere the mountain
+  // is not the place named after it ("mt fuji" is not Fuji, the city, on japan-cities: list judge, Dec 6).
+  if (words.length > 1 && ["mt", "mount", "mtn"].includes(words[0]) && /\b(mountains?|peaks?|volcano(es)?)\b/.test(normalize(puzzle.noun ?? ""))) {
+    add(words.slice(1).join(" "), true);
+  }
   const bare = words.filter((w) => !DESCRIPTORS.has(w));
   if (bare.length && bare.length < words.length) add(bare.join(" "), true);
   if (/\bfranchises?$/.test(normalize(puzzle.noun ?? "")) && words.length > 1 && /^\d+$/.test(numbersAsDigits(words[words.length - 1]))) {
