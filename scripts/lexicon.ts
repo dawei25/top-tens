@@ -3,12 +3,12 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { fnv, trainLexicon } from "../src/game/junk";
-import { editDistance, normalize } from "../src/game/match";
+import { countryKey, countryNamed, fnv, isKnownName, isPersonWord, isPlainWord, isSlipOf, trainLexicon, type Lexicon } from "../src/game/junk";
+import { editDistance, judgeGuess, normalize } from "../src/game/match";
 import { capitals, countries, countryOf, usStates } from "./gazetteer";
 import { COUNTRY_FORMS } from "./intent";
 import { TOPICS } from "./topics";
-import type { Puzzle } from "../src/game/types";
+import type { Entry, Puzzle } from "../src/game/types";
 
 /**
  * States and provinces of the countries whose cities have lists, and a few more a player may type: known names, so
@@ -263,8 +263,134 @@ export function bankPlainWords(bank: Bank, regions: string[], dictionary: string
   return plainWords(bank.all, names, [], dictionary);
 }
 
-/** Writes public/puzzles/lexicon.json; says what it was trained on. */
-export function writeLexicon(dir: string): string {
+/** Every puzzle in the directory, but the lists of literal strings (`notWords`), which the lexicon never learns. */
+function bankPuzzles(dir: string): Puzzle[] {
+  const notWords = new Set(TOPICS.filter((t) => t.notWords).map((t) => `${t.id}.json`));
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".json") && !NOT_PUZZLES.has(f) && !notWords.has(f))
+    .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as Puzzle);
+}
+
+/** Lists that take every country as an answer (`universe: "countries"`): the lists of countries, islands, world-cup-wins. */
+const COUNTRY_UNIVERSE = new Set(TOPICS.filter((t) => [t.universe ?? []].flat().includes("countries")).map((t) => t.id));
+
+/** Entries that are no country though one of their names is a country's (topics' `notCountries`), by list. */
+const NOT_COUNTRIES = new Map(TOPICS.map((t) => [t.id, new Set(t.notCountries ?? [])]));
+
+/**
+ * The country an entry of a country list is (countries-list's name), if it is one: on a list of countries or one that
+ * takes every country (`COUNTRY_UNIVERSE`), an entry named like a country, but not by a short code ("ROC") nor as a
+ * part of one ("England"), nor one its topic says is no country (`notCountries`).
+ */
+function entryCountry(e: Entry, p: Puzzle): string | undefined {
+  if (!ofCountries(p) && !COUNTRY_UNIVERSE.has(p.id)) return undefined;
+  if (/^[A-Z]{2,4}$/.test(e.name) || NOT_COUNTRIES.get(p.id)?.has(e.name)) return undefined;
+  if (SUBDIVISIONS.some((s) => normalize(s) === normalize(e.name))) return undefined;
+  return countryOf(e.name)?.name;
+}
+
+/**
+ * What a retrain takes from the country lists: every name a country list gives a country (`entryCountry`), judged on
+ * every country list with that country, with the lexicon `before` and `after`. Each name that found the country before
+ * and no longer does is "id: "name" (country): before -> after" (the lexicon retrain, Dec 6: peak-countries gave
+ * Kyrgyzstan "Qirghizistan", which then found nothing on coldest-countries, and Nepal "Nepalese Republic", which
+ * stopped finding Nepal on islands and world-cup-wins: known names, never corrected into an answer).
+ *
+ * Only the pairs whose reading the retrain narrows are judged, which keeps it fast: a name newly known (raw or without
+ * spaces), or newly a plain word or someone's name, or that lost its country form, its country alias, or a stored
+ * misspelling of one of that entry's names. A name the lexicon forgets reads at least as freely as before.
+ */
+export function lostCountries(dir: string, before: Lexicon, after: Lexicon): string[] {
+  const puzzles = bankPuzzles(dir);
+  /** Each name country lists give a country, as first written, with every country it is given to. */
+  const forms = new Map<string, { text: string; countries: Set<string> }>();
+  for (const p of puzzles) {
+    for (const e of [...p.answers, ...p.extras]) {
+      const c = entryCountry(e, p);
+      if (!c) continue;
+      for (const a of [e.name, ...e.aliases]) {
+        const s = normalize(a);
+        if (!s) continue;
+        if (!forms.has(s)) forms.set(s, { text: a, countries: new Set() });
+        forms.get(s)!.countries.add(c);
+      }
+    }
+  }
+  /** Each pair to judge: a list, a name it doesn't give, and that list's entries for the name's countries. */
+  const pairs: { p: Puzzle; text: string; mine: Entry[] }[] = [];
+  for (const p of puzzles) {
+    const entries = new Map<string, Entry[]>();
+    for (const e of [...p.answers, ...p.extras]) {
+      const c = entryCountry(e, p);
+      if (c) entries.set(c, [...(entries.get(c) ?? []), e]);
+    }
+    if (!entries.size) continue;
+    const own = new Set([...p.answers, ...p.extras].flatMap((e) => [e.name, ...e.aliases].map(normalize)));
+    for (const [s, { text, countries: cs }] of forms) {
+      const mine = [...cs].flatMap((c) => entries.get(c) ?? []);
+      if (mine.length && !own.has(s)) pairs.push({ p, text, mine });
+    }
+  }
+  // One lexicon at a time: the matcher keeps one lexicon's lookups at hand, and alternating rebuilds them each call.
+  const reading = (lex: Lexicon) =>
+    pairs.map(({ text, mine }) => ({
+      known: isKnownName(text, lex) || isKnownName(normalize(text).replace(/ /g, ""), lex),
+      plain: isPlainWord(text, lex),
+      person: isPersonWord(text, lex),
+      form: countryKey(text, lex),
+      alias: countryNamed(text, lex),
+      slips: mine.flatMap((e) => [e.name, ...e.aliases]).filter((n) => isSlipOf(text, n, lex)).join("|"),
+    }));
+  const [was, now] = [reading(before), reading(after)];
+  const narrowed = pairs.filter((_, i) => {
+    const [a, b] = [was[i], now[i]];
+    return (
+      (b.known && !a.known) || (b.plain && !a.plain) || (b.person && !a.person) || a.form !== b.form || a.alias !== b.alias ||
+      a.slips.split("|").some((n) => n && !b.slips.split("|").includes(n))
+    );
+  });
+  const said = (r: ReturnType<typeof judgeGuess>) =>
+    "entry" in r ? `${r.kind} ${r.entry.name}` : r.kind === "typo" ? `choose ${r.suggestions.join(" | ")}` : r.kind;
+  const lands = (r: ReturnType<typeof judgeGuess>, mine: Entry[]) =>
+    ("entry" in r ? [r.entry.name] : r.kind === "typo" ? r.suggestions : []).some((n) => mine.some((e) => e.name === n));
+  const found = narrowed
+    .map((x) => ({ ...x, was: judgeGuess(x.text, x.p, new Set(), before) }))
+    .filter((x) => lands(x.was, x.mine));
+  return found.flatMap(({ p, text, mine, was: r }) => {
+    const n = judgeGuess(text, p, new Set(), after);
+    const cs = [...new Set(mine.map((e) => entryCountry(e, p)))].join(", ");
+    return lands(n, mine) ? [] : [`${p.id}: "${text}" (${cs}): ${said(r)} -> ${said(n)}`];
+  });
+}
+
+/**
+ * Names (normalized) that only country lists give a country (`entryCountry`): no shared form of a country
+ * (COUNTRY_FORMS, countries-list's), no place or region in `names`, and no name or alias of anything else in the bank,
+ * known-only names included. The lexicon leaves them out of its known names. Known, such a name was a name of its own
+ * on every list that doesn't give it, so never corrected into the country it means: once peak-countries gave Kyrgyzstan
+ * "Qirghizistan", coldest-countries stopped finding Kyrgyzstan by it, and islands and world-cup-wins stopped finding
+ * Nepal by "Nepalese Republic" (the lexicon retrain, Dec 6). Unknown, it reads as it did before any list gave it: a
+ * misspelling or a longer form of the country, where it is one. On a list of countries, a name that two such lists
+ * give is still that country (`countryAliases`, read by the matcher whether or not the name is known), so every
+ * country list either reads such a name as its country or reads it as the lexicon never saw it (`lostCountries`).
+ */
+export function countryListNames(dir: string, names: string[]): Set<string> {
+  const claimed = new Set<string>();
+  const other = new Set<string>([...names, ...countries().flatMap((c) => [c.name, ...c.aliases]), ...COUNTRY_FORMS.flat()].map(normalize));
+  for (const [f, n] of countryForms()) other.add(f).add(n);
+  for (const p of bankPuzzles(dir)) {
+    for (const e of [...p.answers, ...p.extras]) {
+      const mine = entryCountry(e, p) ? claimed : other;
+      for (const f of [e.name, ...e.aliases]) mine.add(normalize(f));
+    }
+    const known = join(KNOWN_DIR, `${p.id}.json`);
+    if (existsSync(known)) for (const f of JSON.parse(readFileSync(known, "utf8")) as string[]) other.add(normalize(f));
+  }
+  return new Set([...claimed].filter((s) => s && !other.has(s)));
+}
+
+/** The lexicon public/puzzles/lexicon.json holds, trained on the puzzles in the directory; says what it was trained on. */
+export function buildLexicon(dir: string): { lexicon: Lexicon; summary: string } {
   const words: string[] = require("an-array-of-english-words");
   // Countries and capitals too, so "Fiji" or "Ljubljana" never reads as junk.
   const places = [...countries().flatMap((c) => [c.name, ...c.aliases]), ...capitals()];
@@ -274,12 +400,14 @@ export function writeLexicon(dir: string): string {
   // don't skew what a plausible word looks like. Every name still counts as known.
   // Weight 2, not the default 5: the ranked bank is several times bigger than when the threshold was tuned.
   const lex = trainLexicon(words, [...ranked, ...places], 2);
-  const known = new Set(lex.names.split(" "));
   // States and provinces are real names too: "amazonas" must not be corrected into the city Arapongas.
   const regions = [...places, ...SUBDIVISIONS, ...usStates().map((s) => s.name)];
-  for (const n of [...all, ...regions]) {
+  // Every name in the bank is known, but the names only country lists give a country (`countryListNames`).
+  const countryOnly = countryListNames(dir, regions);
+  const known = new Set<string>();
+  for (const n of [...ranked, ...all, ...regions]) {
     const s = normalize(n);
-    if (s) known.add(fnv(s).toString(36));
+    if (s && !countryOnly.has(s)) known.add(fnv(s).toString(36));
   }
   lex.names = [...known].join(" ");
   const plain = bankPlainWords(bank, regions, words);
@@ -290,7 +418,7 @@ export function writeLexicon(dir: string): string {
   const aliases = countryAliases(dir);
   // `words`, `slips`, `people`, `countries` and `countryAliases` are optional in the Lexicon format: older lexicons
   // don't have them.
-  const out = {
+  const lexicon: Lexicon = {
     ...lex,
     words: plain.map(h).join(" "),
     slips: slips.join(" "),
@@ -298,12 +426,27 @@ export function writeLexicon(dir: string): string {
     countries: forms.map(([f, n]) => `${h(f)}:${h(n)}`).join(" "),
     countryAliases: aliases.map(([f, n]) => `${h(f)}:${h(n)}`).join(" "),
   };
-  writeFileSync(join(dir, "lexicon.json"), JSON.stringify(out));
   if (process.env.WORDS_LOG) writeFileSync(process.env.WORDS_LOG, plain.join("\n") + "\n");
-  return `${all.length + places.length} names, ${plain.length} plain words, ${slips.length} misspellings, ${people.length} people's words, ${aliases.length} country aliases`;
+  const summary = `${all.length + places.length} names, ${plain.length} plain words, ${slips.length} misspellings, ${people.length} people's words, ${aliases.length} country aliases`;
+  return { lexicon, summary };
+}
+
+/** Writes public/puzzles/lexicon.json; says what it was trained on. */
+export function writeLexicon(dir: string): string {
+  const { lexicon, summary } = buildLexicon(dir);
+  writeFileSync(join(dir, "lexicon.json"), JSON.stringify(lexicon));
+  return summary;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = join(import.meta.dirname, "..", "public", "puzzles");
+  // A name a country list gives a country that found it before the retrain and doesn't now (`lostCountries`).
+  const file = join(dir, "lexicon.json");
+  const before = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Lexicon) : undefined;
   console.log(`lexicon trained on ${writeLexicon(dir)}`);
+  const lost = before ? lostCountries(dir, before, JSON.parse(readFileSync(file, "utf8")) as Lexicon) : [];
+  if (lost.length) {
+    console.error(`${lost.length} names no longer find their country (scripts/lexicon.ts lostCountries):\n${lost.join("\n")}`);
+    process.exitCode = 1;
+  }
 }
