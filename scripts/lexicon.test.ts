@@ -116,23 +116,17 @@ describe("a country's other names, with the lexicon retrained on the bank as it 
   });
 
   // Islands and world-cup-wins take every country, though their nouns aren't countries, and the matcher reads country
-  // aliases only on lists of countries (`sameCountry` in src/game/match.ts): these fail until it reads them there too
-  // (asked of the coordinator, Dec 6). When they pass, make this `it.each` and empty `PENDING` below.
-  it.fails.each([
+  // aliases only on lists of countries named so; `everyCountry` in src/game/match.ts reads them on these too (Dec 6).
+  it.each([
     ["islands", "Nepalese Republic", "near? Nepal"],
     ["islands", "Nepali Republic", "near? Nepal"],
     ["world-cup-wins", "Nepalese Republic", "near? Nepal"],
     ["world-cup-wins", "Nepali Republic", "near? Nepal"],
-  ])("%s: %s -> %s (needs the matcher change)", (id, guess, want) => {
+  ])("%s: %s -> %s (a list that takes every country)", (id, guess, want) => {
     expect(read(id, guess)).toBe(want);
   });
-  /** The losses above, while the matcher can't read country aliases on islands and world-cup-wins. */
-  const PENDING = new Set([
-    'islands: "Nepalese Republic" (Nepal): near Nepal -> unknown',
-    'islands: "Nepali Republic" (Nepal): near Nepal -> unknown',
-    'world-cup-wins: "Nepalese Republic" (Nepal): near Nepal -> unknown',
-    'world-cup-wins: "Nepali Republic" (Nepal): near Nepal -> unknown',
-  ]);
+  /** Losses a retrain may take while a matcher change is pending: none now. */
+  const PENDING = new Set<string>();
 
   /** The lexicon as last committed (git HEAD), or the one on disk outside git; a retrain on disk is compared with the one before it. */
   const committed = (): Lexicon => {
