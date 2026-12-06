@@ -1,0 +1,28 @@
+{
+  "id": "peak-countries",
+  "judgedAt": "2026-12-06",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 5,
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 3, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 6, "livesLost": 5, "guesses": 12 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": { "scored": 23, "named": 24 },
+  "difficulty": 3,
+  "tags": ["geography", "mountains", "countries"],
+  "audience": "geography fans",
+  "summary": "A fair, clean daily: the Himalaya gives four easy answers, then Central Asia beats the Andes and the Alps. It sits at the hard end (casual 6) and is the second altitude list in a week, so run it late in the week.",
+  "reasons": [
+    "Casual 6/10 (a second casual run got 7), crowd average about 5.0; fan 10/10. That is the low end of the 5 to 6 target.",
+    "The prompt is clear and gives away China and Nepal. India and Pakistan follow, Bhutan, Afghanistan and Argentina take thought, and Tajikistan, Kyrgyzstan and Kazakhstan are the stretch.",
+    "Countries with famous mountains (Peru, Chile, USA, Tanzania, Switzerland) each cost a life. Chile (#11) and Peru (#12) are real near misses, and every miss shows the peak and its height.",
+    "Data checks pass: Aconcagua (#10, 6,961 m) and Ojos del Salado (#11, 6,893 m) have no citation-needed tag on the page, all ten facts match their evidence, and Tibet, Kashmir, Antarctica, Greenland and mountain names are free.",
+    "Distinctness: the answers are countries, not peaks or capitals, and the Central Asia twist is new. But the top 4 are the countries of the mountains list (Oct 22), it shares an altitude theme with high-capitals (Dec 11), and the owner passed on US states with the highest peaks.",
+    "Blitz: every country scores, taller ones more; a casual player scored 23 of 24."
+  ],
+  "fixes": [
+    "Junk aliases on top-10 rows (harmless in play): 'Bhutan, demography', 'Afghanistan-Central Asia', 'Argentina.gob.ar'. Add them to junkAliases, probably for every country list.",
+    "Argentina shows 6,961 m (the list page), while the Aconcagua article and the fact's own evidence give 6,967.15 m. The rank is unaffected (Kazakhstan 7,010 above, Chile 6,893 below) and the fact states no height, so this is optional.",
+    "Some plausible misses show a height without a peak name (Taiwan, Uzbekistan, Azerbaijan, Armenia, Rwanda). Add notes, at least Taiwan: Yu Shan. Cosmetic."
+  ]
+}

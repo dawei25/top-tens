@@ -1,0 +1,29 @@
+{
+  "id": "japan-cities",
+  "judgedAt": "2026-12-06",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 8,
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 18, "named": 22 },
+  "difficulty": 2,
+  "tags": ["geography", "cities", "japan"],
+  "audience": "anyone; Japan travelers and anime fans most",
+  "summary": "Tokyo, Osaka and Kyoto are gimmes, Kawasaki and Saitama are the fair stretch, and Hiroshima at #11 is the perfect near miss. A typical player lands near 5 to 6.",
+  "reasons": [
+    "Casual found 8, losing lives on Hiroshima (#11), Nagasaki, Okinawa, Nara and Sendai (#12); the fan got 10 with 2 lives lost. Crowd average near 6, inside the target.",
+    "Clear prompt: it says population and settles Tokyo (23 wards as one city). Wards, regions, Hokkaido and foreign cities are all free.",
+    "Every miss shows a figure; every fact is sourced, names the prefecture and agrees with the figure shown. #10 and #11 are on the page with no citation needed, 125,000 apart.",
+    "Different answers from the other one-country city lists, and better known to this player than China's, India's or Brazil's. The owner wants more set-universe geography.",
+    "Scheduling: keep it away from another city list in the same week (topics.ts notes UK cities near it)."
+  ],
+  "fixes": [
+    "Matcher (src/game/match.ts readings(), coordinator): \"mt fuji\" and \"mount fuji\" are read as bare \"fuji\" and cost a life as Fuji, Shizuoka (#98). Read \"mount X\" as X only on lists of mountains or peaks.",
+    "\"okinawa\" costs a life as Okinawa City (#192, 128,421) though most players mean the island. Add a note on the miss, e.g. \"Okinawa City; the prefecture's capital, Naha, is #69\".",
+    "Add the prefecture names that aren't city names to knownNames: \"kanagawa\" now offers Kanazawa / Yanagawa and \"ishikawa\" offers Ichikawa, which costs a life if the player accepts.",
+    "dataAsOf \"2020s estimates\" overstates it: the page's Population column is undated and mixes years (Osaka's 2,691,185 is its 2015 census count, about 2.75 million in 2020). Ranks are unaffected; label it as undated and mixed, or use the 2020 census.",
+    "Junk aliases: \"Sapporo MEA\" and \"Kobe MEA\" are metro employment areas, not the cities; add them to junkAliases."
+  ]
+}
