@@ -89,6 +89,12 @@ describe("a country's other names, with the lexicon retrained on the bank as it 
     ["world-cup-wins", "Nepali Republic", "near? Nepal"],
     // Two lists of countries' name for a country is that country on every list of countries (`countryAliases`).
     ["winter-olympics-countries", "kirghizstan", "near? Kyrgyzstan"],
+    // Japan's prefectures are known names (SUBDIVISIONS), never corrected into a city (list judge, Dec 6: "kanagawa"
+    // offered Kanazawa and Yanagawa, "ishikawa" Ichikawa); one named like its capital is that city.
+    ["japan-cities", "kanagawa", "known"],
+    ["japan-cities", "ishikawa", "known"],
+    ["japan-cities", "hokkaido", "known"],
+    ["japan-cities", "osaka", "correct Osaka"],
   ])("%s: %s -> %s", (id, guess, want) => {
     expect(read(id, guess)).toBe(want);
   });

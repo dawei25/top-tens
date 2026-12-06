@@ -416,6 +416,8 @@ export const COUNTRY_JUNK = [
   "Traditional Indian social structure", "Indian traditional social structure", "India etymology", "Bharath Niwas",
   "Alpine Deutschen", "Iraqi Security Forces", "Iraqi Security Force", "Confucian Southeast Asia", "Roman New Republic",
   "Land of the Irish", "Land of the English",
+  // Found by the peak-countries judge (Dec 6): a demography section, a region and a government website.
+  "Bhutan, demography", "Afghanistan-Central Asia", "Argentina.gob.ar",
   // Found building life-expectancy-countries (Nov 13): a navy, a police unit, a team, a question, an era, mottoes.
   "Andorran Navy", "Grup d'Intervenció Policia d'Andorra", "Andorra national cricket team", "Andorran question",
   "Modern–era Japan", "Republic of Demonstrations", "Light of the South", "Intelligent Island",

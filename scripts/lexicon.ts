@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { countryKey, countryNamed, fnv, isKnownName, isPersonWord, isPlainWord, isSlipOf, trainLexicon, type Lexicon } from "../src/game/junk";
 import { editDistance, judgeGuess, normalize } from "../src/game/match";
-import { capitals, countries, countryOf, usStates } from "./gazetteer";
+import { capitals, countries, countryOf, DIVISIONS, usStates } from "./gazetteer";
 import { COUNTRY_FORMS } from "./intent";
 import { TOPICS } from "./topics";
 import type { Entry, Puzzle } from "../src/game/types";
@@ -34,6 +34,9 @@ const SUBDIVISIONS = [
   // Australia
   "New South Wales", "Victoria", "Queensland", "Western Australia", "South Australia", "Tasmania",
   "Northern Territory",
+  // Japan's prefectures, most named like their capital ("kanagawa" was offered as Kanazawa on japan-cities: list judge,
+  // Dec 6)
+  ...DIVISIONS.Japan,
   // United Kingdom
   "England", "Scotland", "Wales", "Northern Ireland",
   // Former countries and historic lands ("prussia" was corrected to Russia on a country list)

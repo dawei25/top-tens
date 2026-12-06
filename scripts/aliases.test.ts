@@ -2135,8 +2135,50 @@ describe("aliases as built: what players type", () => {
       ["peak-countries", "everest", "known"],
       ["peak-countries", "tibet", "known"],
       ["peak-countries", "greenland", "known"],
+      // The list judges' fixes (Dec 6). Xmas for Christmas; how people misremember Sia's title and the Christmas Song's.
+      ["christmas-songs", "all i want for xmas", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "all i want for xmas is you", "correct All I Want for Christmas Is You"],
+      ["christmas-songs", "rockin around the xmas tree", "correct Rockin' Around the Christmas Tree"],
+      ["christmas-songs", "its beginning to look a lot like xmas", "correct It's Beginning to Look a Lot Like Christmas"],
+      ["christmas-songs", "underneath the christmas tree", "correct Underneath the Tree"],
+      ["christmas-songs", "chestnuts roasting on an open fire", "near The Christmas Song"],
+      ["christmas-songs", "white xmas", "near White Christmas"],
+      // "Christmas Eve" alone is no name of the Trans-Siberian Orchestra's song: never a life at once, only a choice to
+      // confirm (other songs share the title); its other half still names it.
+      ["christmas-songs", "christmas eve", "near? Christmas Eve/Sarajevo 12/24"],
+      ["christmas-songs", "sarajevo 12/24", "near Christmas Eve/Sarajevo 12/24"],
+      // Metro employment areas among the redirects; the prefecture's capital is in the note on Okinawa City.
+      ["japan-cities", "kobe mea", "correct? Kobe"],
+      // A constellation's name is no star: its Flamsteed-numbered redirects ("16 Boötes") are gone. The Bayer names stay.
+      ["brightest-stars", "bootes", "unknown"],
+      ["brightest-stars", "boötes", "unknown"],
+      ["brightest-stars", "bootis", "unknown"],
+      ["brightest-stars", "auriga", "unknown"],
+      ["brightest-stars", "alpha bootis", "correct Arcturus"],
+      ["brightest-stars", "alpha aurigae", "correct Capella"],
+      // A match redirect is no name of Messi; a city or a first name alone is no one's surname alias, only a choice.
+      ["international-goals", "argentina v benin", "unknown"],
+      ["international-goals", "glasgow", "near? Omari Glasgow"],
+      ["international-goals", "charles", "near? Ricky Charles"],
+      ["international-goals", "supermokh", "correct Mokhtar Dahari"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
+    });
+    it("Dec 6 judges: no junk redirect ships, and misses name their peak or say what the place is", () => {
+      const junk: [string, string, string][] = [
+        ["peak-countries", "Bhutan", "Bhutan, demography"],
+        ["peak-countries", "Afghanistan", "Afghanistan-Central Asia"],
+        ["peak-countries", "Argentina", "Argentina.gob.ar"],
+        ["japan-cities", "Sapporo", "Sapporo MEA"],
+        ["japan-cities", "Kobe", "Kobe MEA"],
+        ["brightest-stars", "Arcturus", "16 Boötes"],
+        ["brightest-stars", "Capella", "13 Aurigae"],
+        ["international-goals", "Lionel Messi", "El Último Tango"],
+        ["christmas-songs", "Christmas Eve/Sarajevo 12/24", "Christmas Eve"],
+      ];
+      for (const [id, name, alias] of junk) expect(entry(id, name)?.aliases, `${id}: ${alias}`).not.toContain(alias);
+      expect(entry("peak-countries", "Taiwan")?.value).toBe("3,952 m (Yu Shan)");
+      expect(entry("japan-cities", "Okinawa")?.value).toMatch(/\(Okinawa City; the prefecture's capital is Naha\)$/);
     });
     it("brightest-stars: Proxima Centauri (too faint to see) is free, never Alpha Centauri in the box", () => {
       // "known" once the lexicon is retrained with scripts/known/brightest-stars.json; "unknown" before.

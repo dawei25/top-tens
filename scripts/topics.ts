@@ -5458,7 +5458,6 @@ export const TOPICS: Topic[] = [
   // companies) and the UK's largest cities (a second city list in a week that has japan-cities).
   {
     id: "rail-countries",
-    debut: true,
     category: "Geography",
     title: "Countries with the longest rail networks",
     noun: "countries",
@@ -5501,20 +5500,21 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 most populous cities in Japan (Tokyo's 23 special wards count as one city)",
     page: "List of cities in Japan",
     // Every city (市) and the 23 special wards of Tokyo as one row, as the census counts them. The page gives no date
-    // for its figures; they agree with the 2020 census within a few percent (Kawasaki has passed Kobe since 2017).
+    // for its figures, and they are from different years: Osaka's 2,691,185 is its 2015 census count (2.75 million in
+    // 2020), others are later estimates. None is far from the 2020 census (Kawasaki has passed Kobe since 2017).
     // The wards themselves (区: Shinjuku, Shibuya, Setagaya) are parts of Tokyo here, so not answers.
     tables: [1],
     name: "City",
     value: "Population",
     metric: "Population (city proper)",
-    dataAsOf: "2020s estimates",
+    dataAsOf: "undated, mixed years (about 2015 to 2020)",
     where: { col: "Japanese", match: /(市|特別区部)$/ },
     // Hakata is Fukuoka's old port town, now its ward and main station; Saitama was made in 2001 from Urawa and Ōmiya.
     aliases: { Fukuoka: ["Hakata"], Saitama: ["Urawa", "Ōmiya", "Omiya"] },
-    // Redirects that name a bay, a plain, a palace, a street or a port, not the city.
+    // Redirects that name a bay, a plain, a palace, a street, a port or a metro employment area, not the city.
     junkAliases: [
       "Tokyo Plain", "Yokohama Bay", "Naniwa-no-miya", "Naniwanomiya", "Iwaoka, Hyogo", "Ōwada Anchorage", "Hyōgo Port",
-      "Port of Hakata", "Imadegawa",
+      "Port of Hakata", "Imadegawa", "Sapporo MEA", "Kobe MEA",
       // The article titles of cities named like their prefecture ("Chiba, Chiba"): the name twice, which validate.ts
       // reads as a sort key. The bare name is the entry's.
       ...[
@@ -5527,13 +5527,15 @@ export const TOPICS: Topic[] = [
       "Adachi", "Arakawa", "Bunkyō", "Chiyoda", "Edogawa", "Itabashi", "Katsushika", "Kōtō", "Meguro", "Minato", "Nakano",
       "Nerima", "Setagaya", "Shibuya", "Shinagawa", "Shinjuku", "Suginami", "Sumida", "Taitō", "Toshima", "Akihabara",
       "Ginza", "Harajuku", "Roppongi", "Asakusa", "Ikebukuro", "Odaiba", "Shimokitazawa",
-      // Regions and islands, not cities.
+      // Regions and islands, not cities. The prefectures are known names for every list (scripts/lexicon.ts
+      // SUBDIVISIONS): "kanagawa" is no Kanazawa, "ishikawa" no Ichikawa.
       "Kansai", "Kanto", "Kantō", "Kyushu", "Kyūshū", "Shikoku", "Honshu", "Honshū", "Tohoku", "Tōhoku",
     ],
+    // "okinawa" most often means the island or the prefecture, whose capital and biggest city is Naha (list judge, Dec 6).
+    notes: { Okinawa: "Okinawa City; the prefecture's capital is Naha" },
   },
   {
     id: "brightest-stars",
-    debut: true,
     category: "Science",
     title: "Brightest stars in the night sky",
     noun: "stars",
@@ -5596,6 +5598,10 @@ export const TOPICS: Topic[] = [
       "Α Lyrae", "Α Aur", "Α Aurigae", "Β Orionis", "Β Ori", "Β Orionis A", "Β Ori A", "Α Canis Minoris", "Α CMi", "Α Eri",
       "Α Eridani", "Alpha", "Red Sirius anomaly", "Sirius supercluster", "Vega b", "Alpha Centauri Bc", "Betelgeuse supernova",
       "Great Dimming", "Great Dimming event", "Betelbuddy",
+      // Flamsteed numbers with the constellation: they made the constellation's name offer the star ("bootes" Arcturus,
+      // "auriga" Capella: list judge, Dec 6), as planet numbers did on moons. The Bayer names ("Alpha Aurigae") stay.
+      "16 Boötes", "16 Boötis", "16 Boo", "13 Aurigae", "13 Aur", "3 Lyrae", "3 Lyr", "9 Canis Majoris", "9 CMa",
+      "10 Canis Minoris", "10 CMi", "19 Orionis", "19 Ori", "58 Orionis", "58 Ori",
     ],
     // What else shines in the night sky, and famous stars too faint for the list: real names, free.
     knownNames: [
@@ -5646,8 +5652,9 @@ export const TOPICS: Topic[] = [
     knownOnly: [{ page: "List of popular Christmas singles in the United States", tables: range(0, 22), name: "Title", nameStrip: /["“”]/g }],
     knownNames: ["Mary, Did You Know?", "Christmas (Baby Please Come Home)", "O Come, All Ye Faithful", "Hark! The Herald Angels Sing"],
     fullPool: "every Christmas song with a rank or figure on Wikipedia; the rest are free",
-    // A songwriter, a cover and a fragment among the redirects.
-    junkAliases: ["Joseph Carleton Beal", "Crazy Frog Last Christmas", "Last christmas at"],
+    // A songwriter, a cover and a fragment among the redirects; "Christmas Eve" alone is a phrase from the prompt and
+    // the title of other songs, not the Trans-Siberian Orchestra's (its other half, "Sarajevo 12/24", stays).
+    junkAliases: ["Joseph Carleton Beal", "Crazy Frog Last Christmas", "Last christmas at", "Christmas Eve"],
     // How players type the long titles (ranks 11+ get no redirects).
     aliases: {
       "Santa Claus Is Comin' to Town": ["Santa Claus Is Coming to Town", "Santa Claus Is Comin to Town"],
@@ -5656,19 +5663,27 @@ export const TOPICS: Topic[] = [
       "Frosty the Snowman": ["Frosty"],
       "A Holly Jolly Christmas": ["Holly Jolly Christmas", "Have a Holly Jolly Christmas"],
       "I Wish It Could Be Christmas Everyday": ["I Wish It Could Be Christmas Every Day"],
-      "All I Want for Christmas Is You": ["All I Want for Christmas"],
+      // "Xmas" for "Christmas", as people write it (list judge, Dec 6: "all i want for xmas" wasn't an answer).
+      "All I Want for Christmas Is You": ["All I Want for Christmas", "All I Want for Xmas", "All I Want for Xmas Is You"],
       "Let It Snow! Let It Snow! Let It Snow!": ["Let It Snow"],
-      "Rockin' Around the Christmas Tree": ["Rocking Around the Christmas Tree", "Rockin Around the Christmas Tree"],
+      "Rockin' Around the Christmas Tree": [
+        "Rocking Around the Christmas Tree", "Rockin Around the Christmas Tree", "Rockin Around the Xmas Tree",
+        "Rocking Around the Xmas Tree",
+      ],
       "It's Beginning to Look a Lot Like Christmas": [
         "Beginning to Look a Lot Like Christmas", "Looks a Lot Like Christmas", "Look a Lot Like Christmas",
-        "Its Beginning to Look Alot Like Christmas",
+        "Its Beginning to Look Alot Like Christmas", "It's Beginning to Look a Lot Like Xmas", "Beginning to Look a Lot Like Xmas",
       ],
+      // How people misremember Sia's title, and the Christmas Song's first line (its subtitle).
+      "Underneath the Tree": ["Underneath the Christmas Tree"],
+      "The Christmas Song": ["Chestnuts Roasting on an Open Fire", "Chestnuts Roasting"],
+      "White Christmas": ["White Xmas"],
+      "Have Yourself a Merry Little Christmas": ["Have Yourself a Merry Little Xmas", "Merry Little Christmas"],
       "It's the Most Wonderful Time of the Year": ["Most Wonderful Time of the Year", "Most Wonderful Time", "Its the Most Wonderful Time of the Year"],
     },
   },
   {
     id: "international-goals",
-    debut: true,
     category: "Sports",
     title: "Top scorers in men's international football",
     noun: "players",
@@ -5718,12 +5733,16 @@ export const TOPICS: Topic[] = [
       "Javier Hernández": ["Chicharito"],
       "Robin van Persie": ["van Persie"],
       "Kazuyoshi Miura": ["King Kazu"],
+      "Mokhtar Dahari": ["Supermokh"],
     },
     // A company and people that redirect to a player; "Bolingoli" alone is Boli Bolingoli, another Belgian player; given
     // names the surname rule took ("Heung-min" is Son's).
     junkAliases: [
       "Daei Sport", "Daei Sportswear Company", "Daei Sport's Wears & Equipments", "Katie Goodland", "Kim Hogg", "The Body",
       "Bolingoli", "David", "Mohamed", "Hussein", "Heung-min", "Bum-kun", "Sun-hong",
+      // A match and a nickname that redirect to Messi; surnames from the by-country table that are a city and a first
+      // name ("glasgow" was Omari Glasgow of Guyana, "charles" Ricky Charles of Grenada: list judge, Dec 6).
+      "Argentina v Benin", "El Último Tango", "Glasgow", "Charles",
     ],
   },
   {
@@ -5770,6 +5789,10 @@ export const TOPICS: Topic[] = [
       Iceland: "Hvannadalshnúkur", Sweden: "Kebnekaise", Cuba: "Pico Turquino", "South Korea": "Hallasan",
       "United Kingdom": "Ben Nevis", Finland: "Halti", Ireland: "Carrauntoohil", Netherlands: "Mount Scenery, on Saba",
       Belgium: "Signal de Botrange", Denmark: "Møllehøj", Singapore: "Bukit Timah Hill",
+      // The table's peaks for the other misses down to 4,000 m and below (list judge, Dec 6: Taiwan showed no peak).
+      Uzbekistan: "Khazret Sultan", Rwanda: "Mount Karisimbi", Azerbaijan: "Mount Bazardüzü", Guatemala: "Volcán Tajumulco",
+      Armenia: "Mount Aragats", Cameroon: "Mount Cameroon", Taiwan: "Yu Shan", "Costa Rica": "Cerro Chirripó",
+      Yemen: "Jabal An-Nabi Shu'ayb", Iraq: "Cheekha Dar", Lesotho: "Thabana Ntlenyana", Panama: "Volcán Barú",
     },
   },
 ];

@@ -822,8 +822,7 @@
   "id": "rail-countries",
   "title": "Countries with the longest rail networks",
   "category": "Geography",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "japan-cities",
@@ -836,8 +835,7 @@
   "id": "brightest-stars",
   "title": "Brightest stars in the night sky",
   "category": "Science",
-  "blitz": false,
-  "debut": true
+  "blitz": false
  },
  {
   "id": "christmas-songs",
@@ -850,8 +848,7 @@
   "id": "international-goals",
   "title": "Top scorers in men's international football",
   "category": "Sports",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "peak-countries",
