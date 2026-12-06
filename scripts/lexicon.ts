@@ -183,9 +183,10 @@ const ofCountries = (p: Puzzle) => /^countries\b/.test(normalize(p.noun ?? ""));
  * one until its next rebuild). Left out: forms that name a language ("russian" stays free on languages-countries), the
  * UK's nations and other parts of countries (SUBDIVISIONS: "wales" is not the UK on golf-countries, where England and
  * Scotland rank), a form two countries share ("Congo"), another country's own name, and an entry named by a short
- * code ("ROC", the Russian athletes on winter-olympics-countries, is no Taiwan). Nor does a form two letters or fewer
- * from another country's name: "irak" stays as ambiguous as it looks, Iran or Iraq, as its stored slip keeps it
- * (`Lexicon.slips`).
+ * code ("ROC", the Russian athletes on winter-olympics-countries, is no Taiwan), and a name of a row of its own on a
+ * list of countries ("Soviet Union", "U.S.S.R.") that fewer than two lists of countries give the country. Nor does a
+ * form two letters or fewer from another country's name: "irak" stays as ambiguous as it looks, Iran or Iraq, as its
+ * stored slip keeps it (`Lexicon.slips`).
  */
 export function countryAliases(dir: string): [string, string][] {
   /** form → the countries it is given to. */
@@ -205,7 +206,29 @@ export function countryAliases(dir: string): [string, string][] {
     const own = countryOf(c.name);
     if (own) for (const a of c.aliases) claim(a, own.name);
   }
-  for (const [f, { countries: cs }] of countryListForms(bankPuzzles(dir), false)) for (const c of cs) claim(f, c);
+  // A name of a row of its own on a list of countries (the Soviet Union, a breakaway state, the code "ROC") is that
+  // country's only where two lists of countries give it to the country, as "West Germany" and "FRG" are Germany's on
+  // wine-countries and world-heritage-countries. One isn't enough: "Soviet Union" is Russia's on nobel-countries (and
+  // world-cup-wins' team), yet a dissolved state is free on the other lists of countries (the week's audit, Dec 6:
+  // "ussr" offered Russia on nuclear-countries).
+  const puzzles = bankPuzzles(dir);
+  const rows = new Set<string>();
+  const givenBy = new Map<string, Set<string>>();
+  for (const p of puzzles) {
+    if (!ofCountries(p)) continue;
+    for (const e of [...p.answers, ...p.extras]) {
+      const given = !!entryCountry(e, p);
+      for (const a of [e.name, ...e.aliases]) {
+        const f = normalize(a);
+        if (!given) rows.add(f);
+        else if (!givenBy.get(f)?.add(p.id)) givenBy.set(f, new Set([p.id]));
+      }
+    }
+  }
+  for (const [f, { countries: cs }] of countryListForms(puzzles, false)) {
+    if (rows.has(f) && (givenBy.get(f)?.size ?? 0) < 2) continue;
+    for (const c of cs) claim(f, c);
+  }
   const parts = new Set(SUBDIVISIONS.map(normalize));
   const names = new Set(countries().map((c) => normalize(countryOf(c.name)?.name ?? c.name)));
   const near = (f: string, c: string) => [...names].some((n) => n !== c && Math.abs(n.length - f.length) <= 2 && editDistance(f, n) <= 2);
