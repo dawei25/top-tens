@@ -875,7 +875,6 @@
   "id": "stock-exchanges",
   "title": "Largest stock exchanges",
   "category": "Business",
-  "blitz": false,
-  "debut": true
+  "blitz": false
  }
 ]

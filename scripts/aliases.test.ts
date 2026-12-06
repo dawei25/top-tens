@@ -2251,6 +2251,21 @@ describe("aliases as built: what players type", () => {
       ["stock-exchanges", "usa", "choose Nasdaq | New York Stock Exchange"],
       ["stock-exchanges", "level 2", "unknown"],
       ["stock-exchanges", "sharon bowen", "unknown"],
+      // A city or country with two of them offers both, one with one is that exchange, a misspelt city too (list judge,
+      // Dec 6: "mumbai", "nyc", "united states", "paris" and "shenzen" found nothing, "india" only the NSE).
+      ["stock-exchanges", "india", "choose Bombay Stock Exchange | National Stock Exchange of India"],
+      ["stock-exchanges", "mumbai", "choose Bombay Stock Exchange | National Stock Exchange of India"],
+      ["stock-exchanges", "united states", "choose Nasdaq | New York Stock Exchange"],
+      ["stock-exchanges", "nyc", "choose Nasdaq | New York Stock Exchange"],
+      ["stock-exchanges", "new york city", "choose Nasdaq | New York Stock Exchange"],
+      ["stock-exchanges", "taipei", "correct Taiwan Stock Exchange"],
+      ["stock-exchanges", "paris", "correct Euronext"],
+      ["stock-exchanges", "italy", "correct Euronext"],
+      ["stock-exchanges", "amsterdam", "correct Euronext"],
+      ["stock-exchanges", "shenzen", "correct? Shenzhen Stock Exchange"],
+      ["stock-exchanges", "shangai", "correct? Shanghai Stock Exchange"],
+      ["stock-exchanges", "toyko", "correct? Tokyo Stock Exchange"],
+      ["stock-exchanges", "stockholm", "near Nasdaq Nordic and Baltic Exchanges"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });

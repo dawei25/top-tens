@@ -5928,24 +5928,25 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "stock-exchanges",
-    debut: true,
     category: "Business",
     title: "Largest stock exchanges",
     noun: "stock exchanges",
-    prompt: "Name the 10 largest stock exchanges, by the total value of the companies listed on them (September 2026)",
+    prompt: "Name the 10 largest stock exchanges, by the total value of the companies listed on them (2026)",
     page: "List of major stock exchanges",
-    // The "$1 Trillion Club": every exchange or exchange group whose listed companies are worth over US$1 trillion,
-    // as of September 2026 (the table isn't in order: Korea sits above Toronto).
+    // The "$1 Trillion Club": every exchange or exchange group whose listed companies are worth over US$1 trillion
+    // (the table isn't in order: Korea sits above Toronto). September 2026 is the caption's date, not the figures':
+    // they cite pages from different months of 2026, or nothing (list judge, Dec 6). #10 Taiwan (June) and #11 Toronto
+    // come from different sources: recheck the two at every rebuild.
     tables: [0],
     name: "Stock exchange",
     value: "Market cap",
-    metric: "Market capitalization (September 2026)",
+    metric: "Market capitalization (2026)",
     // Each exchange's country, for the matcher: "india" offers Bombay's and the National Stock Exchange to choose from,
     // "china" Shanghai's and Shenzhen's (Euronext's row says Europe: no country).
     countryCol: "Region",
     prefix: "$",
     unit: " trillion",
-    dataAsOf: "September 2026",
+    dataAsOf: "2026, figures from different months",
     // The names players use: Tokyo's exchange for its group, Frankfurt's for Deutsche Börse's.
     rename: {
       "Japan Exchange Group": "Tokyo Stock Exchange",
@@ -5953,35 +5954,47 @@ export const TOPICS: Topic[] = [
       "National Stock Exchange": "National Stock Exchange of India",
     },
     aliases: {
-      "New York Stock Exchange": ["NYSE", "Wall Street", "Big Board", "New York Stock Exchange (NYSE)"],
-      Nasdaq: ["NASDAQ", "Nasdaq Stock Market", "The Nasdaq Stock Market"],
-      "Shanghai Stock Exchange": ["SSE"],
-      // Its exchanges in each city, as players call them (Milan's Borsa Italiana since 2021, Oslo Børs since 2019).
+      // A city or a country with two of them offers both (list judge, Dec 6: "mumbai", "nyc" and "united states" found
+      // nothing, "india" only the NSE); a city with one is that exchange, so a misspelt city ("toyko", "shangai")
+      // finds it too.
+      "New York Stock Exchange": [
+        "NYSE", "Wall Street", "Big Board", "New York Stock Exchange (NYSE)", "New York City", "NYC", "United States",
+      ],
+      Nasdaq: ["NASDAQ", "Nasdaq Stock Market", "The Nasdaq Stock Market", "New York City", "NYC", "United States"],
+      "Shanghai Stock Exchange": ["SSE", "Shanghai"],
+      // Its exchanges in each city, as players call them (Milan's Borsa Italiana since 2021, Oslo Børs since 2019),
+      // and their cities and countries.
       Euronext: [
+        "Paris", "Amsterdam", "Brussels", "Lisbon", "Porto", "Dublin", "Milan", "Oslo", "Athens", "France", "Netherlands",
+        "Belgium", "Portugal", "Ireland", "Italy", "Norway", "Greece",
         "Euronext Paris", "Paris Stock Exchange", "Paris Bourse", "Euronext Amsterdam", "Amsterdam Stock Exchange",
         "Euronext Brussels", "Brussels Stock Exchange", "Euronext Lisbon", "Lisbon Stock Exchange", "Euronext Dublin",
         "Irish Stock Exchange", "Borsa Italiana", "Milan Stock Exchange", "Euronext Milan", "Oslo Børs", "Oslo Bors",
         "Oslo Stock Exchange", "Euronext Athens", "Athens Stock Exchange",
       ],
-      "Tokyo Stock Exchange": ["Japan Exchange Group", "JPX", "TSE", "Tokyo Exchange", "Japan Stock Exchange"],
-      "Shenzhen Stock Exchange": ["SZSE"],
+      "Tokyo Stock Exchange": ["Japan Exchange Group", "JPX", "TSE", "Tokyo Exchange", "Japan Stock Exchange", "Tokyo"],
+      "Shenzhen Stock Exchange": ["SZSE", "Shenzhen"],
       "Hong Kong Stock Exchange": ["HKEX", "Hong Kong Exchange", "Hong Kong Exchanges and Clearing", "SEHK"],
-      "Bombay Stock Exchange": ["BSE", "Mumbai Stock Exchange", "BSE India"],
-      "National Stock Exchange of India": ["NSE", "NSE India"],
-      "Taiwan Stock Exchange": ["TWSE"],
-      "Korea Exchange": ["KRX", "Korea Stock Exchange", "Seoul Stock Exchange", "Korean Stock Exchange"],
-      "Toronto Stock Exchange": ["TSX"],
-      "London Stock Exchange": ["LSE", "London Exchange"],
-      "Frankfurt Stock Exchange": ["Deutsche Börse", "Deutsche Borse", "German Stock Exchange", "Frankfurt Exchange"],
-      "Saudi Exchange": ["Tadawul", "Saudi Stock Exchange"],
-      "Australian Securities Exchange": ["ASX", "Australian Stock Exchange"],
-      "SIX Swiss Exchange": ["Swiss Exchange", "Swiss Stock Exchange", "Zurich Stock Exchange", "SIX"],
-      "Johannesburg Stock Exchange": ["JSE"],
-      B3: ["Brasil Bolsa Balcão", "BM&F Bovespa", "BM&FBovespa", "Bovespa", "São Paulo Stock Exchange", "Sao Paulo Stock Exchange"],
-      "Tel Aviv Stock Exchange": ["TASE"],
+      "Bombay Stock Exchange": ["BSE", "Mumbai Stock Exchange", "BSE India", "Mumbai", "India"],
+      "National Stock Exchange of India": ["NSE", "NSE India", "Mumbai", "India"],
+      "Taiwan Stock Exchange": ["TWSE", "Taipei"],
+      "Korea Exchange": ["KRX", "Korea Stock Exchange", "Seoul Stock Exchange", "Korean Stock Exchange", "Seoul", "Busan"],
+      "Toronto Stock Exchange": ["TSX", "Toronto"],
+      "London Stock Exchange": ["LSE", "London Exchange", "London"],
+      "Frankfurt Stock Exchange": ["Deutsche Börse", "Deutsche Borse", "German Stock Exchange", "Frankfurt Exchange", "Frankfurt"],
+      "Saudi Exchange": ["Tadawul", "Saudi Stock Exchange", "Riyadh"],
+      "Australian Securities Exchange": ["ASX", "Australian Stock Exchange", "Sydney"],
+      "SIX Swiss Exchange": ["Swiss Exchange", "Swiss Stock Exchange", "Zurich Stock Exchange", "SIX", "Zurich"],
+      "Johannesburg Stock Exchange": ["JSE", "Johannesburg"],
+      B3: [
+        "Brasil Bolsa Balcão", "BM&F Bovespa", "BM&FBovespa", "Bovespa", "São Paulo Stock Exchange", "Sao Paulo Stock Exchange",
+        "São Paulo",
+      ],
+      "Tel Aviv Stock Exchange": ["TASE", "Tel Aviv"],
       "Nasdaq Nordic and Baltic Exchanges": [
         "Nasdaq Nordic", "Nasdaq Stockholm", "Stockholm Stock Exchange", "Nasdaq Copenhagen", "Copenhagen Stock Exchange",
-        "Nasdaq Helsinki", "Helsinki Stock Exchange", "Nasdaq Iceland", "Nasdaq Baltic",
+        "Nasdaq Helsinki", "Helsinki Stock Exchange", "Nasdaq Iceland", "Nasdaq Baltic", "Stockholm", "Copenhagen", "Helsinki",
+        "Reykjavik", "Sweden", "Denmark", "Finland", "Iceland",
       ],
     },
     // Redirects that name a quote service, a chairwoman, a ceremony, an index, a TV channel, a clearing house, a

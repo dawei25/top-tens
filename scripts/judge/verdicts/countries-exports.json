@@ -1,23 +1,26 @@
 {
   "id": "countries-exports",
-  "by": "builder",
   "judgedAt": "2026-12-06",
   "decision": "daily-list",
   "alsoBlitz": true,
   "priority": 7,
   "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 5 },
-  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
-  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
-  "blitzCasual": { "scored": 22, "named": 22 },
+  "casual": { "found": 7, "livesLost": 5, "guesses": 12 },
+  "fan": { "found": 9, "livesLost": 5, "guesses": 15 },
+  "blitzCasual": { "scored": 25, "named": 25 },
   "difficulty": 2,
   "tags": ["business", "countries", "trade"],
   "audience": "anyone",
-  "summary": "China, the US, Germany, Japan, the UK and France come first; Singapore, Ireland and the Netherlands are the surprises, and India (#11) and Italy (#12) the near misses.",
+  "summary": "A good daily that's a bit harder than the GDP list. China, the US, Germany and Japan come easily. The Netherlands, Singapore and Ireland are the surprises that push India and Italy out.",
   "reasons": [
-    "Builder's own replay. A casual found 8 and lost lives on India, Italy, Canada, Mexico and Russia, each with its figure.",
-    "The World Bank's goods and services exports, 2025 for every country near the top. Re-exports count, which lifts Singapore and the Netherlands (the page and their facts say so).",
-    "Every country is an answer with a figure; Hong Kong (#12 by its figure) and the other territories are free.",
-    "Six of its top 10 are on countries-gdp: the same big economies, but the order and the surprises differ."
+    "Casual player found 7 (crowd average about 5.4, inside the 5 to 6 target). Lives went on India (#11), Saudi Arabia (#27), Russia (#22), Canada (#16) and Mexico (#15), and each miss showed its rank and figure.",
+    "Good curve. China, the US, Germany and Japan are gimmes. The UK, France and South Korea come with thought, and the Netherlands, Singapore and Ireland are the stretch answers. The prompt's 'goods and services' and the re-export facts make them fair once revealed.",
+    "Data matches the page's World Bank 2025 table exactly, with no citation-needed tags. #10 South Korea (869,086) and #11 India (863,100) are close but not tied, and both are sourced. India's figure is its April 2025 to March 2026 fiscal year from its own citation. A calendar-2025 figure would likely be no higher, so #10 stands.",
+    "The matcher took usa, america, uk, england, britain, holland, korea, s korea, irland, singapur and prc. The subject words (exports, oil, cars, gold, europe) are free. Hong Kong (#12 by its figure), Macau, the EU and dissolved states (USSR, Yugoslavia) are free too.",
+    "Not a weaker countries-gdp (daily Nov 1). It shares six names but plays harder, and its surprises differ. It shares five answers with gold-reserves (Dec 8), so run it late in the week and not next to another country-economy list.",
+    "Blitz: all 25 of the casual player's quick names scored."
   ],
-  "fixes": []
+  "fixes": [
+    "Optional, not blocking: all ten facts use one template ('Its top goods export is X'). The two biggest surprises would land better with a sourced line on why: the UK at #4 (services) and Ireland at #9 (multinational pharma and tech), from their economy articles."
+  ]
 }
