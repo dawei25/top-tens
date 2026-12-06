@@ -95,6 +95,10 @@ describe("a country's other names, with the lexicon retrained on the bank as it 
     ["japan-cities", "ishikawa", "known"],
     ["japan-cities", "hokkaido", "known"],
     ["japan-cities", "osaka", "correct Osaka"],
+    // A breakaway state is a row of its own on countries-population, no name of Georgia's: it stays known, never
+    // corrected into another country (the first fix made "abkhazia" Afghanistan in the box on peak-countries).
+    ["peak-countries", "Abkhazia", "known"],
+    ["asia-population", "Abkhazia", "known"],
   ])("%s: %s -> %s", (id, guess, want) => {
     expect(read(id, guess)).toBe(want);
   });

@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { countryKey, countryNamed, fnv, isKnownName, isPersonWord, isPlainWord, isSlipOf, trainLexicon, type Lexicon } from "../src/game/junk";
 import { editDistance, judgeGuess, normalize } from "../src/game/match";
-import { capitals, countries, countryOf, DIVISIONS, usStates } from "./gazetteer";
+import { capitals, countries, countryOf, DIVISIONS, isBreakaway, usStates } from "./gazetteer";
 import { COUNTRY_FORMS } from "./intent";
 import { TOPICS } from "./topics";
 import type { Entry, Puzzle } from "../src/game/types";
@@ -283,11 +283,12 @@ const NOT_COUNTRIES = new Map(TOPICS.map((t) => [t.id, new Set(t.notCountries ??
 /**
  * The country an entry of a country list is (countries-list's name), if it is one: on a list of countries or one that
  * takes every country (`COUNTRY_UNIVERSE`), an entry named like a country, but not by a short code ("ROC") nor as a
- * part of one ("England"), nor one its topic says is no country (`notCountries`).
+ * part of one ("England"), nor one its topic says is no country (`notCountries`), nor a breakaway state the table
+ * lists apart (Abkhazia, a row of its own on countries-population, is no name of Georgia's).
  */
 function entryCountry(e: Entry, p: Puzzle): string | undefined {
   if (!ofCountries(p) && !COUNTRY_UNIVERSE.has(p.id)) return undefined;
-  if (/^[A-Z]{2,4}$/.test(e.name) || NOT_COUNTRIES.get(p.id)?.has(e.name)) return undefined;
+  if (/^[A-Z]{2,4}$/.test(e.name) || NOT_COUNTRIES.get(p.id)?.has(e.name) || isBreakaway(e.name)) return undefined;
   if (SUBDIVISIONS.some((s) => normalize(s) === normalize(e.name))) return undefined;
   return countryOf(e.name)?.name;
 }
@@ -383,8 +384,10 @@ export function countryListNames(dir: string, names: string[]): Set<string> {
   for (const [f, n] of countryForms()) other.add(f).add(n);
   for (const p of bankPuzzles(dir)) {
     for (const e of [...p.answers, ...p.extras]) {
+      // A row's own name is a name of its own, whatever country it is.
+      other.add(normalize(e.name));
       const mine = entryCountry(e, p) ? claimed : other;
-      for (const f of [e.name, ...e.aliases]) mine.add(normalize(f));
+      for (const f of e.aliases) mine.add(normalize(f));
     }
     const known = join(KNOWN_DIR, `${p.id}.json`);
     if (existsSync(known)) for (const f of JSON.parse(readFileSync(known, "utf8")) as string[]) other.add(normalize(f));
