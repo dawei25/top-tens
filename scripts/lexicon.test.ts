@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { Lexicon } from "../src/game/junk";
 import { judgeGuess } from "../src/game/match";
 import type { Puzzle } from "../src/game/types";
-import { bankPlainWords, buildLexicon, lostCountries, plainWords, type Bank } from "./lexicon";
+import { bankPlainWords, buildLexicon, lostCountries, plainWords, strayCountries, type Bank } from "./lexicon";
 
 describe("plainWords", () => {
   const dictionary = ["humans", "destroy", "all", "cowboys", "dallas", "swift", "jordan", "water", "an"];
@@ -67,6 +67,8 @@ describe("a country's other names, with the lexicon retrained on the bank as it 
   // The Dec 6 retrain (with rail-countries and peak-countries): names only one list of countries gives a country
   // ("Qirghizistan", "Nepalese Republic") became known names, and the matcher never corrects a known name into an
   // answer, so on the other lists with that country they stopped finding it (old lexicon: the country to confirm).
+  // They stay known names (elsewhere they are free), and every such name is that country on the lists with it
+  // (`countryAliases`).
   const dir = join(import.meta.dirname, "..", "public", "puzzles");
   let lex: Lexicon;
   beforeAll(() => {
@@ -83,11 +85,13 @@ describe("a country's other names, with the lexicon retrained on the bank as it 
     ["coldest-countries", "Qirghizistan", "correct? Kyrgyzstan"],
     ["coldest-countries", "Qazaqistan", "near? Kazakhstan"],
     ["asia-population", "Talibani Afghanistan", "near? Afghanistan"],
+    // Islands and world-cup-wins take every country, though their nouns aren't countries: these need the matcher to
+    // read country aliases there too (`sameCountry` in src/game/match.ts, asked of the coordinator Dec 6).
     ["islands", "Nepalese Republic", "near? Nepal"],
     ["islands", "Nepali Republic", "near? Nepal"],
     ["world-cup-wins", "Nepalese Republic", "near? Nepal"],
     ["world-cup-wins", "Nepali Republic", "near? Nepal"],
-    // Two lists of countries' name for a country is that country on every list of countries (`countryAliases`).
+    // A list of countries' name for a country is that country on every list of countries (`countryAliases`).
     ["winter-olympics-countries", "kirghizstan", "near? Kyrgyzstan"],
     // Japan's prefectures are known names (SUBDIVISIONS), never corrected into a city (list judge, Dec 6: "kanagawa"
     // offered Kanazawa and Yanagawa, "ishikawa" Ichikawa); one named like its capital is that city.
@@ -99,21 +103,32 @@ describe("a country's other names, with the lexicon retrained on the bank as it 
     // corrected into another country (the first fix made "abkhazia" Afghanistan in the box on peak-countries).
     ["peak-countries", "Abkhazia", "known"],
     ["asia-population", "Abkhazia", "known"],
+    // A name a country list gives a country stays a known name, free on a list that isn't of countries: with such names
+    // left out of the known names, high-capitals (Dec 11 daily) offered Brussels for "Brésil", Kingston for
+    // "Kirgistan", Beirut for "Bharot" and Beijing for "P. R. China" (coordinator, Dec 6).
+    ["high-capitals", "Brésil", "known"],
+    ["high-capitals", "Kirgistan", "known"],
+    ["high-capitals", "Bharot", "known"],
+    ["high-capitals", "P. R. China", "known"],
   ])("%s: %s -> %s", (id, guess, want) => {
     expect(read(id, guess)).toBe(want);
   });
 
-  it("a retrain takes no country from a name a country list gives it, on any country list", () => {
-    // The lexicon as last committed (git HEAD), or the one on disk outside git; a retrain on disk is compared with the
-    // one before it.
-    const root = join(dir, "..", "..");
-    let committed: Lexicon;
+  /** The lexicon as last committed (git HEAD), or the one on disk outside git; a retrain on disk is compared with the one before it. */
+  const committed = (): Lexicon => {
     try {
-      const json = execFileSync("git", ["show", "HEAD:public/puzzles/lexicon.json"], { cwd: root, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
-      committed = JSON.parse(json) as Lexicon;
+      const json = execFileSync("git", ["show", "HEAD:public/puzzles/lexicon.json"], { cwd: join(dir, "..", ".."), encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
+      return JSON.parse(json) as Lexicon;
     } catch {
-      committed = JSON.parse(readFileSync(join(dir, "lexicon.json"), "utf8")) as Lexicon;
+      return JSON.parse(readFileSync(join(dir, "lexicon.json"), "utf8")) as Lexicon;
     }
-    expect(lostCountries(dir, committed, lex)).toEqual([]);
+  };
+
+  it("a retrain takes no country from a name a country list gives it, on any country list", () => {
+    expect(lostCountries(dir, committed(), lex)).toEqual([]);
   }, 120_000);
+
+  it("a retrain makes no name a country list gives a country another answer on a list that isn't of countries", () => {
+    expect(strayCountries(dir, committed(), lex, 20)).toEqual([]);
+  }, 180_000);
 });
