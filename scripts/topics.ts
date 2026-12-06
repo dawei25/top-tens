@@ -5509,8 +5509,9 @@ export const TOPICS: Topic[] = [
     metric: "Population (city proper)",
     dataAsOf: "undated, mixed years (about 2015 to 2020)",
     where: { col: "Japanese", match: /(市|特別区部)$/ },
-    // Hakata is Fukuoka's old port town, now its ward and main station; Saitama was made in 2001 from Urawa and Ōmiya.
-    aliases: { Fukuoka: ["Hakata"], Saitama: ["Urawa", "Ōmiya", "Omiya"] },
+    // Hakata is Fukuoka's old port town, now its ward and main station; Saitama was made in 2001 from Urawa and Ōmiya;
+    // Edo was renamed Tokyo in 1868.
+    aliases: { Fukuoka: ["Hakata"], Saitama: ["Urawa", "Ōmiya", "Omiya"], Tokyo: ["Edo"] },
     // Redirects that name a bay, a plain, a palace, a street, a port or a metro employment area, not the city.
     junkAliases: [
       "Tokyo Plain", "Yokohama Bay", "Naniwa-no-miya", "Naniwanomiya", "Iwaoka, Hyogo", "Ōwada Anchorage", "Hyōgo Port",
@@ -5530,6 +5531,11 @@ export const TOPICS: Topic[] = [
       // Regions and islands, not cities. The prefectures are known names for every list (scripts/lexicon.ts
       // SUBDIVISIONS): "kanagawa" is no Kanazawa, "ishikawa" no Ichikawa.
       "Kansai", "Kanto", "Kantō", "Kyushu", "Kyūshū", "Shikoku", "Honshu", "Honshū", "Tohoku", "Tōhoku",
+      // Famous towns, villages, resorts, islands and districts that are no cities: never corrected into one (the week's
+      // audit, Dec 6: "hakuba" offered Fukuoka by its alias Hakata, "hakone" Hikone, "yakushima" Yasu, "umeda" Ueda).
+      "Hakone", "Hakuba", "Niseko", "Karuizawa", "Naoshima", "Yakushima", "Shirakawa-go", "Miyajima", "Itsukushima",
+      "Arima", "Arima Onsen", "Kusatsu Onsen", "Nozawa Onsen", "Yufuin", "Kōyasan", "Koyasan", "Mount Kōya", "Umeda",
+      "Namba", "Dōtonbori", "Dotonbori", "Gion", "Arashiyama", "Shin-Osaka",
     ],
     // "okinawa" most often means the island or the prefecture, whose capital and biggest city is Naha (list judge, Dec 6).
     notes: { Okinawa: "Okinawa City; the prefecture's capital is Naha" },

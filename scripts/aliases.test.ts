@@ -2291,6 +2291,30 @@ describe("aliases as built: what players type", () => {
       expect([...p.answers, ...p.extras].filter((e) => !/\(in 20\d\d\b/.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
     });
   });
+
+  describe("the week's audit, Dec 6", () => {
+    // What players type on the week's lists (japan-cities, nuclear-countries, populous-islands, wikipedia-languages,
+    // countries-exports, peak-countries, christmas-songs), with the lexicon retrained.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      return r.kind === "unknown" && r.known ? "known" : r.kind;
+    };
+    it.each([
+      // Tokyo's old name; famous towns, resorts and districts are no cities, never corrected into one ("hakuba" offered
+      // Fukuoka by its alias Hakata, "hakone" Hikone, "yakushima" Yasu, "umeda" Ueda, "niseko" Nikkō or Nishio).
+      ["japan-cities", "edo", "correct Tokyo"],
+      ["japan-cities", "hakuba", "known"],
+      ["japan-cities", "hakone", "known"],
+      ["japan-cities", "yakushima", "known"],
+      ["japan-cities", "umeda", "known"],
+      ["japan-cities", "niseko", "known"],
+      ["japan-cities", "miyajima", "known"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {
