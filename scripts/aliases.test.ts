@@ -1927,7 +1927,8 @@ describe("aliases as built: what players type", () => {
       expect(pairs.size).toBe(countryAliases(dir).length);
       expect(pairs).toContain(`${h("kirghizstan")}:${h("kyrgyzstan")}`);
       expect(lex.slips?.split(" ")).toContain(h("kirgizia>kirghizia"));
-    });
+      // countryAliases(dir) reads every list (6 s under verify's load since Dec 6, when every country list's names joined).
+    }, 30_000);
     const read = (id: string, guess: string) => {
       const r = judgeGuess(guess, puzzleOf(id), new Set(), learned);
       if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
