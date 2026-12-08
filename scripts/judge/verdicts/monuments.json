@@ -1,0 +1,30 @@
+{
+  "id": "monuments",
+  "judgedAt": "2026-12-06",
+  "decision": "fix-first",
+  "alsoBlitz": false,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 2, "fun": 4, "blitzDepth": 3 },
+  "casual": { "found": 6, "livesLost": 3, "guesses": 15 },
+  "fan": { "found": 7, "livesLost": 5, "guesses": 14 },
+  "blitzCasual": { "scored": 13, "named": 26 },
+  "difficulty": 3,
+  "tags": ["culture", "travel", "landmarks"],
+  "audience": "anyone",
+  "summary": "Famous landmarks and a good curve: a casual finds 6. But this isn't the world's top 10. Notre-Dame and the Great Wall get about 12 and 10 million visitors a year by their own Wikipedia articles, yet they aren't answers, and typing \"cathedral\", \"basilica\" or \"memorial\" alone gives away a top-10 answer. Fix it, then judge it again.",
+  "reasons": [
+    "Casual found 6: the Eiffel Tower, the Colosseum, the Taj Mahal, Versailles, the Forbidden City and the Acropolis. They lost 3 lives on the Statue of Liberty (#18), the Sagrada Familia (#17) and Machu Picchu (#45), and each miss showed its figure. That puts the crowd average near 5. The fan found 7 and ran out of lives on famous palaces: the Tower of London, the Alhambra and Schönbrunn.",
+    "Eight of the ten are household names. Hagia Sophia and Cologne Cathedral are fair stretch answers, and the Lincoln Memorial at #4 is the surprise. The prompt says clearly what counts (museums don't).",
+    "6 of the casual's 15 guesses got \"isn't in this ranking\": the Great Wall, Notre-Dame, Big Ben, Buckingham Palace, Stonehenge and the pyramids. They cost no lives, but the page's 46 sites leave out landmarks players expect. Two of them have figures that would put them in the top 4.",
+    "Most figures are from 2018, and the page has been tagged out of date since July 2026. #10 Cologne (6.0 million) and #11 Peterhof (5.25 million) both have sources. All ten facts check out and each one names the country.",
+    "Blitz: 13 of 26 names scored in 90 seconds. Half of the famous names a casual player types are not on the page."
+  ],
+  "fixes": [
+    "The top 10 leaves out two sites that Wikipedia's own articles put near the top. Notre-Dame de Paris would be #2: \"In the early 21st century, about 12 million people visited Notre-Dame annually\". The Great Wall would be #4: \"The Badaling Great Wall saw nearly 10 million visitors in 2018\". A casual player types both in their first five guesses, and the prompt says cathedrals count. Fix: rank famous sites by a yearly figure their own article states (quoted and checked at build), the way the famous-names rule works for people and works. Hagia Sophia and Cologne Cathedral then drop to #11 and #12. Watch out: the Basilica of Guadalupe's article gives \"some twenty million pilgrims\" a year, which would put it at #1, so decide whether pilgrim counts belong before adding it. Judge the list again after this change. My casual player would then find 8 (a crowd average near 6).",
+    "Three words typed alone give away top-10 answers through the confirm box: \"basilica\" gives #2 St. Peter's, \"memorial\" gives #4 Lincoln Memorial and \"cathedral\" gives #10 Cologne Cathedral. Typing \"cathedral\" again then offers Córdoba (#38), which costs a life. These words should ask the player to be more specific, as \"palace\" already does. This needs a change in src/game/match.ts (the coordinator's call): treat the prompt's own word \"cathedrals\" and words for kinds of site (basilica, memorial, mosque) as category words, with a real.test.ts guard.",
+    "Hagia Sophia shows \"6,250,000 (in 2024)\", but the page's source is \"25 million visitors in 4 years\". That is a yearly average for 2020 to 2024, not a 2024 count. Change the note to say so.",
+    "The Acropolis's 7,200,000 \"(in 2016)\" comes from \"Interesting facts about the Parthenon\", a trivia page dated 10 January 2016. It cannot be a count for 2016. Check it against an official count. If the figure doesn't hold up, the Acropolis leaves the top 10.",
+    "Minor: the Colosseum fact says \"the largest amphitheatre ever built\". Its quoted evidence says \"the largest ancient amphitheatre ever built\"; add \"ancient\".",
+    "If these can't be fixed, send the list to free play and remove its debut flag, or it stays out of random play for good."
+  ]
+}

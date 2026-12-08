@@ -1,0 +1,31 @@
+{
+  "id": "stock-exchanges",
+  "judgedAt": "2026-12-06",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 3,
+  "scores": { "recognizability": 3, "curve": 3, "fairness": 3, "data": 3, "fun": 3, "blitzDepth": 0 },
+  "casual": { "found": 6, "livesLost": 4, "guesses": 15 },
+  "fan": { "found": 9, "livesLost": 5, "guesses": 15 },
+  "blitzCasual": null,
+  "difficulty": 3,
+  "tags": ["business", "finance", "stock markets"],
+  "audience": "finance fans",
+  "summary": "Plays like a geography list: Nasdaq, the NYSE and the big Asian markets come from city and country names, and London at #13 is the surprise. Too niche for Today's list, and the city and country readings are patchy.",
+  "reasons": [
+    "Casual found 6 (NYSE, Nasdaq, Tokyo, Hong Kong, Shanghai, Shenzhen), all from \"nyse\", \"nasdaq\" and city names, and lost 4 lives on London, Frankfurt, Toronto and \"swiss\". The fan found 9 and ran out of lives on Saudi, Toronto, London, Frankfurt and SIX before reaching Taiwan.",
+    "Recognizability 3: past the NYSE and Nasdaq, a typical player gets answers by naming cities, not exchanges. Euronext, the NSE and Taiwan are names few casual players know.",
+    "Misses teach: every rank 11+ shows its figure (London #13, $3.94 trillion). But \"mumbai\", \"paris\" and \"united states\" are told they are not answers, though their exchanges are in the top 10.",
+    "#10 Taiwan (4.97, Moneycontrol, June 2026) and #11 Toronto (4.53, a tradinghours.com page) are both cited, but the figures come from different months. September 2026 is only the caption's date, and the caption cites WFE February 2025 statistics.",
+    "Facts are good, sourced and match their evidence (Taipei 101, the banyan tree, the 2020 Tokyo glitch). Index names (dow jones, ftse, nikkei, s&p 500), crypto and the exchanges under $1 trillion are all free."
+  ],
+  "fixes": [
+    "Free play, not a daily: remove `debut: true` from stock-exchanges in scripts/topics.ts, or it waits out of random play for good.",
+    "\"india\" resolves straight to the National Stock Exchange of India (the word is in its name), while \"indian\" offers Bombay / NSE. \"india\" should offer both, as \"china\" offers Shanghai / Shenzhen.",
+    "\"mumbai\" is not recognized (Bombay and the NSE are both in Mumbai, the City cell is a rowspan) and should offer both. \"taipei\" is not recognized and should be the Taiwan Stock Exchange.",
+    "\"united states\", \"new york city\" and \"nyc\" are not recognized, while \"usa\", \"us\" and \"america\" offer Nasdaq / NYSE. All of them should offer both.",
+    "Euronext's cities and countries (paris, amsterdam, milan, brussels, lisbon, dublin, oslo, athens; france, italy, netherlands) say \"isn't an answer for this list\" while \"london\" and \"uk\" find the LSE. Offer Euronext for them (its fact already names Paris, Amsterdam and Milan).",
+    "Lone city-word slips get no correction: \"shenzen\", \"shangai\", \"shanghi\", \"toyko\" and \"tokio\" are told not an answer, though \"shenzen stock exchange\" and \"shangai stock exchange\" are corrected. Give these exchanges their city as a matchable form, or fix the matcher's lone-word correction (coordinator).",
+    "Prompt and metric say \"(September 2026)\", but that is the caption's date, not the figures' date: Taiwan and Korea are from a June 2026 article, Nasdaq, the NYSE, Shanghai, Shenzhen, Hong Kong, Toronto and London cite trading-hours pages, and Frankfurt, Saudi, ASX, SIX, Nasdaq Nordic and the JSE have no citation. Say \"2026\" (or \"as Wikipedia lists them\"), and recheck Taiwan (#10) against Toronto (#11) at every rebuild."
+  ]
+}

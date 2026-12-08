@@ -892,8 +892,11 @@ export function readings(guess: string, puzzle: Pick<Puzzle, "noun">): { text: s
   let combos: string[][] = [[]];
   for (const o of options) combos = combos.flatMap((c) => o.map((w) => [...c, w])).slice(0, 32);
   for (const c of combos) add(c.join(" "), false);
-  // "mt denali", "mount denali": the peak goes by its name alone.
-  if (words.length > 1 && ["mt", "mount", "mtn"].includes(words[0])) add(words.slice(1).join(" "), true);
+  // "mt denali", "mount denali": the peak goes by its name alone, on a list of mountains only. Elsewhere the mountain
+  // is not the place named after it ("mt fuji" is not Fuji, the city, on japan-cities: list judge, Dec 6).
+  if (words.length > 1 && ["mt", "mount", "mtn"].includes(words[0]) && /\b(mountains?|peaks?|volcano(es)?)\b/.test(normalize(puzzle.noun ?? ""))) {
+    add(words.slice(1).join(" "), true);
+  }
   const bare = words.filter((w) => !DESCRIPTORS.has(w));
   if (bare.length && bare.length < words.length) add(bare.join(" "), true);
   if (/\bfranchises?$/.test(normalize(puzzle.noun ?? "")) && words.length > 1 && /^\d+$/.test(numbersAsDigits(words[words.length - 1]))) {
@@ -1051,6 +1054,26 @@ function ofCountries(puzzle: Puzzle): boolean {
 }
 
 /**
+ * A list that takes every country though its noun isn't countries (islands, world-cup-wins): 100 entries or more
+ * named as a country is named. There a country goes by the names the lists of countries give it too (`sameCountry`):
+ * "nepalese republic" is Nepal on islands as on any list of countries (the lexicon retrain, Dec 6). Cached per list.
+ */
+const everyCountryCache = new WeakMap<Puzzle, boolean>();
+function everyCountry(puzzle: Puzzle, lex: Lexicon): boolean {
+  let yes = everyCountryCache.get(puzzle);
+  if (yes === undefined) {
+    let n = 0;
+    for (const e of [...puzzle.answers, ...puzzle.extras]) {
+      const f = normalize(e.name);
+      if (countryNamed(f, lex) === fnv(f).toString(36)) n++;
+    }
+    yes = n >= 100;
+    everyCountryCache.set(puzzle, yes);
+  }
+  return yes;
+}
+
+/**
  * On a list of countries, the entries that are the country the guess names by any name the lists of countries give it
  * (`countryNamed`): "kirghizstan" is the Kyrgyzstan here, whatever this list calls it or lists as its aliases. An
  * entry is that country by its name, or else by one of its aliases; a short code ("ROC", the Russian athletes on Winter
@@ -1058,7 +1081,7 @@ function ofCountries(puzzle: Puzzle): boolean {
  * that only has one of its aliases is another (the Soviet Union beside Russia on Winter Olympics medals).
  */
 function sameCountry(guess: string, candidates: Candidate[], puzzle: Puzzle, lex?: Lexicon): Candidate[] {
-  if (!lex?.countryAliases || !ofCountries(puzzle)) return [];
+  if (!lex?.countryAliases || !(ofCountries(puzzle) || everyCountry(puzzle, lex))) return [];
   const country = countryNamed(guess, lex);
   if (!country) return [];
   const is = (f: string) => fnv(f).toString(36) === country || (f.replace(/ /g, "").length >= 5 && countryNamed(f, lex) === country);

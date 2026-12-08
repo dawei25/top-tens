@@ -1,0 +1,25 @@
+{
+  "id": "rail-countries",
+  "judgedAt": "2026-12-06",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 3,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": { "scored": 25, "named": 25 },
+  "difficulty": 2,
+  "tags": ["geography", "transport", "trains"],
+  "audience": "anyone",
+  "summary": "Clean and well sourced, but too easy for Today's list: the answers are mostly the usual big countries, so a casual player finds 9 of 10. Good free play and a strong Blitz.",
+  "reasons": [
+    "Casual found 9/10 (crowd average about 6.4, above the 5 to 6 target). Only South Africa is a stretch; Canada, Australia and Brazil fall to 'big countries have long railways'.",
+    "Same cast as the bank's country lists: 7 of the top 10 shared with countries-area, countries-gdp, mcdonalds-countries and others, 6 with gold-reserves (the Dec 8 daily).",
+    "Good misses: Japan is #11 by 172 km, Italy #12, Mexico #13, the UK only #20. Every miss shows a km figure; countries with no railway say why.",
+    "Data clean: #10 France (2019) and #11 Japan (2015) both referenced on the page, all ten facts agree with the figures shown, validate.ts clean. Data years run 2014 to 2026, as the source line says.",
+    "Blitz: all 25 countries the casual named scored (147 carry a figure)."
+  ],
+  "fixes": [
+    "Debut list judged free-play: remove debut: true from rail-countries in scripts/topics.ts so it joins random play, or it waits out of random play for good."
+  ]
+}

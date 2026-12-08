@@ -328,5 +328,47 @@
   "date": "2026-12-13",
   "id": "film-series",
   "blitz": "gdp-per-capita"
+ },
+ {
+  "n": 56,
+  "date": "2026-12-14",
+  "id": "japan-cities",
+  "blitz": "olympic-medals"
+ },
+ {
+  "n": 57,
+  "date": "2026-12-15",
+  "id": "nuclear-countries",
+  "blitz": "rail-countries"
+ },
+ {
+  "n": 58,
+  "date": "2026-12-16",
+  "id": "populous-islands",
+  "blitz": "us-surnames"
+ },
+ {
+  "n": 59,
+  "date": "2026-12-17",
+  "id": "wikipedia-languages",
+  "blitz": "us-states-population"
+ },
+ {
+  "n": 60,
+  "date": "2026-12-18",
+  "id": "countries-exports",
+  "blitz": "pixar-films"
+ },
+ {
+  "n": 61,
+  "date": "2026-12-19",
+  "id": "peak-countries",
+  "blitz": "fast-food-chains"
+ },
+ {
+  "n": 62,
+  "date": "2026-12-20",
+  "id": "christmas-songs",
+  "blitz": "canada-cities"
  }
 ]

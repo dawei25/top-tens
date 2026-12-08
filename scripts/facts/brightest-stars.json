@@ -1,0 +1,52 @@
+{
+  "Sirius": {
+    "text": "The Dog Star, in Canis Major, is almost twice as bright as Canopus, the next brightest. It is only 8.6 light-years away.",
+    "source": "https://en.wikipedia.org/wiki/Sirius",
+    "evidence": "Sirius is the brightest star in the night sky, located in the southern constellation of Canis Major. ... With a visual apparent magnitude of −1.46, Sirius is almost twice as bright as Canopus, the next brightest star. ... At a distance of 2.64 parsecs (8.6 ly), the Sirius system is one of Earth's nearest neighbours."
+  },
+  "Canopus": {
+    "text": "The brightest star in Carina is over 10,000 times as luminous as the Sun, about 310 light-years away.",
+    "source": "https://en.wikipedia.org/wiki/Canopus",
+    "evidence": "Canopus is the brightest star in the southern constellation of Carina ... Located around 310 light-years from the Sun ... It has a luminosity over 10,000 times the luminosity of the Sun"
+  },
+  "Alpha Centauri": {
+    "text": "Two Sun-like stars in Centaurus that look like one to the naked eye. Their faint third star, Proxima Centauri, is the closest star to the Sun.",
+    "source": "https://en.wikipedia.org/wiki/Alpha_Centauri",
+    "evidence": "It consists of three stars: Rigil Kentaurus (Alpha Centauri A), Toliman (Alpha Centauri B), and Proxima Centauri (Alpha Centauri C). Proxima Centauri is the closest star to the Sun ... Rigil Kentaurus and Toliman are Sun-like stars ... To the naked eye, these two main components appear to be a single star with an apparent magnitude of −0.27."
+  },
+  "Arcturus": {
+    "text": "A red giant in Boötes, 25 times the Sun's size, and the brightest star in the northern half of the sky.",
+    "source": "https://en.wikipedia.org/wiki/Arcturus",
+    "evidence": "Arcturus is a red giant star in the northern constellation of Boötes ... it is the fourth-brightest star in the night sky and the brightest in the northern celestial hemisphere. ... It is about the same mass as the Sun, but has expanded to 25 times its size"
+  },
+  "Vega": {
+    "text": "Lyra's brightest star was the first star after the Sun to be photographed. It was the pole star around 12,000 BCE, and will be again around the year 13,724.",
+    "source": "https://en.wikipedia.org/wiki/Vega",
+    "evidence": "Vega is the brightest star in the northern constellation of Lyra. ... Vega was the northern pole star around 12000 BCE and will be so again around the year 13724 ... Vega was the first star other than the Sun to have its image and spectrum photographed."
+  },
+  "Capella": {
+    "text": "Auriga's brightest star looks like one point of light but is four stars, two pairs. Its name is Latin for \"little goat\".",
+    "source": "https://en.wikipedia.org/wiki/Capella",
+    "evidence": "Capella is the brightest star in the northern constellation of Auriga. ... Its name meaning \"little goat\" in Latin ... Although it appears to be a single star to the naked eye, Capella is actually a quadruple star system consisting of two pairs of binary stars"
+  },
+  "Rigel": {
+    "text": "Orion's brightest star is a blue supergiant, somewhere between 61,500 and 363,000 times as luminous as the Sun.",
+    "source": "https://en.wikipedia.org/wiki/Rigel",
+    "evidence": "Rigel is a blue supergiant star in the equatorial constellation of Orion. ... Rigel is calculated to be anywhere from 61,500 to 363,000 times as luminous as the Sun ... the brightest star in Orion"
+  },
+  "Procyon": {
+    "text": "Canis Minor's brightest star makes the Winter Triangle with Sirius and Betelgeuse. It is just 11.46 light-years away.",
+    "source": "https://en.wikipedia.org/wiki/Procyon",
+    "evidence": "Procyon is the brightest star in the constellation of Canis Minor ... this system lies at a distance of just 11.46 light-years ... It forms one of the three vertices of the Winter Triangle asterism, in combination with Sirius and Betelgeuse."
+  },
+  "Achernar": {
+    "text": "The brightest star in Eridanus spins so fast it bulges at the middle. It is the hottest and bluest of the ten brightest stars.",
+    "source": "https://en.wikipedia.org/wiki/Achernar",
+    "evidence": "Achernar is the brightest star in the constellation of Eridanus ... Of the ten brightest stars in the night-time sky by apparent magnitude, Alpha Eridani is the hottest and bluest in color because it is spectral type B. Achernar has an unusually rapid rotational velocity, causing it to become oblate in shape."
+  },
+  "Betelgeuse": {
+    "text": "Orion's red supergiant is so big that in the Sun's place it would swallow the orbits of Mercury, Venus, Earth and Mars.",
+    "source": "https://en.wikipedia.org/wiki/Betelgeuse",
+    "evidence": "Betelgeuse is a red supergiant star in the equatorial constellation of Orion. ... With a radius between 640 and 764 times that of the Sun, if it were at the center of the Solar System, its surface would lie beyond the asteroid belt and it would engulf the orbits of Mercury, Venus, Earth, and Mars."
+  }
+}
