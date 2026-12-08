@@ -2,6 +2,25 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-06 to 08, weekly lineup (Dec 14-20), Tuesday fallback
+
+- Nine new lists built (two data-agent rounds) and judged. Dailies: japan-cities, christmas-songs, countries-exports,
+  peak-countries. Free play: brightest-stars (a casual player knows three stars), rail-countries (too easy: 9),
+  international-goals (four obscure legends: 4), stock-exchanges (city names past the NYSE and Nasdaq). Fix first:
+  monuments (the page leaves out Notre-Dame and the Great Wall, which Wikipedia's own articles put at #2 and #4).
+- No answer from the owner by Tue Dec 8 18:00 HKT (the doc went out Sun Dec 6, so the fallback moved from Sunday):
+  scheduled as proposed, with the three spare dailies (nuclear-countries, populous-islands, wikipedia-languages).
+  Each of the seven was audited with 94 to 200 guesses; the fixes and their guards are in docs/IMPROVE.md (Dec 6).
+- Lexicon retrain: a first try made "Qirghizistan" stop finding Kyrgyzstan on coldest-countries, and its fix made
+  "Brésil" offer Brussels on high-capitals. Now every name stays known and the lists of countries share their names
+  for a country; `lostCountries` and `strayCountries` stop a retrain that loses a country or makes a stray. Compared on
+  every list of Dec 6-13 with every recorded miss: only exotic strings change, each for the better. Merged after Dec
+  7 had ended everywhere.
+- Matcher: "mt fuji" no longer costs a life as Fuji city (the bare-name reading only on mountain lists); islands and
+  world-cup-wins read the countries' shared names. Follow-ups, not blocking: "this christmas" offers Lonely This
+  Christmas to confirm, "xmas" alone offers two songs, "raul" on international-goals, "formosa" and the Luzon and
+  Mindanao figures on populous-islands.
+
 ## 2026-12-04, weekly cycle (Fri)
 
 - Notes and ratings since Nov 27: none. Plays all time: 210 across 97 lists. Fathom: 1 player in the week.

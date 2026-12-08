@@ -77,6 +77,13 @@ measure of how well the picks match his taste.
 | Dec 7 | Fri 11 | high-capitals | no answer, scheduled as proposed | the hard day (casual 6) |
 | Dec 7 | Sat 12 | brands | no answer, scheduled as proposed | a week after market-cap-peak (four shared answers) |
 | Dec 7 | Sun 13 | film-series | no answer, scheduled as proposed | a week after us-box-office |
+| Dec 14 | Mon 14 | japan-cities / olympic-medals | no answer, scheduled as proposed | Tue Dec 8 18:00 HKT fallback (the lineup went out Sun Dec 6, two days late); all seven new lists, judged daily-list and audited (94 to 200 guesses each) |
+| Dec 14 | Tue 15 | nuclear-countries / rail-countries | no answer, scheduled as proposed | rail-countries' first Blitz (judged free play: a casual player finds 9) |
+| Dec 14 | Wed 16 | populous-islands / us-surnames | no answer, scheduled as proposed | |
+| Dec 14 | Thu 17 | wikipedia-languages / us-states-population | no answer, scheduled as proposed | a hard day (casual 6) |
+| Dec 14 | Fri 18 | countries-exports / pixar-films | no answer, scheduled as proposed | ten days after gold-reserves (five shared answers) |
+| Dec 14 | Sat 19 | peak-countries / fast-food-chains | no answer, scheduled as proposed | a hard day (casual 6); late in the week, eight days after high-capitals |
+| Dec 14 | Sun 20 | christmas-songs / canada-cities | no answer, scheduled as proposed | offered Christmas Eve instead (needs one more new list for Dec 20): no answer |
 
 Players' signals (not the owner's): painters (Nov 17 daily) drew one note and one down, too hard: "obscure for the
 average player; free play, not a daily". One player, so logged, not acted on; judges should weigh it for art lists.
