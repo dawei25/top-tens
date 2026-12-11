@@ -348,8 +348,129 @@ describe("coverage audit: matching rules", () => {
     ["sports-leagues", "rugby"],
     ["farm-products", "meat"],
     ["farm-products", "fruit"],
+    // A kind of place names no one site (the builder, Dec 11: "basilica" put St. Peter's, #3, in the box).
+    ["monuments", "basilica"],
+    ["monuments", "memorial"],
+    ["monuments", "cathedral"],
+    ["monuments", "mosque"],
+    ["monuments", "wall"],
+    ["monuments", "castles"],
+    // An industry names no one company (list judge, Dec 11: "pharma" put Astellas Pharma in the box).
+    ["pharma-companies", "pharma"],
+    ["pharma-companies", "pharmaceuticals"],
+    ["pharma-companies", "healthcare"],
+    ["pharma-companies", "laboratories"],
+    ["retailers", "health"],
+    // (week's audit, Dec 11: "sciences" offered Gilead Sciences, #18, a life if confirmed)
+    ["pharma-companies", "sciences"],
   ])("%s: the category word %s asks for more", (id, guess) => {
     expect(judge(id, guess)).toMatchObject({ kind: "unknown", vague: expect.any(Number) });
+  });
+  // A real name with a category word in it still says it isn't in the ranking, not that it's no answer at all
+  // (old vs new matching, Dec 11: "Gilead Sciences" on christmas-films lost its line once "science" was a category).
+  it.each([
+    ["christmas-films", "gilead sciences"],
+    ["christmas-films", "london science museum"],
+  ])("%s: the real name %s isn't in this ranking", (id, guess) => {
+    expect(judge(id, guess)).toEqual({ kind: "unknown", junk: false, known: true });
+  });
+  // A misspelling the lexicon stores finds its own entry, though it is a plain word and someone's name too (week's
+  // audit, Dec 11: "lily" said "Lily isn't in this ranking" with Eli Lilly at #4).
+  it("pharma-companies: lily is Eli Lilly to confirm", () => {
+    expect(judge("pharma-companies", "lily")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Eli Lilly" }), corrected: true });
+  });
+  it("pharma-companies: science alone is free and offers no company", () => {
+    expect(judge("pharma-companies", "science")).toEqual({ kind: "unknown", junk: false });
+  });
+
+  // The plural of a name several entries share offers them all, as the name alone does ("carolina"): "carolinas" put
+  // South Carolina (#8) in the box on first-states, a giveaway with North Carolina at #12 (list judge, Dec 11).
+  it.each([
+    ["first-states", "carolinas", ["North Carolina", "South Carolina"]],
+    ["first-states", "the carolinas", ["North Carolina", "South Carolina"]],
+    ["us-states-population", "carolinas", ["North Carolina", "South Carolina"]],
+    ["us-states-population", "virginias", ["Virginia", "West Virginia"]],
+    ["us-states-population", "dakotas", ["North Dakota", "South Dakota"]],
+    ["countries-population", "congos", ["Democratic Republic of the Congo", "Republic of the Congo"]],
+  ])("%s: %s offers every entry of that name", (id, guess, names) => {
+    expect(judge(id, guess)).toEqual({ kind: "typo", suggestions: names });
+  });
+
+  // Holders of one office are all famous for it, and the list ranks them by something else (age), so a first name
+  // they share means none of them: "james" put Buchanan (#5) in the box, "george" Bush Sr. rather than Washington
+  // (list judge, Dec 11). Three or more ask for more, two are offered.
+  it.each(["james", "john", "george", "william"])("oldest-presidents: the shared first name %s asks for more", (guess) => {
+    expect(judge("oldest-presidents", guess)).toMatchObject({ kind: "unknown", junk: false, vague: expect.any(Number) });
+  });
+  it("oldest-presidents: a first name two presidents share offers both", () => {
+    expect(judge("oldest-presidents", "andrew")).toEqual({ kind: "typo", suggestions: ["Andrew Jackson", "Andrew Johnson"] });
+  });
+  // On a list of places, what follows a name's comma says where it is: "california" put Orange County, California
+  // (#6) in the box on US counties (list judge, Dec 11). A state is no county; the name with it still counts.
+  it.each([
+    ["us-counties", "california"],
+    ["us-counties", "texas"],
+    ["us-counties", "florida"],
+    ["rivers", "surrey"],
+  ])("%s: %s, only the place a name is in, is no answer", (id, guess) => {
+    expect(judge(id, guess)).not.toHaveProperty("entry");
+    expect(judge(id, guess)).not.toHaveProperty("suggestions");
+  });
+  it("us-metros: kansas is Kansas City to confirm, never Manhattan, Kansas", () => {
+    expect(judge("us-metros", "kansas")).toMatchObject({ entry: expect.objectContaining({ name: "Kansas City" }), corrected: true });
+  });
+  it.each([
+    ["us-counties", "orange county california", "Orange County, California"],
+    ["us-counties", "orange county, florida", "Orange County, Florida"],
+    ["us-counties", "orange county", "Orange County, California"],
+  ])("%s: %s is still %s", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
+  });
+
+  // On a list of series, a title that starts with a series' whole name is likely one of its films, though it is a
+  // name of its own: "batman returns" said it wasn't in the ranking on film-series once christmas-films made it a known
+  // name (old vs new matching, Dec 11). Offered to confirm, since a title may belong to another series.
+  it.each([
+    ["film-series", "batman returns", "correct", "Batman"],
+    ["film-series", "toy story 3", "near", "Toy Story"],
+    ["film-series", "home alone lost in new york", "near", "Home Alone"],
+  ])("%s: %s is %s %s to confirm", (id, guess, kind, name) => {
+    expect(judge(id, guess)).toMatchObject({ kind, entry: expect.objectContaining({ name }), corrected: true });
+  });
+  // A one-word series name starts other titles too ("Fate", "Legend"): only one more word or a sequel's number after it
+  // makes it the series.
+  it.each([
+    ["media-franchises", "fate of ophelia"],
+    ["media-franchises", "legend: the best of bob marley & the wailers"],
+    ["media-franchises", "x&y"],
+  ])("%s: %s is no series", (id, guess) => {
+    expect(judge(id, guess)).not.toHaveProperty("entry");
+  });
+  it("film-series: frozen 2 is still Frozen to confirm", () => {
+    expect(judge("film-series", "frozen 2")).toMatchObject({ entry: expect.objectContaining({ name: "Frozen" }) });
+  });
+  it("christmas-films: batman returns is still the film itself", () => {
+    expect(judge("christmas-films", "batman returns")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Batman Returns" }), corrected: false });
+  });
+
+  // "xmas" is "christmas" on every list (week's audit, Dec 11: "nightmare before xmas" found nothing on christmas-films).
+  it.each([
+    ["christmas-films", "how the grinch stole xmas", "How the Grinch Stole Christmas"],
+    ["christmas-films", "nightmare before xmas", "The Nightmare Before Christmas"],
+    ["christmas-films", "four xmases", "Four Christmases"],
+    ["christmas-songs", "last xmas", "Last Christmas"],
+  ])("%s: %s is %s", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
+  });
+
+  // Elsewhere the list's order is fame enough: a first name is still its star.
+  it.each([
+    ["nba-points", "michael", "Michael Jordan"],
+    ["nba-points", "kevin", "Kevin Durant"],
+    ["premier-league-goals", "alan", "Alan Shearer"],
+    ["premier-league-goals", "harry", "Harry Kane"],
+  ])("%s: the first name %s is still %s", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
   });
 
   it.each([
@@ -497,7 +618,7 @@ describe("every built list", () => {
   // The surname rules (match.ts, `peopleList`) find the lists of people from the lexicon: a list of people the lexicon
   // misses would quietly lose them ("robinson" on MLB hits).
   it("reads a lone word as a surname on every list of people, and on no other", () => {
-    const people = /\b(players|people|artists|athletes|authors|painters|quarterbacks|accounts)$/i;
+    const people = /\b(players|people|artists|athletes|authors|painters|quarterbacks|accounts|presidents)$/i;
     const wrong = index
       .map(({ id }) => read<Puzzle>(`${id}.json`))
       .filter((p) => peopleList(p, lex) !== people.test(p.noun ?? ""))

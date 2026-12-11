@@ -1,0 +1,52 @@
+{
+  "Donald Trump": {
+    "text": "He is the second president to serve two terms that weren't back to back, after Grover Cleveland.",
+    "source": "https://en.wikipedia.org/wiki/Donald_Trump",
+    "evidence": "He became the oldest to assume the presidency, the first president with a felony conviction, and the second to serve two nonconsecutive terms."
+  },
+  "Joe Biden": {
+    "text": "Elected to the Senate at 30, he was the seventh-youngest senator in US history.",
+    "source": "https://en.wikipedia.org/wiki/Joe_Biden",
+    "evidence": "Aged 30 when first elected, he was the seventh-youngest senator in U.S. history."
+  },
+  "Ronald Reagan": {
+    "text": "A Hollywood film actor first, he was twice president of the Screen Actors Guild.",
+    "source": "https://en.wikipedia.org/wiki/Ronald_Reagan",
+    "evidence": "In 1937, he moved to California where he became a well-known film actor. During his acting career, Reagan was president of the Screen Actors Guild twice from 1947 to 1952 and from 1959 to 1960."
+  },
+  "William Henry Harrison": {
+    "text": "He gave the longest inaugural address in American history and died 31 days later, the first president to die in office.",
+    "source": "https://en.wikipedia.org/wiki/William_Henry_Harrison",
+    "evidence": "serving from March 1841 until his death 31 days later in April. He was the shortest serving president and the first one to die in office. ... delivered the longest inaugural address in American history at 8,445 words."
+  },
+  "James Buchanan": {
+    "text": "He is the only US president who never married.",
+    "source": "https://en.wikipedia.org/wiki/James_Buchanan",
+    "evidence": "He was the only president of the United States who never married."
+  },
+  "George H. W. Bush": {
+    "text": "A Navy pilot in World War II, he was shot down over Chichijima, bailed out and was rescued by a submarine.",
+    "source": "https://en.wikipedia.org/wiki/George_H._W._Bush",
+    "evidence": "During an attack on a Japanese installation in Chichijima, Bush's aircraft successfully attacked several targets but was downed by enemy fire. Though both of Bush's fellow crew members died, Bush successfully bailed out from the aircraft and was rescued by the submarine USS Finback."
+  },
+  "Zachary Taylor": {
+    "text": "A career army officer, he had never voted before he ran for president in 1848.",
+    "source": "https://en.wikipedia.org/wiki/Zachary_Taylor",
+    "evidence": "In his capacity as a career officer, Taylor had never publicly revealed his political beliefs before 1848 nor voted before that time."
+  },
+  "Dwight D. Eisenhower": {
+    "text": "The Allies' supreme commander in Europe in World War II, he signed the bill that created the Interstate Highway System.",
+    "source": "https://en.wikipedia.org/wiki/Dwight_D._Eisenhower",
+    "evidence": "In December 1943, President Roosevelt decided that Eisenhower – not Marshall – would be Supreme Allied Commander in Europe. ... Eisenhower championed and signed the bill that authorized the Interstate Highway System in 1956."
+  },
+  "Andrew Jackson": {
+    "text": "In 1835 he became the only US president to pay off the national debt.",
+    "source": "https://en.wikipedia.org/wiki/Andrew_Jackson",
+    "evidence": "In 1835, Jackson became the only U.S. president to pay off the national debt."
+  },
+  "John Adams": {
+    "text": "He died on July 4, 1826, the Declaration of Independence's 50th anniversary, a few hours after Thomas Jefferson.",
+    "source": "https://en.wikipedia.org/wiki/John_Adams",
+    "evidence": "On July 4, 1826, the 50th anniversary of the adoption of the Declaration of Independence, Adams died of a heart attack ... Adams was unaware that Jefferson had died several hours before."
+  }
+}

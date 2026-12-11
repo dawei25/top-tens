@@ -101,6 +101,19 @@ export interface Topic {
   skip?: string[];
   /** Extra alias sources: other columns whose text/link text also names the row. */
   aliasCols?: (string | number)[];
+  /**
+   * Every table row also answers to its name, and to its `aliases` that shorten it ("Home Alone 2"), with the year
+   * from the table's year column after it: "Elf 2003", which "Elf (2003)" reads as (christmas-films, the week's audit,
+   * Dec 11). A name that already has a year keeps it alone. validate.ts reads such an alias as curated, not as a
+   * redirect that names an edition.
+   */
+  titleYears?: boolean;
+  /**
+   * Words typed for an answer that are a slip of one of its names, but an English word of their own, so no alias
+   * ("lily" for Eli Lilly's "Lilly": an alias would turn the flower into the company on every reading). Keyed by the
+   * name or alias they slip from; the lexicon stores each pair (`Lexicon.slips`), as it does a misspelling alias.
+   */
+  slips?: Record<string, string[]>;
   /** Add surnames as aliases (when unique within the list). */
   people?: boolean;
   /** Also accept every member of these sets as a real (life-costing) answer, even ones missing from the table. */
@@ -174,6 +187,16 @@ export interface Topic {
    * "−4.03 °C" is −4.03, not 4.03. Elsewhere a dash there is no sign (scripts/build.ts `parseValue`).
    */
   signed?: boolean;
+  /**
+   * The figure is an age or a span written "78 years, 220 days": it ranks to the day and shows as written. Read as a
+   * number it would be 78, and every president inaugurated at 61 would tie.
+   */
+  yearsDays?: boolean;
+  /**
+   * Divides the table's figures into the unit the list shows (`unit`): 1000 shows a column in thousands of TEU,
+   * "51,506", as "51.5" with `unit` " million TEU". Overrides are in the table's unit.
+   */
+  scale?: number;
   /**
    * Another column that says the same in another unit: a `value` cell that disagrees with it × `factor` by more
    * than 2% is replaced by the converted number (shown rounded). The US states' km² column has misread cells
@@ -254,6 +277,11 @@ export interface Topic {
    * still ranks and scores in the table's own unit.
    */
   shownAs?: RegExp;
+  /**
+   * The column `shownAs` reads, when it isn't the value cell: the US states rank by their order of joining (the
+   * table's "#" column) and show the date beside it ("December 7, 1787" for Delaware, not "#1").
+   */
+  shownCol?: string | number;
   /**
    * Names of the list's kind that are not answers, read like `also`: free to guess (no figure to learn from), but
    * still real names to the game. The build records them in scripts/known/<id>.json and the lexicon learns them, so
@@ -413,8 +441,19 @@ const STATE_JUNK = [
   "Idaho State Tax Commission", "Idaho government", "Rockford Academy", "Illinois demographics",
   "Eastern vs Western North Carolina barbecue", "Michigan.org", "California–Guangdong relations", "Flowery Easter",
   "Texas-sized",
+  // Laws, an agency, statistics, essays, a song, a website, a motto, a town, a region and a joke (builder, Dec 11).
+  "Delaware alcohol law", "Delaware alcohol laws", "Delaware Division of Revenue", "Race and ethnicity and Delaware",
+  "Delaware as a corporate haven", "Connecticut locations by per capita income", "Inland Connecticut",
+  "Maryland gross state product", "Catholic immigration to Maryland", "Strong Deeds, Gentle Words", "Huntington, SC",
+  "New Jersey State Song", "State.nj.us", "Southern New Hampshire", "Upside-down Vermont", "Pennsylvania, PA",
   // Postal codes that are everyday words, among the redirects ("oh" was Ohio).
   "IN", "OR", "ME", "HI", "OK", "OH",
+  // The country, a police force, a people and its residents, a newcomer's nickname, an agency and places, found by the
+  // us-coastline judge (Dec 11): "U.S." put Hawaii in the box (validate.ts `countryAliasOnState`).
+  "U.S.", "Hawaii State Police", "Hawaiian Population", "Hawaii people", "Hawai'i Resident", "From Away",
+  "Maine Forest Service", "Casco Terrace", "Maine Lake Country", "Maine lakes",
+  // A law, a team and jokes among ranks 11+ once their redirects were cached (first-states, Dec 11).
+  "Utah law", "Salt Lake Seagulls", "Taxifornia", "Haweewee", "Montucky",
 ];
 
 /** People among the earlier years' richest who have died: naming one is free. */
@@ -504,6 +543,67 @@ const CRUST_TRACES = [
   "Xenon", "Protactinium", "Radium", "Actinium", "Polonium", "Radon", "Technetium", "Promethium", "Francium", "Astatine",
   "Plutonium", "Neptunium",
 ];
+
+/**
+ * Elements of the human body whose mass the composition table writes as a power of ten (8×10⁻⁷ kg and less), which its
+ * text loses: each a trace, under a milligram in a 70 kg person. Germanium has no mass at all and shows just "a trace".
+ */
+const BODY_TRACES = [
+  "Lanthanum", "Tellurium", "Yttrium", "Bismuth", "Thallium", "Indium", "Gold", "Scandium", "Tantalum", "Thorium",
+  "Uranium", "Samarium", "Tungsten", "Beryllium", "Radium", "Helium", "Neon", "Argon", "Krypton",
+];
+
+/**
+ * The chemical symbol of every element on body-elements, whose table has no symbol column (elements-crust reads its
+ * own: `aliasCols`). Players type them ("fe", "mg"): a symbol of two letters is an alias, unless it is a word
+ * (`WORD_SYMBOLS`); one letter is too short for one (the week's audit, Dec 11: "mg" cost a life where "si" was free).
+ */
+export const ELEMENT_SYMBOLS: Record<string, string> = {
+  Oxygen: "O", Carbon: "C", Hydrogen: "H", Nitrogen: "N", Calcium: "Ca", Phosphorus: "P", Potassium: "K", Sulfur: "S",
+  Sodium: "Na", Chlorine: "Cl", Magnesium: "Mg", Iron: "Fe", Fluorine: "F", Zinc: "Zn", Silicon: "Si", Gallium: "Ga",
+  Rubidium: "Rb", Strontium: "Sr", Bromine: "Br", Lead: "Pb", Copper: "Cu", Aluminium: "Al", Cadmium: "Cd",
+  Cerium: "Ce", Barium: "Ba", Tin: "Sn", Iodine: "I", Titanium: "Ti", Vanadium: "V", Boron: "B", Selenium: "Se",
+  Nickel: "Ni", Chromium: "Cr", Manganese: "Mn", Arsenic: "As", Lithium: "Li", Ruthenium: "Ru", Mercury: "Hg",
+  Caesium: "Cs", Molybdenum: "Mo", Cobalt: "Co", Antimony: "Sb", Silver: "Ag", Niobium: "Nb", Zirconium: "Zr",
+  Lanthanum: "La", Tellurium: "Te", Yttrium: "Y", Bismuth: "Bi", Thallium: "Tl", Indium: "In", Gold: "Au",
+  Scandium: "Sc", Tantalum: "Ta", Thorium: "Th", Uranium: "U", Samarium: "Sm", Tungsten: "W", Beryllium: "Be",
+  Radium: "Ra", Helium: "He", Neon: "Ne", Argon: "Ar", Krypton: "Kr", Germanium: "Ge",
+};
+
+/**
+ * Symbols that are English words a player types for other reasons ("in", "as", "be", "he", "no", "am"), or name
+ * something else first ("co", "la"): no alias on either list of elements.
+ */
+export const WORD_SYMBOLS = ["In", "As", "At", "Be", "He", "Ho", "Re", "Pa", "Bi", "La", "Co", "No", "Am"];
+
+/** A list's own aliases, with each element's symbol of two letters first, unless it is a word (`WORD_SYMBOLS`). */
+function withSymbols(aliases: Record<string, string[]>): Record<string, string[]> {
+  const out = { ...aliases };
+  for (const [name, symbol] of Object.entries(ELEMENT_SYMBOLS)) {
+    if (symbol.length === 2 && !WORD_SYMBOLS.includes(symbol)) out[name] = [symbol, ...(out[name] ?? [])];
+  }
+  return out;
+}
+
+/**
+ * container-ports' 51 ranked ports, by their names there. Each also goes by "Port of <name>" (list judge, Dec 11:
+ * "port of rotterdam" found nothing), except the two whose name already says port.
+ */
+const RANKED_PORTS = [
+  "Shanghai", "Singapore", "Ningbo-Zhoushan", "Shenzhen", "Qingdao", "Guangzhou", "Busan", "Tianjin", "Jebel Ali",
+  "Port Klang", "Rotterdam", "Hong Kong", "Antwerp", "Xiamen", "Tanjung Pelepas", "Los Angeles", "Tanger-Med", "Taicang",
+  "Long Beach", "Laem Chabang", "Kaohsiung", "Ho Chi Minh City", "Beibu Gulf", "New York and New Jersey", "Mundra",
+  "Tanjung Priok", "Hamburg", "Colombo", "Haiphong", "Cai Mep", "Jawaharlal Nehru Port", "Rizhao", "Lianyungang",
+  "Yingkou", "Savannah", "Manila", "Santos", "Valencia", "Abu Dhabi", "Dalian", "Colón", "Yantai", "Piraeus",
+  "Algeciras", "Tokyo", "Bremen", "Tanjung Perak", "Houston", "Dongguan", "Balboa", "Gioia Tauro",
+];
+
+/** `aliases` with "Port of <name>" added for every ranked port. */
+function withPortOf(aliases: Record<string, string[]>): Record<string, string[]> {
+  const out: Record<string, string[]> = { ...aliases };
+  for (const name of RANKED_PORTS) if (!/\bPort\b/.test(name)) out[name] = [...(out[name] ?? []), `Port of ${name}`];
+  return out;
+}
 
 /**
  * The 84 men's teams that have played at a World Cup through 2026 (the records table's rows), by their names on
@@ -4864,7 +4964,8 @@ export const TOPICS: Topic[] = [
     },
     notes: { Salsette: "2011 census of its cities" },
     // The table names the row "Unguja (Zanzibar)", whose bracket the name loses: "zanzibar" found nothing.
-    aliases: { Unguja: ["Zanzibar", "Zanzibar Island"] },
+    // Formosa is Taiwan's historic name, not a word of Kinmen's (audit, Dec 11).
+    aliases: { Unguja: ["Zanzibar", "Zanzibar Island"], Taiwan: ["Formosa"] },
     // Mainland Australia is one of the table's unranked landmasses, so "australia" is free, not Tasmania (#78) to
     // confirm (list judge, Nov 20). "tasmania" still is.
     landmassCountries: ["Australia"],
@@ -5208,7 +5309,7 @@ export const TOPICS: Topic[] = [
     aliases: { Sulfur: ["Sulphur"], Caesium: ["Cesium"], Phosphorus: ["Phosphorous"], Aluminium: ["Aluminum"] },
     // Symbols that are English words ("in", "as", "be"), Saturn's moon, and redirects that are no name for the element.
     junkAliases: [
-      "In", "As", "At", "Be", "He", "Ho", "Re", "Pa", "Bi", "La", "Co", "Titan", "D lines", "Elements heavier than iron",
+      ...WORD_SYMBOLS, "Titan", "D lines", "Elements heavier than iron",
       "Heavier than iron", "Steel and iron manufacturing", "Silicon Age", "Zillifone", "Alumen projection", "Sodium mirror",
       "Monosodium", "Disodium", "Tetrasodium", "Dipotassium", "Aluminized",
       // The list judge (Nov 20): a made-up name that gave sodium as typed, and redirect phrases that are no names.
@@ -5871,11 +5972,10 @@ export const TOPICS: Topic[] = [
     metric: "Visitors per year",
     dataAsOf: "2016 to 2024, each site's latest reported year",
     // Rows that join two or three sites on one ticket go by the one players name: the Colosseum's circuit takes in the
-    // Roman Forum and the Palatine Hill, the Acropolis has the Parthenon, St. Peter's the Apostolic Palace.
+    // Roman Forum and the Palatine Hill, St. Peter's the Apostolic Palace.
     rename: {
       "The Forbidden City": "Forbidden City",
       "Forum Romanum": "Colosseum",
-      "Acropolis of Athens": "Acropolis",
       "Statue of Liberty National Monument": "Statue of Liberty",
       "Ciudad de las Artes y las Ciencias": "City of Arts and Sciences",
       "Battle of Stalingrad": "Battle of Stalingrad State Museum-Reserve",
@@ -5883,12 +5983,31 @@ export const TOPICS: Topic[] = [
       Neuschwanstein: "Neuschwanstein Castle",
     },
     articles: { "Forbidden City": "Forbidden City", Colosseum: "Colosseum" },
+    // The table's round 7,000,000 for 2017 has no source of its own; the tower's article gives "6.91 million people
+    // ascended it in 2015" (judge, Dec 11). Still #9, between the Colosseum and the Taj Mahal.
+    overrides: {
+      "Eiffel Tower": { value: "6,910,000", source: "Eiffel Tower's article: 6.91 million people ascended it in 2015" },
+    },
     aliases: {
+      // "lincoln" alone was a confirm (judge, Dec 11): on a list of monuments it is the memorial.
+      "Lincoln Memorial": ["Lincoln"],
       "Forbidden City": ["Palace Museum", "Beijing Palace Museum", "Palace Museum Beijing", "Gugong"],
-      "St. Peter's Basilica": ["Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican"],
+      // What visitors call it (the week's audit, Dec 11: "st peter's cathedral", "san pietro" found nothing).
+      "St. Peter's Basilica": [
+        "Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican",
+        "St Peter's Cathedral", "Saint Peter's Cathedral", "St Peter's Church", "Saint Peter's Church", "San Pietro",
+      ],
       "Palace of Versailles": ["Versailles", "Chateau de Versailles", "Château de Versailles", "Versailles Palace"],
       Colosseum: ["Coliseum", "Roman Colosseum", "Colosseo", "Roman Forum", "Forum Romanum", "Palatine Hill", "Palatine"],
-      Acropolis: ["Acropolis of Athens", "Athens Acropolis", "Parthenon", "The Parthenon"],
+      // Famous sites the table leaves out, ranked by their own articles' figures (`textRows`).
+      "Notre-Dame de Paris": [
+        "Notre Dame", "Notre-Dame", "Notre Dame Cathedral", "Notre-Dame Cathedral", "Notre Dame de Paris", "Notre Dame Church",
+      ],
+      "Great Wall of China": ["Great Wall", "The Great Wall", "Badaling", "Great Wall at Badaling"],
+      "Summer Palace": ["Yiheyuan", "Beijing Summer Palace"],
+      "Leaning Tower of Pisa": ["Tower of Pisa", "Leaning Tower", "Pisa Tower", "Torre di Pisa"],
+      "Angkor Wat": ["Angkor"],
+      "Mount Rushmore": ["Rushmore", "Mount Rushmore National Memorial", "Mt. Rushmore", "Mt Rushmore"],
       "Independence National Historical Park": ["Independence Hall", "Liberty Bell"],
       "Statue of Liberty": ["Lady Liberty", "Statue of Liberty National Monument"],
       "Moscow Kremlin": ["Kremlin", "The Kremlin"],
@@ -5896,6 +6015,8 @@ export const TOPICS: Topic[] = [
       // Three letters: the matcher reads no word that short inside a longer name.
       "Taj Mahal": ["Taj", "The Taj"],
       // Ranks 11+ only get redirects already cached: their usual short forms by hand.
+      "Cologne Cathedral": ["Kölner Dom", "Koelner Dom"],
+      "Buckingham Palace": ["Buckingham"],
       "Peterhof Palace": ["Peterhof"],
       "Vietnam Veterans Memorial": ["Vietnam Memorial", "Vietnam War Memorial", "Vietnam Wall"],
       "World War II Memorial": ["WWII Memorial", "World War 2 Memorial", "WW2 Memorial"],
@@ -5926,14 +6047,20 @@ export const TOPICS: Topic[] = [
       // bare "Royal Castle" and the battle the Volgograd museum is about.
       "Chinese imperial court", "Imperial court of China", "National Palace Museum Beijing", "Former Palace", "Royal Castle",
       "Battle of Stalingrad",
+      // Notre-Dame's crypt museum and website, the Summer Palace's hill, gate, pagoda and hall, and other walls.
+      "Archaeological Crypt of the Paris Notre-Dame", "Crypte archéologique du parvis Notre-Dame", "Notredamedeparis.fr",
+      "Longevity Hill", "Wanshou Shan", "East Palace Gate", "Yu Feng Pagoda", "Hall of Dispelling Clouds",
+      "Wall of Genghis Khan", "Genghis Khan Wall", "Liaodong Wall",
     ],
     // Each figure's year, from the table's "Year reported" column (2016 to 2024), and what its joined rows count.
     // The Forbidden City and the Statue of Unity are "17,000,000+" and "5,000,000+" there.
     notes: {
       "Forbidden City": "in 2018, at least", "St. Peter's Basilica": "in 2018, with the Apostolic Palace",
       "Palace of Versailles": "in 2018", "Lincoln Memorial": "in 2018",
-      Colosseum: "in 2018, with the Roman Forum and the Palatine Hill", Acropolis: "in 2016",
-      "Eiffel Tower": "in 2017", "Taj Mahal": "in 2019", "Hagia Sophia": "in 2024", "Cologne Cathedral": "in 2018",
+      Colosseum: "in 2018, with the Roman Forum and the Palatine Hill",
+      // "25 million visitors in 4 years" since it became a mosque again: a yearly average, not a 2024 count (judge, Dec 6).
+      "Eiffel Tower": "in 2015", "Taj Mahal": "in 2019", "Hagia Sophia": "a year, averaged over 2020 to 2024",
+      "Cologne Cathedral": "in 2018",
       "Peterhof Palace": "in 2016", "Statue of Unity": "in 2023, at least", "Łazienki Palace": "in 2019",
       "Vietnam Veterans Memorial": "in 2018", "World War II Memorial": "in 2018",
       "Independence National Historical Park": "in 2018", "Sagrada Família": "in 2018",
@@ -5948,17 +6075,93 @@ export const TOPICS: Topic[] = [
       "Arc de Triomphe": "in 2017", "Royal Palace of Madrid": "in 2018", "Dolmabahçe Palace": "in 2022",
       "Neuschwanstein Castle": "in 2017", "Machu Picchu": "in 2017", "Castillo San Felipe del Morro": "in 2016",
     },
+    // Famous sites the table leaves out whose own article gives a yearly count (judge, Dec 6: Notre-Dame and the Great
+    // Wall would be #2 and #4). Checked at build: the build fails once an article stops saying it. Only these famous
+    // names were looked up (the list below); a pilgrim estimate is no visitor count, so the Basilica of Guadalupe's
+    // "some twenty million pilgrims" stays out and the name is free. Older or vaguer figures (Westminster Abbey's 1.75
+    // million in 1997, Petra's "close to a million") leave theirs free too.
+    textRows: [
+      {
+        name: "Notre-Dame de Paris",
+        page: "Notre-Dame de Paris",
+        value: "12 million",
+        says: "In the early 21st century, about 12 million people visited Notre-Dame annually",
+        year: "a year, early 21st century",
+      },
+      {
+        name: "Great Wall of China",
+        page: "Great Wall of China",
+        value: "10 million",
+        says: "The Badaling Great Wall saw nearly 10 million visitors in 2018",
+        // "Nearly": ranked just under the Summer Palace's "about 10 million", shown as written.
+        n: 9_900_000,
+        year: "nearly, at Badaling in 2018",
+      },
+      {
+        name: "Summer Palace",
+        page: "Summer Palace",
+        value: "10 million",
+        says: "attracts about 10 million tourists annually",
+        year: "a year, about",
+      },
+      {
+        name: "Leaning Tower of Pisa",
+        page: "Leaning Tower of Pisa",
+        value: "5 million",
+        says: "receiving over 5 million visitors each year",
+        year: "a year, at least",
+      },
+      {
+        name: "Angkor Wat",
+        page: "Angkor Wat",
+        value: "2.5 million",
+        says: "attracts more than 2.5 million visitors every year",
+        year: "a year, at least",
+      },
+      {
+        name: "Mount Rushmore",
+        page: "Mount Rushmore",
+        value: "2,440,449",
+        says: "A total of 2,440,449 people visited the park in 2022.",
+        year: "in 2022",
+      },
+      // The week's audit (Dec 11) looked up the famous landmarks players name: these two articles give a yearly count,
+      // which ranks them #52 and #53. The rest give none (the Golden Gate Bridge, the Great Pyramid, Christ the
+      // Redeemer, the Temple of Heaven, the Sistine Chapel, the CN Tower), only a month's (the Western Wall's 1.5
+      // million in Tishrei 2009) or an older one (the Washington Monument's average of 631,000 a year over 2005 to
+      // 2010): free, below.
+      {
+        name: "Tower Bridge",
+        page: "Tower Bridge",
+        value: "889,338",
+        says: "in 2019 Tower Bridge had 889,338 visitors",
+        year: "in 2019",
+      },
+      {
+        name: "Buckingham Palace",
+        page: "Buckingham Palace",
+        value: "683,000",
+        says: "In the year to 31 March 2025, 683,000 people visited the palace",
+        year: "in the year to March 2025",
+      },
+    ],
+    // The Acropolis's 7,200,000 "in 2016" came from a trivia page dated January 2016, not a count, and no article gives
+    // an official one (judge, Dec 6): no figure beats a wrong one, so it is free, like the famous names below.
+    skip: ["Acropolis of Athens"],
     // Famous landmarks the page doesn't rank: free, and real names, never corrected into an answer.
     knownNames: [
-      "Great Wall of China", "Great Wall", "Notre-Dame de Paris", "Notre Dame", "Sacré-Cœur", "Sacre Coeur",
-      "Louvre", "Big Ben", "Buckingham Palace", "Westminster Abbey", "Stonehenge", "Christ the Redeemer",
-      "Pyramids of Giza", "Great Pyramid of Giza", "Pyramids", "Giza pyramids", "Egyptian pyramids", "Petra", "Angkor Wat", "Leaning Tower of Pisa", "Golden Gate Bridge",
-      "Mount Rushmore", "Washington Monument", "Empire State Building", "Burj Khalifa", "Sydney Opera House",
+      "Acropolis", "Acropolis of Athens", "Parthenon", "Basilica of Our Lady of Guadalupe", "Basilica of Guadalupe",
+      "Sacré-Cœur", "Sacre Coeur", "Louvre", "Big Ben", "Westminster Abbey", "Stonehenge",
+      "Christ the Redeemer", "Pyramids of Giza", "Great Pyramid of Giza", "Pyramids", "Giza pyramids", "Egyptian pyramids",
+      "Petra", "Golden Gate Bridge", "Washington Monument", "Empire State Building", "Burj Khalifa", "Sydney Opera House",
       "Brandenburg Gate", "Trevi Fountain", "Pantheon", "Red Square", "Times Square", "Gateway of India",
       "St. Paul's Cathedral", "Milan Cathedral", "Duomo", "Vatican Museums", "Sistine Chapel",
       "Blue Mosque", "Alcatraz", "Space Needle", "CN Tower", "Tokyo Tower", "Tokyo Skytree", "Kinkaku-ji",
-      "Potala Palace", "Terracotta Army", "Summer Palace", "Temple of Heaven", "Grand Palace", "Borobudur",
+      "Potala Palace", "Terracotta Army", "Temple of Heaven", "Grand Palace", "Borobudur",
       "Golden Temple", "Qutb Minar", "Red Fort", "India Gate", "Hampi", "Hollywood Sign", "Arlington National Cemetery",
+      // Other ways players name them (the week's audit, Dec 11: these found nothing).
+      "Cristo Redentor", "Christ the Redeemer statue", "Great Pyramid", "Great Pyramids", "Great Pyramids of Giza",
+      "Pyramid of Giza", "Pyramid of Khufu", "Giza pyramid complex", "Western Wall", "Wailing Wall", "Kotel", "Tiantan",
     ],
   },
   {
@@ -6053,6 +6256,729 @@ export const TOPICS: Topic[] = [
       "Budapest Stock Exchange", "Prague Stock Exchange", "Bucharest Stock Exchange", "Luxembourg Stock Exchange",
       "Nagoya Stock Exchange", "Beijing Stock Exchange", "Shanghai Futures Exchange", "Taipei Exchange",
       "Canadian Securities Exchange", "Sydney Stock Exchange",
+    ],
+  },
+  // Dec 11: candidates for the week of Dec 21. Dropped before building: Starbucks stores by country and space travelers
+  // by nationality (Wikipedia has no table counting either), airlines by passengers (every table stops at 10, and the
+  // passenger table leaves out the Chinese groups), religions (figures in three units, ranges, and Voodoo above
+  // Judaism), employers (two 10-row tables).
+  {
+    id: "first-states",
+    debut: true,
+    category: "Culture",
+    title: "First US states to join the Union",
+    noun: "US states",
+    prompt: "Name the 10 US states that joined the Union first (by the date each ratified the Constitution or was admitted)",
+    page: "List of U.S. states by date of admission to the Union",
+    // The 13 original states ratified the Constitution (Delaware first, December 7, 1787); the rest were admitted.
+    // Ranked by the table's order (its "#" column); the date is what a player sees.
+    tables: [0],
+    name: 1,
+    value: 0,
+    metric: "Order of joining the Union",
+    keepOrder: true,
+    lowerIsBetter: true,
+    shownCol: "Date",
+    shownAs: /^([A-Z][a-z]+ \d{1,2}, \d{4})/,
+    skip: NOT_STATES,
+    universe: "us-states",
+    junkAliases: STATE_JUNK,
+    // The 13 colonies by their own names (the week's audit, Dec 11: "province of pennsylvania" and "colony of virginia"
+    // found nothing, "massachusetts bay" was only a confirm). The Province of Carolina split in two: it asks which.
+    // Nicknames are every state list's (intent.ts STATE_NICKNAMES).
+    aliases: {
+      Delaware: ["Delaware Colony", "Colony of Delaware", "Lower Counties on the Delaware"],
+      Pennsylvania: ["Province of Pennsylvania", "Pennsylvania Colony", "Colony of Pennsylvania"],
+      "New Jersey": ["Province of New Jersey", "New Jersey Colony", "Colony of New Jersey"],
+      Georgia: ["Province of Georgia", "Georgia Colony", "Colony of Georgia"],
+      Connecticut: ["Connecticut Colony", "Colony of Connecticut"],
+      Massachusetts: [
+        "Massachusetts Bay", "Massachusetts Bay Colony", "Province of Massachusetts Bay", "Colony of Massachusetts Bay",
+        "Plymouth Colony",
+      ],
+      Maryland: ["Province of Maryland", "Maryland Colony", "Colony of Maryland"],
+      "South Carolina": ["Province of South Carolina", "South Carolina Colony", "Province of Carolina", "Carolina Colony"],
+      "New Hampshire": ["Province of New Hampshire", "New Hampshire Colony", "Colony of New Hampshire"],
+      Virginia: ["Colony of Virginia", "Virginia Colony", "Colony and Dominion of Virginia"],
+      "New York": ["Province of New York", "New York Colony", "Colony of New York"],
+      "North Carolina": ["Province of North Carolina", "North Carolina Colony", "Province of Carolina", "Carolina Colony"],
+      "Rhode Island": [
+        "Colony of Rhode Island", "Rhode Island Colony", "Colony of Rhode Island and Providence Plantations",
+        "Rhode Island and Providence Plantations", "State of Rhode Island and Providence Plantations",
+      ],
+    },
+  },
+  {
+    id: "christmas-films",
+    debut: true,
+    category: "Entertainment",
+    title: "Highest-grossing Christmas films",
+    noun: "films",
+    prompt: "Name the 10 Christmas films that made the most at the box office worldwide (not adjusted for inflation)",
+    page: "List of highest-grossing Christmas films",
+    // The page's 50 Christmas films by worldwide gross, Batman Returns and Die Hard 2 among them.
+    tables: [0],
+    name: "Title",
+    value: "Worldwide gross",
+    metric: "Worldwide box office gross",
+    works: true,
+    // "Elf (2003)", "polar express 2004": every row also answers to its title with the table's year, as players tell
+    // films apart (the week's audit, Dec 11: a title with its year found nothing). "A Christmas Carol (1984)" stays
+    // another film.
+    titleYears: true,
+    // The 2000 film by the name players use; "the grinch" is the 2018 one (#1). The 1994 remake of Miracle on 34th
+    // Street (#50) says its year: most players mean the 1947 film, which the ranking leaves out (judge, Dec 11).
+    rename: {
+      "Dr. Seuss' How the Grinch Stole Christmas": "How the Grinch Stole Christmas",
+      "Miracle on 34th Street": "Miracle on 34th Street (1994)",
+    },
+    aliases: {
+      "The Grinch": ["Grinch", "The Grinch 2018", "Grinch 2018"],
+      "How the Grinch Stole Christmas": [
+        "Dr. Seuss' How the Grinch Stole Christmas", "How the Grinch Stole Christmas 2000", "The Grinch 2000", "Grinch 2000",
+        // How the title is often misremembered, and the film by its star (judge, Dec 11).
+        "The Grinch Who Stole Christmas", "Grinch Who Stole Christmas", "Grinch Jim Carrey", "Jim Carrey Grinch",
+        "Jim Carrey's Grinch",
+        // His name with one r, as often typed: "grinch jim carey" put the 2018 film (#1) in the box (the week's audit).
+        "Grinch Jim Carey", "Jim Carey Grinch", "Jim Carey's Grinch",
+      ],
+      "Home Alone 2: Lost in New York": ["Home Alone 2", "Lost in New York", "Home Alone Lost in New York"],
+      "Alvin and the Chipmunks": ["Alvin", "The Chipmunks", "Chipmunks", "Alvin & the Chipmunks"],
+      "The Polar Express": ["Polar Express"],
+      "A Christmas Carol": ["Christmas Carol", "Disney's A Christmas Carol", "A Christmas Carol 2009"],
+      "Die Hard 2": ["Die Hard 2: Die Harder", "Die Harder"],
+      // Its year as the franchise table gives it (`titleYears` reads the ranked table's).
+      "Die Hard": ["Die Hard 1988"],
+      // "The Santa Claus" is how it is often misspelled (judge, Dec 11).
+      "The Santa Clause": ["Santa Clause", "The Santa Claus"],
+      "The Santa Clause 2": ["Santa Clause 2"],
+      "The Santa Clause 3: The Escape Clause": ["Santa Clause 3", "The Santa Clause 3", "The Escape Clause"],
+      "The Nightmare Before Christmas": ["Nightmare Before Christmas", "A Nightmare Before Christmas"],
+      "National Lampoon's Christmas Vacation": ["Christmas Vacation", "National Lampoons Christmas Vacation"],
+      "Office Christmas Party": ["Office Party"],
+      "A Bad Moms Christmas": ["Bad Moms Christmas"],
+      "Miracle on 34th Street (1994)": ["Miracle on 34th Street", "Miracle on 34th Street 1994"],
+    },
+    // Die Hard isn't in the ranking ("its status as a Christmas film is disputed", its article says), but the page's own
+    // franchise table counts it, with its gross: it ranks by that (#22), and "die hard" asks which, Die Hard or Die Hard 2.
+    textRows: [{ name: "Die Hard", value: "$141,603,197", says: "Die Hard (1988) $141,603,197" }],
+    // A song from the film, a score track, a parody, a house, a board game and a remake among the redirects.
+    junkAliases: [
+      "Lonely Christmas Eve", "Glasgow Love Theme", "How The Grinch Stole Christmas 2", "Home Alone House",
+      "Home alone family fun edition", "Home Alone remake",
+    ],
+    // Every other Christmas film, TV film and special Wikipedia lists: real names, free, since the ranking leaves them
+    // out ("It's a Wonderful Life", "A Christmas Story", "Klaus"), and never corrected into an answer.
+    knownOnly: [{ page: "List of Christmas films", tables: range(0, 20), name: "Title", skip: ["The Grinch that Stole Bitches"] }],
+    // The Muppets' Carol in other words, and sequels and first films that are no Christmas film: free, never the one in
+    // the ranking ("christmas carol muppets" put A Christmas Carol in the box, judge, Dec 11).
+    knownNames: [
+      "Home Alone 3", "Rise of the Guardians", "The Muppet Christmas Carol", "Muppet Christmas Carol",
+      "Muppets Christmas Carol", "Christmas Carol Muppets", "Jack Frost", "The Batman", "Batman Forever", "Batman Begins",
+      "Alvin and the Chipmunks: The Squeakquel", "The Squeakquel", "Alvin and the Chipmunks: Chipwrecked", "Chipwrecked",
+      "Alvin and the Chipmunks: The Road Chip", "The Road Chip", "Daddy's Home", "Bad Moms", "Gremlins 2: The New Batch",
+      "Live Free or Die Hard", "A Good Day to Die Hard", "Die Hard with a Vengeance",
+    ],
+    fullPool: "every Christmas film in the page's ranking; every other Christmas film Wikipedia lists is free",
+  },
+  {
+    id: "container-ports",
+    category: "Business",
+    title: "Busiest container ports",
+    noun: "ports",
+    placesIn: "world",
+    prompt: "Name the 10 busiest container ports in the world (containers handled in 2024; name the port's city)",
+    page: "List of busiest container ports",
+    // 2024 for all 51 ranked ports (Lloyd's List and the World Shipping Council). The page's 2025 table has figures for
+    // its top 18 only, with the same top 10.
+    tables: [1],
+    name: "Port",
+    value: "2024",
+    metric: "Containers handled in 2024",
+    // The table's thousands of TEU shown in millions, as the press writes them: Shanghai's 51,506 is "51.5 million TEU".
+    scale: 1000,
+    unit: " million TEU",
+    dataAsOf: "2024",
+    rankedOnly: true,
+    // The names players use: Dubai's port, Mumbai's, Saigon's.
+    rename: {
+      "Jebel Ali Dubai": "Jebel Ali",
+      "Ho Chi Minh Saigon": "Ho Chi Minh City",
+      "New York / New Jersey": "New York and New Jersey",
+      "Taicang / Suzhou": "Taicang",
+      "Jawaharlal Nehru": "Jawaharlal Nehru Port",
+    },
+    // The ports' own articles, not their cities' (whose redirects are districts, nicknames and business parks).
+    articles: {
+      Shanghai: "Port of Shanghai", Singapore: "Port of Singapore", "Ningbo-Zhoushan": "Port of Ningbo",
+      Shenzhen: "Port of Shenzhen", Qingdao: "Port of Qingdao", Guangzhou: "Port of Guangzhou", Busan: "Port of Busan",
+      Tianjin: "Port of Tianjin", "Jebel Ali": "Port of Jebel Ali", "Port Klang": "Port Klang",
+    },
+    aliases: withPortOf({
+      "Ningbo-Zhoushan": ["Ningbo", "Zhoushan", "Ningbo Zhoushan"],
+      "Jebel Ali": ["Dubai", "Port of Dubai", "Jebel Ali Port", "Port of Jebel Ali"],
+      "Port Klang": ["Klang"],
+      Busan: ["Pusan"],
+      // The cities' older names in English.
+      Guangzhou: ["Canton"],
+      Qingdao: ["Tsingtao"],
+      "Ho Chi Minh City": ["Saigon", "Ho Chi Minh"],
+      "New York and New Jersey": ["New York", "New Jersey", "NYC", "Newark", "Port Newark"],
+      "Jawaharlal Nehru Port": ["Nhava Sheva", "JNPT", "Mumbai"],
+      Taicang: ["Suzhou"],
+      "Cai Mep": ["Cái Mép", "Vung Tau", "Vũng Tàu"],
+      "Tanger-Med": ["Tanger Med", "Tangier", "Tanger"],
+      "Tanjung Priok": ["Jakarta"],
+      "Tanjung Perak": ["Surabaya"],
+      Colón: ["Colon"],
+      Bremen: ["Bremerhaven"],
+      Balboa: ["Panama City"],
+      // Short forms and an old spelling the judge typed (Dec 11).
+      "Los Angeles": ["LA"],
+      "Hong Kong": ["HK"],
+      Tianjin: ["Tientsin"],
+    }),
+    also: [
+      // Ports with no 2024 figure show their 2023 one ("Jeddah: 5.6 million TEU (2023)").
+      { tables: [1], name: "Port", value: "2023", where: { col: "2023", match: /\d/ }, dated: { scale: 1000 } },
+    ],
+    // Ports the table names with no recent figure, and famous ones it leaves out: free, and real names.
+    knownOnly: [{ tables: [1], name: "Port" }],
+    knownNames: ["Felixstowe", "Southampton", "London Gateway", "Le Havre", "Marseille", "Genoa", "Vancouver", "Seattle", "Oakland"],
+    // The port cities' districts, a stadium and a neighbourhood among the redirects, no name for a port.
+    junkAliases: [
+      "Bremen enclave", "Rönnebeck", "Schwachhausen", "Grohn", "Arsten", "North Long Beach, California",
+      "Laem Chabang municipal Stadium", "Haiqu", "Shijiusuo", "Xinhailian", "Margarita, Panama",
+    ],
+  },
+  {
+    id: "europe-area",
+    category: "Geography",
+    title: "Largest European countries by area",
+    noun: "countries",
+    prompt: "Name the 10 largest countries in Europe by area (only the European part of a transcontinental country counts)",
+    page: "List of European countries by area",
+    // Transcontinental countries rank by their European part: Russia's 3,952,550 km² west of the Urals, Kazakhstan's
+    // 148,000 (#14), Turkey's 23,757 (#37). The UK (#11, 244,381) is the trap just below Italy.
+    tables: [0],
+    name: "Country or dependency",
+    value: "Europe area",
+    metric: "Area in Europe",
+    unit: " km²",
+    // Dependencies (the Faroes, Jersey), Kosovo and the breakaway states have no rank: free. So is Greenland, which
+    // the page lists as sometimes counted as European, though it lies in North America: not a life. Svalbard and Jan
+    // Mayen, which the table leaves out, came from the countries universe as an answer outside the top 10, though
+    // Norway's 385,207 km² takes both in (list judge, Dec 11): free like the other dependencies.
+    rankedOnly: true,
+    unrankedRowsFree: true,
+    skip: ["Europe", "Greenland", "Svalbard and Jan Mayen"],
+    universe: "countries",
+    region: "Europe",
+  },
+  {
+    id: "immigrant-countries",
+    debut: true,
+    category: "Geography",
+    title: "Countries with the most immigrants",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most immigrants (people living there who were born in another country)",
+    page: "List of sovereign states and dependent territories by immigrant population",
+    // The UN's international migrant stock for 2024. Russia (#10) is the one people forget; Turkey (#11) and Italy (#12)
+    // are the near misses.
+    tables: [0],
+    name: "Country or territory",
+    value: "Immigrants 2024",
+    metric: "Immigrants (UN 2024)",
+    dataAsOf: "2024",
+    // Rows edited on the page away from the UN figures the column cites (list judge, Dec 11: France's 12,986,757 against
+    // the 9.2 million of Immigration to France; Egypt's 9,985,453 made it #6). Every other row matches the UN's. The
+    // share column was edited with them, so it implies each country's own population and can't show the edit.
+    overrides: Object.fromEntries(
+      Object.entries({
+        Germany: "16,750,084",
+        France: "9,186,757",
+        Spain: "8,870,527",
+        Egypt: "1,139,820",
+        Jordan: "5,280,168",
+        Switzerland: "2,773,840",
+        Hungary: "689,565",
+        "South Korea": "1,811,507",
+        Poland: "1,739,901",
+      }).map(([name, value]) => [name, { value, source: "UN DESA International Migrant Stock 2024 (Our World in Data, migrant-stock-total)" }]),
+    ),
+    // The UN's own names, as the other country lists name them: as a row's name "Republic of Moldova" and "Syrian Arab
+    // Republic" became known names, and a retrain stopped reading them as the country on the other country lists
+    // (scripts/lexicon.test.ts, lostCountries), and "syria" as no desert (strayCountries).
+    rename: {
+      "Syrian Arab Republic": "Syria",
+      "United Republic of Tanzania": "Tanzania",
+      "Republic of Moldova": "Moldova",
+      "State of Palestine": "Palestine",
+      "Brunei Darussalam": "Brunei",
+      "Cabo Verde": "Cape Verde",
+      "Côte d'Ivoire": "Ivory Coast",
+      Czechia: "Czech Republic",
+      Congo: "Republic of the Congo",
+      "Sao Tome and Principe": "São Tomé and Príncipe",
+    },
+    // The UN's Caribbean total is a region, and the Channel Islands, the US Virgin Islands and Wallis and Futuna are
+    // dependencies by the UN's names.
+    skip: [...DEPENDENCIES, "Caribbean", "Channel Islands", "United States Virgin Islands", "Wallis and Futuna Islands"],
+    universe: "countries",
+    // The UK by the UN's name, and "united state", which the matcher doesn't correct (its fix for every list is
+    // queued): both found nothing (the week's audit, Dec 11).
+    aliases: {
+      "United States": ["United State"],
+      "United Kingdom": ["United Kingdom of Great Britain and Northern Ireland"],
+    },
+  },
+  {
+    id: "pharma-companies",
+    debut: true,
+    category: "Business",
+    title: "Largest drug companies by revenue",
+    noun: "companies",
+    prompt: "Name the 10 pharmaceutical companies with the most revenue in 2025",
+    page: "List of largest pharmaceutical companies by revenue",
+    // Johnson & Johnson first, China's Sinopharm second; Sanofi (#11) is the trap below Bayer. Companies with no 2025
+    // figure yet (Boehringer Ingelheim, Takeda) show their 2024 one.
+    tables: [0],
+    name: "Company",
+    value: "2025",
+    metric: "Revenue in 2025",
+    prefix: "$",
+    unit: " billion",
+    dataAsOf: "2025",
+    // Both report in euros, and the page converts them at different rates (Sanofi's $52.15 billion is €43.62 billion at
+    // 1.196, Bayer's $49.56 billion €45.6 billion at 1.087), which put Sanofi ahead though Bayer sold more (list judge,
+    // Dec 11). Both at the ECB's 2025 average reference rate, 1.1300 dollars to the euro: the year the revenue was made.
+    overrides: {
+      Bayer: { value: "51.53", source: "€45.6 billion (Bayer's article) at the ECB's 2025 average, 1.1300 $/€" },
+      Sanofi: { value: "49.29", source: "€43.62 billion (Sanofi's article) at the ECB's 2025 average, 1.1300 $/€" },
+    },
+    rename: {
+      "Eli Lilly & Co": "Eli Lilly",
+      Novo: "Novo Nordisk",
+      GlaxoSmithKline: "GSK",
+      "Teva Pharmaceuticals": "Teva",
+    },
+    articles: { "Novo Nordisk": "Novo Nordisk", Roche: "Hoffmann-La Roche", Sinopharm: "China National Pharmaceutical Group" },
+    aliases: {
+      "Johnson & Johnson": ["J&J", "Johnson and Johnson", "JNJ", "Janssen"],
+      Sinopharm: ["China National Pharmaceutical Group"],
+      // The companies they bought or merged with, by their own names, as "Janssen" is J&J's; "Fizer", as it sounds
+      // (the week's audit, Dec 11: each found nothing, "wyeth" and "genentech" said they weren't in the ranking).
+      Roche: ["Hoffmann-La Roche", "Hoffmann La Roche", "F. Hoffmann-La Roche", "Genentech"],
+      "Eli Lilly": ["Lilly", "Eli Lilly and Company"],
+      "Merck & Co.": ["Merck", "MSD", "Merck Sharp & Dohme", "Schering-Plough"],
+      Pfizer: ["Warner-Lambert", "Wyeth", "Fizer"],
+      AstraZeneca: ["Astra", "Zeneca"],
+      "Bristol Myers Squibb": ["BMS", "Bristol-Myers Squibb", "Bristol Myers"],
+      GSK: ["GlaxoSmithKline", "Glaxo", "GSK plc", "SmithKline Beecham", "SmithKline", "Glaxo Wellcome"],
+      "Abbott Laboratories": ["Abbott"],
+      "Novo Nordisk": ["Novo"],
+      "Merck KGaA": ["Merck Group", "EMD"],
+      Takeda: ["Takeda Pharmaceutical"],
+      "Boehringer Ingelheim": ["Boehringer"],
+      "Gilead Sciences": ["Gilead"],
+      "Regeneron Pharmaceuticals": ["Regeneron"],
+      "Vertex Pharmaceuticals": ["Vertex"],
+      "Astellas Pharma": ["Astellas"],
+      "Baxter International": ["Baxter"],
+      "Otsuka Holdings": ["Otsuka"],
+      "Shanghai Pharmaceuticals": ["Shanghai Pharma"],
+    },
+    also: [
+      {
+        tables: [0],
+        name: "Company",
+        value: "2024",
+        where: { col: "2024", match: /\d/ },
+        rename: { "Merck Group": "Merck KGaA", "Takeda Pharmaceutical": "Takeda" },
+        dated: { prefix: "$" },
+      },
+    ],
+    // People, products, a separate company and units sold off (Sandoz is its own company since 2023; Johnson's
+    // baby products went to Kenvue, #21).
+    junkAliases: [
+      "Theodore Seltzer", "Robert M. Davis", "Jean-François Dehecq", "Gérard Le Fur", "Synlogic", "Baby cologne",
+      "Johnson's", "Johnson & Johnson Consumer", "Pfizer litigation", "Merck Books", "Merck Publishing", "MSD for Mothers",
+      "Roccal", "Roccal-D", "Tixylix", "Triaminic", "Milbemax", "Durasoft", "Sandoz", "Sandoz AG",
+      "Sandoz A. G.", "Sandoz Pty Ltd", "Sandoz Pharmaceuticals", "Sandoz Laboratories", "Lek", "Eon Labs", "Fougera",
+      "Hexal Australia", "Hexal International Group", "Aventis CropScience USA", "Novartis Animal Health", "Genoptix",
+      "Intra-Cellular Therapies", "Auris Health", "Verb Surgical", "Rosetta Biosoftware", "Intervet",
+      // Bayer's logo, the landmark lit with it, and Covestro (its plastics unit, a separate company since 2015).
+      "Bayer Kreuz Leverkusen", "Bayer Cross Leverkusen", "Bayer cross", "Covestro, India",
+    ],
+    // Famous drug makers below the table's $10 billion line or folded into others: free, and real names.
+    // India's largest drug maker read as Sinopharm (#2) to confirm (list judge, Dec 11).
+    // Sandoz (Novartis's generics until 2023), Mylan (merged into Viatris, #24, in 2020) and Grifols said "not one of
+    // the companies here" (the week's audit, Dec 11).
+    knownNames: [
+      "Moderna", "BioNTech", "Biogen", "Novavax", "CSL", "Allergan", "Celgene", "Sun Pharma", "Sun Pharmaceutical",
+      "Sun Pharmaceutical Industries", "Sandoz", "Mylan", "Grifols",
+    ],
+    // "lily" read as a name of its own ("Lily isn't in this ranking") though Eli Lilly is #4; an English word, so no
+    // alias (the week's audit, Dec 11).
+    slips: { Lilly: ["Lily"] },
+  },
+  {
+    id: "us-coastline",
+    category: "Geography",
+    title: "US states with the longest coastlines",
+    noun: "US states",
+    prompt: "Name the 10 US states with the longest ocean coastlines (the Great Lakes don't count)",
+    page: "List of U.S. states by coastline",
+    // Method 1, the Congressional Research Service's general coastline (tidal inlets left out), which only ocean
+    // states have: Alaska 6,640 mi down to Massachusetts 192; South Carolina (#11, 187) and Washington (#12) are the
+    // traps. NOAA's method 2 adds tidal inlets and the Great Lakes, and ranks Louisiana and Maine far higher.
+    tables: [0],
+    name: 0,
+    value: "Method 1 (CRS) / Coastline",
+    shownAs: /^([\d,]+ mi \([\d,]+ km\))/,
+    metric: "Ocean coastline (bays and inlets not counted)",
+    unit: " mi",
+    skip: [...NOT_STATES, "U.S. Minor Outlying Islands", "Total"],
+    universe: "us-states",
+    junkAliases: STATE_JUNK,
+    // The page: "30 states have a coastline: 23 with a coastline on the Arctic Ocean, Atlantic Ocean ... and/or
+    // Pacific Ocean, and 8 with a Great Lakes shoreline" (New York has both). The rest have none.
+    notes: Object.fromEntries([
+      ...["Michigan", "Wisconsin", "Ohio", "Minnesota", "Pennsylvania", "Illinois", "Indiana"].map((s) => [s, "Great Lakes shore only"]),
+      ...[
+        "Arizona", "Arkansas", "Colorado", "Idaho", "Iowa", "Kansas", "Kentucky", "Missouri", "Montana", "Nebraska",
+        "Nevada", "New Mexico", "North Dakota", "Oklahoma", "South Dakota", "Tennessee", "Utah", "Vermont",
+        "West Virginia", "Wyoming",
+      ].map((s) => [s, "no coastline"]),
+    ]),
+  },
+  {
+    id: "oldest-presidents",
+    debut: true,
+    category: "Culture",
+    title: "Oldest US presidents at inauguration",
+    noun: "presidents",
+    prompt: "Name the 10 oldest US presidents on the day they first took office or returned to it (age at inauguration)",
+    page: "List of presidents of the United States by age",
+    // Every president, by his age on the day his presidency began, to the day. Trump (#45 and #47) and Cleveland (#22
+    // and #24) have two rows each: each counts once, at his older start (Trump at 78 years, 220 days in 2025).
+    tables: [0],
+    name: "President",
+    value: "Age at start of presidency",
+    metric: "Age at the start of his presidency",
+    yearsDays: true,
+    people: true,
+    fullPool: "every president of the United States",
+    // Nicknames without their "Old", and Reagan's from his film role (the week's audit, Dec 11: each found nothing,
+    // where "old tippecanoe" and "old rough and ready" worked).
+    aliases: {
+      "Andrew Jackson": ["Old Hickory", "Andy Jackson", "General Jackson"],
+      "William Henry Harrison": ["Tippecanoe"],
+      "Zachary Taylor": ["Rough and Ready"],
+      "Ronald Reagan": ["The Gipper", "Gipper"],
+    },
+    // Redirects that name a poll, a cabinet, a term, a policy, a quote, a book or a relative, not the man.
+    junkAliases: [
+      "Trumpesque", "Trumponian", "Trumpean", "Trumponians", "Donald Trump popularity", "Trump popularity",
+      "Trump popularity rating", "Trump opinion poll", "Trump poll rating", "Donald Trump opinion poll", "Trump poll",
+      "Donald Trump popularity rating", "Donald Trump poll", "Trump polls", "Opinion pollings on the Trump presidencies",
+      "Incumbent POTUS", "Current POTUS", "Tronald Dump", "Ronald Trump", "Donald John", "45th & 47th", "Draft Biden",
+      "Jill Biden's husband", "Joe Biden cancer", "Biden Blast", "President Robinette", "Uncle Joe", "Reaganesque",
+      "Reaganian", "Remembering Reagan", "William Henry Harrison presidency", "William H. Harrison's presidency",
+      "William H. Harrison presidency", "9th presidency of the United States", "Ninth presidency of the United States",
+      "Shortest-serving president of the United States", "James Buchanan judicial appointments", "\"Vision thing\"",
+      "Taylor cabinet", "Octavia Pannell Taylor", "Octavia Taylor", "Zachary Taylor presidency", "Taylor presidency",
+      "Zachary Taylor presidential transition", "12th presidency of the United States",
+      "Twelfth presidency of the United States", "Taylorite United States", "Taylorite era", "Zachary Tyler",
+      "Dynamic Conservatism", "Elizabeth Hutchinson Jackson", "Robert B. Randolph", "Andrew Jackson assassination attempts",
+      "Thomas Jefferson survives.", "Michael Gerald Ford", "John Gardner Ford", "Ford shooting", "James Monroe and slavery",
+      "Is it the Fourth?", "George Washington between the wars", "'Tis well", "Jacob Johnson", "Nixonian", "Arthur Nixon",
+      "Harold Nixon", "Harold Samuel Nixon", "Arthur Burdg Nixon", "Marion Cleveland", "Grover Cleveland family",
+      "Benjamin Harrison, VI", "Benjamin Harrison VII", "Benjamin Harrison VIII", "Harding Factor", "Send Mike immediately.",
+      "Johnson Treatment", "Jessie Hoover", "Freedom Betrayed", "Jenna and Barbara Bush", "Barbara and Jenna Bush",
+      "Bush twins", "Hayes Arbitration on Chaco", "Martin Van Buren and slavery", "Why not the best", "Peanutgate",
+      "James Carter IV", "Jimmy Carter political positions", "Arthur P. Hinman", "I have a terrific headache.",
+      "The business of America is business", "Calvin Coolidge Supreme Court candidates", "Good morning, Robert.",
+      "Elizabeth Tyler", "Tazewell Tyler", "Tylerism", "Whig In Name Only", "The nourishment is palatable.",
+      "James K. Polks life", "James K. Polk biography", "James K. Polk life", "James K. Polk and slavery",
+      "Janes K. Polk and slavery", "James A. Garfield judicial appointments", "Eliza Garfield", "Garfield cabinet",
+      "Eliza Arabella Garfield", "James Garfield's cabinet", "James Garfield's presidency", "James Garfield presidency",
+      "Garfield presidency", "James A. Garfield presidency", "20th presidency of the United States",
+      "Twentieth presidency of the United States", "Anna Kendrick Pierce", "Frank Robert Pierce", "Franklin Pierce, Jr.",
+      "Obummer", "Roger Clinton, Sr.", "MTV president", "Clintonesque", "Hillary's husband", "Hillary Clinton's husband",
+      "3 Kings", "Camelot era", "John F. Kennedy and civil rights", "Kennedyesque", "Kennedyism",
+      "Please put out that light, James.",
+    ],
+    // Famous Americans who never were president: real names, free.
+    // A president's son is a name of his own: "donald trump jr." put Donald Trump in the box to confirm (the week's
+    // audit, Dec 11).
+    knownNames: [
+      "Benjamin Franklin", "Ben Franklin", "Alexander Hamilton", "Hillary Clinton", "Kamala Harris", "Al Gore",
+      "Mike Pence", "Dick Cheney", "JD Vance", "Bernie Sanders", "John McCain", "Mitt Romney", "Robert F. Kennedy",
+      "Martin Luther King Jr.", "Donald Trump Jr.", "Don Jr.", "Eric Trump", "Ivanka Trump", "Melania Trump",
+    ],
+  },
+  {
+    id: "body-elements",
+    debut: true,
+    category: "Science",
+    title: "Most abundant elements in the human body",
+    noun: "elements",
+    prompt: "Name the 10 chemical elements that make up the most of the human body (by mass)",
+    page: "Composition of the human body",
+    // The elements of a 70 kg body by mass, 65 of them: oxygen (45 kg, mostly in water) to chlorine (#10, 95 g);
+    // magnesium (#11) has 19 g and iron (#12) 4.2 g. Potassium and sulfur share #7 (0.14 kg each). The trace rows
+    // whose figure lost its exponent ("8×10") give none (build.ts `parseValue`): answers that say so. Five of the top
+    // 10 are also elements-crust's (oxygen, hydrogen, calcium, sodium, potassium).
+    tables: [1],
+    name: "Element",
+    value: "Mass (kg)",
+    metric: "Mass in a 70 kg person",
+    unit: " kg",
+    rename: { "Iron*": "Iron" },
+    more: Object.fromEntries([...BODY_TRACES, "Germanium"].map((n) => [n, []])),
+    notes: {
+      ...Object.fromEntries(BODY_TRACES.map((n) => [n, "a trace, under a milligram"])),
+      Germanium: "a trace",
+    },
+    // Every symbol of two letters that is no word (`withSymbols`), and the usual other spellings (ranks 11+ get no
+    // redirects).
+    aliases: withSymbols({
+      Sulfur: ["Sulphur"],
+      Phosphorus: ["Phosphorous"],
+      Aluminium: ["Aluminum"],
+      Caesium: ["Cesium"],
+    }),
+    // Symbols that are words, and redirects that are no name for the element: uses, compounds, adjectives, codes and
+    // formulas.
+    junkAliases: [
+      ...WORD_SYMBOLS, "ATC code V03AN01", "ATCvet code QV03AN01", "Oxygen partial pressure", "Oxygen rings", "Oxygen applications",
+      "Oxygen uses", "Medical oxygen", "Pure oxygen", "Active oxygen", "Oxygen, 8O", "O=O", "E948", "Carbon applications",
+      "Carbon uses", "Carbon gas", "Carbonic", "Carbonous", "Hydrogen position in periodic table",
+      "Compressed Gaseous Hydrogen", "Hydrogen applications", "Hydrogen uses", "Dihydro", "Hydrogen, 1H", "E949",
+      "Industrial nitrogen", "Nitrogenation", "Organic nitrogen", "Nitrogenous", "Nitrogenous compound",
+      "Atmospheric nitrogen", "Diazyne", "Polynitrogen", "S2 2S2 2P3", "ATC code V03AN04", "ATCvet code QV03AN04", "N≡N",
+      "Nitrogen applications", "Nitrogen uses", "E941", "Calcium compounds", "Calcium compound",
+      "Calcium cyclopentadienylide", "Calcium cyclopentadienyl", "Calcium applications", "Calcium uses",
+      "Phosphorus compounds", "Phosphorus compound", "Peak phosphorus", "Peak phosphorous",
+      "Phosphorus in biological systems", "Phosphorus in biology", "Phosphorus applications", "Phosphorus uses", "Phospho",
+      "Potassium supplements", "Potassium supplement", "Potassium compounds", "Potassium compound",
+      "Potassium Metabolism", "Potassium in nutrition and human health", "Dipotassium", "Potassium applications",
+      "Potassium uses", "Sulfur-bearing", "Sulfurous compound", "Liquid sulphur", "Wettable sulphur", "Native sulfur",
+      "ATC code D10AB02", "ATCvet code QD10AB02", "Beta-sulphur", "Beta-sulfur", "Purified sulfur", "Precipitated sulfur",
+      "Colloidal sulfur", "Sublimed sulfur", "Sulfur soap", "Sulfur mining", "Sulfur applications", "Sulfur uses",
+      "Sulphur applications", "Sulphur uses", "Burning sulphur", "Sulfuric", "Sulphuric", "Sulfurous", "Sulphurous",
+      "Monosodium", "Nitrium", "Sodium mirror", "D lines", "Tetrasodium", "Disodium", "Sodium metabolism",
+      "Sodium applications", "Sodium uses", "Sodium 23", "Liquid sodium", "Sodic", "Chlorine manufacturing process",
+      "Hydrocarbons, chlorinated", "Chlorine-iron fire", "Chlorine compounds", "Chlorine compound",
+      "Chlorine applications", "Chlorine uses", "Chloro group", "Chloro groups", "E925",
+    ],
+  },
+  {
+    id: "us-counties",
+    debut: true,
+    category: "Geography",
+    title: "Most populous US counties",
+    noun: "counties",
+    placesIn: "United States",
+    prompt: "Name the 10 most populous counties in the United States (2025 estimates)",
+    page: "List of the most populous counties in the United States",
+    // The 100 most populous counties and county equivalents, by the Census Bureau's July 2025 estimates. Riverside
+    // (#10, 2,544,916) leads Clark, Nevada (#11, Las Vegas) by 137,690; Queens (#12) and King, Washington (#13,
+    // Seattle) are close behind.
+    tables: [0],
+    name: "County",
+    value: "July 1, 2025 estimates",
+    metric: "Population (2025 est.)",
+    dataAsOf: "2025",
+    // The article titles ("Cook County, Illinois"), without the state but where two states have a county of the name.
+    nameFromLink: true,
+    nameStrip: /(?<!^(?:Orange|Montgomery|Suffolk|Middlesex|Essex|El Paso) County), [A-Z][a-z]+(?: [A-Z][a-z]+)*$/,
+    // "Los Angeles", "Cook", "Miami-Dade".
+    stripWords: /\s+County\b/g,
+    // New York City's boroughs are its counties: the table's county names, linked to the boroughs' articles.
+    rename: { Brooklyn: "Kings County", Queens: "Queens County", Manhattan: "New York County", "The Bronx": "Bronx County" },
+    aliases: {
+      "Kings County": ["Brooklyn"],
+      "Queens County": ["Queens"],
+      "New York County": ["Manhattan"],
+      "Bronx County": ["The Bronx", "Bronx"],
+    },
+    // Redirects that are no name for the county: its offices, courts and sheriffs, places and parks in it, and state
+    // names ("utah" is the state on a list of counties, not Utah County, #88). "Will" and "Lake" are plain words.
+    junkAliases: [
+      "Los Angeles County Office of Education", "LA County Office of Education", "Remington Ranch, TX",
+      "Jacintoport, Texas", "San Diego County, California Probation", "SD Metro", "Orange Hills",
+      "Orange Hills, California", "Orange Hills, CA", "South Orange County", "South Orange County, California",
+      "Orange County Public Library", "The Orange County Plain Dealer", "United States Riviera",
+      "Anaheim–Santa Ana edge city", "Santa Ana–Anaheim–Irvine, California", "Santa Ana-Anaheim-Irvine, CA",
+      "North Dade", "Brooklyn NFL", "P.S. 193", "P S 193", "PS 172", "Brooklynite", "Brooklynites",
+      "Ethnic groups in Brookyln", "Brooklyn Union", "Brooknam", "Clark County Park Police", "Clark County Coroner",
+      "Las Vegas Township, Nevada", "Las Vegas Township", "Clark County Marshal's Office", "King County Parks",
+      "King County Flood Control District", "Arlington County, Texas", "Tarrant County Sheriff's Office",
+      "San Bernardino County Museum", "Bexar County District Court", "Browardian", "South Bay",
+      "San Francisco South Bay", "Wayne County Sheriff", "Wayne County Sheriff's Office", "Wayne County Jail",
+      "Wayne County Charter", "Middlesex County Sheriff's Office", "Eden, California", "Eden, CA", "Murray, CA",
+      "Alameda County Office of Education", "Palm Beach County Sheriff's Office", "Palm Beach County Sheriff",
+      "Suffolk County Sheriff's Office", "Suff", "Suffolk County, New York Sheriff's Office",
+      "Suffolk County Legislature", "Suffolk County Executive", "Orange County Fire Rescue", "COLMS",
+      "Nassau County Executive", "Travis County Commissioners Court", "Judge Charles F. Sandoval", "Nguyễn Nam Khôi",
+      "52-3 State District Court", "Oakland County Sheriff", "Oakland County Jail", "Hennepin County Medical Examiner",
+      "Wake County Parks and Recreation", "Allegheny Land Trust", "Rodfield, Pennsylvania", "Allegheny County Council",
+      "Allegheny County Executive", "Garfield, Utah", "Salt Lake County Sheriff's Office",
+      "Richmond, California Casino Proposals", "Richmond casinos", "West contra costa casinos",
+      "Richmond Casino Proposals", "Richmond, CA Casino Proposals", "Ohmer, California",
+      "Contra Costa County Sheriff's Office", "Fairfax Station Times", "South Alexandria, Virginia",
+      "Potomac Banks, Virginia", "Potomac Banks", "Fulton County Sheriff's Office", "Buena Ayres",
+      "Buena Ayres, Arizona", "Buenos Ayres, Arizona", "Montgomery County Sheriff's Office",
+      "Mongomery County Sheriff's Office", "Mongtomery County Sheriff's Office", "Germantown Indoor Swim Center",
+      "Montgomery County, Maryland Sheriff's Office", "Montgomery County Council", "Executive of Montgomery County",
+      "Montgomery County Executive", "Denton County Sheriff's Office", "Special Programs for Aging Needs",
+      "Duval florida", "Duval fl", "DCPS", "Fresno County Sheriff's Office", "Hamilton Mill, Georgia", "Nawfside",
+      "Westchester County municipalities", "Westchester County towns", "Westchester County villages",
+      "Westchester County cities", "Capitol", "Capitol Region Council of Governments",
+      "Capitol Region Council of Governments, Connecticut", "Bergen County Blue Laws", "Bergen County Sheriff's Office",
+      "Fort Bend County Real Estate", "Prince George's County Executives", "Prince George's County Executive",
+      "Pinellas County Sheriff's Office", "Pinellas County, Florida Sheriff's Office", "Pinellas County Jail",
+      "Pinellas peninsula", "Pinellas Public Library Cooperative", "Clearwater County, Florida",
+      "Erie County Sheriff's Office", "Erie County, New York Sheriff's Office", "Charter Amendment One",
+      "Pierce County Sheriff's Office", "DuPage County Median House Values", "Keyesville, CA",
+      "Shelby County Courthouse", "Shelby County Sheriff's Office", "Essex County, New Jersey Executive",
+      "Stephanie K. Fattman", "Erin Township, Michigan", "El Paso County Judge",
+      "Montgomery County, Pennsylvania Sheriff's Office", "Lee Island Coast", "Lee County Sheriff's Office",
+      "Lee County, Florida Sheriff's Office", "Snohomish Health District", "McCollum Park",
+      "Snohomish County Sheriff's Office", "Snohomish County Transportation Authority", "Baltimore County Extension",
+      "Baltimore County Farm Burea", "Catholic immigration to Baltimore County", "Gold Coast, California", "Oklahoma",
+      "OK County, OK", "Multnomah County Chair", "Joint Office of Homeless Services", "Beargrass, Virginia",
+      "Spring Hill, Georgia", "Spring Hill, GA", "Cobb Place", "Flair Forest", "Dekalb District Attorneys Office",
+      "DeKalb County Fire and Rescue", "Lakeside, Georgia", "Utah", "UT County, UT", "Utah County Sheriff's Office",
+      "Utah County, Utah Sheriff’s Office", "Theon, Texas", "Behrnsville", "Monroe County Sheriff's Office",
+      "Monroe County, New York Sheriff's Office", "Una, Tennessee", "Denverite", "Denver East", "Graland",
+      "Norfolk County Registry of Deeds", "Pavonia", "Hudson County Freeholder", "Hudson County Sheriff's Office",
+      "Hudson County Prosecutor of the Pleas", "Jackson County Sheriff's Office", "Lake", "Slocum Lake", "Will",
+      "Old Fort Arbuckle", "Red Fork oil field",
+    ],
+  },
+  {
+    id: "germany-cities",
+    debut: true,
+    category: "Geography",
+    title: "Largest cities in Germany",
+    noun: "cities",
+    placesIn: "Germany",
+    prompt: "Name the 10 most populous cities in Germany (2025 figures)",
+    page: "List of cities in Germany by population",
+    // The 80 cities over 100,000 (Großstädte). The table's figures are 2021 estimates; each city's article now gives the
+    // state statistical offices' count for 31 Dec 2025 (updated from the 2022 census), which moves Bremen up to #10 and
+    // Essen down to #11 (list judge, Dec 11). Every row takes its article's figure: Berlin's is the December 2025
+    // estimate, Hamburg's the latest it gives (31 Dec 2024, 1,973,896; it stays #2 whatever 2025 brings). Bremen
+    // (588,413) leads Essen (573,618) by 14,795.
+    tables: [0],
+    name: "City",
+    value: "2021 estimate",
+    metric: "Population (end of 2025)",
+    dataAsOf: "2025",
+    overrides: Object.fromEntries(
+      (
+        [
+          ["Berlin", "3,700,577"], ["Hamburg", "1,973,896"], ["Munich", "1,505,036"], ["Cologne", "1,025,523"],
+          ["Frankfurt am Main", "760,656"], ["Stuttgart", "609,365"], ["Düsseldorf", "619,444"], ["Leipzig", "615,932"],
+          ["Dortmund", "600,880"], ["Essen", "573,618"], ["Bremen", "588,413"], ["Dresden", "562,764"],
+          ["Hanover", "522,803"], ["Nuremberg", "531,159"], ["Duisburg", "500,810"], ["Bochum", "358,880"],
+          ["Wuppertal", "357,243"], ["Bielefeld", "331,419"], ["Bonn", "323,587"], ["Münster", "306,368"],
+          ["Mannheim", "319,536"], ["Karlsruhe", "309,247"], ["Augsburg", "301,786"], ["Wiesbaden", "288,584"],
+          ["Mönchengladbach", "267,176"], ["Gelsenkirchen", "266,199"], ["Aachen", "263,703"], ["Braunschweig", "252,811"],
+          ["Kiel", "251,842"], ["Chemnitz", "247,252"], ["Halle", "226,186"], ["Magdeburg", "244,494"],
+          ["Freiburg im Breisgau", "238,299"], ["Krefeld", "230,738"], ["Mainz", "223,888"], ["Lübeck", "217,061"],
+          ["Erfurt", "218,793"], ["Oberhausen", "213,178"], ["Rostock", "204,929"], ["Kassel", "196,799"],
+          ["Hagen", "189,983"], ["Potsdam", "185,137"], ["Saarbrücken", "182,859"], ["Hamm", "179,108"],
+          ["Ludwigshafen am Rhein", "177,355"], ["Mülheim an der Ruhr", "171,674"], ["Oldenburg", "177,055"],
+          ["Osnabrück", "166,257"], ["Leverkusen", "168,299"], ["Darmstadt", "168,253"], ["Heidelberg", "156,092"],
+          ["Solingen", "164,621"], ["Herne", "156,266"], ["Regensburg", "151,517"], ["Neuss", "153,767"],
+          ["Paderborn", "155,906"], ["Ingolstadt", "140,799"], ["Offenbach am Main", "133,195"], ["Fürth", "131,344"],
+          ["Ulm", "130,288"], ["Würzburg", "133,753"], ["Heilbronn", "132,516"], ["Pforzheim", "134,422"],
+          ["Wolfsburg", "129,813"], ["Bottrop", "118,482"], ["Göttingen", "130,521"], ["Reutlingen", "119,040"],
+          ["Koblenz", "113,020"], ["Erlangen", "116,450"], ["Bremerhaven", "118,502"], ["Remscheid", "113,333"],
+          ["Bergisch Gladbach", "111,174"], ["Recklinghausen", "114,851"], ["Trier", "105,054"], ["Jena", "109,725"],
+          ["Moers", "101,298"], ["Salzgitter", "104,433"], ["Siegen", "102,450"], ["Gütersloh", "99,854"],
+          ["Hildesheim", "98,207"],
+        ] as [string, string][]
+      ).map(([city, value]) => [
+        city,
+        {
+          value,
+          source:
+            city === "Berlin"
+              ? "Berlin's article, December 2025 estimate"
+              : city === "Hamburg"
+                ? "Hamburg's article, 31 Dec 2024"
+                : `${city}'s article, 31 Dec 2025`,
+        },
+      ]),
+    ),
+    // The articles' own titles: "main", "ruhr" and "rhein" are rivers and a region, not part of a city to confirm.
+    rename: {
+      "Frankfurt am Main": "Frankfurt",
+      "Offenbach am Main": "Offenbach",
+      "Mülheim an der Ruhr": "Mülheim",
+      "Ludwigshafen am Rhein": "Ludwigshafen",
+    },
+    // The table puts the German name in brackets, which the name loses; ranks 11+ get no redirects. English and German
+    // spellings, and the forms without umlauts.
+    aliases: {
+      Munich: ["München", "Muenchen"],
+      Cologne: ["Köln", "Koeln"],
+      // Its usual abbreviation and its skyline's nickname; Bremen by the names Hamburg's
+      // redirects give Hamburg (the week's audit, Dec 11: each found nothing, "city of hamburg" too).
+      Frankfurt: ["Frankfurt am Main", "Frankfurt/Main", "FFM", "Mainhattan"],
+      Bremen: ["Hansestadt Bremen", "Free Hanseatic City of Bremen", "Freie Hansestadt Bremen", "City of Bremen", "Stadt Bremen"],
+      Hamburg: ["City of Hamburg", "Stadt Hamburg"],
+      Düsseldorf: ["Duesseldorf"],
+      Hanover: ["Hannover"],
+      Nuremberg: ["Nürnberg", "Nuernberg"],
+      Braunschweig: ["Brunswick"],
+      Münster: ["Muenster"],
+      Mönchengladbach: ["Moenchengladbach", "Gladbach"],
+      "Bergisch Gladbach": ["Gladbach"],
+      "Freiburg im Breisgau": ["Freiburg"],
+      Lübeck: ["Luebeck"],
+      Saarbrücken: ["Saarbruecken"],
+      Ludwigshafen: ["Ludwigshafen am Rhein"],
+      Mülheim: ["Mülheim an der Ruhr", "Muelheim"],
+      Osnabrück: ["Osnabrueck"],
+      Offenbach: ["Offenbach am Main"],
+      Fürth: ["Fuerth"],
+      Würzburg: ["Wuerzburg"],
+      Göttingen: ["Goettingen"],
+      Gütersloh: ["Guetersloh"],
+      Aachen: ["Aix-la-Chapelle"],
+      Koblenz: ["Coblenz"],
+    },
+    // Redirects that name a district, a street, a festival, a website, a hospital or the people, not the city.
+    junkAliases: [
+      "Silicon Allee", "Berlin.de", "Berlin-Zentrum", "Poststraße", "Poststrasse", "Munich City Streams", "Muenchen.de",
+      "Lit. Cologne", "Lit.COLOGNE", "Phil.cologne", "Phil. Cologne", "Lit.COLOGNE GmbH", "Silberschweinpreis",
+      "Lit und phil e.V.", "Cologner", "Stuttgart-Vaihingen", "Unterturkheim", "Untertuerkheim", "Möhringen",
+      "Stuttgart-Münster", "Stuttgart Cauldron", "Stuttgarter Kessel", "Stuttgarter", "Plagwitz", "Großzschocher",
+      "Grosszschocher", "Knauthain", "Knautnaundorf", "Kleinzschocher", "Leipzig-Heiterblick", "Buch-Stadt", "Eutritzsch",
+      "Immigration to Frankfurt", "Frankfurt City Council", "Frankfurt-Nordweststadt", "Hombruch", "Huckarde", "Dortmund.de",
+      "Essen-Kray", "Leithe", "Essen City Council", "University Hospital Essen", "Bremen enclave", "Rönnebeck",
+      "Schwachhausen", "Grohn", "Arsten",
+    ],
+    // Famous towns under 100,000 and Berlin's, Hamburg's and Munich's districts: real names, free.
+    knownNames: [
+      "Rothenburg ob der Tauber", "Rothenburg", "Garmisch-Partenkirchen", "Garmisch", "Baden-Baden", "Berchtesgaden",
+      "Füssen", "Neuschwanstein", "Neuschwanstein Castle", "Weimar", "Marburg", "Tübingen", "Konstanz", "Bamberg",
+      "Bayreuth", "Passau", "Dachau", "Wittenberg", "Lutherstadt Wittenberg", "Eisenach", "Coburg", "Lindau",
+      "Oberammergau", "Heligoland", "Helgoland", "Sylt", "Rügen", "Frankfurt (Oder)", "Frankfurt an der Oder", "Cottbus",
+      "Schwerin", "Stralsund", "Wismar", "Quedlinburg", "Goslar", "Meissen", "Meißen", "Görlitz", "Cochem",
+      "Rüdesheim am Rhein", "Speyer", "Worms", "Aschaffenburg", "Kaiserslautern", "Zwickau", "Gera", "Herzogenaurach",
+      "Kreuzberg", "Charlottenburg", "Spandau", "Neukölln", "Prenzlauer Berg", "Friedrichshain", "Altona", "St. Pauli",
+      "Reeperbahn", "Schwabing",
+      // The states' German names (the English ones are known for every list: scripts/lexicon.ts SUBDIVISIONS), and
+      // regions.
+      "Bayern", "Sachsen", "Hessen", "Thüringen", "Niedersachsen", "Nordrhein-Westfalen", "NRW", "Ruhr", "Ruhrgebiet",
+      "Rhineland", "Black Forest", "Schwarzwald", "Swabia", "Franconia", "Westphalia", "East Germany", "West Germany",
     ],
   },
 ];

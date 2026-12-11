@@ -434,12 +434,16 @@ export function judgeGuess(
   }
   if (first.kind !== "unknown") return first;
   if (fallback) return fallback;
-  if (first.vague || !first.open) return { kind: "unknown", junk: false, ...(first.vague ? { vague: first.vague } : {}) };
-  // Nothing here. A real name says so; keyboard mash doesn't look like an answer, unless the list itself is made of
-  // such strings or shares a word with it ("tk maxx" beside "T.J. Maxx").
+  const head = seriesHead(guess, puzzle, found);
+  if (head) return head;
+  if (first.vague || !(first.open || first.named)) return { kind: "unknown", junk: false, ...(first.vague ? { vague: first.vague } : {}) };
+  // Nothing here. A real name says so, a category word in it or not ("Gilead Sciences" on a list of films); keyboard
+  // mash doesn't look like an answer, unless the list itself is made of such strings or shares a word with it ("tk
+  // maxx" beside "T.J. Maxx"), and a guess with a category word in it is never mash.
   if (lex && (isKnownName(raw, lex) || isKnownName(guess.replace(/ /g, ""), lex) || isPersonWord(raw, lex))) {
     return { kind: "unknown", junk: false, known: true };
   }
+  if (first.named) return { kind: "unknown", junk: false };
   return { kind: "unknown", junk: !literal && isJunk(raw, lex) && !sharesWord(guess, puzzle) };
 }
 
@@ -454,17 +458,25 @@ function definite(r: Verdict | Reading): boolean {
   return r.kind === "duplicate" || ((r.kind === "correct" || r.kind === "near") && !r.corrected);
 }
 
-/** One reading's verdict. `open`: nothing at all fits (no category word, no subject word, no vague fit). */
-type Reading = Exclude<GuessResult, { kind: "unknown" }> | { kind: "unknown"; junk: false; vague?: number; open?: true };
+/**
+ * One reading's verdict. `open`: nothing at all fits (no category word, no subject word, no vague fit). `named`: nothing
+ * fits, and a category word sits in what may be a real name ("Gilead Sciences" on films): never mash, but a known name
+ * still says so.
+ */
+type Reading = Exclude<GuessResult, { kind: "unknown" }> | { kind: "unknown"; junk: false; vague?: number; open?: true; named?: true };
 
 function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<number>, lex?: Lexicon, offered?: string[]): Reading {
   // An ordinary word typed alone ("humans", "water") is a word, not part of a name: names that merely contain it
   // aren't readings of it. Names and partial names ("jordan", "shenzhen", "kevin") still are.
   const plain = isPlainWord(raw, lex) && !notableWords(puzzle).has(guess);
+  // On a list of places, a word of where a place is ("Orange County, California") is not a word of its name.
+  const places = placeList(puzzle);
   const candidates = [
     ...closestPerEntry(guess, puzzle.answers, true, !plain, puzzle),
     ...closestPerEntry(guess, puzzle.extras, false, !plain, puzzle),
-  ].sort((a, b) => a.dist - b.dist);
+  ]
+    .filter((c) => !(places && c.viaWord && onlyWhere(c.entry.name, c.pair[1])))
+    .sort((a, b) => a.dist - b.dist);
 
   const best = candidates[0];
   const resolve = (c: Candidate, corrected: boolean): Reading => {
@@ -520,7 +532,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     // free, rather than a life charged for the less likely reading. When the longer names are no more prominent
     // ("Matterhorn" vs Klein Matterhorn), the exact name is the obvious reading and counts.
     const n = named[0];
-    const better = wordMatches(guess, candidates)
+    const better = wordMatches(guess, candidates, places)
       .filter((c) => c !== n && prominence(c) < prominence(n) && !(c.inTop10 && found.has(c.entry.rank)))
       .sort((a, b) => prominence(a) - prominence(b));
     const likelier = better.some((c) => c.inTop10 || (n.entry.rank === 0 && c.entry.rank > 0));
@@ -567,6 +579,12 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     const open = cs.filter((c) => !(c.inTop10 && found.has(c.entry.rank))).sort(byProminence);
     if (open.length === 0) return resolve([...cs].sort(byProminence)[0], false);
     if (crowd(cs)) return { kind: "unknown", junk: false, vague: cs.length };
+    // On a list of one office's holders, a first name several of them share is none of them in particular: "james" on
+    // the oldest presidents put Buchanan (#5) in the box, "george" Bush Sr. rather than Washington (list judge, Dec
+    // 11). Three or more ask for more; two are offered ("andrew": Jackson and Johnson). Elsewhere the list's order is
+    // fame enough: "michael" on NBA points is Michael Jordan.
+    const firsts = lone && !surname && officeList(puzzle) ? cs.filter((c) => nameRole(c) === "first").length : 0;
+    if (firsts >= 3) return { kind: "unknown", junk: false, vague: cs.length };
     const [top, next] = open;
     if (!next) return resolve(top, true);
     // Someone in the pool with that surname keeps a surname match far down, or a first name, from standing out.
@@ -577,7 +595,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
       ((topRole === "surname" && top.entry.rank > FAMOUS_RANK) || (surname && topRole === "first"));
     const standsOut = (top.inTop10 && !next.inTop10) || (top.entry.rank > 0 && next.entry.rank === 0 && !namesake);
     const franchise = typed && titleHead(guess, top) && open.some((c) => c !== top && notableNearMiss(c) && titleHead(guess, c));
-    if (standsOut && !franchise) return resolve(top, true);
+    if (standsOut && !franchise && firsts < 2) return resolve(top, true);
     if (top.entry.rank === 0 && open.length > VAGUE_ABOVE) return { kind: "unknown", junk: false, vague: open.length };
     // Alphabetical, so the order never hints at which choice is in the top 10.
     const names = open.slice(0, max).map((c) => c.entry.name).sort((a, b) => a.localeCompare(b));
@@ -613,12 +631,14 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const subject = subjectWords(puzzle.noun);
   const words = guess.split(" ");
   const smallNumber = (w: string) => /^\d{1,2}$/.test(w);
-  const category = words.some(isCategory);
-  const aboutList = (w: string) => GENERIC.has(w) || subject.has(w) || smallNumber(w) || isCategory(w);
+  const sites = siteList(puzzle);
+  const kind = (w: string) => isCategory(w) || (sites && (SITE_KINDS.has(w) || SITE_KINDS.has(singularOf(w)) || SITE_KINDS.has(w.replace(/es$/, ""))));
+  const category = words.some(kind);
+  const aboutList = (w: string) => GENERIC.has(w) || subject.has(w) || smallNumber(w) || kind(w);
   // A category fits its singular too: "burgers" fits Burger King.
   const fitCount = () => {
     const singular = category ? words.map(singularOf).join(" ") : guess;
-    return new Set([...allExact, ...wordMatches(guess, candidates), ...wordMatches(singular, candidates)].map((c) => c.entry)).size;
+    return new Set([...allExact, ...wordMatches(guess, candidates, places), ...wordMatches(singular, candidates, places)].map((c) => c.entry)).size;
   };
   if (words.every(aboutList) && !words.every(smallNumber)) {
     if (strong.length) return fits(strong, false);
@@ -676,7 +696,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
 
   // A whole word (or run of words) from a longer name is a short form, not a misspelling. It is checked before
   // near-spellings, which are weaker evidence ("wilt" is two letters from "West").
-  const partial = plain ? [] : wordMatches(guess, candidates);
+  const partial = plain ? [] : wordMatches(guess, candidates, places);
   if (partial.length > 0) {
     const r = fits(partial, true);
     if (!stray(r)) return r;
@@ -694,6 +714,15 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   if (lead) {
     const c = candidates.find((x) => x.entry === lead);
     if (c) return resolve(c, true);
+  }
+
+  // The plural of a name several entries share ("carolinas", "virginias", "the congos") is all of them, offered as
+  // equals as the name alone is ("carolina"), not the most prominent one put in the box: South Carolina (#8) was, with
+  // North Carolina at #12 (list judge, first-states, Dec 11).
+  if (guess.endsWith("s")) {
+    const one = guess.replace(/^the /, "").slice(0, -1);
+    const shared = candidates.filter((c) => coreName(c.entry.name) === one);
+    if (shared.length > 1 && shared.length <= MAX_CHOICES) return choose(shared, false);
   }
 
   // Near-spellings are corrected in the input for the player to confirm. Two equally close readings
@@ -720,6 +749,8 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const close = candidates.filter((c) => {
     if (c.entry.elsewhere) return false;
     if (ownName && c.dist !== slipDist) return false;
+    // A misspelling the bank stores finds its own entry, a plain word or someone's name though it is: "lily" is Lilly.
+    if (c.dist <= 2 && [c.entry.name, ...c.entry.aliases].some((n) => isSlipOf(guess, n, lex))) return true;
     if (person && !(ofNames ? sameName(guess, normalize(c.entry.name)) : oneSlipOfName(guess, c.entry))) return false;
     // An ordinary word was typed on purpose: one slip at most, keeping its first letter, onto a ranked answer ("hungry"
     // is Hungary; "barrel" is not Brazil, "rice" not the pool's Nice, "doodle" not Poodle). A short word slipped is
@@ -742,7 +773,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     if (readings.length <= MAX_CHOICES) return natural(readings, MAX_TYPO_CHOICES);
   }
 
-  return { kind: "unknown", junk: false, ...(category ? {} : { open: true as const }) };
+  return { kind: "unknown", junk: false, ...(category ? { named: true as const } : { open: true as const }) };
 }
 
 /** Whether `a` is `b` with two neighbouring letters swapped ("micheal" / "michael"). */
@@ -779,9 +810,48 @@ const CATEGORIES = new Set(
     "cheeseburger sandwich taco burrito kebab donut doughnut bagel bakery bread pastry cake dessert cookie noodle ramen " +
     "sushi fries salad soup steak chicken seafood fish meat fruit vegetable veg veggie grain cereal nut berry dairy " +
     "sport football soccer basketball baseball hockey rugby cricket tennis golf volleyball handball softball lacrosse " +
-    "racing motorsport boxing wrestling esport"
+    "racing motorsport boxing wrestling esport " +
+    // Industries ("pharma" put Astellas Pharma in the box on pharma-companies, "health" CVS Health on retailers: the list
+    // judge, Dec 11)
+    "pharma pharmaceutical healthcare health laboratory science"
   ).split(" "),
 );
+/**
+ * Kinds of site, which name no one site on a list of sites (`SITE_NOUNS`): "basilica" put St. Peter's (#3) in the box
+ * on monuments, "memorial" the Lincoln Memorial (the builder, Dec 11). Elsewhere they are words of names: "abbey" is
+ * Abbey Road on albums.
+ */
+const SITE_KINDS = new Set(
+  (
+    "monument memorial basilica cathedral church chapel mosque temple shrine abbey palace castle fort fortress tower " +
+    "wall statue tomb mausoleum bridge"
+  ).split(" "),
+);
+const SITE_NOUNS = new Set("monuments landmarks attractions sites palaces castles buildings".split(" "));
+function siteList(puzzle: Puzzle): boolean {
+  return SITE_NOUNS.has(normalize(puzzle.noun ?? ""));
+}
+/**
+ * Lists of one office's holders (`officeList`). They are all famous for the office and ranked by something else (age,
+ * time served), so the list's order says nothing about which of them a shared first name means.
+ */
+const OFFICE_NOUNS = new Set("presidents ministers monarchs kings queens popes emperors chancellors governors".split(" "));
+function officeList(puzzle: Puzzle): boolean {
+  return OFFICE_NOUNS.has(normalize(puzzle.noun ?? "").split(" ").pop() ?? "");
+}
+/** Lists of places, whose names may end in where they are after a comma ("River Ash, Surrey"). */
+const PLACE_NOUNS = new Set(
+  "counties cities areas metros islands lakes rivers mountains museums stadiums monuments landmarks parks airports ports deserts".split(" "),
+);
+function placeList(puzzle: Puzzle): boolean {
+  return PLACE_NOUNS.has(normalize(puzzle.noun ?? "").split(" ").pop() ?? "");
+}
+/** Whether a word of a place's name is only in where it is, after the comma: "california" in Orange County, California. */
+function onlyWhere(name: string, word: string): boolean {
+  const comma = name.lastIndexOf(",");
+  if (comma <= 0) return false;
+  return normalize(name.slice(comma + 1)).split(" ").includes(word) && !normalize(name.slice(0, comma)).split(" ").includes(word);
+}
 function singularOf(w: string): string {
   if (w.endsWith("ies")) return `${w.slice(0, -3)}y`;
   if (w.endsWith("es") && CATEGORIES.has(w.slice(0, -2))) return w.slice(0, -2);
@@ -843,6 +913,8 @@ function countryEntries(guess: string, puzzle: Puzzle, lex?: Lexicon): Set<Entry
 
 /** Short forms people type for whole words: "mt fuji", "st louis", "ft worth", "law n order". */
 const SHORT_FORMS: Record<string, string[]> = {
+  xmas: ["christmas"],
+  xmases: ["christmases"],
   mt: ["mount"],
   mtn: ["mountain"],
   mount: ["mt"],
@@ -903,6 +975,32 @@ export function readings(guess: string, puzzle: Pick<Puzzle, "noun">): { text: s
     add(words.slice(0, -1).join(" "), true);
   }
   return out;
+}
+
+/**
+ * On a list of series, a title that starts with one series' whole name is likely one of its films or games, though it
+ * is a name of its own: "batman returns" is Batman, "toy story 3" Toy Story. Offered to confirm, since a title can
+ * belong to another series ("batman v superman" is the DC Extended Universe), and only when nothing else fits.
+ */
+const SERIES_NOUN = /\b(franchises|film series)$/;
+function seriesHead(guess: string, puzzle: Puzzle, found: Set<number>): Verdict | undefined {
+  if (!SERIES_NOUN.test(normalize(puzzle.noun ?? ""))) return undefined;
+  const words = guess.split(" ");
+  for (let n = words.length - 1; n >= 1; n--) {
+    const lead = words.slice(0, n);
+    if (lead.every((w) => GENERIC.has(w))) continue;
+    const head = lead.join(" ");
+    // A one-word series name starts other titles too ("fate of ophelia", "Legend: The Best of Bob Marley"): it is the
+    // series only with one more word or a sequel's number after it ("batman returns", "shrek 2").
+    if (n === 1 && (head.length < 3 || words.length > 2)) continue;
+    const hits = [...puzzle.answers, ...puzzle.extras].filter((e) => formsOf(e).forms.includes(head));
+    if (hits.length !== 1) continue;
+    const [entry] = hits;
+    const top = puzzle.answers.includes(entry);
+    if (top && found.has(entry.rank)) return { kind: "duplicate", entry };
+    return { kind: top ? "correct" : "near", entry, corrected: true };
+  }
+  return undefined;
 }
 
 /** Most choices offered for a name the player actually wrote (a shared alias or a shared word). */
@@ -1310,7 +1408,7 @@ function nameWords(name: string): string[] {
  * Entries whose name contains the guess as whole words. Names only: redirect aliases include phrases like
  * "Russell–Chamberlain rivalry", which would make "Russell" point at Wilt Chamberlain.
  */
-function wordMatches(guess: string, candidates: Candidate[]): Candidate[] {
+function wordMatches(guess: string, candidates: Candidate[], places = false): Candidate[] {
   const words = guess.split(" ");
   const compact = guess.replace(/ /g, "");
   if (compact.length < 4 || words.every((w) => GENERIC.has(w))) return [];
@@ -1319,7 +1417,12 @@ function wordMatches(guess: string, candidates: Candidate[]): Candidate[] {
   const gapped = words.filter((w) => !GENERIC.has(w)).length >= 2;
   return candidates.filter(({ entry }) => {
     const nameWords = normalize(entry.name).split(" ");
-    return hasWordSpan(nameWords, compact) || (gapped && inOrder(nameWords, words));
+    // On a list of places, what follows the name's comma is where it is ("Orange County, California"): it adds to the
+    // name and never makes one by itself, so "california" is no county (`placeList`).
+    const comma = places ? entry.name.lastIndexOf(",") : -1;
+    const head = comma > 0 ? normalize(entry.name.slice(0, comma)).split(" ") : nameWords;
+    const inHead = (w: string) => head.includes(w) && !GENERIC.has(w);
+    return hasWordSpan(head, compact) || (gapped && inOrder(nameWords, words) && (head === nameWords || words.some(inHead)));
   });
 }
 

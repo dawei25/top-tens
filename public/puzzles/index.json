@@ -876,5 +876,79 @@
   "title": "Largest stock exchanges",
   "category": "Business",
   "blitz": false
+ },
+ {
+  "id": "first-states",
+  "title": "First US states to join the Union",
+  "category": "Culture",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "christmas-films",
+  "title": "Highest-grossing Christmas films",
+  "category": "Entertainment",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "container-ports",
+  "title": "Busiest container ports",
+  "category": "Business",
+  "blitz": true
+ },
+ {
+  "id": "europe-area",
+  "title": "Largest European countries by area",
+  "category": "Geography",
+  "blitz": true
+ },
+ {
+  "id": "immigrant-countries",
+  "title": "Countries with the most immigrants",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "pharma-companies",
+  "title": "Largest drug companies by revenue",
+  "category": "Business",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "us-coastline",
+  "title": "US states with the longest coastlines",
+  "category": "Geography",
+  "blitz": false
+ },
+ {
+  "id": "oldest-presidents",
+  "title": "Oldest US presidents at inauguration",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "body-elements",
+  "title": "Most abundant elements in the human body",
+  "category": "Science",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "us-counties",
+  "title": "Most populous US counties",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "germany-cities",
+  "title": "Largest cities in Germany",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]

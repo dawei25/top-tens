@@ -1,0 +1,56 @@
+{
+  "id": "immigrant-countries",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 4,
+  "scores": {
+    "recognizability": 5,
+    "curve": 3,
+    "fairness": 4,
+    "data": 2,
+    "fun": 3,
+    "blitzDepth": 5
+  },
+  "casual": {
+    "found": 9,
+    "livesLost": 5,
+    "guesses": 15
+  },
+  "fan": {
+    "found": 9,
+    "livesLost": 5,
+    "guesses": 14
+  },
+  "blitzCasual": {
+    "scored": 24,
+    "named": 24
+  },
+  "difficulty": 2,
+  "tags": [
+    "geography",
+    "people",
+    "migration"
+  ],
+  "audience": "anyone",
+  "summary": "Good prompt, wrong numbers. Egypt at #6 and the France, Germany and Spain figures were edited on the Wikipedia table and are not the UN 2024 figures it cites. By the UN, Egypt has 1.1 million and Russia is the real #10.",
+  "reasons": [
+    "The UN's 2024 migrant stock (republished by Our World in Data; un.org refused the fetch) matches the table to the unit for 9 of its 13 biggest rows. It does not match Germany (16,750,084, table 17,750,084), France (9,186,757, table 12,986,757), Spain (8,870,527, table 9,510,527) or Egypt (1,139,820, table 9,985,453). Three of these keep the UN figure's last digits.",
+    "France: these are not two definitions. 12,986,757 is no published figure. The UN's 9,186,757 (13.8%) is the foreign-born count that Immigration to France quotes as 9.2 million. INSEE's 7.3 million 'immigres' is a narrower count. The game should show 9,186,757.",
+    "Egypt: 9.99 million is close to IOM's 2022 count of 9.0 million migrants (Sudanese, Syrians, Yemenis, Libyans). The fact explains that number, but it is not the UN migrant stock the list names. By the UN, Egypt is nowhere near the top 10.",
+    "As built, Australia #10 (8,111,404) and Russia #11 (7,605,774) are both sourced UN figures, but only Egypt's false figure pushes Russia out. With the UN figures: UK #4, France #5, Spain #6, Canada #7, UAE #8, Australia #9, Russia #10, then Turkey #11 (7,083,501) and Italy #12. No tie.",
+    "Play: the prompt says plainly what is counted (born in another country). Casual found US, Germany, UK, Canada, Australia, France, Spain, UAE and Saudi Arabia; Italy, Sweden, Mexico, Switzerland and Japan cost lives, all with ranks shown. Russia cost the fan a life though it is the UN's #10; fixed, the fan's first 10 guesses are all 10.",
+    "Fixed, it is on the easy edge for Today's list (casual 9 here, 7 in the builder's run) and a very good Blitz (24 of 24 scored). The closest bank list, tourism, measures something else."
+  ],
+  "fixes": [
+    "scripts/topics.ts immigrant-countries: add overrides with the UN DESA International Migrant Stock 2024 figures for the rows the page edited away from them. Top 10: Germany '16,750,084', France '9,186,757' (Immigration to France's lead: 'In 2024, the United Nations estimated 9.2 million immigrants'), Spain '8,870,527', Egypt '1,139,820'. Below: Jordan '5,280,168', Switzerland '2,773,840', Hungary '689,565', South Korea '1,811,507', Poland '1,739,901'. Source: UN DESA International Migrant Stock 2024 (Our World in Data, migrant-stock-total, 2024).",
+    "After the overrides the top 10 is United States, Germany, Saudi Arabia, United Kingdom, France, Spain, Canada, United Arab Emirates, Australia, Russia. Add a sourced fact for Russia (who its immigrants are, e.g. from Central Asia and Ukraine). Update the topic comment: Egypt is no longer the surprise; Turkey #11 and Italy #12 are the near misses. Then re-judge: with Russia in, a casual may find 9 and the list may suit Blitz better than Today's list.",
+    "Guard for docs/IMPROVE.md (judge-brief or validate.ts line): a top-10 figure that disagrees with the entry's own article (France 12.99M vs the article's UN 9.2M), or whose share column implies the wrong population (France 18.80% implies 69M people), means the source row was edited. Check the dataset the column cites before building on it, and do not trust the page's lead, which followed the edited table.",
+    "Bank-wide, minor: junk redirect aliases 'Sisi regime' (Egypt, on 25 lists) and 'Ranked lists of UAE Emirates' (UAE, on 23 lists) are not names of the country."
+  ],
+  "fixed": {
+    "at": "2026-12-11",
+    "by": "coordinator",
+    "checked": "Rebuilt on the UN's 2024 figures for the nine edited rows (932d0df): Russia #10, Turkey #11, Egypt out of the top 10, a sourced fact for Russia, pinned in aliases.test.ts."
+  }
+}

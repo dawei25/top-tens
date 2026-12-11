@@ -10,6 +10,21 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
 
 ## Pending
 
+- [ ] **Dec 21 week audit (Dec 11): bank-wide follow-ups.** Fixed on the eight lists that run next; the rest wait
+      for a full rebuild.
+      - "united state" finds nothing on any country list (both words generic, and one slip in a 5-letter word is
+        another word): a country alias for the United States, as immigrant-countries now has.
+      - A film typed with its year ("Frozen 2 (2019)") finds nothing on animated-films, films-gross, us-box-office,
+        expensive-films, pixar-films: "<title> <year>" aliases from each table's year, as christmas-films now has.
+      - film-series: each series' film titles as aliases ("batman returns", "toy story 3"). The matcher offers the
+        series to confirm meanwhile (`seriesHead`); aliases would count them at once.
+      - US state nicknames and colonial names on every US-state list (first-states has them); `STATE_FORMS` and
+        `STATE_JUNK` (us-coastline) on us-states-area, us-states-population, us-states-gdp.
+      - Junk redirect aliases seen in the old-vs-new comparison ("Sisi regime" on a country, "Ranked lists of UAE
+        Emirates"): drop redirects that name a list, a regime or a period rather than the place.
+      - body-elements: masses in g or mg rather than decimals of a kg; the "a trace" rows' superscript exponents
+        (Gold 2×10⁻⁷ kg) parsed into real figures.
+
 - [ ] **populous-islands, Luzon and Mindanao figures** (judge, Dec 5; re-judged daily list): Luzon's 64.3 million and
       Mindanao's 27.4 million look like whole island-group totals (the list's 19 Philippine islands add up to more than
       the country). Check against the page at its next fetch; the top 10 holds either way, only #4 and #5 might swap.

@@ -6,7 +6,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { normalize } from "../src/game/match";
 import type { Entry, Puzzle } from "../src/game/types";
-import { CITY_FORMS, COUNTRY_FORMS, DEMONYMS, INTENT, NICKNAMES, STATE_FORMS } from "./intent";
+import { CITY_FORMS, COUNTRY_FORMS, DEMONYMS, INTENT, NICKNAMES, STATE_FORMS, STATE_NICKNAMES } from "./intent";
+
+/** "Elf 2003" on Elf: one of the entry's own names with the table's year after it (a topic's `titleYears`). */
+const titleYear = (alias: string, forms: string[]) => {
+  const base = normalize(alias).match(/^(.+) (?:1[89]|20)\d\d$/)?.[1];
+  return !!base && forms.some((f) => f !== alias && normalize(f) === base);
+};
 
 /** Curated forms shared by many lists (countries, cities, states, athletes' nicknames). */
 const SHARED_FORMS = [
@@ -14,6 +20,7 @@ const SHARED_FORMS = [
   ...CITY_FORMS.flat(),
   ...Object.values(NICKNAMES).flat(),
   ...Object.values(STATE_FORMS).flat(),
+  ...Object.values(STATE_NICKNAMES).flat(),
   "Congo",
   "Congolese",
 ];
@@ -235,6 +242,20 @@ export function countryTwice(p: Pick<Puzzle, "answers" | "extras">): string[] {
 
 /** Lists built from this day merge one country's two names (build.ts); older builds only warn until rebuilt. */
 export const COUNTRY_TWICE_FROM = "2026-11-04";
+
+/** The whole country's names, which no state takes: "us" is not Hawaii. */
+const US_NAMES = new Set(["us", "u s", "usa", "u s a", "united states", "united states of america", "america"]);
+
+/**
+ * Aliases on a list of US states that name the whole country: "U.S." was a redirect to Hawaii, so "us" put Hawaii in
+ * the box on us-coastline (list judge, Dec 11). The country is never one of its states.
+ */
+export function countryAliasOnState(p: Pick<Puzzle, "answers" | "extras">, topic?: Pick<Topic, "universe">): string[] {
+  if (![topic?.universe ?? []].flat().includes("us-states")) return [];
+  return [...p.answers, ...p.extras].flatMap((e) =>
+    e.aliases.filter((a) => US_NAMES.has(normalize(a))).map((a) => `${e.name}: alias "${a}" names the whole country`),
+  );
+}
 
 /**
  * Teams of a team universe the list can't take by nickname: every member's other names ("Cubs", "Nats") must be
@@ -501,8 +522,10 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   for (const e of all) {
     const forms = [e.name, ...e.aliases];
     for (const a of e.aliases) {
-      if (gluedAlias(a, forms)) warn(`"${e.name}": alias "${a}" looks like several names glued together`);
-      if (curated.has(normalize(a))) continue;
+      const handWritten = curated.has(normalize(a)) || (topic?.titleYears && titleYear(a, forms));
+      // A name written by hand is spelled as meant: "GlaxoSmithKline" beside "Glaxo" and "SmithKline" (GSK).
+      if (!handWritten && gluedAlias(a, forms)) warn(`"${e.name}": alias "${a}" looks like several names glued together`);
+      if (handWritten) continue;
       if (blockedAlias(a, [e.name])) err(`"${e.name}": alias "${a}" is a slur or an insult`);
       let why = junkRedirect(a, { names: [e.name], forms, works: topic?.works, webNames: topic?.webNames });
       // "New York City, NY" on New York: the build knew New York City as one of its names; here it is an alias.
@@ -550,6 +573,7 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   for (const e of sameAsUniverse(p, topic)) warn(e);
   for (const e of countryTwice(p)) ((p.source?.asOf ?? "") >= COUNTRY_TWICE_FROM ? err : warn)(e);
   for (const e of missingNicknames(p, topic)) err(`team nickname: ${e}`);
+  for (const e of countryAliasOnState(p, topic)) err(e);
 
   // A regional list's places outside its region cost a life and say so: "Japan isn't in Europe." (owner, cycle 7).
   const named = undeclaredRegion(topic);

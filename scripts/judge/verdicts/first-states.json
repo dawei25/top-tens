@@ -1,0 +1,25 @@
+{
+  "id": "first-states",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 15 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["history", "us states"],
+  "audience": "anyone, Americans most",
+  "summary": "The 13 colonies minus three: New York (#11), North Carolina and Rhode Island ratified too late and cost lives. Clear prompt, clean data, on the easy side of the target.",
+  "reasons": [
+    "Title and prompt say it plainly: joined first, by the date each ratified or was admitted. Players reach for the 13 colonies and 10 of the 13 score; Delaware (\"The First State\") is the gimme, New Hampshire the one people forget.",
+    "Casuals found 8 (typical), 9 (remembers 12 colonies) and 8 (non-US), each ending on New York #11, North Carolina #12, Rhode Island #13, Vermont #14 or Maine #23. Every miss shows its date, so New York a month after Virginia reads as a near miss. Fan 10/10, one life. Crowd average about 5.9.",
+    "Short forms and misspellings work: penn, mass, conn, nj, va, sc, nh, conneticut, massachusets, virgina, deleware; \"jersey\" and \"hampshire\" ask first. DC, Puerto Rico, Boston and \"united states\" are free.",
+    "Facts are right and agree with the dates; the #10/#11 dates are sourced, no citation-needed tags. A fresh history angle on the US-states universe the owner likes; keep it a few days off other US-states lists."
+  ],
+  "fixes": [
+    "Rank 11+ states carry only postal codes and cached redirects: \"n carolina\" and \"n. carolina\" say it isn't an answer here, while \"s carolina\" finds South Carolina (\"w virginia\" fails on every states list). Give all 50 us-states entries the same short forms (N. Carolina, W. Virginia, N. Dakota, S. Dakota) whatever their rank. Free today, so not blocking.",
+    "Matcher (src/game, coordinator): \"carolinas\" asks \"did you mean South Carolina?\", picking whichever Carolina is in the top 10 (North Carolina on us-states-population), while \"carolina\" offers both. Here it settles the list's one coin flip for free; offer both."
+  ]
+}

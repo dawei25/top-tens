@@ -1,0 +1,52 @@
+{
+  "Russia": {
+    "text": "The whole country spans eleven time zones and borders fourteen countries.",
+    "source": "https://en.wikipedia.org/wiki/Russia",
+    "evidence": "It is the largest country in the world, spanning eleven time zones and sharing land borders with fourteen countries."
+  },
+  "Ukraine": {
+    "text": "Its only mountains are the Carpathians in the west and the Crimean Mountains on the southern coast.",
+    "source": "https://en.wikipedia.org/wiki/Ukraine",
+    "evidence": "The country's only mountains are the Carpathian Mountains in the west, of which the highest is Hoverla at 2,061 metres (6,762 ft), and the Crimean Mountains, in the extreme south along the coast."
+  },
+  "France": {
+    "text": "Metropolitan France, its European part, is the largest country in the European Union.",
+    "source": "https://en.wikipedia.org/wiki/France",
+    "evidence": "Metropolitan France covers 551,500 square kilometres (212,935 sq mi), the largest among European Union members."
+  },
+  "Spain": {
+    "text": "Its highest point is Teide, an active volcano on the Canary Islands, not on the mainland.",
+    "source": "https://en.wikipedia.org/wiki/Spain",
+    "evidence": "The highest point in Spain is the Teide, a 3,718-metre (12,198 ft) active volcano in the Canary Islands."
+  },
+  "Sweden": {
+    "text": "About 65% of its land is covered with forest.",
+    "source": "https://en.wikipedia.org/wiki/Sweden",
+    "evidence": "Around 65% of Sweden's total land area is covered with forests."
+  },
+  "Norway": {
+    "text": "Its rugged coast is broken by huge fjords and thousands of islands.",
+    "source": "https://en.wikipedia.org/wiki/Norway",
+    "evidence": "The rugged coastline is broken by huge fjords and thousands of islands."
+  },
+  "Germany": {
+    "text": "Its highest point is the Zugspitze in the Alps, at 2,963 metres.",
+    "source": "https://en.wikipedia.org/wiki/Germany",
+    "evidence": "Elevation ranges from the mountains of the Alps (with the highest point being the Zugspitze at 2,963 metres or 9,721 feet) in the south to the shores of the North Sea and the Baltic Sea."
+  },
+  "Finland": {
+    "text": "It has about 168,000 lakes and 179,000 islands.",
+    "source": "https://en.wikipedia.org/wiki/Finland",
+    "evidence": "Finland has about 168,000 lakes (of area larger than 500 m2 or 0.12 acres) and 179,000 islands."
+  },
+  "Poland": {
+    "text": "It protects the European bison, Europe's heaviest land animal.",
+    "source": "https://en.wikipedia.org/wiki/Poland",
+    "evidence": "Among the most protected species is the European bison, Europe's heaviest land animal, as well as the Eurasian beaver, the brown bear, the northern lynx, the Eurasian wolf and the Tatra chamois."
+  },
+  "Italy": {
+    "text": "Two other countries lie entirely inside it: San Marino and Vatican City.",
+    "source": "https://en.wikipedia.org/wiki/Italy",
+    "evidence": "The sovereign states of San Marino and Vatican City (the smallest country in the world and headquarters of the worldwide Catholic Church under the governance of the Holy See) are enclaves within Italy, while Campione d'Italia is an Italian exclave in Switzerland."
+  }
+}

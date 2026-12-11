@@ -1,0 +1,56 @@
+{
+  "id": "us-counties",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": {
+    "recognizability": 4,
+    "curve": 4,
+    "fairness": 4,
+    "data": 4,
+    "fun": 4,
+    "blitzDepth": 4
+  },
+  "casual": {
+    "found": 7,
+    "livesLost": 2,
+    "guesses": 15
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 2,
+    "guesses": 12
+  },
+  "blitzCasual": {
+    "scored": 18,
+    "named": 22
+  },
+  "difficulty": 3,
+  "tags": [
+    "geography",
+    "united states",
+    "population"
+  ],
+  "audience": "Americans, and anyone who knows US cities",
+  "summary": "A good daily for a player who thinks in cities: Los Angeles, San Diego, Dallas and Miami work as typed, Chicago or Houston cost nothing, and Clark, Queens and King just miss. One fix before it runs: typing \"california\" gives away Orange County.",
+  "reasons": [
+    "Casual who thinks in cities: 7 found, 2 lives lost (New York, Philadelphia), 3 left. One who knows Maricopa and Harris from the news finds 9 (4 lost); a British player who watches US TV finds 6 (3 lost). Fan 10/10 in 12 guesses, 2 lost (Queens, King). Crowd average about 5.5 to 6.",
+    "Cities that aren't counties are free and said plainly (\"Chicago isn't in this ranking.\"), and the misses that cost lives are near ones: Clark (Las Vegas) #11, Queens #12, King (Seattle) #13. \"new york\" is New York County (#21), the trap most players hit, and a fair one: the city is five counties and Brooklyn is #9.",
+    "Counties under #100 are free with \"Not one of the 100 counties here.\" Shared names hold up: \"orange county\" is California's (Florida's #28 needs the state, New York's is free), Montgomery, Suffolk, Middlesex, Essex and El Paso offer both, and Kings and Queens are New York's only.",
+    "Census July 2025 estimates, cited on the page, no citation-needed tags; Riverside (#10) leads Clark by 137,690. All ten facts name the state and agree with their evidence and the figures shown. Misspellings work (maricoppa, dalas, riversde, los angelas county).",
+    "A set universe of places the owner likes. Non-US players can play it through city names (6 found), but it leans American: keep it a few days apart from first-states, the week's other US list."
+  ],
+  "fixes": [
+    "Before it runs: typing the state \"california\" alone puts #6 Orange County, California in the confirm box, since it is the only top-10 name with a state word in it. Show the California entry as plain \"Orange County\" (nameStrip in scripts/topics.ts, keeping \", Florida\" on #28). Then \"california\" is free and \"orange county\" counts at once instead of asking. \"florida\" and \"texas\" still offer Orange County, Florida (#28) and El Paso / Montgomery County, Texas, each a lost life if confirmed. The general fix belongs in the matcher (src/game/match.ts, coordinator): treat a US state's name typed alone like a country's name, never as part of a longer name that contains it.",
+    "Matcher (src/game/match.ts, coordinator): with nothing found, \"king county\" offers \"King County / Kings County\", so a player who knows Seattle's county (#13) is shown Brooklyn's (#9) to tap. A typed full name should read as that entry, as \"king\" alone already does.",
+    "Aliases: \"la\", \"l.a.\", \"oc\" and \"the oc\" get \"Not one of the 100 counties here.\" about the two most famous counties on the list. Let the Los Angeles intent group (scripts/intent.ts: LA, L.A.) reach Los Angeles County, and add OC and The OC to Orange County, California. Optional: the \"Co\" short form on every county (\"cook co\" and \"los angeles co\" fail while \"harris co\" works).",
+    "New York County's miss line reads \"New York County is #21 (population: 1,664,862).\" to a player who typed \"new york\" meaning a city of 8 million. Show it as \"New York County (Manhattan)\" so the list's most common lost life explains itself.",
+    "Low priority: county names that other states share, where only one is in the top 100, carry no state. So \"jefferson county alabama\", \"marion county oregon\" and \"polk county iowa\" are corrected to Kentucky's, Indiana's and Florida's counties (a lost life if confirmed, and points in Blitz), and \"kings county california\" to Brooklyn's (#9). Give those entries their state, and make another state's county of the same name free."
+  ],
+  "fixed": {
+    "at": "2026-12-11",
+    "by": "coordinator",
+    "checked": "lineup-1211 9a5bebd: on lists of places, the words after a name's comma never name it; california, florida and texas are free; guarded in real.test.ts."
+  }
+}

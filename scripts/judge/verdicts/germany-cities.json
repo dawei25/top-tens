@@ -1,0 +1,54 @@
+{
+  "id": "germany-cities",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 5,
+  "scores": {
+    "recognizability": 4,
+    "curve": 4,
+    "fairness": 3,
+    "data": 3,
+    "fun": 3,
+    "blitzDepth": 4
+  },
+  "casual": {
+    "found": 7,
+    "livesLost": 5,
+    "guesses": 12
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 2,
+    "guesses": 12
+  },
+  "blitzCasual": {
+    "scored": 17,
+    "named": 20
+  },
+  "difficulty": 3,
+  "tags": [
+    "geography",
+    "cities",
+    "europe",
+    "germany"
+  ],
+  "audience": "anyone",
+  "summary": "A good daily once the figures are current. On the 2021 estimates Essen is #10, but the 2025 figures in every city's article put Bremen at #10 and Essen at #11.",
+  "reasons": [
+    "Wrong #10: the table is Destatis 2021, from before the 2022 census revision. The 31 Dec 2025 figures (state statistical offices, census-based, in each city's infobox) give Bremen 588,413 and Essen 573,618. They also reorder #6 to #8 (Düsseldorf 619,444, Leipzig 615,932, Stuttgart 609,365; Stuttgart is #6 in the game).",
+    "Plays well. The casual found Berlin, Munich, Hamburg, Frankfurt, Cologne, Stuttgart and Düsseldorf (7, crowd average about 5.4), then lost all 5 lives on Dresden, Bonn, Nuremberg, Heidelberg and Hanover. Dresden, Hanover and Nuremberg are #12 to #14 near misses, but Bonn (#19) and Heidelberg (#51) are long misses. The fan found all 10 with 2 lives lost. The order of 7 to 10 holds on the new figures.",
+    "Matching is clean. München, Köln, Nürnberg, Hannover, Frankfurt am Main and the forms without umlauts all match, and the loose misspellings (stutgart, duseldorf, dortmunt, nuremburg) get a did-you-mean. Germany, Bavaria, Ruhr, Rhine, Bayern Munich, Vienna, Salzburg, Breslau, Weimar and Rothenburg are free. \"main\" only offers Mainz behind a confirm, which is fine.",
+    "Distinct enough: Germany is the bank's 8th largest-cities-in-a-country list, but the Ruhr cities beating Dresden and Nuremberg is its own surprise, and europe-cities shares only Berlin. Run it a week or more after japan-cities (Dec 14), late in the Dec 21 week or in January."
+  ],
+  "fixes": [
+    "Rebuild on the 31 Dec 2025 figures (state statistical offices, updated from the 2022 census, as each city's article infobox gives them), with every city on that one date rather than mixed with 2021. Prompt: \"(2025 figures)\", dataAsOf 2025. Expected top 10: Berlin (3,700,577, Dec 2025 estimate), Hamburg, Munich 1,505,036, Cologne 1,025,523, Frankfurt 760,656, Düsseldorf 619,444, Leipzig 615,932, Stuttgart 609,365, Dortmund 600,880, Bremen 588,413. Then #11 Essen 573,618 (14,795 short), #12 Dresden 562,764, Hanover 522,803. Hamburg's infobox is dated 31 Dec 2024 (1,973,896); use its 2025 figure if the release has one (its rank doesn't change). If the pipeline can't read every infobox, quote topics.ts overrides (the populous-islands precedent) for at least Berlin to Duisburg, and say which date the rest use.",
+    "Bremen then needs a fun fact that names its state, the two-city state of the Free Hanseatic City of Bremen (with Bremerhaven). Two candidates from its article: the Town Hall and Roland statue are a UNESCO World Heritage Site; the Grimm tale Town Musicians of Bremen has a statue by the town hall. Don't quote the article's \"11th-largest city of Germany\": that prose is out of date against its own infobox (588,413, and even its prose figure, about 586,000, beats Essen's 573,618).",
+    "Debut flag: keep it. This is fix-first, not free play; it should still debut as a daily after the rebuild."
+  ],
+  "fixed": {
+    "at": "2026-12-11",
+    "by": "coordinator",
+    "checked": "Rebuilt on the end-of-2025 figures (7dd501b): Bremen #10 (588,413), Essen #11 (573,618), with a sourced fact for Bremen."
+  }
+}

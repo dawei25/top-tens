@@ -2,13 +2,13 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fnv, type Lexicon } from "../src/game/junk";
+import { fnv, isSlipOf, type Lexicon } from "../src/game/junk";
 import { judgeGuess, normalize } from "../src/game/match";
 import type { Puzzle } from "../src/game/types";
-import { bareWord, blockedAlias, companySuffix, gluedAlias, junkRedirect, mangledText, otherNamespace } from "./aliases";
+import { bareWord, blockedAlias, companySuffix, gluedAlias, isEnglishWord, junkRedirect, mangledText, otherNamespace } from "./aliases";
 import { COUNTRY_FORMS } from "./intent";
 import { countryAliases, misspellings } from "./lexicon";
-import { TOPICS } from "./topics";
+import { ELEMENT_SYMBOLS, TOPICS, WORD_SYMBOLS } from "./topics";
 
 const junk = (raw: string, names: string[], forms: string[] = [], works = false) => junkRedirect(raw, { names, forms, works });
 
@@ -133,6 +133,9 @@ describe("bareWord and gluedAlias", () => {
     expect(gluedAlias("Mount EverestSagarmathaChomolungma", forms)).toBe(true);
     expect(gluedAlias("Gasherbrum IIK4", ["Gasherbrum II", "K4"])).toBe(true);
     expect(gluedAlias("LeBronJames", ["LeBron James", "LeBron", "James"])).toBe(false);
+    // A name spelled that way starts it (the week's audit, Dec 11: AstraZeneca is also "Astra" and "Zeneca").
+    expect(gluedAlias("AstraZeneca PLC", ["AstraZeneca", "Astra", "Zeneca", "AstraZeneca PLC"])).toBe(false);
+    expect(gluedAlias("Mount EverestSagarmatha", ["Mount Everest", "Mount Ever", "Sagarmatha"])).toBe(true);
     expect(gluedAlias("Mount Everest", forms)).toBe(false);
     expect(gluedAlias("Lotte World 2", ["Lotte World"])).toBe(false);
   });
@@ -1852,6 +1855,8 @@ describe("aliases as built: what players type", () => {
       ["populous-islands", "tasmania", "near Tasmania"],
       ["populous-islands", "zanzibar", "near Unguja"],
       ["populous-islands", "zanzibar island", "near Unguja"],
+      // Formosa is Taiwan's historic name: it offered Kinmen and Taiwan to choose from (audit, Dec 11).
+      ["populous-islands", "formosa", "correct Taiwan"],
       // "united states" is two generic words to the game; it offers what "usa" offers.
       ["populous-islands", "united states", "choose Long Island | Manhattan Island | Oʻahu | Puerto Rico"],
       ["populous-islands", "usa", "choose Long Island | Manhattan Island | Oʻahu | Puerto Rico"],
@@ -2230,12 +2235,19 @@ describe("aliases as built: what players type", () => {
       ["monuments", "colosseum", "correct Colosseum"],
       ["monuments", "coliseum", "correct Colosseum"],
       ["monuments", "roman forum", "correct Colosseum"],
-      ["monuments", "parthenon", "correct Acropolis"],
+      // Famous sites the table leaves out rank by their own articles' yearly figures (judge, Dec 6): Notre-Dame is #2.
+      ["monuments", "notre dame", "correct Notre-Dame de Paris"],
+      ["monuments", "great wall", "correct Great Wall of China"],
+      ["monuments", "summer palace", "correct Summer Palace"],
+      ["monuments", "hagia sophia", "near Hagia Sophia"],
+      ["monuments", "leaning tower of pisa", "near Leaning Tower of Pisa"],
       ["monuments", "versailles", "correct Palace of Versailles"],
       ["monuments", "st peters", "correct St. Peter's Basilica"],
       ["monuments", "taj", "correct Taj Mahal"],
       ["monuments", "statue of liberty", "near Statue of Liberty"],
       ["monuments", "sagrada familia", "near Sagrada Família"],
+      // "lincoln" alone was a confirm (judge, Dec 11): on this list it is the memorial.
+      ["monuments", "lincoln", "correct Lincoln Memorial"],
       ["monuments", "kremlin", "near Moscow Kremlin"],
       // Exchanges by their letters, their street and their owner's name.
       ["stock-exchanges", "nyse", "correct New York Stock Exchange"],
@@ -2274,7 +2286,11 @@ describe("aliases as built: what players type", () => {
       // Territories are no countries here; landmarks and exchanges the pages don't rank are free.
       ["countries-exports", "hong kong"],
       ["countries-exports", "macau"],
-      ["monuments", "great wall of china"],
+      // The Acropolis's figure was a trivia page's, not a count: no figure, so free (judge, Dec 6). A pilgrim estimate is
+      // no visitor count.
+      ["monuments", "acropolis"],
+      ["monuments", "parthenon"],
+      ["monuments", "basilica of guadalupe"],
       ["monuments", "big ben"],
       ["monuments", "stonehenge"],
       // A restaurant in the Eiffel Tower and Taipei's museum: no names of these (they were redirects).
@@ -2288,8 +2304,17 @@ describe("aliases as built: what players type", () => {
     it("monuments: every figure says its year, and what a joined row counts", () => {
       expect(entry("monuments", "Colosseum")?.value).toBe("7,650,519 (in 2018, with the Roman Forum and the Palatine Hill)");
       expect(entry("monuments", "Forbidden City")?.value).toBe("17,000,000 (in 2018, at least)");
+      // An article's figure shows as the article gives it, though it ranks just below an "about" one; an average says so.
+      expect(entry("monuments", "Great Wall of China")?.value).toBe("10,000,000 (nearly, at Badaling in 2018)");
+      expect(entry("monuments", "Hagia Sophia")?.value).toBe("6,250,000 (a year, averaged over 2020 to 2024)");
+      expect(entry("monuments", "Acropolis")).toBeUndefined();
+      // The table's round "7,000,000 (2017)" gave way to the tower's article (judge, Dec 11): still #9.
+      expect(entry("monuments", "Eiffel Tower")?.value).toBe("6,910,000 (in 2015)");
+      expect(entry("monuments", "Eiffel Tower")?.rank).toBe(9);
       const p: Puzzle = JSON.parse(readFileSync(join(dir, "monuments.json"), "utf8"));
-      expect([...p.answers, ...p.extras].filter((e) => !/\(in 20\d\d\b/.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
+      // Buckingham Palace's count is for a year to March (the week's audit, Dec 11).
+      const dated = /\((in 20\d\d\b|in the year to [A-Z][a-z]+ 20\d\d\)|a year\b|nearly, at Badaling in 2018\))/;
+      expect([...p.answers, ...p.extras].filter((e) => !dated.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
     });
   });
 
@@ -2334,6 +2359,449 @@ describe("aliases as built: what players type", () => {
       ["wikipedia-languages", "hindhi", "near Hindi"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
+    });
+  });
+
+  describe("Dec 11 candidates (week of Dec 21-27)", () => {
+    // What players type on the new lists. "known|unknown": a real name the list leaves out, known once the lexicon is
+    // retrained with the list's scripts/known file.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => {
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+      return [...p.answers, ...p.extras].find((e) => e.name === name);
+    };
+    it.each([
+      // The 13 original states by their short forms; New York (#11), North Carolina and Rhode Island are the near misses.
+      ["first-states", "mass", "correct Massachusetts"],
+      ["first-states", "penn", "correct Pennsylvania"],
+      ["first-states", "nh", "correct New Hampshire"],
+      ["first-states", "new york", "near New York"],
+      ["first-states", "rhode island", "near Rhode Island"],
+      ["first-states", "carolina", "choose North Carolina | South Carolina"],
+      // A state's direction shortened, as people write it on forms (intent.ts STATE_FORMS; judge, Dec 11).
+      ["first-states", "s carolina", "correct South Carolina"],
+      ["first-states", "s. carolina", "correct South Carolina"],
+      ["first-states", "n carolina", "near North Carolina"],
+      ["first-states", "n. carolina", "near North Carolina"],
+      ["first-states", "w virginia", "near West Virginia"],
+      ["first-states", "n dakota", "near North Dakota"],
+      ["first-states", "s. dakota", "near South Dakota"],
+      // Die Hard ranks by the gross the page's franchise table gives it, so "die hard" asks which one; Elf is #11.
+      ["christmas-films", "die hard", "choose Die Hard | Die Hard 2"],
+      ["christmas-films", "the grinch", "correct The Grinch"],
+      ["christmas-films", "the grinch who stole christmas", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "home alone 2", "correct Home Alone 2: Lost in New York"],
+      ["christmas-films", "chipmunks", "correct Alvin and the Chipmunks"],
+      ["christmas-films", "elf", "near Elf"],
+      ["christmas-films", "christmas vacation", "near National Lampoon's Christmas Vacation"],
+      // The 2000 film by its star (judge, Dec 11); a misspelling of The Santa Clause; the remake says its year.
+      ["christmas-films", "jim carrey grinch", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "the grinch jim carrey", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "the santa claus", "near The Santa Clause"],
+      ["christmas-films", "miracle on 34th street", "near Miracle on 34th Street (1994)"],
+      // Ports go by their city, Dubai's by the emirate's name; Rotterdam (#11) is the near miss.
+      ["container-ports", "dubai", "correct Jebel Ali"],
+      ["container-ports", "ningbo", "correct Ningbo-Zhoushan"],
+      ["container-ports", "canton", "correct Guangzhou"],
+      ["container-ports", "pusan", "correct Busan"],
+      ["container-ports", "port of shanghai", "correct Shanghai"],
+      ["container-ports", "rotterdam", "near Rotterdam"],
+      ["container-ports", "new york", "near New York and New Jersey"],
+      ["container-ports", "mumbai", "near Jawaharlal Nehru Port"],
+      // The UK (#11) is the trap below Italy; England and Scotland are part of it. Turkey counts its European part only.
+      ["europe-area", "uk", "near United Kingdom"],
+      ["europe-area", "england", "near United Kingdom"],
+      ["europe-area", "turkey", "near Turkey"],
+      ["europe-area", "holland", "near Netherlands"],
+      // Short forms of the top 10; Russia (#11) is the trap.
+      ["immigrant-countries", "usa", "correct United States"],
+      ["immigrant-countries", "england", "correct United Kingdom"],
+      ["immigrant-countries", "saudi", "correct Saudi Arabia"],
+      ["immigrant-countries", "emirates", "correct United Arab Emirates"],
+      ["immigrant-countries", "russia", "correct Russia"],
+      ["immigrant-countries", "turkey", "near Turkey"],
+      ["immigrant-countries", "egypt", "near Egypt"],
+      // Company short forms; Bayer (#11) is the trap. "merck" goes in the box to confirm (Merck KGaA is an answer too).
+      ["pharma-companies", "j&j", "correct Johnson & Johnson"],
+      ["pharma-companies", "johnson and johnson", "correct Johnson & Johnson"],
+      ["pharma-companies", "msd", "correct Merck & Co."],
+      ["pharma-companies", "merck", "correct? Merck & Co."],
+      ["pharma-companies", "lilly", "correct Eli Lilly"],
+      ["pharma-companies", "astra zeneca", "correct AstraZeneca"],
+      // Both at one exchange rate, Bayer (€45.6 billion) is #10 and Sanofi (€43.62 billion) #11 (list judge, Dec 11).
+      ["pharma-companies", "bayer", "correct Bayer"],
+      ["pharma-companies", "sanofi", "near Sanofi"],
+      ["pharma-companies", "janssen", "correct Johnson & Johnson"],
+      ["pharma-companies", "glaxo", "near GSK"],
+      // Every ranked port as "Port of <name>"; the short forms the judge typed (Dec 11).
+      ["container-ports", "port of shanghai", "correct Shanghai"],
+      ["container-ports", "port of rotterdam", "near Rotterdam"],
+      ["container-ports", "port of long beach", "near Long Beach"],
+      ["container-ports", "la", "near Los Angeles"],
+      ["container-ports", "hk", "near Hong Kong"],
+      ["container-ports", "tientsin", "correct Tianjin"],
+      // South Carolina (#11) is the trap; a Great Lakes state is an answer outside the top 10, as the prompt says.
+      ["us-coastline", "mass", "correct Massachusetts"],
+      ["us-coastline", "south carolina", "near South Carolina"],
+      ["us-coastline", "carolina", "choose North Carolina | South Carolina"],
+      ["us-coastline", "michigan", "near Michigan"],
+      // Surnames shared by two presidents read as the one in the top 10, to confirm; a pair outside it asks which.
+      ["oldest-presidents", "trump", "correct Donald Trump"],
+      ["oldest-presidents", "ike", "correct Dwight D. Eisenhower"],
+      ["oldest-presidents", "bush sr", "correct George H. W. Bush"],
+      ["oldest-presidents", "bush", "correct? George H. W. Bush"],
+      ["oldest-presidents", "adams", "correct? John Adams"],
+      ["oldest-presidents", "jfk", "near John F. Kennedy"],
+      ["oldest-presidents", "johnson", "choose Andrew Johnson | Lyndon B. Johnson"],
+      // Symbols and other spellings; magnesium (#11) and iron (#12) are the near misses; a trace element is an answer.
+      ["body-elements", "na", "correct Sodium"],
+      ["body-elements", "cl", "correct Chlorine"],
+      ["body-elements", "sulphur", "correct Sulfur"],
+      ["body-elements", "magnesium", "near Magnesium"],
+      ["body-elements", "fe", "near Iron"],
+      ["body-elements", "gold", "near Gold"],
+      ["body-elements", "helium", "near Helium"],
+      // A county by its own short name, a borough by its county's; a name two states share asks which, the famous one
+      // first to confirm.
+      ["us-counties", "los angeles", "correct Los Angeles County"],
+      ["us-counties", "cook", "correct Cook County"],
+      ["us-counties", "brooklyn", "correct Kings County"],
+      ["us-counties", "miami", "correct? Miami-Dade County"],
+      ["us-counties", "orange county", "correct? Orange County, California"],
+      ["us-counties", "clark", "near Clark County"],
+      ["us-counties", "manhattan", "near New York County"],
+      ["us-counties", "montgomery", "choose Montgomery County, Maryland | Montgomery County, Pennsylvania | Montgomery County, Texas"],
+      // German names and spellings without umlauts; the bracketed German names the table gives ranks 11+.
+      ["germany-cities", "munchen", "correct Munich"],
+      ["germany-cities", "koln", "correct Cologne"],
+      ["germany-cities", "frankfurt am main", "correct Frankfurt"],
+      ["germany-cities", "duesseldorf", "correct Düsseldorf"],
+      ["germany-cities", "hannover", "near Hanover"],
+      ["germany-cities", "nurnberg", "near Nuremberg"],
+      ["germany-cities", "brunswick", "near Braunschweig"],
+      ["germany-cities", "freiburg", "near Freiburg im Breisgau"],
+      ["germany-cities", "gladbach", "choose Bergisch Gladbach | Mönchengladbach"],
+      // The UN's formal names, now aliases of the names the other country lists use.
+      ["immigrant-countries", "syrian arab republic", "near Syria"],
+      ["immigrant-countries", "czechia", "near Czech Republic"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it.each([
+      // DC and the territories never joined as states; a colony's city is no state.
+      ["first-states", "dc"],
+      ["first-states", "puerto rico"],
+      ["first-states", "boston"],
+      // Christmas films the ranking leaves out: free, never another film in the box.
+      ["christmas-films", "its a wonderful life"],
+      ["christmas-films", "klaus"],
+      ["christmas-films", "home alone 3"],
+      ["christmas-films", "a christmas story"],
+      ["christmas-films", "the muppet christmas carol"],
+      // The Muppets' Carol in other words, and sequels or films that are no Christmas film, never the one in the ranking
+      // (judge, Dec 11: "christmas carol muppets" put A Christmas Carol in the box).
+      ["christmas-films", "christmas carol muppets"],
+      ["christmas-films", "alvin and the chipmunks the squeakquel"],
+      ["christmas-films", "alvin and the chipmunks chipwrecked"],
+      ["christmas-films", "live free or die hard"],
+      // A country is no port (6 of the 10 are in China: typing it must not hand them out); a port with no figure is free.
+      ["container-ports", "china"],
+      ["container-ports", "felixstowe"],
+      ["container-ports", "kuala lumpur"],
+      // Greenland (North America, but Danish and on the page), Kosovo and the dependencies have no rank: free.
+      ["europe-area", "greenland"],
+      ["europe-area", "kosovo"],
+      ["europe-area", "faroe islands"],
+      // Norway's area takes in Svalbard and Jan Mayen: the territory is no second answer.
+      ["europe-area", "svalbard"],
+      ["europe-area", "jan mayen"],
+      // A territory is no country; a city is no country.
+      ["immigrant-countries", "hong kong"],
+      ["immigrant-countries", "dubai"],
+      // The UN's Caribbean total is a region, not a country.
+      ["immigrant-countries", "caribbean"],
+      // Famous drug makers under the $10 billion line; a unit sold off is no longer its parent.
+      ["pharma-companies", "moderna"],
+      ["pharma-companies", "biontech"],
+      // India's largest drug maker put Sinopharm (#2) in the box.
+      ["pharma-companies", "sun pharma"],
+      ["pharma-companies", "sandoz"],
+      // Famous Americans who never were president.
+      ["oldest-presidents", "hillary clinton"],
+      ["oldest-presidents", "ben franklin"],
+      // Famous towns under 100,000, states, regions and rivers: free. "ruhr" and "rhein" read as Mülheim an der Ruhr and
+      // Ludwigshafen am Rhein to confirm until the cities took their articles' short names.
+      ["germany-cities", "rothenburg"],
+      ["germany-cities", "neuschwanstein"],
+      ["germany-cities", "bavaria"],
+      ["germany-cities", "saxony"],
+      ["germany-cities", "frankfurt oder"],
+      ["germany-cities", "ruhr"],
+      ["germany-cities", "rhein"],
+      ["germany-cities", "vienna"],
+      // Compounds and elements not in the body's table.
+      ["body-elements", "water"],
+      ["body-elements", "salt"],
+      ["body-elements", "plutonium"],
+      // The county seats are cities, not counties; a county under the top 100's line.
+      ["us-counties", "chicago"],
+      ["us-counties", "houston"],
+      ["us-counties", "las vegas"],
+      ["us-counties", "washington"],
+    ])("%s: %s is free", (id, guess) => {
+      expect(read(id, guess)).toMatch(/^(known|unknown)$/);
+    });
+    it("europe-area: a country outside Europe costs a life and says so; a transcontinental one shows its European part", () => {
+      expect(entry("europe-area", "Canada")?.elsewhere).toBe(true);
+      expect(entry("europe-area", "Egypt")?.elsewhere).toBe(true);
+      expect(entry("europe-area", "Kazakhstan")?.value).toBe("148,000 km²");
+    });
+    it("oldest-presidents: every president once, by his age to the day", () => {
+      expect(entry("oldest-presidents", "Donald Trump")?.value).toBe("78 years, 220 days");
+      expect(entry("oldest-presidents", "John Adams")?.rank).toBe(10);
+      expect(entry("oldest-presidents", "Gerald Ford")?.value).toBe("61 years, 26 days");
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "oldest-presidents.json"), "utf8"));
+      expect(p.answers.length + p.extras.length).toBe(45);
+    });
+    it("container-ports: millions of TEU, as the press writes them, for the 2023 figures too", () => {
+      expect(entry("container-ports", "Shanghai")?.value).toBe("51.5 million TEU");
+      expect(entry("container-ports", "Port Klang")?.value).toBe("14.6 million TEU");
+      expect(entry("container-ports", "Jeddah")?.value).toBe("5.6 million TEU (2023)");
+    });
+    it("body-elements: every row of the table, the traces whose figure lost its exponent included", () => {
+      expect(entry("body-elements", "Chlorine")?.value).toBe("0.095 kg");
+      expect(entry("body-elements", "Magnesium")?.rank).toBe(11);
+      expect(entry("body-elements", "Gold")?.value).toBe("a trace, under a milligram");
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "body-elements.json"), "utf8"));
+      expect(p.answers.length + p.extras.length).toBe(65);
+    });
+    it("immigrant-countries: the UN's 2024 figures, not the rows edited on the page", () => {
+      // List judge, Dec 11: nine rows had been edited away from the UN dataset the column cites, and their share column
+      // with them (France's 12,986,757 at 18.80% implies France's own 69 million), so only the dataset shows it.
+      expect(entry("immigrant-countries", "France")?.value).toBe("9,186,757");
+      expect(entry("immigrant-countries", "Germany")?.value).toBe("16,750,084");
+      expect(entry("immigrant-countries", "Egypt")?.value).toBe("1,139,820");
+      expect(entry("immigrant-countries", "Russia")?.rank).toBe(10);
+    });
+    it("germany-cities: every city on its article's end-of-2025 figure, not the table's 2021 estimates", () => {
+      // List judge, Dec 11: on the table's 2021 figures Essen was #10; by 2025 Bremen has passed it.
+      expect(entry("germany-cities", "Bremen")?.rank).toBe(10);
+      expect(entry("germany-cities", "Bremen")?.value).toBe("588,413");
+      expect(entry("germany-cities", "Essen")?.value).toBe("573,618");
+      expect(entry("germany-cities", "Stuttgart")?.rank).toBe(8);
+    });
+    it("us-coastline: every state shows its coast, or says it has none", () => {
+      expect(entry("us-coastline", "Alaska")?.value).toBe("6,640 mi (10,690 km)");
+      expect(entry("us-coastline", "Michigan")?.value).toBe("Great Lakes shore only");
+      expect(entry("us-coastline", "Kansas")?.value).toBe("no coastline");
+      expect(entry("us-coastline", "Puerto Rico")).toBeUndefined();
+    });
+    it("first-states: a state shows the date it joined, not its place in line", () => {
+      expect(entry("first-states", "Delaware")?.value).toBe("December 7, 1787");
+      expect(entry("first-states", "Hawaii")?.value).toBe("August 21, 1959");
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "first-states.json"), "utf8"));
+      expect([...p.answers, ...p.extras].filter((e) => !/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
+    });
+  });
+
+  describe("the week's audit, Dec 11", () => {
+    // Blind casual and fan guesses on the Dec 21-27 lists through the real matcher: fair guesses the data didn't take.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it.each([
+      // State nicknames, every state's (intent.ts STATE_NICKNAMES): "first state", "garden state" found nothing.
+      ["first-states", "first state", "correct Delaware"],
+      ["first-states", "the first state", "correct Delaware"],
+      ["first-states", "diamond state", "correct Delaware"],
+      ["first-states", "garden state", "correct New Jersey"],
+      ["first-states", "constitution state", "correct Connecticut"],
+      ["first-states", "empire state", "near New York"],
+      ["first-states", "ocean state", "near Rhode Island"],
+      ["first-states", "little rhody", "near Rhode Island"],
+      ["first-states", "lone star state", "near Texas"],
+      ["first-states", "sunshine state", "near Florida"],
+      ["first-states", "golden state", "near California"],
+      ["first-states", "green mountain state", "near Vermont"],
+      ["first-states", "volunteer state", "near Tennessee"],
+      // The colonies' own names; "Massachusetts Bay" was only a confirm.
+      ["first-states", "province of pennsylvania", "correct Pennsylvania"],
+      ["first-states", "province of maryland", "correct Maryland"],
+      ["first-states", "province of georgia", "correct Georgia"],
+      ["first-states", "province of new hampshire", "correct New Hampshire"],
+      ["first-states", "province of new jersey", "correct New Jersey"],
+      ["first-states", "province of new york", "near New York"],
+      ["first-states", "province of north carolina", "near North Carolina"],
+      ["first-states", "province of south carolina", "correct South Carolina"],
+      ["first-states", "massachusetts bay", "correct Massachusetts"],
+      ["first-states", "province of massachusetts bay", "correct Massachusetts"],
+      ["first-states", "colony of virginia", "correct Virginia"],
+      ["first-states", "colony of rhode island", "near Rhode Island"],
+      ["first-states", "rhode island and providence plantations", "near Rhode Island"],
+      // The Province of Carolina split in two: the one in the top 10 first, to confirm, as "bush" is.
+      ["first-states", "province of carolina", "correct? South Carolina"],
+      // "So." and "No." as forms write them (intent.ts STATE_FORMS).
+      ["first-states", "so carolina", "correct South Carolina"],
+      ["first-states", "so. carolina", "correct South Carolina"],
+      ["first-states", "no. carolina", "near North Carolina"],
+      ["first-states", "so dakota", "near South Dakota"],
+      // Bremen as Hamburg already was: the Hanseatic city's names; Frankfurt by its letters and its skyline.
+      ["germany-cities", "hansestadt bremen", "correct Bremen"],
+      ["germany-cities", "free hanseatic city of bremen", "correct Bremen"],
+      ["germany-cities", "freie hansestadt bremen", "correct Bremen"],
+      ["germany-cities", "city of bremen", "correct Bremen"],
+      ["germany-cities", "city of hamburg", "correct Hamburg"],
+      ["germany-cities", "ffm", "correct Frankfurt"],
+      ["germany-cities", "mainhattan", "correct Frankfurt"],
+      // The matcher reads no slip of a short word ("state"); the UK by the UN's name.
+      ["immigrant-countries", "united state", "correct United States"],
+      ["immigrant-countries", "united kingdom of great britain and northern ireland", "correct United Kingdom"],
+      // Nicknames without their "Old"; Reagan's from his film role.
+      ["oldest-presidents", "old hickory", "correct Andrew Jackson"],
+      ["oldest-presidents", "andy jackson", "correct Andrew Jackson"],
+      ["oldest-presidents", "general jackson", "correct Andrew Jackson"],
+      ["oldest-presidents", "tippecanoe", "correct William Henry Harrison"],
+      ["oldest-presidents", "rough and ready", "correct Zachary Taylor"],
+      ["oldest-presidents", "the gipper", "correct Ronald Reagan"],
+      ["oldest-presidents", "gipper", "correct Ronald Reagan"],
+      // His son is a name of his own, not the president to confirm.
+      ["oldest-presidents", "donald trump jr.", "known"],
+      ["oldest-presidents", "donald trump jr", "known"],
+      // What visitors call them.
+      ["monuments", "st peter's cathedral", "correct St. Peter's Basilica"],
+      ["monuments", "saint peter's cathedral", "correct St. Peter's Basilica"],
+      ["monuments", "st peter's church", "correct St. Peter's Basilica"],
+      ["monuments", "saint peter's church", "correct St. Peter's Basilica"],
+      ["monuments", "san pietro", "correct St. Peter's Basilica"],
+      ["monuments", "notre dame church", "correct Notre-Dame de Paris"],
+      ["monuments", "kölner dom", "near Cologne Cathedral"],
+      ["monuments", "koelner dom", "near Cologne Cathedral"],
+      // Famous landmarks whose own article gives a yearly count rank by it, far below the top 15 (test below).
+      ["monuments", "tower bridge", "near Tower Bridge"],
+      ["monuments", "buckingham palace", "near Buckingham Palace"],
+      ["monuments", "buckingham", "near Buckingham Palace"],
+      // Old names, short names and the usual misspelling of the companies they are now.
+      ["pharma-companies", "astra", "correct AstraZeneca"],
+      ["pharma-companies", "zeneca", "correct AstraZeneca"],
+      ["pharma-companies", "schering-plough", "correct Merck & Co."],
+      ["pharma-companies", "schering plough", "correct Merck & Co."],
+      ["pharma-companies", "warner-lambert", "correct Pfizer"],
+      ["pharma-companies", "warner lambert", "correct Pfizer"],
+      ["pharma-companies", "wyeth", "correct Pfizer"],
+      ["pharma-companies", "fizer", "correct Pfizer"],
+      ["pharma-companies", "fiser", "correct? Pfizer"],
+      ["pharma-companies", "fiezer", "correct? Pfizer"],
+      ["pharma-companies", "f. hoffmann-la roche", "correct Roche"],
+      ["pharma-companies", "genentech", "correct Roche"],
+      ["pharma-companies", "smithkline beecham", "near GSK"],
+      ["pharma-companies", "smithkline", "near GSK"],
+      ["pharma-companies", "gsk plc", "near GSK"],
+      // A title with its year, as players tell films apart (topics.ts `titleYears`).
+      ["christmas-films", "elf (2003)", "near Elf"],
+      ["christmas-films", "elf 2003", "near Elf"],
+      ["christmas-films", "home alone (1990)", "correct Home Alone"],
+      ["christmas-films", "home alone 1990", "correct Home Alone"],
+      ["christmas-films", "home alone 2 (1992)", "correct Home Alone 2: Lost in New York"],
+      ["christmas-films", "batman returns (1992)", "correct Batman Returns"],
+      ["christmas-films", "the polar express (2004)", "correct The Polar Express"],
+      ["christmas-films", "polar express 2004", "correct The Polar Express"],
+      ["christmas-films", "a christmas carol (2009)", "correct A Christmas Carol"],
+      ["christmas-films", "christmas vacation (1989)", "near National Lampoon's Christmas Vacation"],
+      ["christmas-films", "die hard (1988)", "near Die Hard"],
+      // Jim Carrey's Grinch, his name spelt with one r.
+      ["christmas-films", "grinch jim carey", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "jim carey grinch", "correct How the Grinch Stole Christmas"],
+      // Every two-letter symbol that is no English word (test below).
+      ["body-elements", "si", "near Silicon"],
+      ["body-elements", "se", "near Selenium"],
+      ["body-elements", "mn", "near Manganese"],
+      ["body-elements", "ga", "near Gallium"],
+      ["body-elements", "kr", "near Krypton"],
+      ["body-elements", "mg", "near Magnesium"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it.each([
+      // Famous names the ranking leaves out, as players type them: known, never corrected into an answer.
+      ["monuments", "cristo redentor"],
+      ["monuments", "christ the redeemer"],
+      ["monuments", "great pyramid"],
+      ["monuments", "pyramid of giza"],
+      ["monuments", "western wall"],
+      ["monuments", "wailing wall"],
+      ["monuments", "golden gate bridge"],
+      ["monuments", "washington monument"],
+      ["monuments", "westminster abbey"],
+      ["monuments", "sistine chapel"],
+      ["monuments", "temple of heaven"],
+      ["monuments", "cn tower"],
+      ["pharma-companies", "sandoz"],
+      ["pharma-companies", "mylan"],
+      ["pharma-companies", "grifols"],
+      ["pharma-companies", "sun pharma"],
+    ])("%s: %s is a known name", (id, guess) => {
+      expect(read(id, guess)).toBe("known");
+    });
+    it.each([
+      // Another film of the name is no answer: the 1984 Carol is not the 2009 one.
+      ["christmas-films", "a christmas carol (1984)"],
+      ["christmas-films", "a christmas carol 1984"],
+      // Symbols that are English words: no alias, as on elements-crust.
+      ["body-elements", "he"],
+      ["body-elements", "be"],
+      ["body-elements", "as"],
+      ["body-elements", "in"],
+      ["body-elements", "co"],
+      ["body-elements", "la"],
+      ["body-elements", "bi"],
+      // Tokyo's is the likelier imperial palace, and no answer: not the Forbidden City.
+      ["monuments", "imperial palace"],
+    ])("%s: %s is free", (id, guess) => {
+      expect(read(id, guess)).toMatch(/^(known|unknown)$/);
+    });
+    it("pharma-companies: the lexicon stores \"lily\" as a slip of Lilly (an English word, so no alias)", () => {
+      expect(isSlipOf("lily", "Lilly", lex)).toBe(true);
+    });
+    it("body-elements: every element answers to its symbol of two letters, unless the symbol is an English word", () => {
+      const p = built("body-elements");
+      for (const e of [...p.answers, ...p.extras]) {
+        const symbol = ELEMENT_SYMBOLS[e.name];
+        expect(symbol, e.name).toBeDefined();
+        const has = e.aliases.some((a) => normalize(a) === normalize(symbol));
+        expect(has, `${e.name} (${symbol})`).toBe(symbol.length === 2 && !WORD_SYMBOLS.includes(symbol));
+      }
+      // The ones left out are words to the validator's dictionary too, but "co", which names a company first.
+      expect(WORD_SYMBOLS.filter((s) => !isEnglishWord(s))).toEqual(["Co"]);
+    });
+    it("christmas-films: every row answers to its title with the table's year", () => {
+      const p = built("christmas-films");
+      const dated = (s: string) => /\b(19|20)\d\d\)?$/.test(s);
+      expect([...p.answers, ...p.extras].filter((e) => e.rank > 0 && !dated(e.name) && !e.aliases.some(dated)).map((e) => e.name)).toEqual([]);
+      expect(entry("christmas-films", "Elf")?.aliases).toContain("Elf 2003");
+    });
+    it("monuments: famous sites ranked by their articles' yearly counts land far below the approved top 15", () => {
+      const p = built("monuments");
+      expect([...p.answers, ...p.extras].filter((e) => e.rank >= 1 && e.rank <= 15).map((e) => e.name)).toEqual([
+        "Forbidden City", "Notre-Dame de Paris", "St. Peter's Basilica", "Summer Palace", "Great Wall of China",
+        "Palace of Versailles", "Lincoln Memorial", "Colosseum", "Eiffel Tower", "Taj Mahal", "Hagia Sophia",
+        "Cologne Cathedral", "Peterhof Palace", "Statue of Unity", "Leaning Tower of Pisa",
+      ]);
+      expect(entry("monuments", "Tower Bridge")?.value).toBe("889,338 (in 2019)");
+      expect(entry("monuments", "Tower Bridge")?.rank).toBe(52);
+      expect(entry("monuments", "Buckingham Palace")?.value).toBe("683,000 (in the year to March 2025)");
+      expect(entry("monuments", "Buckingham Palace")?.rank).toBe(53);
     });
   });
 });

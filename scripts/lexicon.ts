@@ -38,6 +38,8 @@ const SUBDIVISIONS = [
   // Japan's prefectures, most named like their capital ("kanagawa" was offered as Kanazawa on japan-cities: list judge,
   // Dec 6)
   ...DIVISIONS.Japan,
+  // Germany's states, but not the three that are cities (Berlin, Hamburg, Bremen: answers on germany-cities)
+  ...DIVISIONS.Germany.filter((s) => !["Berlin", "Hamburg", "Bremen"].includes(s)),
   // United Kingdom
   "England", "Scotland", "Wales", "Northern Ireland",
   // Former countries and historic lands ("prussia" was corrected to Russia on a country list)
@@ -71,6 +73,8 @@ export function bankNames(dir: string): Bank {
   // Passwords are keyboard mash on purpose: "qwerty" stays junk everywhere else.
   const notWords = new Set(TOPICS.filter((t) => t.notWords).map((t) => `${t.id}.json`));
   const peopleLists = new Set(TOPICS.filter((t) => t.people).map((t) => `${t.id}.json`));
+  // A topic's slips that are English words, so no alias ("lily" for Lilly): stored like a misspelling alias.
+  const topicSlips = new Map(TOPICS.filter((t) => t.slips).map((t) => [`${t.id}.json`, t.slips!]));
   for (const f of readdirSync(dir)) {
     if (!f.endsWith(".json") || NOT_PUZZLES.has(f) || notWords.has(f)) continue;
     const p: Puzzle = JSON.parse(readFileSync(join(dir, f), "utf8"));
@@ -84,6 +88,11 @@ export function bankNames(dir: string): Bank {
       if (e.rank > 0 || e.value) figured.push(e.name);
       if (ofPeople) people.push(e.name);
       slips.push(...misspellings(e.name, e.aliases));
+    }
+    // Only a slip of a name the list still gives: a dropped row's slip leaves with it.
+    const given = new Set([...p.answers, ...p.extras].flatMap((e) => [e.name, ...e.aliases]).map(normalize));
+    for (const [form, typed] of Object.entries(topicSlips.get(f) ?? {})) {
+      if (given.has(normalize(form))) for (const t of typed) slips.push([normalize(t), normalize(form)]);
     }
     const known = join(KNOWN_DIR, f);
     if (existsSync(known)) all.push(...(JSON.parse(readFileSync(known, "utf8")) as string[]));

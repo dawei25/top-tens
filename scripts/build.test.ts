@@ -26,12 +26,14 @@ import {
   regionColumn,
   sameKey,
   scaledFigure,
+  scaledValue,
   shortFormOnly,
   skipName,
   noted,
   parseValue,
   spellingVariants,
   textRow,
+  yearsDaysValue,
 } from "./build";
 import { inRegion, UNIVERSES, whereIs } from "./gazetteer";
 import { COUNTRY_FORMS } from "./intent";
@@ -598,5 +600,32 @@ describe("noted (a word on a figure)", () => {
   it("goes in brackets after a figure, or stands in for none", () => {
     expect(noted("7,314 km", "without Greenland")).toBe("7,314 km (without Greenland)");
     expect(noted(undefined, "not in any report")).toBe("not in any report");
+  });
+});
+
+describe("yearsDaysValue", () => {
+  // Read as a plain number, "61 years, 354 days" and "61 years, 26 days" are both 61: Jackson (#9), Adams (#10) and Ford
+  // (#11) on oldest-presidents would tie.
+  it("ranks an age to the day and shows it as written", () => {
+    const [jackson, adams, ford] = ["61 years, 354 days Mar 4, 1829", "61 years, 125 days Mar 4, 1797", "61 years, 26 days Aug 9, 1974"].map(
+      (t) => yearsDaysValue(t)!,
+    );
+    expect(jackson.value).toBeGreaterThan(adams.value);
+    expect(adams.value).toBeGreaterThan(ford.value);
+    expect(yearsDaysValue("61 years, 365 days")!.value).toBeLessThan(yearsDaysValue("62 years, 0 days")!.value);
+    expect(adams.display).toBe("61 years, 125 days");
+    expect(yearsDaysValue("57 years, 1 day")!.display).toBe("57 years, 1 day");
+    expect(yearsDaysValue("78")).toBeNull();
+  });
+});
+
+describe("scaledValue", () => {
+  // List judge, Dec 11: container-ports showed "51,506 thousand TEU"; the press writes "51.5 million TEU".
+  it("shows a column in thousands as millions, and ranks by the same number", () => {
+    expect(scaledValue(parseValue("51,506"), 1000)).toEqual({ value: 51.506, display: "51.5" });
+    expect(scaledValue(parseValue("14,645"), 1000)!.display).toBe("14.6");
+    expect(scaledValue(parseValue("856"), 1000)!.display).toBe("0.86");
+    expect(scaledValue(parseValue("51,506"))).toEqual(parseValue("51,506"));
+    expect(scaledValue(null, 1000)).toBeNull();
   });
 });

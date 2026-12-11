@@ -1,0 +1,52 @@
+{
+  "Shanghai": {
+    "text": "In 2010 it overtook Singapore as the world's busiest container port. Its deep-water terminal sits on islands in Hangzhou Bay, China, reached by the Donghai Bridge.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Shanghai",
+    "evidence": "In 2010, Shanghai port overtook the Port of Singapore to become the world's busiest container port. ... By 2005, the Yangshan deep-water port had been built on the Yangshan islands, a group of islands in Hangzhou Bay linked to Shanghai by the Donghai Bridge."
+  },
+  "Singapore": {
+    "text": "A fifth of the world's shipping containers change ships in Singapore: it is the world's busiest transshipment port.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Singapore",
+    "evidence": "Currently, it is ranked as the world's second-busiest port in terms of total shipping tonnage, while also transshipping a fifth of the world's shipping containers, and half of the world's annual crude oil supplies, alongside being ranked as the world's busiest transshipment port."
+  },
+  "Ningbo-Zhoushan": {
+    "text": "By the weight of cargo it handles, the busiest port in the world. It faces Shanghai across Hangzhou Bay, in Zhejiang, China.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Ningbo",
+    "evidence": "The Port of Ningbo-Zhoushan is the busiest port in the world in terms of cargo tonnage. The port is located in Ningbo and Zhoushan, on the coast of the East China Sea, in Zhejiang province on the southeast end of Hangzhou Bay, across which it faces the municipality of Shanghai."
+  },
+  "Shenzhen": {
+    "text": "Its port areas lie on either side of Hong Kong's New Territories and Kowloon, in southern China.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Shenzhen",
+    "evidence": "The ports are separated by the New Territories and the Kowloon Peninsula of Hong Kong into two areas: the eastern port and the western port."
+  },
+  "Qingdao": {
+    "text": "On the Yellow Sea in Shandong, China, beside the city once spelled Tsingtao.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Qingdao",
+    "evidence": "The Port of Qingdao is a seaport on the Yellow Sea in the vicinity of Qingdao (Tsingtao), Shandong Province, People's Republic of China."
+  },
+  "Guangzhou": {
+    "text": "Guangzhou, in southern China, was an important port as far back as the Qin dynasty.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Guangzhou",
+    "evidence": "Guangzhou was an important port during the ancient times as far back as the Qin dynasty."
+  },
+  "Busan": {
+    "text": "South Korea's largest port, opened in 1876, handles over three-quarters of the country's container shipping.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Busan",
+    "evidence": "The port of Busan is the largest and busiest port in South Korea, located in the city of Busan. Busan handled over three-quarters of Korea's container shipping in 2022 ... The port of Busan was established in 1876"
+  },
+  "Tianjin": {
+    "text": "The main sea gateway to Beijing, 170 km away, and the largest man-made port in mainland China.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Tianjin",
+    "evidence": "is the largest port in Northern China and the main maritime gateway to Beijing. The port is on the western shore of the Bohai Bay ... 170 km southeast of Beijing ... It is the largest man-made port in mainland China and one of the largest in the world."
+  },
+  "Jebel Ali": {
+    "text": "Dubai's port, in the United Arab Emirates, is the world's largest man-made harbour. Queen Elizabeth II opened it in 1979.",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Jebel_Ali",
+    "evidence": "With 67 berths and a size of 134.68 square kilometres (52.00 sq mi), Jebel Ali is the world's largest man-made harbour and the biggest port in the Middle-East. ... It was inaugurated by Queen Elizabeth II on 26 February 1979."
+  },
+  "Port Klang": {
+    "text": "Malaysia's main port, on the Strait of Malacca. In colonial times it was Port Swettenham.",
+    "source": "https://en.wikipedia.org/wiki/Port_Klang",
+    "evidence": "Port Klang (Malay: Pelabuhan Klang) is the principal port of Malaysia on the Strait of Malacca. Known during colonial times as Port Swettenham (Malay: Pelabuhan Swettenham), it was renamed Port Klang in July 1972"
+  }
+}

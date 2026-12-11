@@ -12,7 +12,7 @@ import { fetchCategory, fetchPage, fetchRedirects, NotFound, pageUrl, requestCou
 import { addValues } from "./values";
 import { KNOWN_DIR, writeLexicon } from "./lexicon";
 import { tableDataDate } from "./dates";
-import { CITY_FORMS, COUNTRY_FORMS, INTENT, NICKNAMES, STATE_FORMS } from "./intent";
+import { CITY_FORMS, COUNTRY_FORMS, INTENT, NICKNAMES, STATE_FORMS, STATE_NICKNAMES } from "./intent";
 
 /** Postal codes that are everyday words: never aliases. */
 const WORD_CODES = new Set(["IN", "OR", "ME", "HI", "OK", "OH"]);
@@ -90,6 +90,8 @@ interface Row {
   note?: string;
   /** The cell's other way of giving the figure, shown in its place (`shownAs`): "46.1%" for "461,000 (46.1%)". */
   shown?: string;
+  /** The table's year for the row, for its `titleYears` aliases ("Elf 2003"). */
+  year?: string;
 }
 
 /** An entry as built: the puzzle format, plus the countries a place is in where the topic reads them. */
@@ -168,6 +170,17 @@ export function parseValue(text: string, signed = false): { value: number; displ
     value: (minus ? -1 : 1) * parseFloat(digits.replace(/,/g, "")) * mult,
     display: `${m[1]}${minus ? "−" : ""}${digits}${range}${m[5] ? " " + m[5].toLowerCase() : ""}`,
   };
+}
+
+/**
+ * An age or a span to the day, "78 years, 220 days" (`yearsDays`), as years with the days as a fraction of a year
+ * (366, so a year's last day stays below the next year): it ranks to the day and shows as written.
+ */
+export function yearsDaysValue(text: string): { value: number; display: string } | null {
+  const m = text.match(/(\d+)\s+years?,\s+(\d+)\s+days?/);
+  if (!m) return null;
+  const [years, days] = [Number(m[1]), Number(m[2])];
+  return { value: years + days / 366, display: `${years} years, ${days} day${days === 1 ? "" : "s"}` };
 }
 
 /** A low and a high figure as one range: "400–600 million", "500 million–1 billion", "600 million" if they agree. */
@@ -462,7 +475,9 @@ export async function readRows(topic: Topic): Promise<Row[]> {
         if (!topic.numberNames && /\d{3,}.*\d{3,}/.test(name)) continue; // ad uploads and other non-titles
         const override = topic.overrides?.[cellText];
         if (override) console.log(`     ${topic.id}: ${cellText} ${valueCell.text} → ${override.value} (${override.source})`);
-        let v = parseValue(override?.value ?? valueCell.text, topic.signed);
+        let v = topic.yearsDays
+          ? yearsDaysValue(override?.value ?? valueCell.text)
+          : scaledValue(parseValue(override?.value ?? valueCell.text, topic.signed), topic.scale);
         if (topic.fallback && !override) {
           // A cell that disagrees with the other column by more than 2% was misread on the page ("382.936").
           const alt = convertedValue(r[fromCol], topic.fallback.factor);
@@ -508,7 +523,9 @@ export async function readRows(topic: Topic): Promise<Row[]> {
         const t = tc >= 0 ? parseValue(r[tc]?.text ?? "") : null;
         // The same figure the cell also gives another way, shown instead where it's there: "46.1%" for oxygen's
         // "461,000 (46.1%)"; gold's "0.004 (4×10%)" lost its exponent, so it shows "0.004 ppm".
-        const shown = topic.shownAs && !override ? valueCell.text.match(topic.shownAs)?.[1] : undefined;
+        const shownCell = topic.shownCol === undefined ? valueCell : r[column(header, topic.shownCol)];
+        const shown = topic.shownAs && !override ? shownCell?.text.match(topic.shownAs)?.[1] : undefined;
+        const year = topic.titleYears && yc >= 0 ? r[yc]?.text.match(YEAR_IN)?.[0] : undefined;
         rows.push({
           name,
           value: v.value,
@@ -521,6 +538,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
           tag: rowTag(yc >= 0 ? r[yc] : undefined, nameCell.link),
           ...(numbered ? { part: { base, link: r[pc]?.link } } : {}),
           ...(ccol >= 0 ? { country: cellCountries(r[ccol], unknownCountries) } : {}),
+          ...(year ? { year } : {}),
         });
       }
     }
@@ -550,10 +568,14 @@ export async function readRows(topic: Topic): Promise<Row[]> {
   rankRows(topic, rows);
   lowerParts(rows);
   // "3.2 million" among "6,301,972"s reads as another unit: write it out like the rest, keeping its currency sign
-  // ("$940.3 million" is "$940,300,000", not "940,300,000").
+  // ("$940.3 million" is "$940,300,000", not "940,300,000"). The figure written is the one shown, not the one ranked:
+  // a `textRows` figure ranked a little lower than it reads (the Great Wall's "nearly 10 million") still shows 10,000,000.
   const worded = rows.filter((r) => /\b(million|billion|trillion)$/.test(r.valueText));
   if (worded.length && worded.length < rows.length / 2) {
-    for (const r of worded) r.valueText = (r.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(r.value).toLocaleString("en-US");
+    for (const r of worded) {
+      const shown = parseValue(r.valueText)?.value ?? r.value;
+      r.valueText = (r.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(shown).toLocaleString("en-US");
+    }
   }
   // The table writes no thousands separator ("8849 m"): shown as every other list writes it ("8,849 m").
   if (topic.commas) for (const r of rows) r.valueText = r.valueText.replace(/\d{4,}(?![\d.])/g, (d) => Number(d).toLocaleString("en-US"));
@@ -679,6 +701,14 @@ export function datedValue(label: string, rank?: number, figure?: string, source
 }
 
 /** A number in the shown unit: 16,500,000 at scale 1e6 is "16.5", 4,238,000 at 1e3 "4,238", 720,000 at 1e6 "0.72". */
+/**
+ * A figure in the unit the list shows (topics.ts `scale`): a column in thousands of TEU, "51,506", with scale 1000
+ * ranks as 51.506 and shows "51.5" (million TEU).
+ */
+export function scaledValue(v: { value: number; display: string } | null, scale?: number): { value: number; display: string } | null {
+  return v && scale ? { value: v.value / scale, display: scaledFigure(v.value, scale) } : v;
+}
+
 export function scaledFigure(value: number, scale: number): string {
   const x = value / scale;
   if (x >= 100) return Math.round(x).toLocaleString("en-US");
@@ -1198,7 +1228,8 @@ function curated(topic: Topic, entries: Entry[], final: boolean): Curated[] {
       const hits = entries.filter((e) => e.name === state);
       // "in", "or", "me", "hi", "ok", "oh" are words a player types for other reasons.
       if (hits.length === 1 && !WORD_CODES.has(code)) out.push({ alias: code, targets: hits, strict: false });
-      for (const alias of STATE_FORMS[state] ?? []) if (hits.length === 1) out.push({ alias, targets: hits, strict: false });
+      const forms = [...(STATE_FORMS[state] ?? []), ...(STATE_NICKNAMES[state] ?? [])];
+      for (const alias of forms) if (hits.length === 1) out.push({ alias, targets: hits, strict: false });
     }
   }
   const intent = INTENT[topic.id];
@@ -1430,6 +1461,13 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
       aliases.add(r);
     }
     for (const a of topic.aliases?.[row.name] ?? []) aliases.add(a);
+    // "Elf 2003": the name and the topic's short forms of it (words of the name only: "Home Alone 2", not "Grinch Jim
+    // Carrey") with the table's year (`titleYears`).
+    if (row.year) {
+      const words = new Set(normalize(row.name).split(" "));
+      const short = (topic.aliases?.[row.name] ?? []).filter((a) => normalize(a).split(" ").every((w) => words.has(w)));
+      for (const a of [row.name, ...short]) if (!YEAR_IN.test(a)) aliases.add(`${a} ${row.year}`);
+    }
     // A lower season's redirects ("Squid Game (season 2)") lose their qualifier: the bare name stays with the top one.
     if (row.part?.lower) for (const a of aliases) if (normalize(baseTitle(a)) === normalize(row.part.base)) aliases.delete(a);
     // A season's redirects can name another season ("Bridgerton season 3" on Season 1) or the show's episode and

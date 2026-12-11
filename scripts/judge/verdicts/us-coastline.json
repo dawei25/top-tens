@@ -1,0 +1,25 @@
+{
+  "id": "us-coastline",
+  "judgedAt": "2026-12-11",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 3,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 0 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["geography", "us states", "coastlines"],
+  "audience": "anyone",
+  "summary": "Clean and clearly defined, but easy and familiar: Alaska, Florida, California, Hawaii and Texas come in the first five guesses, and a casual player finds 9. It is also the coastline idea again, five weeks after coastline-countries ran as Today's list.",
+  "reasons": [
+    "The casual player found 9 (Alaska, Florida, California, Texas, Hawaii, Maine, Oregon, Louisiana, North Carolina) and lost lives on Washington #12, New York #14, New Jersey #13, South Carolina #11 and Georgia #16. In another order the same guesses found 8, and a weaker non-US player found 7. The list of first guesses I wrote before seeing the answers found all 10. That puts the crowd average near 6.3, above the 5 to 6 target.",
+    "The data is sound. It uses the CRS general coastline (NOAA's 1975 charts), cited on the page. Massachusetts (#10, 192 mi) beats South Carolina (#11, 187 mi) by 5 miles, and both figures are sourced, so it is not a tie. The prompt says ocean coastline only and that the Great Lakes don't count, and Michigan's miss says \"Great Lakes shore only\". The facts match their figures.",
+    "The answers are different from coastline-countries, but the idea is the same and there are fewer surprises: Hawaii at #4, Washington outside the top 10, Massachusetts in. The owner said no to US states by highest peak and finds plain physical geography dull. Fine for random play. Not Blitz-ready: only 23 answers have a figure."
+  ],
+  "fixes": [
+    "Junk aliases, found only on this topic. Hawaii has the alias 'U.S.', so typing 'us' or 'u.s.' scores #4 Hawaii. Add these to STATE_JUNK in scripts/topics.ts: 'U.S.', 'Hawaii State Police', 'Hawaiian Population', 'Hawaii people', \"Hawai'i Resident\" (Hawaii), and 'From Away', 'Maine Forest Service', 'Casco Terrace', 'Maine Lake Country', 'Maine lakes' (Maine). Guard: on a us-states topic, validate.ts should fail any alias that normalizes to 'us', 'usa' or 'united states'.",
+    "Free-play verdict on a debut list: remove `debut: true` from us-coastline in scripts/topics.ts, or the list stays out of random play for good.",
+    "Optional: the end screen says \"ranked by ocean coastline (general, CRS)\". A plain metric such as \"Ocean coastline (bays and inlets not counted)\" reads better and explains why Washington (#12) and Maryland (#21, 31 mi) rank so low."
+  ]
+}

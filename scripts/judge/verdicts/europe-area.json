@@ -1,0 +1,27 @@
+{
+  "id": "europe-area",
+  "judgedAt": "2026-12-11",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 3,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 27, "named": 28 },
+  "difficulty": 1,
+  "tags": ["geography", "europe", "area"],
+  "audience": "anyone",
+  "summary": "Clean and clearly worded, but too easy for Today's list: seven of the top 10 are the European countries everyone names first, so a casual player finds 9. A strong Blitz.",
+  "reasons": [
+    "Casual found 9/10 (crowd average about 6.3, above the 5 to 6 target); two other honest casual orders found 9 and 10. Russia, France, Germany, Spain, Italy, Ukraine and Poland are gimmes, Sweden and Norway come next, only Finland is a stretch.",
+    "7 of the 10 repeat europe-population (Today's list, Nov 3): only Sweden, Norway and Finland are new. Not a weaker copy, since area gives the Nordic twist, but the first eight guesses write themselves. countries-area shares only Russia.",
+    "Transcontinental rule is clear: the prompt says only the European part counts. Russia is #1 either way (3,952,550 km²); Kazakhstan #14 (148,000) and Turkey #38 (23,757) cost a life and show their European figure, a fair lesson.",
+    "Italy #10 (301,958 km², ISTAT) beats the UK #11 (244,381, ONS) by 57,577 km², both cited, no tie. The UK is the near miss almost everyone makes. Facts agree with their figures; validate.ts clean.",
+    "Blitz: 27 of the 28 names a casual fired off scored (Scotland repeats the UK); all 50 European countries carry an area."
+  ],
+  "fixes": [
+    "Debut list judged free-play: remove debut: true from europe-area in scripts/topics.ts so it joins random play, or it waits out of random play for good.",
+    "Make Svalbard and Jan Mayen free (drop it from the accepted pool): the page's note says Norway's 385,207 km² includes Svalbard and Jan Mayen, and every other territory (Åland, Faroes, Jersey, Gibraltar) is free. Today \"svalbard\" asks \"did you mean Svalbard and Jan Mayen?\" and costs a life with no figure.",
+    "Low priority: ranks past #34 differ from the page. The game slots Armenia (#35) and Cyprus (#41) in by whole-country area, where the page lists them last (#49, #50) as culturally European with no European area, against the prompt's own rule; so Turkey shows #38 where the page says #37. Keep the page's order for its culturally European rows."
+  ]
+}

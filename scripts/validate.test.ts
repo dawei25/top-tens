@@ -7,6 +7,7 @@ import { TOPICS, type Topic } from "./topics";
 import {
   checkPuzzle,
   COUNTRY_TWICE_FROM,
+  countryAliasOnState,
   countryFieldIssues,
   countryTwice,
   elsewhereErrors,
@@ -314,6 +315,31 @@ describe("validate: team nicknames", () => {
     for (const t of lists) {
       const built: Puzzle = JSON.parse(readFileSync(join(import.meta.dirname, "..", "public", "puzzles", `${t.id}.json`), "utf8"));
       expect(missingNicknames(built, t), t.id).toEqual([]);
+    }
+  });
+});
+
+describe("validate: a state named like the country", () => {
+  // List judge, Dec 11: "U.S." was a redirect to Hawaii, so "us" put Hawaii in the box on us-coastline.
+  it("fails an alias on a list of US states that names the whole country", () => {
+    const p = puzzle({ unranked: 0 });
+    p.answers[0] = { ...p.answers[0], name: "Hawaii", aliases: ["HI", "U.S.", "Aloha State"] };
+    p.extras.push({ rank: 11, name: "Maine", aliases: ["United States of America", "USA", "America"] });
+    expect(countryAliasOnState(p, { universe: "us-states" })).toEqual([
+      'Hawaii: alias "U.S." names the whole country',
+      'Maine: alias "United States of America" names the whole country',
+      'Maine: alias "USA" names the whole country',
+      'Maine: alias "America" names the whole country',
+    ]);
+    expect(countryAliasOnState(p, { universe: "countries" })).toEqual([]);
+  });
+
+  it("holds on every list of US states as built", () => {
+    const lists = TOPICS.filter((t) => [t.universe ?? []].flat().includes("us-states"));
+    expect(lists.length).toBeGreaterThan(0);
+    for (const t of lists) {
+      const built: Puzzle = JSON.parse(readFileSync(join(import.meta.dirname, "..", "public", "puzzles", `${t.id}.json`), "utf8"));
+      expect(countryAliasOnState(built, t), t.id).toEqual([]);
     }
   });
 });

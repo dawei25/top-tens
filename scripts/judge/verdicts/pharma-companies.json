@@ -1,0 +1,51 @@
+{
+  "id": "pharma-companies",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 6,
+  "scores": {
+    "recognizability": 4,
+    "curve": 4,
+    "fairness": 3,
+    "data": 3,
+    "fun": 3,
+    "blitzDepth": 0
+  },
+  "casual": {
+    "found": 8,
+    "livesLost": 4,
+    "guesses": 15
+  },
+  "fan": {
+    "found": 9,
+    "livesLost": 5,
+    "guesses": 14
+  },
+  "blitzCasual": null,
+  "difficulty": 3,
+  "tags": [
+    "business",
+    "health",
+    "companies"
+  ],
+  "audience": "news followers",
+  "summary": "A good daily once one row is fixed. J&J, Pfizer and Merck are gimmes and Sinopharm (#2) is the fair surprise. But Bayer sits at #11 only because the page converts Bayer's and Sanofi's euros at different rates.",
+  "reasons": [
+    "Casual: 8/10 in 15 guesses (Pfizer, J&J, AstraZeneca, Merck, Lilly, Novartis, Roche, Sanofi). Bayer, Novo Nordisk, GSK and Abbott took 4 lives. A weaker casual who skips Roche and Sanofi finds 5. Fan: 9/10, then out of lives on Novo, BMS, GSK, Bayer and Amgen. Nobody types Sinopharm.",
+    "#10 is wrong in substance. Both companies report in euros: Bayer EUR 45.6 billion vs Sanofi EUR 43.62 billion in 2025, per their own articles. The page converts Sanofi at about $1.196 per euro ($52.15 billion) and Bayer at about $1.087 ($49.56 billion). At any single rate Bayer is #10 and Sanofi #11, so one of the most common casual guesses costs a life for no real reason.",
+    "Sinopharm is right per the source (cited 2025 annual report, also #2 in 2024). Its COVID-vaccine fact gives the 'oh, that one' moment. Short forms work: j&j, jnj, johnson (confirm), msd, lilly, glaxo, bms, novo; 'merck' asks to confirm Merck & Co. over Merck KGaA. Ozempic, Viagra, Tylenol, Moderna and CVS are free, and Pfizer's fact names Viagra."
+  ],
+  "fixes": [
+    "Bayer vs Sanofi (#10/#11): use topics.ts overrides to convert both 2025 euro figures at one stated rate, e.g. the ECB 2025 average (about 1.13 USD per euro). Bayer EUR 45.6 billion is from the Bayer article's financial table; Sanofi EUR 43.62 billion is from the Sanofi infobox. That gives Bayer about $51.5 billion (#10) and Sanofi about $49.3 billion (#11, still above Novo $48.86 billion and BMS $48.19 billion). Don't override only Bayer at the page's Sanofi rate: that gives $54.52 billion, level with Novartis ($54.53 billion).",
+    "Bayer then needs a top-10 fact, e.g. 'It sold heroin as a cough medicine from 1898, a year before it launched Aspirin.' Bayer article: 'marketed by Bayer from 1898 to 1910 as a cough suppressant' and 'In 1899, Bayer launched the compound acetylsalicylic acid under the trademarked name Aspirin.' Sanofi keeps its figure as #11.",
+    "'sun pharma' (India's largest drugmaker, below the $10 billion line) is corrected to Sinopharm (#2), which puts the hardest answer in the box. Add 'Sun Pharma' and 'Sun Pharmaceutical' to knownNames.",
+    "Optional aliases, currently free: 'Janssen' for Johnson & Johnson. The game now says 'Janssen isn't in this ranking', though it was J&J's vaccine brand and 'Janssen-Cilag' is already an alias. Also 'Shanghai Pharma' for Shanghai Pharmaceuticals (#16).",
+    "Coordinator, not blocking: corporate words typed alone put pool answers in the box. 'pharma' gives Astellas Pharma, 'pharmaceutical' gives Jointown Pharmaceutical, 'healthcare' GE Healthcare, 'laboratories' Abbott Laboratories, 'sciences' Gilead Sciences, and 'pharmaceuticals' offers three. None is top 10 and nothing is lost unless confirmed, but they should read as vague, like 'drug' and 'companies' do."
+  ],
+  "fixed": {
+    "at": "2026-12-11",
+    "by": "coordinator",
+    "checked": "Bayer and Sanofi at one exchange rate (e6840d1): Bayer #10 ($51.53B), Sanofi #11, with a sourced fact for Bayer; Sun Pharma known; \"pharma\", \"healthcare\", \"laboratories\" ask for more (match.ts, matcher-1211)."
+  }
+}

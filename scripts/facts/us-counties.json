@@ -1,0 +1,52 @@
+{
+  "Los Angeles County": {
+    "text": "The California county has more people than 40 of the 50 states, in 88 incorporated cities.",
+    "source": "https://en.wikipedia.org/wiki/Los_Angeles_County,_California",
+    "evidence": "Los Angeles County, sometimes abbreviated as LA County, is the most populous U.S. county ... in the southern region of the state of California. Its population is greater than that of 40 individual U.S. states. Comprising 88 incorporated cities and 101 unincorporated areas"
+  },
+  "Cook County": {
+    "text": "Chicago's county, in Illinois, is named after Daniel Pope Cook, an early Illinois statesman.",
+    "source": "https://en.wikipedia.org/wiki/Cook_County,_Illinois",
+    "evidence": "Cook County is the most populous county in the U.S. state of Illinois ... The county seat is Chicago ... Cook County was incorporated in 1831 and named for Daniel Pope Cook, an early Illinois statesman."
+  },
+  "Harris County": {
+    "text": "Houston's county, in Texas, is named after John Richardson Harris, who founded the town of Harrisburg in 1826.",
+    "source": "https://en.wikipedia.org/wiki/Harris_County,_Texas",
+    "evidence": "making it the most populous county in Texas ... It is named for John Richardson Harris, who founded the town of Harrisburg on Buffalo Bayou in 1826."
+  },
+  "Maricopa County": {
+    "text": "About 62% of Arizona lives in it, which makes Arizona one of the most centralized states.",
+    "source": "https://en.wikipedia.org/wiki/Maricopa_County,_Arizona",
+    "evidence": "As of the 2020 census the population was 4,420,568, or about 62% of the state's total, making it the fourth-most populous county in the United States and the most populous county in Arizona, and making Arizona one of the nation's most centralized states."
+  },
+  "San Diego County": {
+    "text": "The southwesternmost county of the lower 48, in California, it has 16 Navy, Marine Corps and Coast Guard bases.",
+    "source": "https://en.wikipedia.org/wiki/San_Diego_County,_California",
+    "evidence": "San Diego County is the southwesternmost county in the 48 contiguous United States, and is a border county. There are 16 military installations of the United States Navy, Marine Corps, and Coast Guard in the county."
+  },
+  "Orange County, California": {
+    "text": "The California county is named after the fruit, so it would sound semi-tropical to people back East.",
+    "source": "https://en.wikipedia.org/wiki/Orange_County,_California",
+    "evidence": "Named for: The orange (fruit), named so the county would sound like a semi-tropical, mediterranean region to people from the East Coast ... In 1889, Orange County officially separated from Los Angeles County, with Santa Ana as its seat."
+  },
+  "Miami-Dade County": {
+    "text": "The Florida county was plain Dade County until 1997, when voters added Miami to the name.",
+    "source": "https://en.wikipedia.org/wiki/Miami-Dade_County,_Florida",
+    "evidence": "Miami-Dade County is a county located in the southeastern part of the U.S. state of Florida. ... On November 13, 1997, voters changed the name of the county from \"Dade County\" to \"Miami-Dade County\" to acknowledge the international name recognition of Miami."
+  },
+  "Dallas County": {
+    "text": "The Texas county was founded in 1846, possibly named after George M. Dallas, James K. Polk's vice president.",
+    "source": "https://en.wikipedia.org/wiki/Dallas_County,_Texas",
+    "evidence": "The county was founded on March 30, 1846 and was possibly named for George M. Dallas, the 11th Vice President of the United States, whom served under President James K. Polk."
+  },
+  "Kings County": {
+    "text": "Kings County is Brooklyn, in New York. Had it stayed a city of its own, it would be the 4th most populous in the US.",
+    "source": "https://en.wikipedia.org/wiki/Brooklyn",
+    "evidence": "Brooklyn, coextensive with Kings County, is the most populous of the five boroughs and counties of New York City, New York. ... Had Brooklyn remained an independent city on Long Island, it would now be the fourth most populous American city after the rest of New York City, Los Angeles, and Chicago."
+  },
+  "Riverside County": {
+    "text": "The Inland Empire county runs across Southern California from greater Los Angeles to the Arizona border.",
+    "source": "https://en.wikipedia.org/wiki/Riverside_County,_California",
+    "evidence": "Riverside County is included in the Riverside–San Bernardino–Ontario Metropolitan Statistical Area, also known as the Inland Empire ... Roughly rectangular, Riverside County covers 7,208 square miles (18,670 km2) in Southern California, spanning from the greater Los Angeles area to the Arizona border."
+  }
+}
