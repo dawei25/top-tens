@@ -2,6 +2,34 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-11, weekly lineup (Dec 21-27), proposed
+
+- The Supabase project has been paused since about Dec 6: its address no longer resolves, and the last good read was
+  Dec 6 01:49 UTC. Sign-in, sync, stats, ratings, notes and missed guesses are down; the game plays on local saves.
+  Only the owner can restore it (told him in the lineup doc and a push). No notes, ratings or misses could be read.
+- Eleven new lists built, twelve judged with monuments. Dailies: first-states, pharma-companies, monuments,
+  germany-cities, christmas-films, body-elements, immigrant-countries, oldest-presidents, us-counties. Free play:
+  europe-area (a casual player finds 9), us-coastline (9, and the coastline idea again), container-ports (5). The
+  builder made theme-parks and us-peaks again, both vetoed: removed, and scripts/vetoed.test.ts now stops it.
+- Fix-first lists fixed and approved: germany-cities (end-of-2025 figures, Bremen #10), immigrant-countries (the
+  UN's 2024 figures for nine edited rows, Russia #10), pharma-companies (one exchange rate, Bayer #10), monuments
+  (category words), oldest-presidents (first names), us-counties (state names).
+- Proposed for Dec 21-27: first-states, pharma-companies, monuments, germany-cities, christmas-films (Christmas Day),
+  body-elements, immigrant-countries. Spares: oldest-presidents (held a week, US history beside first-states) and
+  us-counties. They are the whole bank of fresh approved lists, so the next build starts Monday Dec 14.
+- Coverage audit of the seven and the spares: 84 to 196 blind guesses per list plus about 250 probes. No wrong
+  answer given, no unfair life. The fair names that found nothing (state nicknames, colonial names, former drug
+  companies, films with their year, element symbols, presidents' nicknames) were added and the eight lists rebuilt,
+  every top 10 unchanged; Tower Bridge (#52) and Buckingham Palace (#53) are ranked by their articles' figures.
+- Matcher: site kinds, shared plurals, industry words, office holders' first names, place qualifiers, series titles,
+  "xmas", stored slips, and known names with a category word (rows in docs/IMPROVE.md). The new lexicon would have
+  made "batman returns" say it isn't in the ranking on Sunday's film-series; the series rule offers Batman instead.
+  Old vs new matching on today's, tomorrow's and Sunday's lists (every recorded miss and name): only rare strings
+  change, each for the better.
+- Merged to main without the schedule (debut keeps the new lists out of random play); verify passed; pushed
+  4b7a0a7. The schedule waits for the owner or the Sunday Dec 13 18:00 HKT fallback.
+- Fathom runway: to Dec 27 (16 days); extend next week. The marketing session asked for nothing.
+
 ## 2026-12-06 to 08, weekly lineup (Dec 14-20), Tuesday fallback
 
 - Nine new lists built (two data-agent rounds) and judged. Dailies: japan-cities, christmas-songs, countries-exports,
