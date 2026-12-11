@@ -6299,12 +6299,29 @@ export const TOPICS: Topic[] = [
     noun: "countries",
     prompt: "Name the 10 countries with the most immigrants (people living there who were born in another country)",
     page: "List of sovereign states and dependent territories by immigrant population",
-    // The UN's international migrant stock for 2024. Egypt (#6) is the surprise; Russia (#11) and Italy (#13) the traps.
+    // The UN's international migrant stock for 2024. Russia (#10) is the one people forget; Turkey (#11) and Italy (#12)
+    // are the near misses.
     tables: [0],
     name: "Country or territory",
     value: "Immigrants 2024",
     metric: "Immigrants (UN 2024)",
     dataAsOf: "2024",
+    // Rows edited on the page away from the UN figures the column cites (list judge, Dec 11: France's 12,986,757 against
+    // the 9.2 million of Immigration to France; Egypt's 9,985,453 made it #6). Every other row matches the UN's. The
+    // share column was edited with them, so it implies each country's own population and can't show the edit.
+    overrides: Object.fromEntries(
+      Object.entries({
+        Germany: "16,750,084",
+        France: "9,186,757",
+        Spain: "8,870,527",
+        Egypt: "1,139,820",
+        Jordan: "5,280,168",
+        Switzerland: "2,773,840",
+        Hungary: "689,565",
+        "South Korea": "1,811,507",
+        Poland: "1,739,901",
+      }).map(([name, value]) => [name, { value, source: "UN DESA International Migrant Stock 2024 (Our World in Data, migrant-stock-total)" }]),
+    ),
     // The UN's own names, as the other country lists name them: as a row's name "Republic of Moldova" and "Syrian Arab
     // Republic" became known names, and a retrain stopped reading them as the country on the other country lists
     // (scripts/lexicon.test.ts, lostCountries), and "syria" as no desert (strayCountries).

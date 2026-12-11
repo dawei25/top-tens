@@ -24,11 +24,6 @@
     "source": "https://en.wikipedia.org/wiki/Immigration_to_the_United_Kingdom",
     "evidence": "They were the first non-white group to settle in large numbers, and whilst two-thirds of them were repatriated after the war, returning ex-servicemen formed the majority of passengers who arrived on the Empire Windrush in 1948."
   },
-  "Egypt": {
-    "text": "Its largest immigrant group is the Sudanese, about 4 million, followed by Syrians, Yemenis and Libyans.",
-    "source": "https://en.wikipedia.org/wiki/Demographics_of_Egypt",
-    "evidence": "This migrant population is made up of people from 133 countries, among whom the largest groups are Sudanese (4 million), Syrians (1.5 million), Yemenis (1 million) and Libyans (1 million)."
-  },
   "Spain": {
     "text": "In 2011 its largest foreign groups were Romanians (almost 800,000) and Moroccans (774,000).",
     "source": "https://en.wikipedia.org/wiki/Immigration_to_Spain",
@@ -48,5 +43,10 @@
     "text": "In 2019, 30% of its residents had been born overseas.",
     "source": "https://en.wikipedia.org/wiki/Immigration_to_Australia",
     "evidence": "As of 2019, 30% of the Australian resident population, or 7,529,570 people, had been born overseas."
+  },
+  "Russia": {
+    "text": "Most of its recent immigrants come from former Soviet republics, above all Tajikistan, Kyrgyzstan, Ukraine, Armenia, Kazakhstan and Uzbekistan.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_Russia",
+    "evidence": "The majority of recent immigrants to Russia come from former Soviet republics, especially Tajikistan, Kyrgyzstan, Ukraine, Armenia, Kazakhstan and Uzbekistan."
   }
 }

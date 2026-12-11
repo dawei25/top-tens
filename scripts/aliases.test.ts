@@ -2402,7 +2402,9 @@ describe("aliases as built: what players type", () => {
       ["immigrant-countries", "england", "correct United Kingdom"],
       ["immigrant-countries", "saudi", "correct Saudi Arabia"],
       ["immigrant-countries", "emirates", "correct United Arab Emirates"],
-      ["immigrant-countries", "russia", "near Russia"],
+      ["immigrant-countries", "russia", "correct Russia"],
+      ["immigrant-countries", "turkey", "near Turkey"],
+      ["immigrant-countries", "egypt", "near Egypt"],
       // Company short forms; Bayer (#11) is the trap. "merck" goes in the box to confirm (Merck KGaA is an answer too).
       ["pharma-companies", "j&j", "correct Johnson & Johnson"],
       ["pharma-companies", "johnson and johnson", "correct Johnson & Johnson"],
@@ -2478,6 +2480,14 @@ describe("aliases as built: what players type", () => {
       expect(entry("europe-area", "Canada")?.elsewhere).toBe(true);
       expect(entry("europe-area", "Egypt")?.elsewhere).toBe(true);
       expect(entry("europe-area", "Kazakhstan")?.value).toBe("148,000 km²");
+    });
+    it("immigrant-countries: the UN's 2024 figures, not the rows edited on the page", () => {
+      // List judge, Dec 11: nine rows had been edited away from the UN dataset the column cites, and their share column
+      // with them (France's 12,986,757 at 18.80% implies France's own 69 million), so only the dataset shows it.
+      expect(entry("immigrant-countries", "France")?.value).toBe("9,186,757");
+      expect(entry("immigrant-countries", "Germany")?.value).toBe("16,750,084");
+      expect(entry("immigrant-countries", "Egypt")?.value).toBe("1,139,820");
+      expect(entry("immigrant-countries", "Russia")?.rank).toBe(10);
     });
     it("us-coastline: every state shows its coast, or says it has none", () => {
       expect(entry("us-coastline", "Alaska")?.value).toBe("6,640 mi (10,690 km)");
