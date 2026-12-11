@@ -2406,6 +2406,17 @@ describe("aliases as built: what players type", () => {
       ["us-coastline", "south carolina", "near South Carolina"],
       ["us-coastline", "carolina", "choose North Carolina | South Carolina"],
       ["us-coastline", "michigan", "near Michigan"],
+      // Parks by the names people use; a resort with two parks asks which one. California Adventure is #11.
+      ["theme-parks", "euro disney", "correct Disneyland Paris"],
+      ["theme-parks", "shanghai disney", "correct Shanghai Disneyland"],
+      ["theme-parks", "disneysea", "correct Tokyo DisneySea"],
+      ["theme-parks", "hollywood studios", "correct Disney's Hollywood Studios"],
+      ["theme-parks", "tokyo disney", "choose Tokyo Disneyland | Tokyo DisneySea"],
+      ["theme-parks", "universal studios", "choose Universal Studios Beijing | Universal Studios Florida | Universal Studios Hollywood | Universal Studios Japan"],
+      ["theme-parks", "california adventure", "near Disney California Adventure"],
+      ["theme-parks", "cedar point", "near Cedar Point"],
+      // Walt Disney World is four parks: the name alone takes no life and asks for more.
+      ["theme-parks", "disney world", "vague"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2440,6 +2451,8 @@ describe("aliases as built: what players type", () => {
       ["pharma-companies", "moderna"],
       ["pharma-companies", "biontech"],
       ["pharma-companies", "sandoz"],
+      // A land is no park.
+      ["theme-parks", "harry potter"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });

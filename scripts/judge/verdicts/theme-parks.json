@@ -1,0 +1,22 @@
+{
+  "id": "theme-parks",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 5, "fun": 5, "blitzDepth": 2 },
+  "casual": { "found": 6, "livesLost": 3, "guesses": 10 },
+  "fan": { "found": 9, "livesLost": 2, "guesses": 11 },
+  "blitzCasual": null,
+  "difficulty": 3,
+  "tags": ["travel", "entertainment", "disney"],
+  "audience": "anyone",
+  "summary": "Eight Disney parks and one Universal: Magic Kingdom and Disneyland lead, China's Chimelong Ocean Kingdom (#6) is the surprise, and California Adventure (#11) and Universal Studios Florida (#13) are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual named Disneyland, Magic Kingdom, Epcot, Disneyland Paris, Tokyo Disneyland and Universal Studios Japan (after \"universal studios\" asked which one); Animal Kingdom, Universal Studios Florida and Six Flags cost lives or asked. A fan adds Shanghai, DisneySea and Hollywood Studios.",
+    "71 parks are answers: the worldwide top 25 (TEA/AECOM, 2024) and the regional top 20s with their 2024 figures (Cedar Point, Alton Towers, Tivoli). \"disney world\" is four parks, so it asks for more; \"tokyo disney\" and \"universal orlando\" offer their two parks; \"euro disney\" and \"shanghai disney\" work.",
+    "Not Blitz: Disney parks with near-identical names make a 90-second run a spelling test. Look at: \"disney\" alone offers Disney Adventure World and California Adventure (the matcher reads it as part of their names)."
+  ],
+  "fixes": []
+}

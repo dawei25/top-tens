@@ -6357,6 +6357,57 @@ export const TOPICS: Topic[] = [
         "West Virginia", "Wyoming",
       ].map((s) => [s, "no coastline"]),
     ]),
+  },  {
+    id: "theme-parks",
+    debut: true,
+    category: "Entertainment",
+    title: "Most visited theme parks",
+    noun: "theme parks",
+    placesIn: "world",
+    prompt: "Name the 10 most visited theme parks in the world (visitors in 2024)",
+    page: "Amusement park rankings",
+    // TEA and AECOM's 2024 worldwide top 25: seven Disney parks, Universal Studios Japan and China's Chimelong Ocean
+    // Kingdom. Disney California Adventure (#11, 10,050,000) is 164,000 visitors short of Disneyland Paris.
+    tables: [1],
+    name: "Amusement park",
+    value: "2024",
+    metric: "Visitors in 2024",
+    dataAsOf: "2024",
+    rename: { "Disneyland Park": "Disneyland Paris", "De Efteling": "Efteling" },
+    aliases: {
+      // Walt Disney World is four parks: the name asks which one.
+      "Magic Kingdom": ["Walt Disney World", "Disney World"],
+      Epcot: ["Walt Disney World", "Disney World"],
+      "Disney's Hollywood Studios": ["Hollywood Studios", "Walt Disney World", "Disney World"],
+      "Disney's Animal Kingdom": ["Animal Kingdom", "Walt Disney World", "Disney World"],
+      "Universal Studios Japan": ["Universal Studios Osaka", "USJ"],
+      "Disneyland Paris": ["Euro Disney", "Disneyland Park Paris", "Disneyland Park"],
+      Disneyland: ["Disneyland Resort", "Disneyland Anaheim"],
+      "Disney California Adventure": ["California Adventure", "Disneyland Resort"],
+      "Tokyo Disneyland": ["Tokyo Disney", "Tokyo Disney Resort"],
+      "Tokyo DisneySea": ["Tokyo Disney", "Tokyo Disney Resort"],
+      "Shanghai Disneyland": ["Shanghai Disney", "Shanghai Disney Resort", "Disneyland Shanghai"],
+      "Universal Islands of Adventure": ["Islands of Adventure", "Universal Orlando"],
+      "Universal Studios Florida": ["Universal Studios Orlando", "Universal Orlando"],
+      "Hong Kong Disneyland": ["Disneyland Hong Kong", "Hong Kong Disney"],
+      "Disney Adventure World": ["Walt Disney Studios Park"],
+    },
+    // Parades, shows, rides, lands, restaurants and an amphitheatre; "Walt Disney Studios" is also the Paris park's old
+    // name.
+    junkAliases: [
+      "Magic Kingdom Parade", "Villain's Mix and Mingle", "Team Disney Anaheim", "Disneyland Heliport", "Walt disney project",
+      "Mickey's Soundsational Parade", "Universal CityWalk Osaka", "Hard Rock Cafe Osaka",
+      "Hard Rock Cafe Universal CityWalk Osaka", "Find Stitch!", "It's a Small World", "Tokyo Disney Resort Fireworks",
+      "Critter Country", "DisneySea Transit Steamer Line", "Epcot Pavilion", "World Showcase", "Epcot '94", "Epcot '95",
+      "America", "World Showcase Lagoon", "World Showcase pavilion", "World Celebration", "World Nature", "World Discovery",
+      "Future World", "Hollywood Hills Amphitheater", "Superstar Television", "The Spirit of Pocahontas",
+      "Streets of America", "Pixar Place", "Chante, C'est Noel", "Walt Disney Studios",
+      // The table's "park at resort" cells, kept as aliases by the build.
+      "Disneyland Park at Disneyland Paris", "Disneyland at Disneyland Resort", "Tokyo Disneyland at Tokyo Disney Resort",
+      "Tokyo DisneySea at Tokyo Disney Resort", "Disney California Adventure at Disneyland Resort",
+    ],
+    // Parks below the worldwide 25 show their 2024 figure from the regional top 20s (Knott's Berry Farm, Tivoli).
+    also: [{ tables: [2, 3, 4, 5], name: "Amusement park", value: "2024" }],
   },
 ];
 
