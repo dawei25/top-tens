@@ -613,8 +613,10 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const subject = subjectWords(puzzle.noun);
   const words = guess.split(" ");
   const smallNumber = (w: string) => /^\d{1,2}$/.test(w);
-  const category = words.some(isCategory);
-  const aboutList = (w: string) => GENERIC.has(w) || subject.has(w) || smallNumber(w) || isCategory(w);
+  const sites = siteList(puzzle);
+  const kind = (w: string) => isCategory(w) || (sites && (SITE_KINDS.has(w) || SITE_KINDS.has(singularOf(w)) || SITE_KINDS.has(w.replace(/es$/, ""))));
+  const category = words.some(kind);
+  const aboutList = (w: string) => GENERIC.has(w) || subject.has(w) || smallNumber(w) || kind(w);
   // A category fits its singular too: "burgers" fits Burger King.
   const fitCount = () => {
     const singular = category ? words.map(singularOf).join(" ") : guess;
@@ -694,6 +696,15 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   if (lead) {
     const c = candidates.find((x) => x.entry === lead);
     if (c) return resolve(c, true);
+  }
+
+  // The plural of a name several entries share ("carolinas", "virginias", "the congos") is all of them, offered as
+  // equals as the name alone is ("carolina"), not the most prominent one put in the box: South Carolina (#8) was, with
+  // North Carolina at #12 (list judge, first-states, Dec 11).
+  if (guess.endsWith("s")) {
+    const one = guess.replace(/^the /, "").slice(0, -1);
+    const shared = candidates.filter((c) => coreName(c.entry.name) === one);
+    if (shared.length > 1 && shared.length <= MAX_CHOICES) return choose(shared, false);
   }
 
   // Near-spellings are corrected in the input for the player to confirm. Two equally close readings
@@ -779,9 +790,27 @@ const CATEGORIES = new Set(
     "cheeseburger sandwich taco burrito kebab donut doughnut bagel bakery bread pastry cake dessert cookie noodle ramen " +
     "sushi fries salad soup steak chicken seafood fish meat fruit vegetable veg veggie grain cereal nut berry dairy " +
     "sport football soccer basketball baseball hockey rugby cricket tennis golf volleyball handball softball lacrosse " +
-    "racing motorsport boxing wrestling esport"
+    "racing motorsport boxing wrestling esport " +
+    // Industries ("pharma" put Astellas Pharma in the box on pharma-companies, "health" CVS Health on retailers: the list
+    // judge, Dec 11)
+    "pharma pharmaceutical healthcare health laboratory"
   ).split(" "),
 );
+/**
+ * Kinds of site, which name no one site on a list of sites (`SITE_NOUNS`): "basilica" put St. Peter's (#3) in the box
+ * on monuments, "memorial" the Lincoln Memorial (the builder, Dec 11). Elsewhere they are words of names: "abbey" is
+ * Abbey Road on albums.
+ */
+const SITE_KINDS = new Set(
+  (
+    "monument memorial basilica cathedral church chapel mosque temple shrine abbey palace castle fort fortress tower " +
+    "wall statue tomb mausoleum bridge"
+  ).split(" "),
+);
+const SITE_NOUNS = new Set("monuments landmarks attractions sites palaces castles buildings".split(" "));
+function siteList(puzzle: Puzzle): boolean {
+  return SITE_NOUNS.has(normalize(puzzle.noun ?? ""));
+}
 function singularOf(w: string): string {
   if (w.endsWith("ies")) return `${w.slice(0, -3)}y`;
   if (w.endsWith("es") && CATEGORIES.has(w.slice(0, -2))) return w.slice(0, -2);

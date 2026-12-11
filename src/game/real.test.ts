@@ -348,8 +348,34 @@ describe("coverage audit: matching rules", () => {
     ["sports-leagues", "rugby"],
     ["farm-products", "meat"],
     ["farm-products", "fruit"],
+    // A kind of place names no one site (the builder, Dec 11: "basilica" put St. Peter's, #3, in the box).
+    ["monuments", "basilica"],
+    ["monuments", "memorial"],
+    ["monuments", "cathedral"],
+    ["monuments", "mosque"],
+    ["monuments", "wall"],
+    ["monuments", "castles"],
+    // An industry names no one company (list judge, Dec 11: "pharma" put Astellas Pharma in the box).
+    ["pharma-companies", "pharma"],
+    ["pharma-companies", "pharmaceuticals"],
+    ["pharma-companies", "healthcare"],
+    ["pharma-companies", "laboratories"],
+    ["retailers", "health"],
   ])("%s: the category word %s asks for more", (id, guess) => {
     expect(judge(id, guess)).toMatchObject({ kind: "unknown", vague: expect.any(Number) });
+  });
+
+  // The plural of a name several entries share offers them all, as the name alone does ("carolina"): "carolinas" put
+  // South Carolina (#8) in the box on first-states, a giveaway with North Carolina at #12 (list judge, Dec 11).
+  it.each([
+    ["first-states", "carolinas", ["North Carolina", "South Carolina"]],
+    ["first-states", "the carolinas", ["North Carolina", "South Carolina"]],
+    ["us-states-population", "carolinas", ["North Carolina", "South Carolina"]],
+    ["us-states-population", "virginias", ["Virginia", "West Virginia"]],
+    ["us-states-population", "dakotas", ["North Dakota", "South Dakota"]],
+    ["countries-population", "congos", ["Democratic Republic of the Congo", "Republic of the Congo"]],
+  ])("%s: %s offers every entry of that name", (id, guess, names) => {
+    expect(judge(id, guess)).toEqual({ kind: "typo", suggestions: names });
   });
 
   it.each([
