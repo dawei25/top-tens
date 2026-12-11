@@ -44,9 +44,9 @@
     "source": "https://en.wikipedia.org/wiki/Dortmund",
     "evidence": "Dortmund is the third-largest city in North Rhine-Westphalia, after Cologne and Düsseldorf, and the ninth-largest city in Germany. ... The city then became one of Germany's most important coal, steel, and beer centres."
   },
-  "Essen": {
-    "text": "Its Zollverein coal mine complex was once the largest of its kind in Europe. Essen is North Rhine-Westphalia's fourth-largest city.",
-    "source": "https://en.wikipedia.org/wiki/Essen",
-    "evidence": "Its population of 573,618 makes it the fourth-largest city of North Rhine-Westphalia after Cologne, Düsseldorf and Dortmund ... the Zollverein Coal Mine Industrial Complex, which had once been the largest of its kind in Europe."
+  "Bremen": {
+    "text": "With Bremerhaven it makes up a state of two cities, the Free Hanseatic City of Bremen. Its Town Hall and Roland statue are a UNESCO World Heritage Site.",
+    "source": "https://en.wikipedia.org/wiki/Bremen",
+    "evidence": "Bremen ... is the capital and most populous city of the German state of the Free Hanseatic City of Bremen (Freie Hansestadt Bremen), a two-city-state consisting of the city of Bremen itself, and Bremerhaven. ... The Bremen City Hall and the Bremen Roland form the UNESCO World Heritage Site \"Town Hall and Roland on the Marketplace of Bremen\"."
   }
 }

@@ -2489,6 +2489,13 @@ describe("aliases as built: what players type", () => {
       expect(entry("immigrant-countries", "Egypt")?.value).toBe("1,139,820");
       expect(entry("immigrant-countries", "Russia")?.rank).toBe(10);
     });
+    it("germany-cities: every city on its article's end-of-2025 figure, not the table's 2021 estimates", () => {
+      // List judge, Dec 11: on the table's 2021 figures Essen was #10; by 2025 Bremen has passed it.
+      expect(entry("germany-cities", "Bremen")?.rank).toBe(10);
+      expect(entry("germany-cities", "Bremen")?.value).toBe("588,413");
+      expect(entry("germany-cities", "Essen")?.value).toBe("573,618");
+      expect(entry("germany-cities", "Stuttgart")?.rank).toBe(8);
+    });
     it("us-coastline: every state shows its coast, or says it has none", () => {
       expect(entry("us-coastline", "Alaska")?.value).toBe("6,640 mi (10,690 km)");
       expect(entry("us-coastline", "Michigan")?.value).toBe("Great Lakes shore only");

@@ -6446,15 +6446,56 @@ export const TOPICS: Topic[] = [
     title: "Largest cities in Germany",
     noun: "cities",
     placesIn: "Germany",
-    prompt: "Name the 10 most populous cities in Germany (2021 estimates)",
+    prompt: "Name the 10 most populous cities in Germany (2025 figures)",
     page: "List of cities in Germany by population",
-    // The 80 cities over 100,000 (Großstädte), by the statistical offices' 2021 estimates. Bremen (#11, 563,290) is
-    // 16,142 short of Essen.
+    // The 80 cities over 100,000 (Großstädte). The table's figures are 2021 estimates; each city's article now gives the
+    // state statistical offices' count for 31 Dec 2025 (updated from the 2022 census), which moves Bremen up to #10 and
+    // Essen down to #11 (list judge, Dec 11). Every row takes its article's figure: Berlin's is the December 2025
+    // estimate, Hamburg's the latest it gives (31 Dec 2024, 1,973,896; it stays #2 whatever 2025 brings). Bremen
+    // (588,413) leads Essen (573,618) by 14,795.
     tables: [0],
     name: "City",
     value: "2021 estimate",
-    metric: "Population (2021 estimate)",
-    dataAsOf: "2021",
+    metric: "Population (end of 2025)",
+    dataAsOf: "2025",
+    overrides: Object.fromEntries(
+      (
+        [
+          ["Berlin", "3,700,577"], ["Hamburg", "1,973,896"], ["Munich", "1,505,036"], ["Cologne", "1,025,523"],
+          ["Frankfurt am Main", "760,656"], ["Stuttgart", "609,365"], ["Düsseldorf", "619,444"], ["Leipzig", "615,932"],
+          ["Dortmund", "600,880"], ["Essen", "573,618"], ["Bremen", "588,413"], ["Dresden", "562,764"],
+          ["Hanover", "522,803"], ["Nuremberg", "531,159"], ["Duisburg", "500,810"], ["Bochum", "358,880"],
+          ["Wuppertal", "357,243"], ["Bielefeld", "331,419"], ["Bonn", "323,587"], ["Münster", "306,368"],
+          ["Mannheim", "319,536"], ["Karlsruhe", "309,247"], ["Augsburg", "301,786"], ["Wiesbaden", "288,584"],
+          ["Mönchengladbach", "267,176"], ["Gelsenkirchen", "266,199"], ["Aachen", "263,703"], ["Braunschweig", "252,811"],
+          ["Kiel", "251,842"], ["Chemnitz", "247,252"], ["Halle", "226,186"], ["Magdeburg", "244,494"],
+          ["Freiburg im Breisgau", "238,299"], ["Krefeld", "230,738"], ["Mainz", "223,888"], ["Lübeck", "217,061"],
+          ["Erfurt", "218,793"], ["Oberhausen", "213,178"], ["Rostock", "204,929"], ["Kassel", "196,799"],
+          ["Hagen", "189,983"], ["Potsdam", "185,137"], ["Saarbrücken", "182,859"], ["Hamm", "179,108"],
+          ["Ludwigshafen am Rhein", "177,355"], ["Mülheim an der Ruhr", "171,674"], ["Oldenburg", "177,055"],
+          ["Osnabrück", "166,257"], ["Leverkusen", "168,299"], ["Darmstadt", "168,253"], ["Heidelberg", "156,092"],
+          ["Solingen", "164,621"], ["Herne", "156,266"], ["Regensburg", "151,517"], ["Neuss", "153,767"],
+          ["Paderborn", "155,906"], ["Ingolstadt", "140,799"], ["Offenbach am Main", "133,195"], ["Fürth", "131,344"],
+          ["Ulm", "130,288"], ["Würzburg", "133,753"], ["Heilbronn", "132,516"], ["Pforzheim", "134,422"],
+          ["Wolfsburg", "129,813"], ["Bottrop", "118,482"], ["Göttingen", "130,521"], ["Reutlingen", "119,040"],
+          ["Koblenz", "113,020"], ["Erlangen", "116,450"], ["Bremerhaven", "118,502"], ["Remscheid", "113,333"],
+          ["Bergisch Gladbach", "111,174"], ["Recklinghausen", "114,851"], ["Trier", "105,054"], ["Jena", "109,725"],
+          ["Moers", "101,298"], ["Salzgitter", "104,433"], ["Siegen", "102,450"], ["Gütersloh", "99,854"],
+          ["Hildesheim", "98,207"],
+        ] as [string, string][]
+      ).map(([city, value]) => [
+        city,
+        {
+          value,
+          source:
+            city === "Berlin"
+              ? "Berlin's article, December 2025 estimate"
+              : city === "Hamburg"
+                ? "Hamburg's article, 31 Dec 2024"
+                : `${city}'s article, 31 Dec 2025`,
+        },
+      ]),
+    ),
     // The articles' own titles: "main", "ruhr" and "rhein" are rivers and a region, not part of a city to confirm.
     rename: {
       "Frankfurt am Main": "Frankfurt",
@@ -6496,7 +6537,9 @@ export const TOPICS: Topic[] = [
       "Lit und phil e.V.", "Cologner", "Stuttgart-Vaihingen", "Unterturkheim", "Untertuerkheim", "Möhringen",
       "Stuttgart-Münster", "Stuttgart Cauldron", "Stuttgarter Kessel", "Stuttgarter", "Plagwitz", "Großzschocher",
       "Grosszschocher", "Knauthain", "Knautnaundorf", "Kleinzschocher", "Leipzig-Heiterblick", "Buch-Stadt", "Eutritzsch",
-      "Immigration to Frankfurt", "Frankfurt City Council", "Frankfurt-Nordweststadt", "Hombruch", "Huckarde", "Dortmund.de", "Essen-Kray", "Leithe", "Essen City Council", "University Hospital Essen",
+      "Immigration to Frankfurt", "Frankfurt City Council", "Frankfurt-Nordweststadt", "Hombruch", "Huckarde", "Dortmund.de",
+      "Essen-Kray", "Leithe", "Essen City Council", "University Hospital Essen", "Bremen enclave", "Rönnebeck",
+      "Schwachhausen", "Grohn", "Arsten",
     ],
     // Famous towns under 100,000 and Berlin's, Hamburg's and Munich's districts: real names, free.
     knownNames: [
