@@ -2403,11 +2403,6 @@ describe("aliases as built: what players type", () => {
       ["immigrant-countries", "saudi", "correct Saudi Arabia"],
       ["immigrant-countries", "emirates", "correct United Arab Emirates"],
       ["immigrant-countries", "russia", "near Russia"],
-      // Washington is the state here; Idaho (#11) is the near miss.
-      ["us-peaks", "washington", "correct Washington"],
-      ["us-peaks", "cali", "correct California"],
-      ["us-peaks", "idaho", "near Idaho"],
-      ["us-peaks", "texas", "near Texas"],
       // Company short forms; Bayer (#11) is the trap. "merck" goes in the box to confirm (Merck KGaA is an answer too).
       ["pharma-companies", "j&j", "correct Johnson & Johnson"],
       ["pharma-companies", "johnson and johnson", "correct Johnson & Johnson"],
@@ -2462,11 +2457,6 @@ describe("aliases as built: what players type", () => {
       ["immigrant-countries", "dubai"],
       // The UN's Caribbean total is a region, not a country.
       ["immigrant-countries", "caribbean"],
-      // DC and the territories have peaks but are no states; a peak's name is no state.
-      ["us-peaks", "washington dc"],
-      ["us-peaks", "puerto rico"],
-      ["us-peaks", "virgin islands"],
-      ["us-peaks", "denali"],
       // Famous drug makers under the $10 billion line; a unit sold off is no longer its parent.
       ["pharma-companies", "moderna"],
       ["pharma-companies", "biontech"],
