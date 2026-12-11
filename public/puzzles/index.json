@@ -911,5 +911,12 @@
   "category": "Geography",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "us-peaks",
+  "title": "US states with the highest peaks",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]

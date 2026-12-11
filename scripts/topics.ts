@@ -6242,6 +6242,25 @@ export const TOPICS: Topic[] = [
     skip: DEPENDENCIES,
     universe: "countries",
   },
+  {
+    id: "us-peaks",
+    debut: true,
+    category: "Geography",
+    title: "US states with the highest peaks",
+    noun: "US states",
+    prompt: "Name the 10 US states with the highest peaks (each state ranked by its tallest mountain)",
+    page: "List of U.S. states and territories by elevation",
+    // Denali (Alaska, 20,310 ft) down to Granite Peak (Montana, 12,807 ft); Idaho's Borah Peak (#11) is 139 ft lower.
+    // Hawaii's Mauna Kea (#6) is the surprise, Texas (Guadalupe Peak, 8,751 ft) the trap.
+    tables: [0],
+    name: 0,
+    value: 3,
+    metric: "Elevation of the state's highest point",
+    unit: " ft",
+    skip: [...NOT_STATES, "Northern Marianas", "Virgin Islands", "Outlying islands"],
+    universe: "us-states",
+    junkAliases: STATE_JUNK,
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

@@ -1,0 +1,22 @@
+{
+  "id": "us-peaks",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 6, "livesLost": 4, "guesses": 10 },
+  "fan": { "found": 9, "livesLost": 2, "guesses": 11 },
+  "blitzCasual": { "scored": 18, "named": 22 },
+  "difficulty": 3,
+  "tags": ["geography", "us states", "mountains"],
+  "audience": "anyone",
+  "summary": "Alaska, then the West, plus Hawaii (#6, Mauna Kea). Idaho (#11) misses by 139 feet, and Texas and Oregon are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual named Alaska, California, Colorado, Washington, Utah and Montana; Oregon, Idaho, Arizona and Texas cost lives. A fan remembers Hawaii's volcanoes and Wyoming's Tetons.",
+    "Every state is an answer and shows its highest point in feet; DC and the territories are free, and so are peak names (\"denali\", \"rainier\"), since the prompt asks for states.",
+    "Not the same as us-states-area: Hawaii and Washington are in, Texas and Oregon out. Schedule it away from first-states and us-coastline (both US states)."
+  ],
+  "fixes": []
+}
