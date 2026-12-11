@@ -374,6 +374,11 @@ describe("coverage audit: matching rules", () => {
   ])("%s: the real name %s isn't in this ranking", (id, guess) => {
     expect(judge(id, guess)).toEqual({ kind: "unknown", junk: false, known: true });
   });
+  // A misspelling the lexicon stores finds its own entry, though it is a plain word and someone's name too (week's
+  // audit, Dec 11: "lily" said "Lily isn't in this ranking" with Eli Lilly at #4).
+  it("pharma-companies: lily is Eli Lilly to confirm", () => {
+    expect(judge("pharma-companies", "lily")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Eli Lilly" }), corrected: true });
+  });
   it("pharma-companies: science alone is free and offers no company", () => {
     expect(judge("pharma-companies", "science")).toEqual({ kind: "unknown", junk: false });
   });

@@ -673,8 +673,9 @@ describe("coverage audit readings", () => {
     const gulf: Puzzle = { ...puzzle, id: "gulf9", extras: [v(17, "Iran"), v(36, "Iraq"), v(0, "Kyiv"), v(0, "Kiel")] };
     const lex2 = lexOf({ names: ["irak", "kiev"], slips: [["irak", "iraq"], ["kiev", "kyiv"]] });
     expect(judgeGuess("irak", gulf, new Set(), lex2)).toEqual({ kind: "typo", suggestions: ["Iran", "Iraq"] });
-    // Kiel is one slip from "kiev", Kyiv (the entry it misspells) two: Kiel never wins.
-    expect(judgeGuess("kiev", gulf, new Set(), lex2)).toMatchObject({ kind: "unknown", known: true });
+    // Kiel is one slip from "kiev", Kyiv (the entry it misspells) two: Kiel never wins, and the stored slip finds Kyiv
+    // (Dec 11: a stored slip passes the filters for plain words and names, so "lily" is Lilly).
+    expect(judgeGuess("kiev", gulf, new Set(), lex2)).toMatchObject({ kind: "near", corrected: true, entry: { name: "Kyiv" } });
   });
 
   it("one slip on an ordinary word needs five letters or more (class 3)", () => {

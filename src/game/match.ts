@@ -749,6 +749,8 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const close = candidates.filter((c) => {
     if (c.entry.elsewhere) return false;
     if (ownName && c.dist !== slipDist) return false;
+    // A misspelling the bank stores finds its own entry, a plain word or someone's name though it is: "lily" is Lilly.
+    if (c.dist <= 2 && [c.entry.name, ...c.entry.aliases].some((n) => isSlipOf(guess, n, lex))) return true;
     if (person && !(ofNames ? sameName(guess, normalize(c.entry.name)) : oneSlipOfName(guess, c.entry))) return false;
     // An ordinary word was typed on purpose: one slip at most, keeping its first letter, onto a ranked answer ("hungry"
     // is Hungary; "barrel" is not Brazil, "rice" not the pool's Nice, "doodle" not Poodle). A short word slipped is
