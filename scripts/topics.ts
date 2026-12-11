@@ -6305,7 +6305,24 @@ export const TOPICS: Topic[] = [
     value: "Immigrants 2024",
     metric: "Immigrants (UN 2024)",
     dataAsOf: "2024",
-    skip: DEPENDENCIES,
+    // The UN's own names, as the other country lists name them: as a row's name "Republic of Moldova" and "Syrian Arab
+    // Republic" became known names, and a retrain stopped reading them as the country on the other country lists
+    // (scripts/lexicon.test.ts, lostCountries), and "syria" as no desert (strayCountries).
+    rename: {
+      "Syrian Arab Republic": "Syria",
+      "United Republic of Tanzania": "Tanzania",
+      "Republic of Moldova": "Moldova",
+      "State of Palestine": "Palestine",
+      "Brunei Darussalam": "Brunei",
+      "Cabo Verde": "Cape Verde",
+      "Côte d'Ivoire": "Ivory Coast",
+      Czechia: "Czech Republic",
+      Congo: "Republic of the Congo",
+      "Sao Tome and Principe": "São Tomé and Príncipe",
+    },
+    // The UN's Caribbean total is a region, and the Channel Islands, the US Virgin Islands and Wallis and Futuna are
+    // dependencies by the UN's names.
+    skip: [...DEPENDENCIES, "Caribbean", "Channel Islands", "United States Virgin Islands", "Wallis and Futuna Islands"],
     universe: "countries",
   },
   {

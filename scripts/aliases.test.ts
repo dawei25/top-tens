@@ -2433,6 +2433,9 @@ describe("aliases as built: what players type", () => {
       ["theme-parks", "cedar point", "near Cedar Point"],
       // Walt Disney World is four parks: the name alone takes no life and asks for more.
       ["theme-parks", "disney world", "vague"],
+      // The UN's formal names, now aliases of the names the other country lists use.
+      ["immigrant-countries", "syrian arab republic", "near Syria"],
+      ["immigrant-countries", "czechia", "near Czech Republic"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2458,6 +2461,8 @@ describe("aliases as built: what players type", () => {
       // A territory is no country; a city is no country.
       ["immigrant-countries", "hong kong"],
       ["immigrant-countries", "dubai"],
+      // The UN's Caribbean total is a region, not a country.
+      ["immigrant-countries", "caribbean"],
       // DC and the territories have peaks but are no states; a peak's name is no state.
       ["us-peaks", "washington dc"],
       ["us-peaks", "puerto rico"],
