@@ -5,7 +5,7 @@
     "evidence": "They founded Johnson & Johnson in 1886 with 14 employees, eight women and six men."
   },
   "Sinopharm": {
-    "text": "The Chinese state-owned group made one of the COVID-19 vaccines, BBIBP-CorV.",
+    "text": "The Chinese state-owned group made one of the COVID-19 vaccines.",
     "source": "https://en.wikipedia.org/wiki/China_National_Pharmaceutical_Group",
     "evidence": "The Sinopharm BIBP COVID-19 vaccine, also known as BBIBP-CorV, the Sinopharm COVID-19 vaccine, or BIBP vaccine, is one of two inactivated virus COVID-19 vaccines developed by Sinopharm."
   },
@@ -44,9 +44,9 @@
     "source": "https://en.wikipedia.org/wiki/Novartis",
     "evidence": "Novartis was formed in 1996 by the merger of Ciba-Geigy and Sandoz. It was considered the largest corporate merger in history during that time."
   },
-  "Sanofi": {
-    "text": "Through Sanofi Pasteur, it is one of the world's largest vaccine makers.",
-    "source": "https://en.wikipedia.org/wiki/Sanofi",
-    "evidence": "It is one of the world's largest producer of vaccines through its subsidiary Sanofi Pasteur."
+  "Bayer": {
+    "text": "It sold heroin as a cough medicine from 1898, a year before it launched Aspirin.",
+    "source": "https://en.wikipedia.org/wiki/Bayer",
+    "evidence": "Heroin (diacetylmorphine) ... was introduced as a non-addictive substitute for morphine, and trademarked and marketed by Bayer from 1898 to 1910 as a cough suppressant ... In 1899, Bayer launched the compound acetylsalicylic acid under the trademarked name Aspirin."
   }
 }

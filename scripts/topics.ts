@@ -6350,8 +6350,8 @@ export const TOPICS: Topic[] = [
     noun: "companies",
     prompt: "Name the 10 pharmaceutical companies with the most revenue in 2025",
     page: "List of largest pharmaceutical companies by revenue",
-    // Johnson & Johnson first, China's Sinopharm second; Bayer (#11, $49.56 billion) is the trap below Sanofi ($52.15
-    // billion). Companies with no 2025 figure yet (Boehringer Ingelheim, Takeda) show their 2024 one.
+    // Johnson & Johnson first, China's Sinopharm second; Sanofi (#11) is the trap below Bayer. Companies with no 2025
+    // figure yet (Boehringer Ingelheim, Takeda) show their 2024 one.
     tables: [0],
     name: "Company",
     value: "2025",
@@ -6359,6 +6359,13 @@ export const TOPICS: Topic[] = [
     prefix: "$",
     unit: " billion",
     dataAsOf: "2025",
+    // Both report in euros, and the page converts them at different rates (Sanofi's $52.15 billion is €43.62 billion at
+    // 1.196, Bayer's $49.56 billion €45.6 billion at 1.087), which put Sanofi ahead though Bayer sold more (list judge,
+    // Dec 11). Both at the ECB's 2025 average reference rate, 1.1300 dollars to the euro: the year the revenue was made.
+    overrides: {
+      Bayer: { value: "51.53", source: "€45.6 billion (Bayer's article) at the ECB's 2025 average, 1.1300 $/€" },
+      Sanofi: { value: "49.29", source: "€43.62 billion (Sanofi's article) at the ECB's 2025 average, 1.1300 $/€" },
+    },
     rename: {
       "Eli Lilly & Co": "Eli Lilly",
       Novo: "Novo Nordisk",
@@ -6367,7 +6374,7 @@ export const TOPICS: Topic[] = [
     },
     articles: { "Novo Nordisk": "Novo Nordisk", Roche: "Hoffmann-La Roche", Sinopharm: "China National Pharmaceutical Group" },
     aliases: {
-      "Johnson & Johnson": ["J&J", "Johnson and Johnson", "JNJ"],
+      "Johnson & Johnson": ["J&J", "Johnson and Johnson", "JNJ", "Janssen"],
       Sinopharm: ["China National Pharmaceutical Group"],
       Roche: ["Hoffmann-La Roche", "Hoffmann La Roche"],
       "Eli Lilly": ["Lilly", "Eli Lilly and Company"],
@@ -6385,6 +6392,7 @@ export const TOPICS: Topic[] = [
       "Astellas Pharma": ["Astellas"],
       "Baxter International": ["Baxter"],
       "Otsuka Holdings": ["Otsuka"],
+      "Shanghai Pharmaceuticals": ["Shanghai Pharma"],
     },
     also: [
       {
@@ -6405,10 +6413,17 @@ export const TOPICS: Topic[] = [
       "Sandoz A. G.", "Sandoz Pty Ltd", "Sandoz Pharmaceuticals", "Sandoz Laboratories", "Lek", "Eon Labs", "Fougera",
       "Hexal Australia", "Hexal International Group", "Aventis CropScience USA", "Novartis Animal Health", "Genoptix",
       "Intra-Cellular Therapies", "Auris Health", "Verb Surgical", "Rosetta Biosoftware", "Intervet",
+      // Bayer's logo, the landmark lit with it, and Covestro (its plastics unit, a separate company since 2015).
+      "Bayer Kreuz Leverkusen", "Bayer Cross Leverkusen", "Bayer cross", "Covestro, India",
     ],
     // Famous drug makers below the table's $10 billion line or folded into others: free, and real names.
-    knownNames: ["Moderna", "BioNTech", "Biogen", "Novavax", "CSL", "Genentech", "Allergan", "Celgene", "Wyeth"],
-  },  {
+    // India's largest drug maker read as Sinopharm (#2) to confirm (list judge, Dec 11).
+    knownNames: [
+      "Moderna", "BioNTech", "Biogen", "Novavax", "CSL", "Genentech", "Allergan", "Celgene", "Wyeth", "Sun Pharma",
+      "Sun Pharmaceutical", "Sun Pharmaceutical Industries",
+    ],
+  },
+  {
     id: "us-coastline",
     debut: true,
     category: "Geography",

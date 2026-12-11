@@ -2412,7 +2412,10 @@ describe("aliases as built: what players type", () => {
       ["pharma-companies", "merck", "correct? Merck & Co."],
       ["pharma-companies", "lilly", "correct Eli Lilly"],
       ["pharma-companies", "astra zeneca", "correct AstraZeneca"],
-      ["pharma-companies", "bayer", "near Bayer"],
+      // Both at one exchange rate, Bayer (€45.6 billion) is #10 and Sanofi (€43.62 billion) #11 (list judge, Dec 11).
+      ["pharma-companies", "bayer", "correct Bayer"],
+      ["pharma-companies", "sanofi", "near Sanofi"],
+      ["pharma-companies", "janssen", "correct Johnson & Johnson"],
       ["pharma-companies", "glaxo", "near GSK"],
       // South Carolina (#11) is the trap; a Great Lakes state is an answer outside the top 10, as the prompt says.
       ["us-coastline", "mass", "correct Massachusetts"],
@@ -2462,6 +2465,8 @@ describe("aliases as built: what players type", () => {
       // Famous drug makers under the $10 billion line; a unit sold off is no longer its parent.
       ["pharma-companies", "moderna"],
       ["pharma-companies", "biontech"],
+      // India's largest drug maker put Sinopharm (#2) in the box.
+      ["pharma-companies", "sun pharma"],
       ["pharma-companies", "sandoz"],
       // Famous towns under 100,000, states, regions and rivers: free. "ruhr" and "rhein" read as Mülheim an der Ruhr and
       // Ludwigshafen am Rhein to confirm until the cities took their articles' short names.
