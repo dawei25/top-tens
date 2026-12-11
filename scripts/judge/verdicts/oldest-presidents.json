@@ -1,23 +1,56 @@
 {
   "id": "oldest-presidents",
-  "by": "builder",
   "judgedAt": "2026-12-11",
   "decision": "daily-list",
-  "alsoBlitz": false,
+  "alsoBlitz": true,
   "priority": 6,
-  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 2 },
-  "casual": { "found": 5, "livesLost": 4, "guesses": 9 },
-  "fan": { "found": 8, "livesLost": 3, "guesses": 11 },
-  "blitzCasual": { "scored": 0, "named": 0 },
+  "scores": {
+    "recognizability": 4,
+    "curve": 4,
+    "fairness": 3,
+    "data": 4,
+    "fun": 4,
+    "blitzDepth": 4
+  },
+  "casual": {
+    "found": 6,
+    "livesLost": 5,
+    "guesses": 12
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 2,
+    "guesses": 12
+  },
+  "blitzCasual": {
+    "scored": 20,
+    "named": 21
+  },
   "difficulty": 3,
-  "tags": ["history", "us presidents", "people"],
-  "audience": "anyone",
-  "summary": "Trump (78 years, 220 days in 2025) and Biden top it, Reagan third; then William Henry Harrison, Buchanan, Bush Sr, Zachary Taylor, Eisenhower, Jackson and John Adams. Gerald Ford (#11) misses by 99 days.",
-  "reasons": [
-    "Builder's own replay. A casual named Trump, Biden, Reagan, Eisenhower and Bush; Ford, Truman, Washington and Nixon cost lives. A fan remembers the 1840s generals (Harrison, Taylor) and Buchanan.",
-    "Every president is an answer (45; Trump and Cleveland count once each, at their older start). Ages rank to the day, a new build option (`yearsDays`), so the three at 61 (Jackson, Adams, Ford) don't tie.",
-    "Shared surnames: \"bush\", \"adams\" and \"harrison\" put the top-10 one in the box to confirm; \"johnson\" and \"roosevelt\" ask which. \"ford\" and \"carter\" put the president in the box (a life if accepted, #11 and #30).",
-    "Not Blitz: only 45 answers, and a casual names few past the top 10."
+  "tags": [
+    "history",
+    "politics",
+    "us presidents"
   ],
-  "fixes": []
+  "audience": "history buffs and news followers",
+  "summary": "A fresh, fair hard day. Trump, Biden and Reagan are gimmes, Bush Sr and Eisenhower come with thought, and the old generals of the 1840s are the reveal. Most players land on 5 or 6, US or not, because the famous presidents they reach for were younger than they look.",
+  "reasons": [
+    "Casual found 6 (Trump, Biden, Reagan, Eisenhower, Bush Sr from \"bush\", John Adams from \"adams\") before Washington, Lincoln, Truman, Carter and Nixon took all five lives. A second casual found 5, so the crowd average is about 5, the low edge of the target. A fan found all 10.",
+    "Trump counts once, at his 2025 start (78 y 220 d, #1). \"trump\" finds him and a second \"trump\" is free. His 2017 age (70 y 220 d) would also make the ten, so the answers don't depend on the rule. Counting him twice would push John Adams out. Cleveland also counts once, at 1893.",
+    "Shared surnames read well. \"bush\", \"adams\" and \"harrison\" put the top-10 man in the box (H. W., John, William Henry), then his namesake once he's found. \"johnson\" and \"roosevelt\" offer both, and neither is in the top 10.",
+    "#10 John Adams (61 y 125 d) beats #11 Ford (61 y 26 d) by 99 days. Both ages are in the source table and nothing on the page is tagged citation needed. Jackson (61 y 354 d) makes three presidents at 61, split by days. I checked the top 12 ages against birth and inauguration dates.",
+    "Non-US players do about as well as Americans: they know the same five, and the extra presidents an American knows (Washington, Lincoln, Jefferson) mostly cost lives. Every miss shows the age, so the lost lives teach something (\"Washington was 57\").",
+    "Blitz: every president scores, so it plays as name the presidents. A casual American scored 20 in 90 s, a non-American would get about 10."
+  ],
+  "fixes": [
+    "Matcher (src/game/match.ts, coordinator): on this list, a bare first name hands over a top-10 answer, because the list rank decides which answer is most prominent and here the rank is age, not fame. \"james\" puts James Buchanan (#5) in the box (six presidents are James), \"william\" William Henry Harrison (#4, four Williams), \"john\" John Adams (#10, four Johns), \"andrew\" Andrew Jackson (#9), and \"george\" George H. W. Bush (#6), though anyone typing \"george\" means Washington. Typing five first names gets five of the ten for free, including the two hardest. A lone first name shared by three or more entries should say \"be more specific\" (free), and two can offer both. Guard it with a match.test.ts case on this puzzle before it runs.",
+    "Same family, minor: typing \"george w bush\" in full offers George H. W. Bush beside George W. Bush (free), because W.'s exact name is one slip from H. W.'s. It should be W. (#26, a life).",
+    "Biden fact: \"Elected to the Senate at 30\" is off by one. He was 29 on election day (Nov 7, 1972; born Nov 20, 1942) and 30 when sworn in. Wikipedia's sentence says \"Aged 30 when first elected\", but on a list about ages it's the number a pedant checks. Reword with the same evidence: \"He was the seventh-youngest senator in US history, first elected in 1972.\"",
+    "Minor alias: \"old hickory\" (Jackson's nickname) isn't recognized, and only \"President Old Hickory\" is an alias. It's free, so this is low priority."
+  ],
+  "fixed": {
+    "at": "2026-12-11",
+    "by": "coordinator",
+    "checked": "lineup-1211 2dd1a24: on lists of one office, james, john, george and william ask for more and andrew offers Jackson and Johnson; guarded in real.test.ts."
+  }
 }

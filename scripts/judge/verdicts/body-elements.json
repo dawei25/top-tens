@@ -1,24 +1,29 @@
 {
   "id": "body-elements",
-  "by": "builder",
   "judgedAt": "2026-12-11",
   "decision": "daily-list",
   "alsoBlitz": true,
-  "priority": 6,
-  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 4 },
-  "casual": { "found": 6, "livesLost": 3, "guesses": 9 },
-  "fan": { "found": 9, "livesLost": 2, "guesses": 11 },
-  "blitzCasual": { "scored": 14, "named": 18 },
-  "difficulty": 3,
+  "priority": 5,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 18, "named": 22 },
+  "difficulty": 2,
   "tags": ["science", "chemistry", "human body"],
-  "audience": "anyone",
-  "summary": "Oxygen (45 kg of a 70 kg person, mostly in water), carbon, hydrogen and nitrogen, then calcium, phosphorus, potassium, sulfur, sodium and chlorine (95 g). Magnesium (#11, 19 g) and iron (#12, 4.2 g) are the traps.",
+  "audience": "curious players",
+  "summary": "Ten elements everyone has heard of, with a good trap: iron, zinc and magnesium feel right and cost lives. A sound daily, but it repeats the elements-crust format, so run it late in the week.",
   "reasons": [
-    "Builder's own replay. A casual names the four of air and water plus calcium and sodium; iron, magnesium and zinc cost lives, each with a figure in grams that teaches. A fan adds phosphorus, potassium, sulfur and chlorine.",
-    "Every element in the table is an answer (65). The 19 traces whose mass the page writes as a power of ten (lost in its text) and germanium (no mass) say \"a trace\" instead of a wrong figure.",
-    "Shares 5 of its top 10 with elements-crust (oxygen, hydrogen, calcium, sodium, potassium); carbon and nitrogen, the crust's traps, are answers here, and silicon and aluminium, its answers, are misses. Better a few weeks apart.",
-    "Blitz: 65 answers, and the metals and gases everyone knows (gold, silver, copper, lead, mercury, helium, neon) all score.",
-    "Symbols of two letters work (\"na\", \"fe\", \"cl\"); one-letter ones are too short. Water, salt and elements not in the table are free."
+    "Casual (guesses written before reading the key) found 8 (oxygen, carbon, hydrogen, calcium, nitrogen, potassium, sodium, phosphorus) and lost all 5 lives on iron, zinc, magnesium, copper and iodine. A player who works from a vitamin label and skips nitrogen and phosphorus stops at 6. Crowd average about 5.5 to 6.",
+    "Fan gets 10/10 in 12 guesses: the CHNOPS six, then potassium, sodium, sulphur and chlorine. Iron and magnesium cost lives.",
+    "Fairness is 3. The supplement minerals are the trap class and burn most of a casual's lives. Each miss shows its rank and mass (magnesium #11, iron #12 at 4.2 g against chlorine's 95 g), so you learn something, and the prompt says by mass.",
+    "Data is sound. Chlorine (95 g) leads magnesium (19 g) by 5x in a cited column with no citation-needed tags, and the page's own text agrees: oxygen, carbon, hydrogen, nitrogen, calcium and phosphorus make up 99%, then potassium, sulfur, sodium, chlorine and magnesium. Facts match their evidence. Ca, Na, Cl, Fe and Mg work, sulphur and phosphorous work, a compound offers its element to confirm, and water, salt and plutonium are free.",
+    "Against elements-crust (Dec 7) it is not the weaker list. The answer universe is the same, but half the answers and all the traps differ: carbon and nitrogen cost lives there and score here, and iron and magnesium go the other way. Still the same format two weeks on, so run it Dec 26 or 27 (or in January), away from another Science day.",
+    "Blitz: 18 of 22 names score. Gold, helium, neon and uranium do not (no figure), which goes against the builder's note."
   ],
-  "fixes": []
+  "fixes": [
+    "Not blocking. Show grams, not decimals of a kg: \"95 g\", \"4.2 g\", \"72 mg\". Misses like iron's \"0.0042 kg\" and iodine's \"0.000020 kg\" don't read at a glance, and the surprise (iron is 4 g) is the point of the reveal.",
+    "Not blocking. The 19 \"a trace, under a milligram\" rows carry their exponent in a superscript in the page's Mass (kg) cell (Gold 2×10−7, Lanthanum 8×10−7, Helium 2.4×10−14). If build.ts parses the superscript, they get real figures and ranks, and gold, helium, neon and uranium score in Blitz. They are among the first names a casual fires off. Germanium's mass cell is blank, but its fraction-of-mass cell (5×10−6, about 0.35 g) says it is no trace, so \"a trace\" understates it.",
+    "Coordinator's call (src/game, not the pipeline). One-letter symbols are free: \"o\", \"c\", \"h\", \"n\", \"k\", \"p\" and \"s\" find nothing, and \"o\" says it isn't an answer for this list, which is false. Meanwhile Ca, Na and Cl count, so a player who types symbols gets half of them. Either let a list declare one-letter exact-match aliases (O, C, H, N, P, K, S here), or accept the gap.",
+    "Optional. Oxygen's fact repeats elements-crust's (Priestley, 1774). The source page has a body fact of its own: \"About 99% of the mass of the human body is made up of six elements: oxygen, carbon, hydrogen, nitrogen, calcium, and phosphorus.\""
+  ]
 }
