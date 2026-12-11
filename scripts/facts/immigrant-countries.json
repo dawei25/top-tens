@@ -1,0 +1,52 @@
+{
+  "United States": {
+    "text": "A record 15.8% of its residents were born abroad in January 2025.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_the_United_States",
+    "evidence": "As of January 2025, the United States has the largest immigrant population in the world in absolute terms, with 53.3 million foreign-born residents, representing 15.8% of the total U.S. population—both record highs."
+  },
+  "Germany": {
+    "text": "More than a million people a year have moved there since 2012, making it the second most popular destination after the US.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_Germany",
+    "evidence": "Since 2012, more than one million people have relocated to Germany annually, with the number exceeding two million in both 2015 and 2022, making it the world’s second most popular destination for immigrants after the United States."
+  },
+  "Saudi Arabia": {
+    "text": "More than 40% of the people living there are not citizens.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_Saudi_Arabia",
+    "evidence": "However, more than 40% of Saudi Arabia's population are non-citizens."
+  },
+  "France": {
+    "text": "Almost 40% of its immigrants lived in Greater Paris in 2012.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_France",
+    "evidence": "The area with the largest proportion of immigrants is the Parisian urban area (Greater Paris), where almost 40% of immigrants lived in 2012."
+  },
+  "United Kingdom": {
+    "text": "West Indian ex-servicemen made up most of the passengers on the Empire Windrush, which arrived in 1948.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_the_United_Kingdom",
+    "evidence": "They were the first non-white group to settle in large numbers, and whilst two-thirds of them were repatriated after the war, returning ex-servicemen formed the majority of passengers who arrived on the Empire Windrush in 1948."
+  },
+  "Egypt": {
+    "text": "Its largest immigrant group is the Sudanese, about 4 million, followed by Syrians, Yemenis and Libyans.",
+    "source": "https://en.wikipedia.org/wiki/Demographics_of_Egypt",
+    "evidence": "This migrant population is made up of people from 133 countries, among whom the largest groups are Sudanese (4 million), Syrians (1.5 million), Yemenis (1 million) and Libyans (1 million)."
+  },
+  "Spain": {
+    "text": "In 2011 its largest foreign groups were Romanians (almost 800,000) and Moroccans (774,000).",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_Spain",
+    "evidence": "According to the official 2011 census data, almost 800,000 were Romanian, 774,000 were Moroccan, 317,000 were Ecuadorian, 312,000 were British and 250,000 were Colombian ."
+  },
+  "Canada": {
+    "text": "Immigrants made up about 23% of its people at the 2021 census.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_Canada",
+    "evidence": "According to the 2021 Canadian census, immigrants in Canada number 8.3 million persons and make up approximately 23 percent of Canada's total population."
+  },
+  "United Arab Emirates": {
+    "text": "About 89% of its people are expatriates, the highest share anywhere after Vatican City.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_the_United_Arab_Emirates",
+    "evidence": "Expatriates in the United Arab Emirates represent about 89% of the population, while Emiratis constitute roughly 11% of the total population, making the UAE home to the world's highest percentage of expatriates after the Vatican City."
+  },
+  "Australia": {
+    "text": "In 2019, 30% of its residents had been born overseas.",
+    "source": "https://en.wikipedia.org/wiki/Immigration_to_Australia",
+    "evidence": "As of 2019, 30% of the Australian resident population, or 7,529,570 people, had been born overseas."
+  }
+}

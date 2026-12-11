@@ -1,0 +1,22 @@
+{
+  "id": "immigrant-countries",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 7, "livesLost": 3, "guesses": 10 },
+  "fan": { "found": 9, "livesLost": 2, "guesses": 11 },
+  "blitzCasual": { "scored": 20, "named": 24 },
+  "difficulty": 2,
+  "tags": ["geography", "people", "migration"],
+  "audience": "anyone",
+  "summary": "The US by a mile, then the Gulf next to Europe: Saudi Arabia (#3) and the UAE (#9) beat Russia (#11) and Italy (#13). Egypt (#6) is the surprise.",
+  "reasons": [
+    "Builder's own replay. A casual named the US, Germany, the UK, France, Canada, Australia and Spain; Russia, Italy and Switzerland cost lives. A fan adds Saudi Arabia and the UAE.",
+    "Every country is an answer and shows its count (UN, 2024); territories such as Hong Kong are free. \"usa\", \"uk\", \"england\", \"saudi\" and \"emirates\" all work.",
+    "Look at: France's 12,986,757 is the list page's figure; Immigration to France quotes the UN at 9.2 million for 2024. The page's own lead agrees with its table (US, Germany, Saudi Arabia, France and the UK first), so the ranking stands, but the fact avoids the count."
+  ],
+  "fixes": []
+}

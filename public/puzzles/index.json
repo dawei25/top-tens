@@ -904,5 +904,12 @@
   "category": "Geography",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "immigrant-countries",
+  "title": "Countries with the most immigrants",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]

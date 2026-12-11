@@ -2381,6 +2381,12 @@ describe("aliases as built: what players type", () => {
       ["europe-area", "england", "near United Kingdom"],
       ["europe-area", "turkey", "near Turkey"],
       ["europe-area", "holland", "near Netherlands"],
+      // Short forms of the top 10; Russia (#11) is the trap.
+      ["immigrant-countries", "usa", "correct United States"],
+      ["immigrant-countries", "england", "correct United Kingdom"],
+      ["immigrant-countries", "saudi", "correct Saudi Arabia"],
+      ["immigrant-countries", "emirates", "correct United Arab Emirates"],
+      ["immigrant-countries", "russia", "near Russia"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2403,6 +2409,9 @@ describe("aliases as built: what players type", () => {
       ["europe-area", "greenland"],
       ["europe-area", "kosovo"],
       ["europe-area", "faroe islands"],
+      // A territory is no country; a city is no country.
+      ["immigrant-countries", "hong kong"],
+      ["immigrant-countries", "dubai"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });

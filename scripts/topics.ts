@@ -6225,6 +6225,23 @@ export const TOPICS: Topic[] = [
     universe: "countries",
     region: "Europe",
   },
+  {
+    id: "immigrant-countries",
+    debut: true,
+    category: "Geography",
+    title: "Countries with the most immigrants",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most immigrants (people living there who were born in another country)",
+    page: "List of sovereign states and dependent territories by immigrant population",
+    // The UN's international migrant stock for 2024. Egypt (#6) is the surprise; Russia (#11) and Italy (#13) the traps.
+    tables: [0],
+    name: "Country or territory",
+    value: "Immigrants 2024",
+    metric: "Immigrants (UN 2024)",
+    dataAsOf: "2024",
+    skip: DEPENDENCIES,
+    universe: "countries",
+  },
 ];
 
 /** Table indexes from..to, inclusive. */
