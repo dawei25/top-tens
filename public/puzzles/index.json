@@ -876,5 +876,12 @@
   "title": "Largest stock exchanges",
   "category": "Business",
   "blitz": false
+ },
+ {
+  "id": "first-states",
+  "title": "First US states to join the Union",
+  "category": "Culture",
+  "blitz": false,
+  "debut": true
  }
 ]

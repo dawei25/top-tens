@@ -508,7 +508,8 @@ export async function readRows(topic: Topic): Promise<Row[]> {
         const t = tc >= 0 ? parseValue(r[tc]?.text ?? "") : null;
         // The same figure the cell also gives another way, shown instead where it's there: "46.1%" for oxygen's
         // "461,000 (46.1%)"; gold's "0.004 (4×10%)" lost its exponent, so it shows "0.004 ppm".
-        const shown = topic.shownAs && !override ? valueCell.text.match(topic.shownAs)?.[1] : undefined;
+        const shownCell = topic.shownCol === undefined ? valueCell : r[column(header, topic.shownCol)];
+        const shown = topic.shownAs && !override ? shownCell?.text.match(topic.shownAs)?.[1] : undefined;
         rows.push({
           name,
           value: v.value,

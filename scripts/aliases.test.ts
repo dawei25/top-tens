@@ -2336,6 +2336,47 @@ describe("aliases as built: what players type", () => {
       expect(read(id, guess)).toBe(want);
     });
   });
+
+  describe("Dec 11 candidates (week of Dec 21-27)", () => {
+    // What players type on the new lists. "known|unknown": a real name the list leaves out, known once the lexicon is
+    // retrained with the list's scripts/known file.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => {
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+      return [...p.answers, ...p.extras].find((e) => e.name === name);
+    };
+    it.each([
+      // The 13 original states by their short forms; New York (#11), North Carolina and Rhode Island are the near misses.
+      ["first-states", "mass", "correct Massachusetts"],
+      ["first-states", "penn", "correct Pennsylvania"],
+      ["first-states", "nh", "correct New Hampshire"],
+      ["first-states", "new york", "near New York"],
+      ["first-states", "rhode island", "near Rhode Island"],
+      ["first-states", "carolina", "choose North Carolina | South Carolina"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it.each([
+      // DC and the territories never joined as states; a colony's city is no state.
+      ["first-states", "dc"],
+      ["first-states", "puerto rico"],
+      ["first-states", "boston"],
+    ])("%s: %s is free", (id, guess) => {
+      expect(read(id, guess)).toMatch(/^(known|unknown)$/);
+    });
+    it("first-states: a state shows the date it joined, not its place in line", () => {
+      expect(entry("first-states", "Delaware")?.value).toBe("December 7, 1787");
+      expect(entry("first-states", "Hawaii")?.value).toBe("August 21, 1959");
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "first-states.json"), "utf8"));
+      expect([...p.answers, ...p.extras].filter((e) => !/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {

@@ -255,6 +255,11 @@ export interface Topic {
    */
   shownAs?: RegExp;
   /**
+   * The column `shownAs` reads, when it isn't the value cell: the US states rank by their order of joining (the
+   * table's "#" column) and show the date beside it ("December 7, 1787" for Delaware, not "#1").
+   */
+  shownCol?: string | number;
+  /**
    * Names of the list's kind that are not answers, read like `also`: free to guess (no figure to learn from), but
    * still real names to the game. The build records them in scripts/known/<id>.json and the lexicon learns them, so
    * typed in full one is never junk nor corrected into an answer, and their words still count as plain words.
@@ -413,6 +418,11 @@ const STATE_JUNK = [
   "Idaho State Tax Commission", "Idaho government", "Rockford Academy", "Illinois demographics",
   "Eastern vs Western North Carolina barbecue", "Michigan.org", "California–Guangdong relations", "Flowery Easter",
   "Texas-sized",
+  // Laws, an agency, statistics, essays, a song, a website, a motto, a town, a region and a joke (builder, Dec 11).
+  "Delaware alcohol law", "Delaware alcohol laws", "Delaware Division of Revenue", "Race and ethnicity and Delaware",
+  "Delaware as a corporate haven", "Connecticut locations by per capita income", "Inland Connecticut",
+  "Maryland gross state product", "Catholic immigration to Maryland", "Strong Deeds, Gentle Words", "Huntington, SC",
+  "New Jersey State Song", "State.nj.us", "Southern New Hampshire", "Upside-down Vermont", "Pennsylvania, PA",
   // Postal codes that are everyday words, among the redirects ("oh" was Ohio).
   "IN", "OR", "ME", "HI", "OK", "OH",
 ];
@@ -6054,6 +6064,32 @@ export const TOPICS: Topic[] = [
       "Nagoya Stock Exchange", "Beijing Stock Exchange", "Shanghai Futures Exchange", "Taipei Exchange",
       "Canadian Securities Exchange", "Sydney Stock Exchange",
     ],
+  },
+  // Dec 11: candidates for the week of Dec 21. Dropped before building: Starbucks stores by country and space travelers
+  // by nationality (Wikipedia has no table counting either), airlines by passengers (every table stops at 10, and the
+  // passenger table leaves out the Chinese groups), religions (figures in three units, ranges, and Voodoo above
+  // Judaism), employers (two 10-row tables).
+  {
+    id: "first-states",
+    debut: true,
+    category: "Culture",
+    title: "First US states to join the Union",
+    noun: "US states",
+    prompt: "Name the 10 US states that joined the Union first (by the date each ratified the Constitution or was admitted)",
+    page: "List of U.S. states by date of admission to the Union",
+    // The 13 original states ratified the Constitution (Delaware first, December 7, 1787); the rest were admitted.
+    // Ranked by the table's order (its "#" column); the date is what a player sees.
+    tables: [0],
+    name: 1,
+    value: 0,
+    metric: "Order of joining the Union",
+    keepOrder: true,
+    lowerIsBetter: true,
+    shownCol: "Date",
+    shownAs: /^([A-Z][a-z]+ \d{1,2}, \d{4})/,
+    skip: NOT_STATES,
+    universe: "us-states",
+    junkAliases: STATE_JUNK,
   },
 ];
 

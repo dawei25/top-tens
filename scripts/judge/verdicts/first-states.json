@@ -1,0 +1,22 @@
+{
+  "id": "first-states",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 7, "livesLost": 4, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["history", "us states"],
+  "audience": "anyone",
+  "summary": "The 13 colonies, but only ten of them count: New York (#11), North Carolina and Rhode Island ratified too late. Delaware is the gimme.",
+  "reasons": [
+    "Builder's own replay. A casual named the colonies they remember: Delaware, Pennsylvania, Virginia, Massachusetts, New Jersey, Maryland and Georgia scored; New York, Rhode Island, North Carolina and Vermont cost lives.",
+    "Every state is an answer and shows the date it joined (\"Texas: December 29, 1845\"); DC and the territories are free. Short forms work (\"mass\", \"penn\", \"nh\"), and \"carolina\" asks which one.",
+    "Not Blitz: an earlier date isn't a bigger number."
+  ],
+  "fixes": []
+}
