@@ -567,6 +567,12 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     const open = cs.filter((c) => !(c.inTop10 && found.has(c.entry.rank))).sort(byProminence);
     if (open.length === 0) return resolve([...cs].sort(byProminence)[0], false);
     if (crowd(cs)) return { kind: "unknown", junk: false, vague: cs.length };
+    // On a list of one office's holders, a first name several of them share is none of them in particular: "james" on
+    // the oldest presidents put Buchanan (#5) in the box, "george" Bush Sr. rather than Washington (list judge, Dec
+    // 11). Three or more ask for more; two are offered ("andrew": Jackson and Johnson). Elsewhere the list's order is
+    // fame enough: "michael" on NBA points is Michael Jordan.
+    const firsts = lone && !surname && officeList(puzzle) ? cs.filter((c) => nameRole(c) === "first").length : 0;
+    if (firsts >= 3) return { kind: "unknown", junk: false, vague: cs.length };
     const [top, next] = open;
     if (!next) return resolve(top, true);
     // Someone in the pool with that surname keeps a surname match far down, or a first name, from standing out.
@@ -577,7 +583,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
       ((topRole === "surname" && top.entry.rank > FAMOUS_RANK) || (surname && topRole === "first"));
     const standsOut = (top.inTop10 && !next.inTop10) || (top.entry.rank > 0 && next.entry.rank === 0 && !namesake);
     const franchise = typed && titleHead(guess, top) && open.some((c) => c !== top && notableNearMiss(c) && titleHead(guess, c));
-    if (standsOut && !franchise) return resolve(top, true);
+    if (standsOut && !franchise && firsts < 2) return resolve(top, true);
     if (top.entry.rank === 0 && open.length > VAGUE_ABOVE) return { kind: "unknown", junk: false, vague: open.length };
     // Alphabetical, so the order never hints at which choice is in the top 10.
     const names = open.slice(0, max).map((c) => c.entry.name).sort((a, b) => a.localeCompare(b));
@@ -810,6 +816,14 @@ const SITE_KINDS = new Set(
 const SITE_NOUNS = new Set("monuments landmarks attractions sites palaces castles buildings".split(" "));
 function siteList(puzzle: Puzzle): boolean {
   return SITE_NOUNS.has(normalize(puzzle.noun ?? ""));
+}
+/**
+ * Lists of one office's holders (`officeList`). They are all famous for the office and ranked by something else (age,
+ * time served), so the list's order says nothing about which of them a shared first name means.
+ */
+const OFFICE_NOUNS = new Set("presidents ministers monarchs kings queens popes emperors chancellors governors".split(" "));
+function officeList(puzzle: Puzzle): boolean {
+  return OFFICE_NOUNS.has(normalize(puzzle.noun ?? "").split(" ").pop() ?? "");
 }
 function singularOf(w: string): string {
   if (w.endsWith("ies")) return `${w.slice(0, -3)}y`;

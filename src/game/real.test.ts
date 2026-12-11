@@ -378,6 +378,25 @@ describe("coverage audit: matching rules", () => {
     expect(judge(id, guess)).toEqual({ kind: "typo", suggestions: names });
   });
 
+  // Holders of one office are all famous for it, and the list ranks them by something else (age), so a first name
+  // they share means none of them: "james" put Buchanan (#5) in the box, "george" Bush Sr. rather than Washington
+  // (list judge, Dec 11). Three or more ask for more, two are offered.
+  it.each(["james", "john", "george", "william"])("oldest-presidents: the shared first name %s asks for more", (guess) => {
+    expect(judge("oldest-presidents", guess)).toMatchObject({ kind: "unknown", junk: false, vague: expect.any(Number) });
+  });
+  it("oldest-presidents: a first name two presidents share offers both", () => {
+    expect(judge("oldest-presidents", "andrew")).toEqual({ kind: "typo", suggestions: ["Andrew Jackson", "Andrew Johnson"] });
+  });
+  // Elsewhere the list's order is fame enough: a first name is still its star.
+  it.each([
+    ["nba-points", "michael", "Michael Jordan"],
+    ["nba-points", "kevin", "Kevin Durant"],
+    ["premier-league-goals", "alan", "Alan Shearer"],
+    ["premier-league-goals", "harry", "Harry Kane"],
+  ])("%s: the first name %s is still %s", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
+  });
+
   it.each([
     ["mountains", "mt fuji", "Mount Fuji"],
     ["mountains", "mt. kilimanjaro", "Mount Kilimanjaro"],
