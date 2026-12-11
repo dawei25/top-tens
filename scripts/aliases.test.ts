@@ -2396,6 +2396,11 @@ describe("aliases as built: what players type", () => {
       ["christmas-films", "chipmunks", "correct Alvin and the Chipmunks"],
       ["christmas-films", "elf", "near Elf"],
       ["christmas-films", "christmas vacation", "near National Lampoon's Christmas Vacation"],
+      // The 2000 film by its star (judge, Dec 11); a misspelling of The Santa Clause; the remake says its year.
+      ["christmas-films", "jim carrey grinch", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "the grinch jim carrey", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "the santa claus", "near The Santa Clause"],
+      ["christmas-films", "miracle on 34th street", "near Miracle on 34th Street (1994)"],
       // Ports go by their city, Dubai's by the emirate's name; Rotterdam (#11) is the near miss.
       ["container-ports", "dubai", "correct Jebel Ali"],
       ["container-ports", "ningbo", "correct Ningbo-Zhoushan"],
@@ -2495,6 +2500,12 @@ describe("aliases as built: what players type", () => {
       ["christmas-films", "home alone 3"],
       ["christmas-films", "a christmas story"],
       ["christmas-films", "the muppet christmas carol"],
+      // The Muppets' Carol in other words, and sequels or films that are no Christmas film, never the one in the ranking
+      // (judge, Dec 11: "christmas carol muppets" put A Christmas Carol in the box).
+      ["christmas-films", "christmas carol muppets"],
+      ["christmas-films", "alvin and the chipmunks the squeakquel"],
+      ["christmas-films", "alvin and the chipmunks chipwrecked"],
+      ["christmas-films", "live free or die hard"],
       // A country is no port (6 of the 10 are in China: typing it must not hand them out); a port with no figure is free.
       ["container-ports", "china"],
       ["container-ports", "felixstowe"],

@@ -6223,31 +6223,37 @@ export const TOPICS: Topic[] = [
     value: "Worldwide gross",
     metric: "Worldwide box office gross",
     works: true,
-    // The 2000 film by the name players use; "the grinch" is the 2018 one (#1).
-    rename: { "Dr. Seuss' How the Grinch Stole Christmas": "How the Grinch Stole Christmas" },
+    // The 2000 film by the name players use; "the grinch" is the 2018 one (#1). The 1994 remake of Miracle on 34th
+    // Street (#50) says its year: most players mean the 1947 film, which the ranking leaves out (judge, Dec 11).
+    rename: {
+      "Dr. Seuss' How the Grinch Stole Christmas": "How the Grinch Stole Christmas",
+      "Miracle on 34th Street": "Miracle on 34th Street (1994)",
+    },
     aliases: {
       "The Grinch": ["Grinch", "The Grinch 2018", "Grinch 2018"],
       "How the Grinch Stole Christmas": [
         "Dr. Seuss' How the Grinch Stole Christmas", "How the Grinch Stole Christmas 2000", "The Grinch 2000", "Grinch 2000",
-        // How the title is often misremembered.
-        "The Grinch Who Stole Christmas", "Grinch Who Stole Christmas",
+        // How the title is often misremembered, and the film by its star (judge, Dec 11).
+        "The Grinch Who Stole Christmas", "Grinch Who Stole Christmas", "Grinch Jim Carrey", "Jim Carrey Grinch",
+        "Jim Carrey's Grinch",
       ],
       "Home Alone 2: Lost in New York": ["Home Alone 2", "Lost in New York", "Home Alone Lost in New York"],
       "Alvin and the Chipmunks": ["Alvin", "The Chipmunks", "Chipmunks", "Alvin & the Chipmunks"],
       "The Polar Express": ["Polar Express"],
       "A Christmas Carol": ["Christmas Carol", "Disney's A Christmas Carol", "A Christmas Carol 2009"],
       "Die Hard 2": ["Die Hard 2: Die Harder", "Die Harder"],
-      "The Santa Clause": ["Santa Clause"],
+      // "The Santa Claus" is how it is often misspelled (judge, Dec 11).
+      "The Santa Clause": ["Santa Clause", "The Santa Claus"],
       "The Santa Clause 2": ["Santa Clause 2"],
       "The Santa Clause 3: The Escape Clause": ["Santa Clause 3", "The Santa Clause 3", "The Escape Clause"],
       "The Nightmare Before Christmas": ["Nightmare Before Christmas", "A Nightmare Before Christmas"],
       "National Lampoon's Christmas Vacation": ["Christmas Vacation", "National Lampoons Christmas Vacation"],
       "Office Christmas Party": ["Office Party"],
       "A Bad Moms Christmas": ["Bad Moms Christmas"],
-      "Miracle on 34th Street": ["Miracle on 34th Street 1994"],
+      "Miracle on 34th Street (1994)": ["Miracle on 34th Street", "Miracle on 34th Street 1994"],
     },
     // Die Hard isn't in the ranking ("its status as a Christmas film is disputed", its article says), but the page's own
-    // franchise table counts it, with its gross: it ranks by that, so "die hard" is that film (#22), not Die Hard 2.
+    // franchise table counts it, with its gross: it ranks by that (#22), and "die hard" asks which, Die Hard or Die Hard 2.
     textRows: [{ name: "Die Hard", value: "$141,603,197", says: "Die Hard (1988) $141,603,197" }],
     // A song from the film, a score track, a parody, a house, a board game and a remake among the redirects.
     junkAliases: [
@@ -6257,7 +6263,15 @@ export const TOPICS: Topic[] = [
     // Every other Christmas film, TV film and special Wikipedia lists: real names, free, since the ranking leaves them
     // out ("It's a Wonderful Life", "A Christmas Story", "Klaus"), and never corrected into an answer.
     knownOnly: [{ page: "List of Christmas films", tables: range(0, 20), name: "Title", skip: ["The Grinch that Stole Bitches"] }],
-    knownNames: ["Home Alone 3", "Rise of the Guardians", "The Muppet Christmas Carol", "Jack Frost"],
+    // The Muppets' Carol in other words, and sequels and first films that are no Christmas film: free, never the one in
+    // the ranking ("christmas carol muppets" put A Christmas Carol in the box, judge, Dec 11).
+    knownNames: [
+      "Home Alone 3", "Rise of the Guardians", "The Muppet Christmas Carol", "Muppet Christmas Carol",
+      "Muppets Christmas Carol", "Christmas Carol Muppets", "Jack Frost", "The Batman", "Batman Forever", "Batman Begins",
+      "Alvin and the Chipmunks: The Squeakquel", "The Squeakquel", "Alvin and the Chipmunks: Chipwrecked", "Chipwrecked",
+      "Alvin and the Chipmunks: The Road Chip", "The Road Chip", "Daddy's Home", "Bad Moms", "Gremlins 2: The New Batch",
+      "Live Free or Die Hard", "A Good Day to Die Hard", "Die Hard with a Vengeance",
+    ],
     fullPool: "every Christmas film in the page's ranking; every other Christmas film Wikipedia lists is free",
   },
   {
