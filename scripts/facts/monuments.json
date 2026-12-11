@@ -20,14 +20,9 @@
     "evidence": "located on the western end of the National Mall of Washington, D.C. ... The memorial has been the site of many famous speeches, including Martin Luther King Jr.'s \"I Have a Dream\" speech delivered on August 28, 1963"
   },
   "Colosseum": {
-    "text": "The largest amphitheatre ever built: crowds averaged some 65,000. In Rome, Italy.",
+    "text": "The largest ancient amphitheatre ever built: crowds averaged some 65,000. In Rome, Italy.",
     "source": "https://en.wikipedia.org/wiki/Colosseum",
     "evidence": "is an elliptical amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum. It is the largest ancient amphitheatre ever built ... having an average audience of some 65,000"
-  },
-  "Acropolis": {
-    "text": "The Parthenon on top was wrecked in 1687, when a Venetian shell hit gunpowder the Turks kept inside. In Athens, Greece.",
-    "source": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
-    "evidence": "is an ancient citadel located on a rocky outcrop above the city of Athens, Greece ... The Parthenon and the other buildings were seriously damaged during the 1687 siege by the Venetians during the Morean War when gunpowder being stored by the Turkish rulers in the Parthenon was hit by a Venetian bombardment and exploded."
   },
   "Eiffel Tower": {
     "text": "The tallest structure in the world for 41 years, until New York's Chrysler Building in 1930. In Paris, France.",
@@ -48,5 +43,20 @@
     "text": "Begun in 1248 and finished in 1880, when it was the tallest building in the world. In Cologne, Germany.",
     "source": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
     "evidence": "Construction of Cologne Cathedral began in 1248 ... Work on Cologne Cathedral was finished in 1880. At that time, the cathedral had a height of 157 metres (515 ft), making it the tallest building in the world – after a total of 632 years of construction."
+  },
+  "Notre-Dame de Paris": {
+    "text": "A fire in April 2019 closed it for repairs; it reopened in December 2024. In Paris, France.",
+    "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+    "evidence": "A fire in April 2019 caused serious damage, closing the cathedral for extensive and costly repairs; it reopened in December 2024."
+  },
+  "Great Wall of China": {
+    "text": "All its sections together run 21,196 km. The best-known parts were built by the Ming dynasty, in northern China.",
+    "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+    "evidence": "Successive dynasties expanded the wall system; the best-known sections were built by the Ming dynasty (1368–1644). ... spanning 21,196.18 km (13,170.70 mi) in total."
+  },
+  "Summer Palace": {
+    "text": "Its Kunming Lake is entirely man-made; the soil dug out built Longevity Hill. In Beijing, China.",
+    "source": "https://en.wikipedia.org/wiki/Summer_Palace",
+    "evidence": "The central Kunming Lake, covering 2.2 square kilometres (540 acres), was entirely man-made and the excavated soil was used to build Longevity Hill."
   }
 }

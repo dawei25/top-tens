@@ -551,10 +551,14 @@ export async function readRows(topic: Topic): Promise<Row[]> {
   rankRows(topic, rows);
   lowerParts(rows);
   // "3.2 million" among "6,301,972"s reads as another unit: write it out like the rest, keeping its currency sign
-  // ("$940.3 million" is "$940,300,000", not "940,300,000").
+  // ("$940.3 million" is "$940,300,000", not "940,300,000"). The figure written is the one shown, not the one ranked:
+  // a `textRows` figure ranked a little lower than it reads (the Great Wall's "nearly 10 million") still shows 10,000,000.
   const worded = rows.filter((r) => /\b(million|billion|trillion)$/.test(r.valueText));
   if (worded.length && worded.length < rows.length / 2) {
-    for (const r of worded) r.valueText = (r.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(r.value).toLocaleString("en-US");
+    for (const r of worded) {
+      const shown = parseValue(r.valueText)?.value ?? r.value;
+      r.valueText = (r.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(shown).toLocaleString("en-US");
+    }
   }
   // The table writes no thousands separator ("8849 m"): shown as every other list writes it ("8,849 m").
   if (topic.commas) for (const r of rows) r.valueText = r.valueText.replace(/\d{4,}(?![\d.])/g, (d) => Number(d).toLocaleString("en-US"));

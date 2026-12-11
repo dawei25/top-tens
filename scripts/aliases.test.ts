@@ -2230,7 +2230,12 @@ describe("aliases as built: what players type", () => {
       ["monuments", "colosseum", "correct Colosseum"],
       ["monuments", "coliseum", "correct Colosseum"],
       ["monuments", "roman forum", "correct Colosseum"],
-      ["monuments", "parthenon", "correct Acropolis"],
+      // Famous sites the table leaves out rank by their own articles' yearly figures (judge, Dec 6): Notre-Dame is #2.
+      ["monuments", "notre dame", "correct Notre-Dame de Paris"],
+      ["monuments", "great wall", "correct Great Wall of China"],
+      ["monuments", "summer palace", "correct Summer Palace"],
+      ["monuments", "hagia sophia", "near Hagia Sophia"],
+      ["monuments", "leaning tower of pisa", "near Leaning Tower of Pisa"],
       ["monuments", "versailles", "correct Palace of Versailles"],
       ["monuments", "st peters", "correct St. Peter's Basilica"],
       ["monuments", "taj", "correct Taj Mahal"],
@@ -2274,7 +2279,11 @@ describe("aliases as built: what players type", () => {
       // Territories are no countries here; landmarks and exchanges the pages don't rank are free.
       ["countries-exports", "hong kong"],
       ["countries-exports", "macau"],
-      ["monuments", "great wall of china"],
+      // The Acropolis's figure was a trivia page's, not a count: no figure, so free (judge, Dec 6). A pilgrim estimate is
+      // no visitor count.
+      ["monuments", "acropolis"],
+      ["monuments", "parthenon"],
+      ["monuments", "basilica of guadalupe"],
       ["monuments", "big ben"],
       ["monuments", "stonehenge"],
       // A restaurant in the Eiffel Tower and Taipei's museum: no names of these (they were redirects).
@@ -2288,8 +2297,13 @@ describe("aliases as built: what players type", () => {
     it("monuments: every figure says its year, and what a joined row counts", () => {
       expect(entry("monuments", "Colosseum")?.value).toBe("7,650,519 (in 2018, with the Roman Forum and the Palatine Hill)");
       expect(entry("monuments", "Forbidden City")?.value).toBe("17,000,000 (in 2018, at least)");
+      // An article's figure shows as the article gives it, though it ranks just below an "about" one; an average says so.
+      expect(entry("monuments", "Great Wall of China")?.value).toBe("10,000,000 (nearly, at Badaling in 2018)");
+      expect(entry("monuments", "Hagia Sophia")?.value).toBe("6,250,000 (a year, averaged over 2020 to 2024)");
+      expect(entry("monuments", "Acropolis")).toBeUndefined();
       const p: Puzzle = JSON.parse(readFileSync(join(dir, "monuments.json"), "utf8"));
-      expect([...p.answers, ...p.extras].filter((e) => !/\(in 20\d\d\b/.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
+      const dated = /\((in 20\d\d\b|a year\b|nearly, at Badaling in 2018\))/;
+      expect([...p.answers, ...p.extras].filter((e) => !dated.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
     });
   });
 

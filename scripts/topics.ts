@@ -5881,11 +5881,10 @@ export const TOPICS: Topic[] = [
     metric: "Visitors per year",
     dataAsOf: "2016 to 2024, each site's latest reported year",
     // Rows that join two or three sites on one ticket go by the one players name: the Colosseum's circuit takes in the
-    // Roman Forum and the Palatine Hill, the Acropolis has the Parthenon, St. Peter's the Apostolic Palace.
+    // Roman Forum and the Palatine Hill, St. Peter's the Apostolic Palace.
     rename: {
       "The Forbidden City": "Forbidden City",
       "Forum Romanum": "Colosseum",
-      "Acropolis of Athens": "Acropolis",
       "Statue of Liberty National Monument": "Statue of Liberty",
       "Ciudad de las Artes y las Ciencias": "City of Arts and Sciences",
       "Battle of Stalingrad": "Battle of Stalingrad State Museum-Reserve",
@@ -5898,7 +5897,13 @@ export const TOPICS: Topic[] = [
       "St. Peter's Basilica": ["Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican"],
       "Palace of Versailles": ["Versailles", "Chateau de Versailles", "Château de Versailles", "Versailles Palace"],
       Colosseum: ["Coliseum", "Roman Colosseum", "Colosseo", "Roman Forum", "Forum Romanum", "Palatine Hill", "Palatine"],
-      Acropolis: ["Acropolis of Athens", "Athens Acropolis", "Parthenon", "The Parthenon"],
+      // Famous sites the table leaves out, ranked by their own articles' figures (`textRows`).
+      "Notre-Dame de Paris": ["Notre Dame", "Notre-Dame", "Notre Dame Cathedral", "Notre-Dame Cathedral", "Notre Dame de Paris"],
+      "Great Wall of China": ["Great Wall", "The Great Wall", "Badaling", "Great Wall at Badaling"],
+      "Summer Palace": ["Yiheyuan", "Beijing Summer Palace"],
+      "Leaning Tower of Pisa": ["Tower of Pisa", "Leaning Tower", "Pisa Tower", "Torre di Pisa"],
+      "Angkor Wat": ["Angkor"],
+      "Mount Rushmore": ["Rushmore", "Mount Rushmore National Memorial", "Mt. Rushmore", "Mt Rushmore"],
       "Independence National Historical Park": ["Independence Hall", "Liberty Bell"],
       "Statue of Liberty": ["Lady Liberty", "Statue of Liberty National Monument"],
       "Moscow Kremlin": ["Kremlin", "The Kremlin"],
@@ -5936,14 +5941,20 @@ export const TOPICS: Topic[] = [
       // bare "Royal Castle" and the battle the Volgograd museum is about.
       "Chinese imperial court", "Imperial court of China", "National Palace Museum Beijing", "Former Palace", "Royal Castle",
       "Battle of Stalingrad",
+      // Notre-Dame's crypt museum and website, the Summer Palace's hill, gate, pagoda and hall, and other walls.
+      "Archaeological Crypt of the Paris Notre-Dame", "Crypte archéologique du parvis Notre-Dame", "Notredamedeparis.fr",
+      "Longevity Hill", "Wanshou Shan", "East Palace Gate", "Yu Feng Pagoda", "Hall of Dispelling Clouds",
+      "Wall of Genghis Khan", "Genghis Khan Wall", "Liaodong Wall",
     ],
     // Each figure's year, from the table's "Year reported" column (2016 to 2024), and what its joined rows count.
     // The Forbidden City and the Statue of Unity are "17,000,000+" and "5,000,000+" there.
     notes: {
       "Forbidden City": "in 2018, at least", "St. Peter's Basilica": "in 2018, with the Apostolic Palace",
       "Palace of Versailles": "in 2018", "Lincoln Memorial": "in 2018",
-      Colosseum: "in 2018, with the Roman Forum and the Palatine Hill", Acropolis: "in 2016",
-      "Eiffel Tower": "in 2017", "Taj Mahal": "in 2019", "Hagia Sophia": "in 2024", "Cologne Cathedral": "in 2018",
+      Colosseum: "in 2018, with the Roman Forum and the Palatine Hill",
+      // "25 million visitors in 4 years" since it became a mosque again: a yearly average, not a 2024 count (judge, Dec 6).
+      "Eiffel Tower": "in 2017", "Taj Mahal": "in 2019", "Hagia Sophia": "a year, averaged over 2020 to 2024",
+      "Cologne Cathedral": "in 2018",
       "Peterhof Palace": "in 2016", "Statue of Unity": "in 2023, at least", "Łazienki Palace": "in 2019",
       "Vietnam Veterans Memorial": "in 2018", "World War II Memorial": "in 2018",
       "Independence National Historical Park": "in 2018", "Sagrada Família": "in 2018",
@@ -5958,16 +5969,70 @@ export const TOPICS: Topic[] = [
       "Arc de Triomphe": "in 2017", "Royal Palace of Madrid": "in 2018", "Dolmabahçe Palace": "in 2022",
       "Neuschwanstein Castle": "in 2017", "Machu Picchu": "in 2017", "Castillo San Felipe del Morro": "in 2016",
     },
+    // Famous sites the table leaves out whose own article gives a yearly count (judge, Dec 6: Notre-Dame and the Great
+    // Wall would be #2 and #4). Checked at build: the build fails once an article stops saying it. Only these famous
+    // names were looked up (the list below); a pilgrim estimate is no visitor count, so the Basilica of Guadalupe's
+    // "some twenty million pilgrims" stays out and the name is free. Older or vaguer figures (Westminster Abbey's 1.75
+    // million in 1997, Petra's "close to a million") leave theirs free too.
+    textRows: [
+      {
+        name: "Notre-Dame de Paris",
+        page: "Notre-Dame de Paris",
+        value: "12 million",
+        says: "In the early 21st century, about 12 million people visited Notre-Dame annually",
+        year: "a year, early 21st century",
+      },
+      {
+        name: "Great Wall of China",
+        page: "Great Wall of China",
+        value: "10 million",
+        says: "The Badaling Great Wall saw nearly 10 million visitors in 2018",
+        // "Nearly": ranked just under the Summer Palace's "about 10 million", shown as written.
+        n: 9_900_000,
+        year: "nearly, at Badaling in 2018",
+      },
+      {
+        name: "Summer Palace",
+        page: "Summer Palace",
+        value: "10 million",
+        says: "attracts about 10 million tourists annually",
+        year: "a year, about",
+      },
+      {
+        name: "Leaning Tower of Pisa",
+        page: "Leaning Tower of Pisa",
+        value: "5 million",
+        says: "receiving over 5 million visitors each year",
+        year: "a year, at least",
+      },
+      {
+        name: "Angkor Wat",
+        page: "Angkor Wat",
+        value: "2.5 million",
+        says: "attracts more than 2.5 million visitors every year",
+        year: "a year, at least",
+      },
+      {
+        name: "Mount Rushmore",
+        page: "Mount Rushmore",
+        value: "2,440,449",
+        says: "A total of 2,440,449 people visited the park in 2022.",
+        year: "in 2022",
+      },
+    ],
+    // The Acropolis's 7,200,000 "in 2016" came from a trivia page dated January 2016, not a count, and no article gives
+    // an official one (judge, Dec 6): no figure beats a wrong one, so it is free, like the famous names below.
+    skip: ["Acropolis of Athens"],
     // Famous landmarks the page doesn't rank: free, and real names, never corrected into an answer.
     knownNames: [
-      "Great Wall of China", "Great Wall", "Notre-Dame de Paris", "Notre Dame", "Sacré-Cœur", "Sacre Coeur",
-      "Louvre", "Big Ben", "Buckingham Palace", "Westminster Abbey", "Stonehenge", "Christ the Redeemer",
-      "Pyramids of Giza", "Great Pyramid of Giza", "Pyramids", "Giza pyramids", "Egyptian pyramids", "Petra", "Angkor Wat", "Leaning Tower of Pisa", "Golden Gate Bridge",
-      "Mount Rushmore", "Washington Monument", "Empire State Building", "Burj Khalifa", "Sydney Opera House",
+      "Acropolis", "Acropolis of Athens", "Parthenon", "Basilica of Our Lady of Guadalupe", "Basilica of Guadalupe",
+      "Sacré-Cœur", "Sacre Coeur", "Louvre", "Big Ben", "Buckingham Palace", "Westminster Abbey", "Stonehenge",
+      "Christ the Redeemer", "Pyramids of Giza", "Great Pyramid of Giza", "Pyramids", "Giza pyramids", "Egyptian pyramids",
+      "Petra", "Golden Gate Bridge", "Washington Monument", "Empire State Building", "Burj Khalifa", "Sydney Opera House",
       "Brandenburg Gate", "Trevi Fountain", "Pantheon", "Red Square", "Times Square", "Gateway of India",
       "St. Paul's Cathedral", "Milan Cathedral", "Duomo", "Vatican Museums", "Sistine Chapel",
       "Blue Mosque", "Alcatraz", "Space Needle", "CN Tower", "Tokyo Tower", "Tokyo Skytree", "Kinkaku-ji",
-      "Potala Palace", "Terracotta Army", "Summer Palace", "Temple of Heaven", "Grand Palace", "Borobudur",
+      "Potala Palace", "Terracotta Army", "Temple of Heaven", "Grand Palace", "Borobudur",
       "Golden Temple", "Qutb Minar", "Red Fort", "India Gate", "Hampi", "Hollywood Sign", "Arlington National Cemetery",
     ],
   },
