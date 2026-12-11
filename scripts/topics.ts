@@ -101,6 +101,19 @@ export interface Topic {
   skip?: string[];
   /** Extra alias sources: other columns whose text/link text also names the row. */
   aliasCols?: (string | number)[];
+  /**
+   * Every table row also answers to its name, and to its `aliases` that shorten it ("Home Alone 2"), with the year
+   * from the table's year column after it: "Elf 2003", which "Elf (2003)" reads as (christmas-films, the week's audit,
+   * Dec 11). A name that already has a year keeps it alone. validate.ts reads such an alias as curated, not as a
+   * redirect that names an edition.
+   */
+  titleYears?: boolean;
+  /**
+   * Words typed for an answer that are a slip of one of its names, but an English word of their own, so no alias
+   * ("lily" for Eli Lilly's "Lilly": an alias would turn the flower into the company on every reading). Keyed by the
+   * name or alias they slip from; the lexicon stores each pair (`Lexicon.slips`), as it does a misspelling alias.
+   */
+  slips?: Record<string, string[]>;
   /** Add surnames as aliases (when unique within the list). */
   people?: boolean;
   /** Also accept every member of these sets as a real (life-costing) answer, even ones missing from the table. */
@@ -539,6 +552,38 @@ const BODY_TRACES = [
   "Lanthanum", "Tellurium", "Yttrium", "Bismuth", "Thallium", "Indium", "Gold", "Scandium", "Tantalum", "Thorium",
   "Uranium", "Samarium", "Tungsten", "Beryllium", "Radium", "Helium", "Neon", "Argon", "Krypton",
 ];
+
+/**
+ * The chemical symbol of every element on body-elements, whose table has no symbol column (elements-crust reads its
+ * own: `aliasCols`). Players type them ("fe", "mg"): a symbol of two letters is an alias, unless it is a word
+ * (`WORD_SYMBOLS`); one letter is too short for one (the week's audit, Dec 11: "mg" cost a life where "si" was free).
+ */
+export const ELEMENT_SYMBOLS: Record<string, string> = {
+  Oxygen: "O", Carbon: "C", Hydrogen: "H", Nitrogen: "N", Calcium: "Ca", Phosphorus: "P", Potassium: "K", Sulfur: "S",
+  Sodium: "Na", Chlorine: "Cl", Magnesium: "Mg", Iron: "Fe", Fluorine: "F", Zinc: "Zn", Silicon: "Si", Gallium: "Ga",
+  Rubidium: "Rb", Strontium: "Sr", Bromine: "Br", Lead: "Pb", Copper: "Cu", Aluminium: "Al", Cadmium: "Cd",
+  Cerium: "Ce", Barium: "Ba", Tin: "Sn", Iodine: "I", Titanium: "Ti", Vanadium: "V", Boron: "B", Selenium: "Se",
+  Nickel: "Ni", Chromium: "Cr", Manganese: "Mn", Arsenic: "As", Lithium: "Li", Ruthenium: "Ru", Mercury: "Hg",
+  Caesium: "Cs", Molybdenum: "Mo", Cobalt: "Co", Antimony: "Sb", Silver: "Ag", Niobium: "Nb", Zirconium: "Zr",
+  Lanthanum: "La", Tellurium: "Te", Yttrium: "Y", Bismuth: "Bi", Thallium: "Tl", Indium: "In", Gold: "Au",
+  Scandium: "Sc", Tantalum: "Ta", Thorium: "Th", Uranium: "U", Samarium: "Sm", Tungsten: "W", Beryllium: "Be",
+  Radium: "Ra", Helium: "He", Neon: "Ne", Argon: "Ar", Krypton: "Kr", Germanium: "Ge",
+};
+
+/**
+ * Symbols that are English words a player types for other reasons ("in", "as", "be", "he", "no", "am"), or name
+ * something else first ("co", "la"): no alias on either list of elements.
+ */
+export const WORD_SYMBOLS = ["In", "As", "At", "Be", "He", "Ho", "Re", "Pa", "Bi", "La", "Co", "No", "Am"];
+
+/** A list's own aliases, with each element's symbol of two letters first, unless it is a word (`WORD_SYMBOLS`). */
+function withSymbols(aliases: Record<string, string[]>): Record<string, string[]> {
+  const out = { ...aliases };
+  for (const [name, symbol] of Object.entries(ELEMENT_SYMBOLS)) {
+    if (symbol.length === 2 && !WORD_SYMBOLS.includes(symbol)) out[name] = [symbol, ...(out[name] ?? [])];
+  }
+  return out;
+}
 
 /**
  * container-ports' 51 ranked ports, by their names there. Each also goes by "Port of <name>" (list judge, Dec 11:
@@ -5264,7 +5309,7 @@ export const TOPICS: Topic[] = [
     aliases: { Sulfur: ["Sulphur"], Caesium: ["Cesium"], Phosphorus: ["Phosphorous"], Aluminium: ["Aluminum"] },
     // Symbols that are English words ("in", "as", "be"), Saturn's moon, and redirects that are no name for the element.
     junkAliases: [
-      "In", "As", "At", "Be", "He", "Ho", "Re", "Pa", "Bi", "La", "Co", "Titan", "D lines", "Elements heavier than iron",
+      ...WORD_SYMBOLS, "Titan", "D lines", "Elements heavier than iron",
       "Heavier than iron", "Steel and iron manufacturing", "Silicon Age", "Zillifone", "Alumen projection", "Sodium mirror",
       "Monosodium", "Disodium", "Tetrasodium", "Dipotassium", "Aluminized",
       // The list judge (Nov 20): a made-up name that gave sodium as typed, and redirect phrases that are no names.
@@ -5947,11 +5992,17 @@ export const TOPICS: Topic[] = [
       // "lincoln" alone was a confirm (judge, Dec 11): on a list of monuments it is the memorial.
       "Lincoln Memorial": ["Lincoln"],
       "Forbidden City": ["Palace Museum", "Beijing Palace Museum", "Palace Museum Beijing", "Gugong"],
-      "St. Peter's Basilica": ["Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican"],
+      // What visitors call it (the week's audit, Dec 11: "st peter's cathedral", "san pietro" found nothing).
+      "St. Peter's Basilica": [
+        "Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican",
+        "St Peter's Cathedral", "Saint Peter's Cathedral", "St Peter's Church", "Saint Peter's Church", "San Pietro",
+      ],
       "Palace of Versailles": ["Versailles", "Chateau de Versailles", "Château de Versailles", "Versailles Palace"],
       Colosseum: ["Coliseum", "Roman Colosseum", "Colosseo", "Roman Forum", "Forum Romanum", "Palatine Hill", "Palatine"],
       // Famous sites the table leaves out, ranked by their own articles' figures (`textRows`).
-      "Notre-Dame de Paris": ["Notre Dame", "Notre-Dame", "Notre Dame Cathedral", "Notre-Dame Cathedral", "Notre Dame de Paris"],
+      "Notre-Dame de Paris": [
+        "Notre Dame", "Notre-Dame", "Notre Dame Cathedral", "Notre-Dame Cathedral", "Notre Dame de Paris", "Notre Dame Church",
+      ],
       "Great Wall of China": ["Great Wall", "The Great Wall", "Badaling", "Great Wall at Badaling"],
       "Summer Palace": ["Yiheyuan", "Beijing Summer Palace"],
       "Leaning Tower of Pisa": ["Tower of Pisa", "Leaning Tower", "Pisa Tower", "Torre di Pisa"],
@@ -5964,6 +6015,8 @@ export const TOPICS: Topic[] = [
       // Three letters: the matcher reads no word that short inside a longer name.
       "Taj Mahal": ["Taj", "The Taj"],
       // Ranks 11+ only get redirects already cached: their usual short forms by hand.
+      "Cologne Cathedral": ["Kölner Dom", "Koelner Dom"],
+      "Buckingham Palace": ["Buckingham"],
       "Peterhof Palace": ["Peterhof"],
       "Vietnam Veterans Memorial": ["Vietnam Memorial", "Vietnam War Memorial", "Vietnam Wall"],
       "World War II Memorial": ["WWII Memorial", "World War 2 Memorial", "WW2 Memorial"],
@@ -6072,6 +6125,25 @@ export const TOPICS: Topic[] = [
         says: "A total of 2,440,449 people visited the park in 2022.",
         year: "in 2022",
       },
+      // The week's audit (Dec 11) looked up the famous landmarks players name: these two articles give a yearly count,
+      // which ranks them #52 and #53. The rest give none (the Golden Gate Bridge, the Great Pyramid, Christ the
+      // Redeemer, the Temple of Heaven, the Sistine Chapel, the CN Tower), only a month's (the Western Wall's 1.5
+      // million in Tishrei 2009) or an older one (the Washington Monument's average of 631,000 a year over 2005 to
+      // 2010): free, below.
+      {
+        name: "Tower Bridge",
+        page: "Tower Bridge",
+        value: "889,338",
+        says: "in 2019 Tower Bridge had 889,338 visitors",
+        year: "in 2019",
+      },
+      {
+        name: "Buckingham Palace",
+        page: "Buckingham Palace",
+        value: "683,000",
+        says: "In the year to 31 March 2025, 683,000 people visited the palace",
+        year: "in the year to March 2025",
+      },
     ],
     // The Acropolis's 7,200,000 "in 2016" came from a trivia page dated January 2016, not a count, and no article gives
     // an official one (judge, Dec 6): no figure beats a wrong one, so it is free, like the famous names below.
@@ -6079,7 +6151,7 @@ export const TOPICS: Topic[] = [
     // Famous landmarks the page doesn't rank: free, and real names, never corrected into an answer.
     knownNames: [
       "Acropolis", "Acropolis of Athens", "Parthenon", "Basilica of Our Lady of Guadalupe", "Basilica of Guadalupe",
-      "Sacré-Cœur", "Sacre Coeur", "Louvre", "Big Ben", "Buckingham Palace", "Westminster Abbey", "Stonehenge",
+      "Sacré-Cœur", "Sacre Coeur", "Louvre", "Big Ben", "Westminster Abbey", "Stonehenge",
       "Christ the Redeemer", "Pyramids of Giza", "Great Pyramid of Giza", "Pyramids", "Giza pyramids", "Egyptian pyramids",
       "Petra", "Golden Gate Bridge", "Washington Monument", "Empire State Building", "Burj Khalifa", "Sydney Opera House",
       "Brandenburg Gate", "Trevi Fountain", "Pantheon", "Red Square", "Times Square", "Gateway of India",
@@ -6087,6 +6159,9 @@ export const TOPICS: Topic[] = [
       "Blue Mosque", "Alcatraz", "Space Needle", "CN Tower", "Tokyo Tower", "Tokyo Skytree", "Kinkaku-ji",
       "Potala Palace", "Terracotta Army", "Temple of Heaven", "Grand Palace", "Borobudur",
       "Golden Temple", "Qutb Minar", "Red Fort", "India Gate", "Hampi", "Hollywood Sign", "Arlington National Cemetery",
+      // Other ways players name them (the week's audit, Dec 11: these found nothing).
+      "Cristo Redentor", "Christ the Redeemer statue", "Great Pyramid", "Great Pyramids", "Great Pyramids of Giza",
+      "Pyramid of Giza", "Pyramid of Khufu", "Giza pyramid complex", "Western Wall", "Wailing Wall", "Kotel", "Tiantan",
     ],
   },
   {
@@ -6208,6 +6283,30 @@ export const TOPICS: Topic[] = [
     skip: NOT_STATES,
     universe: "us-states",
     junkAliases: STATE_JUNK,
+    // The 13 colonies by their own names (the week's audit, Dec 11: "province of pennsylvania" and "colony of virginia"
+    // found nothing, "massachusetts bay" was only a confirm). The Province of Carolina split in two: it asks which.
+    // Nicknames are every state list's (intent.ts STATE_NICKNAMES).
+    aliases: {
+      Delaware: ["Delaware Colony", "Colony of Delaware", "Lower Counties on the Delaware"],
+      Pennsylvania: ["Province of Pennsylvania", "Pennsylvania Colony", "Colony of Pennsylvania"],
+      "New Jersey": ["Province of New Jersey", "New Jersey Colony", "Colony of New Jersey"],
+      Georgia: ["Province of Georgia", "Georgia Colony", "Colony of Georgia"],
+      Connecticut: ["Connecticut Colony", "Colony of Connecticut"],
+      Massachusetts: [
+        "Massachusetts Bay", "Massachusetts Bay Colony", "Province of Massachusetts Bay", "Colony of Massachusetts Bay",
+        "Plymouth Colony",
+      ],
+      Maryland: ["Province of Maryland", "Maryland Colony", "Colony of Maryland"],
+      "South Carolina": ["Province of South Carolina", "South Carolina Colony", "Province of Carolina", "Carolina Colony"],
+      "New Hampshire": ["Province of New Hampshire", "New Hampshire Colony", "Colony of New Hampshire"],
+      Virginia: ["Colony of Virginia", "Virginia Colony", "Colony and Dominion of Virginia"],
+      "New York": ["Province of New York", "New York Colony", "Colony of New York"],
+      "North Carolina": ["Province of North Carolina", "North Carolina Colony", "Province of Carolina", "Carolina Colony"],
+      "Rhode Island": [
+        "Colony of Rhode Island", "Rhode Island Colony", "Colony of Rhode Island and Providence Plantations",
+        "Rhode Island and Providence Plantations", "State of Rhode Island and Providence Plantations",
+      ],
+    },
   },
   {
     id: "christmas-films",
@@ -6223,6 +6322,10 @@ export const TOPICS: Topic[] = [
     value: "Worldwide gross",
     metric: "Worldwide box office gross",
     works: true,
+    // "Elf (2003)", "polar express 2004": every row also answers to its title with the table's year, as players tell
+    // films apart (the week's audit, Dec 11: a title with its year found nothing). "A Christmas Carol (1984)" stays
+    // another film.
+    titleYears: true,
     // The 2000 film by the name players use; "the grinch" is the 2018 one (#1). The 1994 remake of Miracle on 34th
     // Street (#50) says its year: most players mean the 1947 film, which the ranking leaves out (judge, Dec 11).
     rename: {
@@ -6236,12 +6339,16 @@ export const TOPICS: Topic[] = [
         // How the title is often misremembered, and the film by its star (judge, Dec 11).
         "The Grinch Who Stole Christmas", "Grinch Who Stole Christmas", "Grinch Jim Carrey", "Jim Carrey Grinch",
         "Jim Carrey's Grinch",
+        // His name with one r, as often typed: "grinch jim carey" put the 2018 film (#1) in the box (the week's audit).
+        "Grinch Jim Carey", "Jim Carey Grinch", "Jim Carey's Grinch",
       ],
       "Home Alone 2: Lost in New York": ["Home Alone 2", "Lost in New York", "Home Alone Lost in New York"],
       "Alvin and the Chipmunks": ["Alvin", "The Chipmunks", "Chipmunks", "Alvin & the Chipmunks"],
       "The Polar Express": ["Polar Express"],
       "A Christmas Carol": ["Christmas Carol", "Disney's A Christmas Carol", "A Christmas Carol 2009"],
       "Die Hard 2": ["Die Hard 2: Die Harder", "Die Harder"],
+      // Its year as the franchise table gives it (`titleYears` reads the ranked table's).
+      "Die Hard": ["Die Hard 1988"],
       // "The Santa Claus" is how it is often misspelled (judge, Dec 11).
       "The Santa Clause": ["Santa Clause", "The Santa Claus"],
       "The Santa Clause 2": ["Santa Clause 2"],
@@ -6418,6 +6525,12 @@ export const TOPICS: Topic[] = [
     // dependencies by the UN's names.
     skip: [...DEPENDENCIES, "Caribbean", "Channel Islands", "United States Virgin Islands", "Wallis and Futuna Islands"],
     universe: "countries",
+    // The UK by the UN's name, and "united state", which the matcher doesn't correct (its fix for every list is
+    // queued): both found nothing (the week's audit, Dec 11).
+    aliases: {
+      "United States": ["United State"],
+      "United Kingdom": ["United Kingdom of Great Britain and Northern Ireland"],
+    },
   },
   {
     id: "pharma-companies",
@@ -6453,11 +6566,15 @@ export const TOPICS: Topic[] = [
     aliases: {
       "Johnson & Johnson": ["J&J", "Johnson and Johnson", "JNJ", "Janssen"],
       Sinopharm: ["China National Pharmaceutical Group"],
-      Roche: ["Hoffmann-La Roche", "Hoffmann La Roche"],
+      // The companies they bought or merged with, by their own names, as "Janssen" is J&J's; "Fizer", as it sounds
+      // (the week's audit, Dec 11: each found nothing, "wyeth" and "genentech" said they weren't in the ranking).
+      Roche: ["Hoffmann-La Roche", "Hoffmann La Roche", "F. Hoffmann-La Roche", "Genentech"],
       "Eli Lilly": ["Lilly", "Eli Lilly and Company"],
-      "Merck & Co.": ["Merck", "MSD", "Merck Sharp & Dohme"],
+      "Merck & Co.": ["Merck", "MSD", "Merck Sharp & Dohme", "Schering-Plough"],
+      Pfizer: ["Warner-Lambert", "Wyeth", "Fizer"],
+      AstraZeneca: ["Astra", "Zeneca"],
       "Bristol Myers Squibb": ["BMS", "Bristol-Myers Squibb", "Bristol Myers"],
-      GSK: ["GlaxoSmithKline", "Glaxo"],
+      GSK: ["GlaxoSmithKline", "Glaxo", "GSK plc", "SmithKline Beecham", "SmithKline", "Glaxo Wellcome"],
       "Abbott Laboratories": ["Abbott"],
       "Novo Nordisk": ["Novo"],
       "Merck KGaA": ["Merck Group", "EMD"],
@@ -6495,10 +6612,15 @@ export const TOPICS: Topic[] = [
     ],
     // Famous drug makers below the table's $10 billion line or folded into others: free, and real names.
     // India's largest drug maker read as Sinopharm (#2) to confirm (list judge, Dec 11).
+    // Sandoz (Novartis's generics until 2023), Mylan (merged into Viatris, #24, in 2020) and Grifols said "not one of
+    // the companies here" (the week's audit, Dec 11).
     knownNames: [
-      "Moderna", "BioNTech", "Biogen", "Novavax", "CSL", "Genentech", "Allergan", "Celgene", "Wyeth", "Sun Pharma",
-      "Sun Pharmaceutical", "Sun Pharmaceutical Industries",
+      "Moderna", "BioNTech", "Biogen", "Novavax", "CSL", "Allergan", "Celgene", "Sun Pharma", "Sun Pharmaceutical",
+      "Sun Pharmaceutical Industries", "Sandoz", "Mylan", "Grifols",
     ],
+    // "lily" read as a name of its own ("Lily isn't in this ranking") though Eli Lilly is #4; an English word, so no
+    // alias (the week's audit, Dec 11).
+    slips: { Lilly: ["Lily"] },
   },
   {
     id: "us-coastline",
@@ -6547,6 +6669,14 @@ export const TOPICS: Topic[] = [
     yearsDays: true,
     people: true,
     fullPool: "every president of the United States",
+    // Nicknames without their "Old", and Reagan's from his film role (the week's audit, Dec 11: each found nothing,
+    // where "old tippecanoe" and "old rough and ready" worked).
+    aliases: {
+      "Andrew Jackson": ["Old Hickory", "Andy Jackson", "General Jackson"],
+      "William Henry Harrison": ["Tippecanoe"],
+      "Zachary Taylor": ["Rough and Ready"],
+      "Ronald Reagan": ["The Gipper", "Gipper"],
+    },
     // Redirects that name a poll, a cabinet, a term, a policy, a quote, a book or a relative, not the man.
     junkAliases: [
       "Trumpesque", "Trumponian", "Trumpean", "Trumponians", "Donald Trump popularity", "Trump popularity",
@@ -6580,10 +6710,12 @@ export const TOPICS: Topic[] = [
       "Please put out that light, James.",
     ],
     // Famous Americans who never were president: real names, free.
+    // A president's son is a name of his own: "donald trump jr." put Donald Trump in the box to confirm (the week's
+    // audit, Dec 11).
     knownNames: [
       "Benjamin Franklin", "Ben Franklin", "Alexander Hamilton", "Hillary Clinton", "Kamala Harris", "Al Gore",
       "Mike Pence", "Dick Cheney", "JD Vance", "Bernie Sanders", "John McCain", "Mitt Romney", "Robert F. Kennedy",
-      "Martin Luther King Jr.",
+      "Martin Luther King Jr.", "Donald Trump Jr.", "Don Jr.", "Eric Trump", "Ivanka Trump", "Melania Trump",
     ],
   },
   {
@@ -6609,27 +6741,18 @@ export const TOPICS: Topic[] = [
       ...Object.fromEntries(BODY_TRACES.map((n) => [n, "a trace, under a milligram"])),
       Germanium: "a trace",
     },
-    // Symbols of two letters and the usual other spellings (ranks 11+ get no redirects).
-    aliases: {
-      Calcium: ["Ca"],
-      Sodium: ["Na"],
-      Chlorine: ["Cl"],
+    // Every symbol of two letters that is no word (`withSymbols`), and the usual other spellings (ranks 11+ get no
+    // redirects).
+    aliases: withSymbols({
       Sulfur: ["Sulphur"],
       Phosphorus: ["Phosphorous"],
-      Magnesium: ["Mg"],
-      Iron: ["Fe"],
-      Zinc: ["Zn"],
-      Copper: ["Cu"],
       Aluminium: ["Aluminum"],
       Caesium: ["Cesium"],
-      Lead: ["Pb"],
-      Mercury: ["Hg"],
-      Gold: ["Au"],
-      Silver: ["Ag"],
-    },
-    // Redirects that are no name for the element: uses, compounds, adjectives, codes and formulas.
+    }),
+    // Symbols that are words, and redirects that are no name for the element: uses, compounds, adjectives, codes and
+    // formulas.
     junkAliases: [
-      "ATC code V03AN01", "ATCvet code QV03AN01", "Oxygen partial pressure", "Oxygen rings", "Oxygen applications",
+      ...WORD_SYMBOLS, "ATC code V03AN01", "ATCvet code QV03AN01", "Oxygen partial pressure", "Oxygen rings", "Oxygen applications",
       "Oxygen uses", "Medical oxygen", "Pure oxygen", "Active oxygen", "Oxygen, 8O", "O=O", "E948", "Carbon applications",
       "Carbon uses", "Carbon gas", "Carbonic", "Carbonous", "Hydrogen position in periodic table",
       "Compressed Gaseous Hydrogen", "Hydrogen applications", "Hydrogen uses", "Dihydro", "Hydrogen, 1H", "E949",
@@ -6805,7 +6928,11 @@ export const TOPICS: Topic[] = [
     aliases: {
       Munich: ["München", "Muenchen"],
       Cologne: ["Köln", "Koeln"],
-      Frankfurt: ["Frankfurt am Main", "Frankfurt/Main"],
+      // Its usual abbreviation and its skyline's nickname; Bremen by the names Hamburg's
+      // redirects give Hamburg (the week's audit, Dec 11: each found nothing, "city of hamburg" too).
+      Frankfurt: ["Frankfurt am Main", "Frankfurt/Main", "FFM", "Mainhattan"],
+      Bremen: ["Hansestadt Bremen", "Free Hanseatic City of Bremen", "Freie Hansestadt Bremen", "City of Bremen", "Stadt Bremen"],
+      Hamburg: ["City of Hamburg", "Stadt Hamburg"],
       Düsseldorf: ["Duesseldorf"],
       Hanover: ["Hannover"],
       Nuremberg: ["Nürnberg", "Nuernberg"],

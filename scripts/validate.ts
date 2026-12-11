@@ -6,7 +6,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { normalize } from "../src/game/match";
 import type { Entry, Puzzle } from "../src/game/types";
-import { CITY_FORMS, COUNTRY_FORMS, DEMONYMS, INTENT, NICKNAMES, STATE_FORMS } from "./intent";
+import { CITY_FORMS, COUNTRY_FORMS, DEMONYMS, INTENT, NICKNAMES, STATE_FORMS, STATE_NICKNAMES } from "./intent";
+
+/** "Elf 2003" on Elf: one of the entry's own names with the table's year after it (a topic's `titleYears`). */
+const titleYear = (alias: string, forms: string[]) => {
+  const base = normalize(alias).match(/^(.+) (?:1[89]|20)\d\d$/)?.[1];
+  return !!base && forms.some((f) => f !== alias && normalize(f) === base);
+};
 
 /** Curated forms shared by many lists (countries, cities, states, athletes' nicknames). */
 const SHARED_FORMS = [
@@ -14,6 +20,7 @@ const SHARED_FORMS = [
   ...CITY_FORMS.flat(),
   ...Object.values(NICKNAMES).flat(),
   ...Object.values(STATE_FORMS).flat(),
+  ...Object.values(STATE_NICKNAMES).flat(),
   "Congo",
   "Congolese",
 ];
@@ -515,8 +522,10 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   for (const e of all) {
     const forms = [e.name, ...e.aliases];
     for (const a of e.aliases) {
-      if (gluedAlias(a, forms)) warn(`"${e.name}": alias "${a}" looks like several names glued together`);
-      if (curated.has(normalize(a))) continue;
+      const handWritten = curated.has(normalize(a)) || (topic?.titleYears && titleYear(a, forms));
+      // A name written by hand is spelled as meant: "GlaxoSmithKline" beside "Glaxo" and "SmithKline" (GSK).
+      if (!handWritten && gluedAlias(a, forms)) warn(`"${e.name}": alias "${a}" looks like several names glued together`);
+      if (handWritten) continue;
       if (blockedAlias(a, [e.name])) err(`"${e.name}": alias "${a}" is a slur or an insult`);
       let why = junkRedirect(a, { names: [e.name], forms, works: topic?.works, webNames: topic?.webNames });
       // "New York City, NY" on New York: the build knew New York City as one of its names; here it is an alias.

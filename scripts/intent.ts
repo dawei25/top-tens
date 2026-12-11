@@ -591,12 +591,71 @@ export const STATE_FORMS: Record<string, string[]> = {
   Washington: ["Washington State"],
   "New York": ["New York State", "NY State"],
   Virginia: ["Virgina"],
-  // The direction shortened, as on forms: "n carolina", "w. virginia" (first-states judge, Dec 11).
-  "North Carolina": ["N. Carolina"],
-  "South Carolina": ["S. Carolina"],
-  "North Dakota": ["N. Dakota"],
-  "South Dakota": ["S. Dakota"],
+  // The direction shortened, as on forms: "n carolina", "w. virginia" (first-states judge, Dec 11), "so carolina" (the
+  // week's audit, Dec 11).
+  "North Carolina": ["N. Carolina", "No. Carolina"],
+  "South Carolina": ["S. Carolina", "So. Carolina"],
+  "North Dakota": ["N. Dakota", "No. Dakota"],
+  "South Dakota": ["S. Dakota", "So. Dakota"],
   "West Virginia": ["W. Virginia"],
+};
+
+/**
+ * Every state's usual nickname(s), on every list of states: "first state" and "garden state" found nothing on
+ * first-states, where "keystone state" worked only because Pennsylvania's redirects happen to include it (the week's
+ * audit, Dec 11). Ranks 11+ get no redirects at all. Without a leading "The": the matcher drops it.
+ */
+export const STATE_NICKNAMES: Record<string, string[]> = {
+  Alabama: ["Yellowhammer State", "Heart of Dixie", "Cotton State"],
+  Alaska: ["Last Frontier"],
+  Arizona: ["Grand Canyon State"],
+  Arkansas: ["Natural State"],
+  California: ["Golden State"],
+  Colorado: ["Centennial State"],
+  Connecticut: ["Constitution State", "Nutmeg State"],
+  Delaware: ["First State", "Diamond State", "Blue Hen State"],
+  Florida: ["Sunshine State"],
+  Georgia: ["Peach State", "Empire State of the South"],
+  Hawaii: ["Aloha State"],
+  Idaho: ["Gem State"],
+  Illinois: ["Prairie State", "Land of Lincoln"],
+  Indiana: ["Hoosier State"],
+  Iowa: ["Hawkeye State"],
+  Kansas: ["Sunflower State"],
+  Kentucky: ["Bluegrass State"],
+  Louisiana: ["Pelican State", "Bayou State"],
+  Maine: ["Pine Tree State"],
+  Maryland: ["Old Line State", "Free State"],
+  Massachusetts: ["Bay State"],
+  Michigan: ["Great Lakes State", "Wolverine State"],
+  Minnesota: ["North Star State", "Gopher State"],
+  Mississippi: ["Magnolia State"],
+  Missouri: ["Show-Me State"],
+  Montana: ["Treasure State", "Big Sky Country"],
+  Nebraska: ["Cornhusker State"],
+  Nevada: ["Silver State", "Battle Born State"],
+  "New Hampshire": ["Granite State"],
+  "New Jersey": ["Garden State"],
+  "New Mexico": ["Land of Enchantment"],
+  "New York": ["Empire State"],
+  "North Carolina": ["Tar Heel State", "Old North State"],
+  "North Dakota": ["Peace Garden State"],
+  Ohio: ["Buckeye State"],
+  Oklahoma: ["Sooner State"],
+  Oregon: ["Beaver State"],
+  Pennsylvania: ["Keystone State", "Quaker State"],
+  "Rhode Island": ["Ocean State", "Little Rhody"],
+  "South Carolina": ["Palmetto State"],
+  "South Dakota": ["Mount Rushmore State"],
+  Tennessee: ["Volunteer State"],
+  Texas: ["Lone Star State"],
+  Utah: ["Beehive State"],
+  Vermont: ["Green Mountain State"],
+  Virginia: ["Old Dominion", "Mother of Presidents"],
+  Washington: ["Evergreen State"],
+  "West Virginia": ["Mountain State"],
+  Wisconsin: ["Badger State"],
+  Wyoming: ["Equality State", "Cowboy State"],
 };
 
 export const INTENT: Record<string, Intent> = {

@@ -2,13 +2,13 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fnv, type Lexicon } from "../src/game/junk";
+import { fnv, isSlipOf, type Lexicon } from "../src/game/junk";
 import { judgeGuess, normalize } from "../src/game/match";
 import type { Puzzle } from "../src/game/types";
-import { bareWord, blockedAlias, companySuffix, gluedAlias, junkRedirect, mangledText, otherNamespace } from "./aliases";
+import { bareWord, blockedAlias, companySuffix, gluedAlias, isEnglishWord, junkRedirect, mangledText, otherNamespace } from "./aliases";
 import { COUNTRY_FORMS } from "./intent";
 import { countryAliases, misspellings } from "./lexicon";
-import { TOPICS } from "./topics";
+import { ELEMENT_SYMBOLS, TOPICS, WORD_SYMBOLS } from "./topics";
 
 const junk = (raw: string, names: string[], forms: string[] = [], works = false) => junkRedirect(raw, { names, forms, works });
 
@@ -133,6 +133,9 @@ describe("bareWord and gluedAlias", () => {
     expect(gluedAlias("Mount EverestSagarmathaChomolungma", forms)).toBe(true);
     expect(gluedAlias("Gasherbrum IIK4", ["Gasherbrum II", "K4"])).toBe(true);
     expect(gluedAlias("LeBronJames", ["LeBron James", "LeBron", "James"])).toBe(false);
+    // A name spelled that way starts it (the week's audit, Dec 11: AstraZeneca is also "Astra" and "Zeneca").
+    expect(gluedAlias("AstraZeneca PLC", ["AstraZeneca", "Astra", "Zeneca", "AstraZeneca PLC"])).toBe(false);
+    expect(gluedAlias("Mount EverestSagarmatha", ["Mount Everest", "Mount Ever", "Sagarmatha"])).toBe(true);
     expect(gluedAlias("Mount Everest", forms)).toBe(false);
     expect(gluedAlias("Lotte World 2", ["Lotte World"])).toBe(false);
   });
@@ -2309,7 +2312,8 @@ describe("aliases as built: what players type", () => {
       expect(entry("monuments", "Eiffel Tower")?.value).toBe("6,910,000 (in 2015)");
       expect(entry("monuments", "Eiffel Tower")?.rank).toBe(9);
       const p: Puzzle = JSON.parse(readFileSync(join(dir, "monuments.json"), "utf8"));
-      const dated = /\((in 20\d\d\b|a year\b|nearly, at Badaling in 2018\))/;
+      // Buckingham Palace's count is for a year to March (the week's audit, Dec 11).
+      const dated = /\((in 20\d\d\b|in the year to [A-Z][a-z]+ 20\d\d\)|a year\b|nearly, at Badaling in 2018\))/;
       expect([...p.answers, ...p.extras].filter((e) => !dated.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
     });
   });
@@ -2603,6 +2607,201 @@ describe("aliases as built: what players type", () => {
       expect(entry("first-states", "Hawaii")?.value).toBe("August 21, 1959");
       const p: Puzzle = JSON.parse(readFileSync(join(dir, "first-states.json"), "utf8"));
       expect([...p.answers, ...p.extras].filter((e) => !/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(e.value ?? "")).map((e) => e.name)).toEqual([]);
+    });
+  });
+
+  describe("the week's audit, Dec 11", () => {
+    // Blind casual and fan guesses on the Dec 21-27 lists through the real matcher: fair guesses the data didn't take.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it.each([
+      // State nicknames, every state's (intent.ts STATE_NICKNAMES): "first state", "garden state" found nothing.
+      ["first-states", "first state", "correct Delaware"],
+      ["first-states", "the first state", "correct Delaware"],
+      ["first-states", "diamond state", "correct Delaware"],
+      ["first-states", "garden state", "correct New Jersey"],
+      ["first-states", "constitution state", "correct Connecticut"],
+      ["first-states", "empire state", "near New York"],
+      ["first-states", "ocean state", "near Rhode Island"],
+      ["first-states", "little rhody", "near Rhode Island"],
+      ["first-states", "lone star state", "near Texas"],
+      ["first-states", "sunshine state", "near Florida"],
+      ["first-states", "golden state", "near California"],
+      ["first-states", "green mountain state", "near Vermont"],
+      ["first-states", "volunteer state", "near Tennessee"],
+      // The colonies' own names; "Massachusetts Bay" was only a confirm.
+      ["first-states", "province of pennsylvania", "correct Pennsylvania"],
+      ["first-states", "province of maryland", "correct Maryland"],
+      ["first-states", "province of georgia", "correct Georgia"],
+      ["first-states", "province of new hampshire", "correct New Hampshire"],
+      ["first-states", "province of new jersey", "correct New Jersey"],
+      ["first-states", "province of new york", "near New York"],
+      ["first-states", "province of north carolina", "near North Carolina"],
+      ["first-states", "province of south carolina", "correct South Carolina"],
+      ["first-states", "massachusetts bay", "correct Massachusetts"],
+      ["first-states", "province of massachusetts bay", "correct Massachusetts"],
+      ["first-states", "colony of virginia", "correct Virginia"],
+      ["first-states", "colony of rhode island", "near Rhode Island"],
+      ["first-states", "rhode island and providence plantations", "near Rhode Island"],
+      // The Province of Carolina split in two: the one in the top 10 first, to confirm, as "bush" is.
+      ["first-states", "province of carolina", "correct? South Carolina"],
+      // "So." and "No." as forms write them (intent.ts STATE_FORMS).
+      ["first-states", "so carolina", "correct South Carolina"],
+      ["first-states", "so. carolina", "correct South Carolina"],
+      ["first-states", "no. carolina", "near North Carolina"],
+      ["first-states", "so dakota", "near South Dakota"],
+      // Bremen as Hamburg already was: the Hanseatic city's names; Frankfurt by its letters and its skyline.
+      ["germany-cities", "hansestadt bremen", "correct Bremen"],
+      ["germany-cities", "free hanseatic city of bremen", "correct Bremen"],
+      ["germany-cities", "freie hansestadt bremen", "correct Bremen"],
+      ["germany-cities", "city of bremen", "correct Bremen"],
+      ["germany-cities", "city of hamburg", "correct Hamburg"],
+      ["germany-cities", "ffm", "correct Frankfurt"],
+      ["germany-cities", "mainhattan", "correct Frankfurt"],
+      // The matcher reads no slip of a short word ("state"); the UK by the UN's name.
+      ["immigrant-countries", "united state", "correct United States"],
+      ["immigrant-countries", "united kingdom of great britain and northern ireland", "correct United Kingdom"],
+      // Nicknames without their "Old"; Reagan's from his film role.
+      ["oldest-presidents", "old hickory", "correct Andrew Jackson"],
+      ["oldest-presidents", "andy jackson", "correct Andrew Jackson"],
+      ["oldest-presidents", "general jackson", "correct Andrew Jackson"],
+      ["oldest-presidents", "tippecanoe", "correct William Henry Harrison"],
+      ["oldest-presidents", "rough and ready", "correct Zachary Taylor"],
+      ["oldest-presidents", "the gipper", "correct Ronald Reagan"],
+      ["oldest-presidents", "gipper", "correct Ronald Reagan"],
+      // His son is a name of his own, not the president to confirm.
+      ["oldest-presidents", "donald trump jr.", "known"],
+      ["oldest-presidents", "donald trump jr", "known"],
+      // What visitors call them.
+      ["monuments", "st peter's cathedral", "correct St. Peter's Basilica"],
+      ["monuments", "saint peter's cathedral", "correct St. Peter's Basilica"],
+      ["monuments", "st peter's church", "correct St. Peter's Basilica"],
+      ["monuments", "saint peter's church", "correct St. Peter's Basilica"],
+      ["monuments", "san pietro", "correct St. Peter's Basilica"],
+      ["monuments", "notre dame church", "correct Notre-Dame de Paris"],
+      ["monuments", "kölner dom", "near Cologne Cathedral"],
+      ["monuments", "koelner dom", "near Cologne Cathedral"],
+      // Famous landmarks whose own article gives a yearly count rank by it, far below the top 15 (test below).
+      ["monuments", "tower bridge", "near Tower Bridge"],
+      ["monuments", "buckingham palace", "near Buckingham Palace"],
+      ["monuments", "buckingham", "near Buckingham Palace"],
+      // Old names, short names and the usual misspelling of the companies they are now.
+      ["pharma-companies", "astra", "correct AstraZeneca"],
+      ["pharma-companies", "zeneca", "correct AstraZeneca"],
+      ["pharma-companies", "schering-plough", "correct Merck & Co."],
+      ["pharma-companies", "schering plough", "correct Merck & Co."],
+      ["pharma-companies", "warner-lambert", "correct Pfizer"],
+      ["pharma-companies", "warner lambert", "correct Pfizer"],
+      ["pharma-companies", "wyeth", "correct Pfizer"],
+      ["pharma-companies", "fizer", "correct Pfizer"],
+      ["pharma-companies", "fiser", "correct? Pfizer"],
+      ["pharma-companies", "fiezer", "correct? Pfizer"],
+      ["pharma-companies", "f. hoffmann-la roche", "correct Roche"],
+      ["pharma-companies", "genentech", "correct Roche"],
+      ["pharma-companies", "smithkline beecham", "near GSK"],
+      ["pharma-companies", "smithkline", "near GSK"],
+      ["pharma-companies", "gsk plc", "near GSK"],
+      // A title with its year, as players tell films apart (topics.ts `titleYears`).
+      ["christmas-films", "elf (2003)", "near Elf"],
+      ["christmas-films", "elf 2003", "near Elf"],
+      ["christmas-films", "home alone (1990)", "correct Home Alone"],
+      ["christmas-films", "home alone 1990", "correct Home Alone"],
+      ["christmas-films", "home alone 2 (1992)", "correct Home Alone 2: Lost in New York"],
+      ["christmas-films", "batman returns (1992)", "correct Batman Returns"],
+      ["christmas-films", "the polar express (2004)", "correct The Polar Express"],
+      ["christmas-films", "polar express 2004", "correct The Polar Express"],
+      ["christmas-films", "a christmas carol (2009)", "correct A Christmas Carol"],
+      ["christmas-films", "christmas vacation (1989)", "near National Lampoon's Christmas Vacation"],
+      ["christmas-films", "die hard (1988)", "near Die Hard"],
+      // Jim Carrey's Grinch, his name spelt with one r.
+      ["christmas-films", "grinch jim carey", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "jim carey grinch", "correct How the Grinch Stole Christmas"],
+      // Every two-letter symbol that is no English word (test below).
+      ["body-elements", "si", "near Silicon"],
+      ["body-elements", "se", "near Selenium"],
+      ["body-elements", "mn", "near Manganese"],
+      ["body-elements", "ga", "near Gallium"],
+      ["body-elements", "kr", "near Krypton"],
+      ["body-elements", "mg", "near Magnesium"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it.each([
+      // Famous names the ranking leaves out, as players type them: known, never corrected into an answer.
+      ["monuments", "cristo redentor"],
+      ["monuments", "christ the redeemer"],
+      ["monuments", "great pyramid"],
+      ["monuments", "pyramid of giza"],
+      ["monuments", "western wall"],
+      ["monuments", "wailing wall"],
+      ["monuments", "golden gate bridge"],
+      ["monuments", "washington monument"],
+      ["monuments", "westminster abbey"],
+      ["monuments", "sistine chapel"],
+      ["monuments", "temple of heaven"],
+      ["monuments", "cn tower"],
+      ["pharma-companies", "sandoz"],
+      ["pharma-companies", "mylan"],
+      ["pharma-companies", "grifols"],
+      ["pharma-companies", "sun pharma"],
+    ])("%s: %s is a known name", (id, guess) => {
+      expect(read(id, guess)).toBe("known");
+    });
+    it.each([
+      // Another film of the name is no answer: the 1984 Carol is not the 2009 one.
+      ["christmas-films", "a christmas carol (1984)"],
+      ["christmas-films", "a christmas carol 1984"],
+      // Symbols that are English words: no alias, as on elements-crust.
+      ["body-elements", "he"],
+      ["body-elements", "be"],
+      ["body-elements", "as"],
+      ["body-elements", "in"],
+      ["body-elements", "co"],
+      ["body-elements", "la"],
+      ["body-elements", "bi"],
+      // Tokyo's is the likelier imperial palace, and no answer: not the Forbidden City.
+      ["monuments", "imperial palace"],
+    ])("%s: %s is free", (id, guess) => {
+      expect(read(id, guess)).toMatch(/^(known|unknown)$/);
+    });
+    it("pharma-companies: the lexicon stores \"lily\" as a slip of Lilly (an English word, so no alias)", () => {
+      expect(isSlipOf("lily", "Lilly", lex)).toBe(true);
+    });
+    it("body-elements: every element answers to its symbol of two letters, unless the symbol is an English word", () => {
+      const p = built("body-elements");
+      for (const e of [...p.answers, ...p.extras]) {
+        const symbol = ELEMENT_SYMBOLS[e.name];
+        expect(symbol, e.name).toBeDefined();
+        const has = e.aliases.some((a) => normalize(a) === normalize(symbol));
+        expect(has, `${e.name} (${symbol})`).toBe(symbol.length === 2 && !WORD_SYMBOLS.includes(symbol));
+      }
+      // The ones left out are words to the validator's dictionary too, but "co", which names a company first.
+      expect(WORD_SYMBOLS.filter((s) => !isEnglishWord(s))).toEqual(["Co"]);
+    });
+    it("christmas-films: every row answers to its title with the table's year", () => {
+      const p = built("christmas-films");
+      const dated = (s: string) => /\b(19|20)\d\d\)?$/.test(s);
+      expect([...p.answers, ...p.extras].filter((e) => e.rank > 0 && !dated(e.name) && !e.aliases.some(dated)).map((e) => e.name)).toEqual([]);
+      expect(entry("christmas-films", "Elf")?.aliases).toContain("Elf 2003");
+    });
+    it("monuments: famous sites ranked by their articles' yearly counts land far below the approved top 15", () => {
+      const p = built("monuments");
+      expect([...p.answers, ...p.extras].filter((e) => e.rank >= 1 && e.rank <= 15).map((e) => e.name)).toEqual([
+        "Forbidden City", "Notre-Dame de Paris", "St. Peter's Basilica", "Summer Palace", "Great Wall of China",
+        "Palace of Versailles", "Lincoln Memorial", "Colosseum", "Eiffel Tower", "Taj Mahal", "Hagia Sophia",
+        "Cologne Cathedral", "Peterhof Palace", "Statue of Unity", "Leaning Tower of Pisa",
+      ]);
+      expect(entry("monuments", "Tower Bridge")?.value).toBe("889,338 (in 2019)");
+      expect(entry("monuments", "Tower Bridge")?.rank).toBe(52);
+      expect(entry("monuments", "Buckingham Palace")?.value).toBe("683,000 (in the year to March 2025)");
+      expect(entry("monuments", "Buckingham Palace")?.rank).toBe(53);
     });
   });
 });
