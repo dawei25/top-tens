@@ -2392,6 +2392,15 @@ describe("aliases as built: what players type", () => {
       ["us-peaks", "cali", "correct California"],
       ["us-peaks", "idaho", "near Idaho"],
       ["us-peaks", "texas", "near Texas"],
+      // Company short forms; Bayer (#11) is the trap. "merck" goes in the box to confirm (Merck KGaA is an answer too).
+      ["pharma-companies", "j&j", "correct Johnson & Johnson"],
+      ["pharma-companies", "johnson and johnson", "correct Johnson & Johnson"],
+      ["pharma-companies", "msd", "correct Merck & Co."],
+      ["pharma-companies", "merck", "correct? Merck & Co."],
+      ["pharma-companies", "lilly", "correct Eli Lilly"],
+      ["pharma-companies", "astra zeneca", "correct AstraZeneca"],
+      ["pharma-companies", "bayer", "near Bayer"],
+      ["pharma-companies", "glaxo", "near GSK"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2422,6 +2431,10 @@ describe("aliases as built: what players type", () => {
       ["us-peaks", "puerto rico"],
       ["us-peaks", "virgin islands"],
       ["us-peaks", "denali"],
+      // Famous drug makers under the $10 billion line; a unit sold off is no longer its parent.
+      ["pharma-companies", "moderna"],
+      ["pharma-companies", "biontech"],
+      ["pharma-companies", "sandoz"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });

@@ -1,0 +1,52 @@
+{
+  "Johnson & Johnson": {
+    "text": "It was founded in 1886 with 14 employees: eight women and six men.",
+    "source": "https://en.wikipedia.org/wiki/Johnson_%26_Johnson",
+    "evidence": "They founded Johnson & Johnson in 1886 with 14 employees, eight women and six men."
+  },
+  "Sinopharm": {
+    "text": "The Chinese state-owned group made one of the COVID-19 vaccines, BBIBP-CorV.",
+    "source": "https://en.wikipedia.org/wiki/China_National_Pharmaceutical_Group",
+    "evidence": "The Sinopharm BIBP COVID-19 vaccine, also known as BBIBP-CorV, the Sinopharm COVID-19 vaccine, or BIBP vaccine, is one of two inactivated virus COVID-19 vaccines developed by Sinopharm."
+  },
+  "Roche": {
+    "text": "It brought out the benzodiazepine tranquilizers in 1957, Valium the best known of them.",
+    "source": "https://en.wikipedia.org/wiki/Hoffmann-La_Roche",
+    "evidence": "In 1957, Hoffmann-La Roche introduced the class of tranquilizers known as benzodiazepines (with Valium and Rohypnol being the best known members)."
+  },
+  "Eli Lilly": {
+    "text": "In November 2025 it became the first health-care company worth $1 trillion.",
+    "source": "https://en.wikipedia.org/wiki/Eli_Lilly_and_Company",
+    "evidence": "In November 2025, the company reached a $1 trillion market capitalization, the first health-care company in the world to do so."
+  },
+  "Merck & Co.": {
+    "text": "Outside the US and Canada it goes by MSD, for Merck Sharp & Dohme.",
+    "source": "https://en.wikipedia.org/wiki/Merck_%26_Co.",
+    "evidence": "The company does business as Merck Sharp & Dohme or MSD outside the United States and Canada."
+  },
+  "Pfizer": {
+    "text": "Its scientists created Viagra in 1989, at first to treat high blood pressure and angina.",
+    "source": "https://en.wikipedia.org/wiki/Pfizer",
+    "evidence": "In 1989, Pfizer scientists Peter Dunn and Albert Wood created Viagra (sildenafil) for treating high blood pressure and angina, a chest pain associated with coronary artery disease."
+  },
+  "AbbVie": {
+    "text": "Its name joins Abbott, its former parent, with \"vie\", from a Latin root meaning life.",
+    "source": "https://en.wikipedia.org/wiki/AbbVie",
+    "evidence": "The name \"AbbVie\" is derived from a combination of \"Abbott\", the name of its former parent company, with \"vie\", intended as a reference to a Latin root meaning 'life'."
+  },
+  "AstraZeneca": {
+    "text": "It was formed in 1999 by merging Sweden's Astra with Britain's Zeneca.",
+    "source": "https://en.wikipedia.org/wiki/AstraZeneca",
+    "evidence": "The company was founded in 1999 through the merger of the Swedish Astra AB and the British Zeneca Group (itself formed by the demerger of the pharmaceutical operations of Imperial Chemical Industries in 1993)."
+  },
+  "Novartis": {
+    "text": "It was formed in 1996 by merging Ciba-Geigy and Sandoz, then the largest corporate merger in history.",
+    "source": "https://en.wikipedia.org/wiki/Novartis",
+    "evidence": "Novartis was formed in 1996 by the merger of Ciba-Geigy and Sandoz. It was considered the largest corporate merger in history during that time."
+  },
+  "Sanofi": {
+    "text": "Through Sanofi Pasteur, it is one of the world's largest vaccine makers.",
+    "source": "https://en.wikipedia.org/wiki/Sanofi",
+    "evidence": "It is one of the world's largest producer of vaccines through its subsidiary Sanofi Pasteur."
+  }
+}

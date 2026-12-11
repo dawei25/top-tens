@@ -1,0 +1,22 @@
+{
+  "id": "pharma-companies",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 5,
+  "scores": { "recognizability": 4, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 2 },
+  "casual": { "found": 5, "livesLost": 4, "guesses": 10 },
+  "fan": { "found": 8, "livesLost": 2, "guesses": 10 },
+  "blitzCasual": null,
+  "difficulty": 3,
+  "tags": ["business", "health"],
+  "audience": "anyone",
+  "summary": "Pfizer, J&J and Merck are the gimmes; Bayer (#11), GSK (#14) and Novo Nordisk (#12) are the traps, and China's Sinopharm (#2) is the one nobody knows.",
+  "reasons": [
+    "Builder's own replay. A casual named Pfizer, Johnson & Johnson, Merck, AstraZeneca and Novartis; Bayer, GSK, Moderna (free) and Novo Nordisk cost lives or nothing. A fan adds Roche, Eli Lilly and AbbVie.",
+    "All 34 companies over $10 billion are answers; the ranked 26 show 2025 revenue, the rest their 2024 figure, dated. \"j&j\", \"merck\" (to confirm: Merck KGaA is on the list too), \"msd\", \"lilly\", \"glaxo\" and \"bms\" work; Moderna and BioNTech are free.",
+    "Not Blitz: 34 answers, and a casual runs dry after about 8. Look at: Sinopharm at #2 may feel unfair, but it is the page's own figure."
+  ],
+  "fixes": []
+}

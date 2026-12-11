@@ -6261,6 +6261,73 @@ export const TOPICS: Topic[] = [
     universe: "us-states",
     junkAliases: STATE_JUNK,
   },
+  {
+    id: "pharma-companies",
+    debut: true,
+    category: "Business",
+    title: "Largest drug companies by revenue",
+    noun: "companies",
+    prompt: "Name the 10 pharmaceutical companies with the most revenue in 2025",
+    page: "List of largest pharmaceutical companies by revenue",
+    // Johnson & Johnson first, China's Sinopharm second; Bayer (#11, $49.56 billion) is the trap below Sanofi ($52.15
+    // billion). Companies with no 2025 figure yet (Boehringer Ingelheim, Takeda) show their 2024 one.
+    tables: [0],
+    name: "Company",
+    value: "2025",
+    metric: "Revenue in 2025",
+    prefix: "$",
+    unit: " billion",
+    dataAsOf: "2025",
+    rename: {
+      "Eli Lilly & Co": "Eli Lilly",
+      Novo: "Novo Nordisk",
+      GlaxoSmithKline: "GSK",
+      "Teva Pharmaceuticals": "Teva",
+    },
+    articles: { "Novo Nordisk": "Novo Nordisk", Roche: "Hoffmann-La Roche", Sinopharm: "China National Pharmaceutical Group" },
+    aliases: {
+      "Johnson & Johnson": ["J&J", "Johnson and Johnson", "JNJ"],
+      Sinopharm: ["China National Pharmaceutical Group"],
+      Roche: ["Hoffmann-La Roche", "Hoffmann La Roche"],
+      "Eli Lilly": ["Lilly", "Eli Lilly and Company"],
+      "Merck & Co.": ["Merck", "MSD", "Merck Sharp & Dohme"],
+      "Bristol Myers Squibb": ["BMS", "Bristol-Myers Squibb", "Bristol Myers"],
+      GSK: ["GlaxoSmithKline", "Glaxo"],
+      "Abbott Laboratories": ["Abbott"],
+      "Novo Nordisk": ["Novo"],
+      "Merck KGaA": ["Merck Group", "EMD"],
+      Takeda: ["Takeda Pharmaceutical"],
+      "Boehringer Ingelheim": ["Boehringer"],
+      "Gilead Sciences": ["Gilead"],
+      "Regeneron Pharmaceuticals": ["Regeneron"],
+      "Vertex Pharmaceuticals": ["Vertex"],
+      "Astellas Pharma": ["Astellas"],
+      "Baxter International": ["Baxter"],
+      "Otsuka Holdings": ["Otsuka"],
+    },
+    also: [
+      {
+        tables: [0],
+        name: "Company",
+        value: "2024",
+        where: { col: "2024", match: /\d/ },
+        rename: { "Merck Group": "Merck KGaA", "Takeda Pharmaceutical": "Takeda" },
+        dated: { prefix: "$" },
+      },
+    ],
+    // People, products, a separate company and units sold off (Sandoz is its own company since 2023; Johnson's
+    // baby products went to Kenvue, #21).
+    junkAliases: [
+      "Theodore Seltzer", "Robert M. Davis", "Jean-François Dehecq", "Gérard Le Fur", "Synlogic", "Baby cologne",
+      "Johnson's", "Johnson & Johnson Consumer", "Pfizer litigation", "Merck Books", "Merck Publishing", "MSD for Mothers",
+      "Roccal", "Roccal-D", "Tixylix", "Triaminic", "Milbemax", "Durasoft", "Sandoz", "Sandoz AG",
+      "Sandoz A. G.", "Sandoz Pty Ltd", "Sandoz Pharmaceuticals", "Sandoz Laboratories", "Lek", "Eon Labs", "Fougera",
+      "Hexal Australia", "Hexal International Group", "Aventis CropScience USA", "Novartis Animal Health", "Genoptix",
+      "Intra-Cellular Therapies", "Auris Health", "Verb Surgical", "Rosetta Biosoftware", "Intervet",
+    ],
+    // Famous drug makers below the table's $10 billion line or folded into others: free, and real names.
+    knownNames: ["Moderna", "BioNTech", "Biogen", "Novavax", "CSL", "Genentech", "Allergan", "Celgene", "Wyeth"],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */
