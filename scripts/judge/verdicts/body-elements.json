@@ -1,0 +1,24 @@
+{
+  "id": "body-elements",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 6, "livesLost": 3, "guesses": 9 },
+  "fan": { "found": 9, "livesLost": 2, "guesses": 11 },
+  "blitzCasual": { "scored": 14, "named": 18 },
+  "difficulty": 3,
+  "tags": ["science", "chemistry", "human body"],
+  "audience": "anyone",
+  "summary": "Oxygen (45 kg of a 70 kg person, mostly in water), carbon, hydrogen and nitrogen, then calcium, phosphorus, potassium, sulfur, sodium and chlorine (95 g). Magnesium (#11, 19 g) and iron (#12, 4.2 g) are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual names the four of air and water plus calcium and sodium; iron, magnesium and zinc cost lives, each with a figure in grams that teaches. A fan adds phosphorus, potassium, sulfur and chlorine.",
+    "Every element in the table is an answer (65). The 19 traces whose mass the page writes as a power of ten (lost in its text) and germanium (no mass) say \"a trace\" instead of a wrong figure.",
+    "Shares 5 of its top 10 with elements-crust (oxygen, hydrogen, calcium, sodium, potassium); carbon and nitrogen, the crust's traps, are answers here, and silicon and aluminium, its answers, are misses. Better a few weeks apart.",
+    "Blitz: 65 answers, and the metals and gases everyone knows (gold, silver, copper, lead, mercury, helium, neon) all score.",
+    "Symbols of two letters work (\"na\", \"fe\", \"cl\"); one-letter ones are too short. Water, salt and elements not in the table are free."
+  ],
+  "fixes": []
+}

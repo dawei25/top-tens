@@ -2430,6 +2430,14 @@ describe("aliases as built: what players type", () => {
       ["oldest-presidents", "adams", "correct? John Adams"],
       ["oldest-presidents", "jfk", "near John F. Kennedy"],
       ["oldest-presidents", "johnson", "choose Andrew Johnson | Lyndon B. Johnson"],
+      // Symbols and other spellings; magnesium (#11) and iron (#12) are the near misses; a trace element is an answer.
+      ["body-elements", "na", "correct Sodium"],
+      ["body-elements", "cl", "correct Chlorine"],
+      ["body-elements", "sulphur", "correct Sulfur"],
+      ["body-elements", "magnesium", "near Magnesium"],
+      ["body-elements", "fe", "near Iron"],
+      ["body-elements", "gold", "near Gold"],
+      ["body-elements", "helium", "near Helium"],
       // German names and spellings without umlauts; the bracketed German names the table gives ranks 11+.
       ["germany-cities", "munchen", "correct Munich"],
       ["germany-cities", "koln", "correct Cologne"],
@@ -2476,10 +2484,11 @@ describe("aliases as built: what players type", () => {
       // India's largest drug maker put Sinopharm (#2) in the box.
       ["pharma-companies", "sun pharma"],
       ["pharma-companies", "sandoz"],
-      // Famous towns under 100,000, states, regions and rivers: free. "ruhr" and "rhein" read as Mülheim an der Ruhr and
-      // Ludwigshafen am Rhein to confirm until the cities took their articles' short names.
+      // Famous Americans who never were president.
       ["oldest-presidents", "hillary clinton"],
       ["oldest-presidents", "ben franklin"],
+      // Famous towns under 100,000, states, regions and rivers: free. "ruhr" and "rhein" read as Mülheim an der Ruhr and
+      // Ludwigshafen am Rhein to confirm until the cities took their articles' short names.
       ["germany-cities", "rothenburg"],
       ["germany-cities", "neuschwanstein"],
       ["germany-cities", "bavaria"],
@@ -2488,6 +2497,10 @@ describe("aliases as built: what players type", () => {
       ["germany-cities", "ruhr"],
       ["germany-cities", "rhein"],
       ["germany-cities", "vienna"],
+      // Compounds and elements not in the body's table.
+      ["body-elements", "water"],
+      ["body-elements", "salt"],
+      ["body-elements", "plutonium"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });
@@ -2502,6 +2515,13 @@ describe("aliases as built: what players type", () => {
       expect(entry("oldest-presidents", "Gerald Ford")?.value).toBe("61 years, 26 days");
       const p: Puzzle = JSON.parse(readFileSync(join(dir, "oldest-presidents.json"), "utf8"));
       expect(p.answers.length + p.extras.length).toBe(45);
+    });
+    it("body-elements: every row of the table, the traces whose figure lost its exponent included", () => {
+      expect(entry("body-elements", "Chlorine")?.value).toBe("0.095 kg");
+      expect(entry("body-elements", "Magnesium")?.rank).toBe(11);
+      expect(entry("body-elements", "Gold")?.value).toBe("a trace, under a milligram");
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "body-elements.json"), "utf8"));
+      expect(p.answers.length + p.extras.length).toBe(65);
     });
     it("immigrant-countries: the UN's 2024 figures, not the rows edited on the page", () => {
       // List judge, Dec 11: nine rows had been edited away from the UN dataset the column cites, and their share column

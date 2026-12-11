@@ -521,6 +521,15 @@ const CRUST_TRACES = [
 ];
 
 /**
+ * Elements of the human body whose mass the composition table writes as a power of ten (8×10⁻⁷ kg and less), which its
+ * text loses: each a trace, under a milligram in a 70 kg person. Germanium has no mass at all and shows just "a trace".
+ */
+const BODY_TRACES = [
+  "Lanthanum", "Tellurium", "Yttrium", "Bismuth", "Thallium", "Indium", "Gold", "Scandium", "Tantalum", "Thorium",
+  "Uranium", "Samarium", "Tungsten", "Beryllium", "Radium", "Helium", "Neon", "Argon", "Krypton",
+];
+
+/**
  * The 84 men's teams that have played at a World Cup through 2026 (the records table's rows), by their names on
  * world-cup-wins. Every other country shows that it never played there, instead of no figure.
  */
@@ -6513,6 +6522,71 @@ export const TOPICS: Topic[] = [
       "Benjamin Franklin", "Ben Franklin", "Alexander Hamilton", "Hillary Clinton", "Kamala Harris", "Al Gore",
       "Mike Pence", "Dick Cheney", "JD Vance", "Bernie Sanders", "John McCain", "Mitt Romney", "Robert F. Kennedy",
       "Martin Luther King Jr.",
+    ],
+  },
+  {
+    id: "body-elements",
+    debut: true,
+    category: "Science",
+    title: "Most abundant elements in the human body",
+    noun: "elements",
+    prompt: "Name the 10 chemical elements that make up the most of the human body (by mass)",
+    page: "Composition of the human body",
+    // The elements of a 70 kg body by mass, 65 of them: oxygen (45 kg, mostly in water) to chlorine (#10, 95 g);
+    // magnesium (#11) has 19 g and iron (#12) 4.2 g. Potassium and sulfur share #7 (0.14 kg each). The trace rows
+    // whose figure lost its exponent ("8×10") give none (build.ts `parseValue`): answers that say so. Five of the top
+    // 10 are also elements-crust's (oxygen, hydrogen, calcium, sodium, potassium).
+    tables: [1],
+    name: "Element",
+    value: "Mass (kg)",
+    metric: "Mass in a 70 kg person",
+    unit: " kg",
+    rename: { "Iron*": "Iron" },
+    more: Object.fromEntries([...BODY_TRACES, "Germanium"].map((n) => [n, []])),
+    notes: {
+      ...Object.fromEntries(BODY_TRACES.map((n) => [n, "a trace, under a milligram"])),
+      Germanium: "a trace",
+    },
+    // Symbols of two letters and the usual other spellings (ranks 11+ get no redirects).
+    aliases: {
+      Calcium: ["Ca"],
+      Sodium: ["Na"],
+      Chlorine: ["Cl"],
+      Sulfur: ["Sulphur"],
+      Phosphorus: ["Phosphorous"],
+      Magnesium: ["Mg"],
+      Iron: ["Fe"],
+      Zinc: ["Zn"],
+      Copper: ["Cu"],
+      Aluminium: ["Aluminum"],
+      Caesium: ["Cesium"],
+      Lead: ["Pb"],
+      Mercury: ["Hg"],
+      Gold: ["Au"],
+      Silver: ["Ag"],
+    },
+    // Redirects that are no name for the element: uses, compounds, adjectives, codes and formulas.
+    junkAliases: [
+      "ATC code V03AN01", "ATCvet code QV03AN01", "Oxygen partial pressure", "Oxygen rings", "Oxygen applications",
+      "Oxygen uses", "Medical oxygen", "Pure oxygen", "Active oxygen", "Oxygen, 8O", "O=O", "E948", "Carbon applications",
+      "Carbon uses", "Carbon gas", "Carbonic", "Carbonous", "Hydrogen position in periodic table",
+      "Compressed Gaseous Hydrogen", "Hydrogen applications", "Hydrogen uses", "Dihydro", "Hydrogen, 1H", "E949",
+      "Industrial nitrogen", "Nitrogenation", "Organic nitrogen", "Nitrogenous", "Nitrogenous compound",
+      "Atmospheric nitrogen", "Diazyne", "Polynitrogen", "S2 2S2 2P3", "ATC code V03AN04", "ATCvet code QV03AN04", "N≡N",
+      "Nitrogen applications", "Nitrogen uses", "E941", "Calcium compounds", "Calcium compound",
+      "Calcium cyclopentadienylide", "Calcium cyclopentadienyl", "Calcium applications", "Calcium uses",
+      "Phosphorus compounds", "Phosphorus compound", "Peak phosphorus", "Peak phosphorous",
+      "Phosphorus in biological systems", "Phosphorus in biology", "Phosphorus applications", "Phosphorus uses", "Phospho",
+      "Potassium supplements", "Potassium supplement", "Potassium compounds", "Potassium compound",
+      "Potassium Metabolism", "Potassium in nutrition and human health", "Dipotassium", "Potassium applications",
+      "Potassium uses", "Sulfur-bearing", "Sulfurous compound", "Liquid sulphur", "Wettable sulphur", "Native sulfur",
+      "ATC code D10AB02", "ATCvet code QD10AB02", "Beta-sulphur", "Beta-sulfur", "Purified sulfur", "Precipitated sulfur",
+      "Colloidal sulfur", "Sublimed sulfur", "Sulfur soap", "Sulfur mining", "Sulfur applications", "Sulfur uses",
+      "Sulphur applications", "Sulphur uses", "Burning sulphur", "Sulfuric", "Sulphuric", "Sulfurous", "Sulphurous",
+      "Monosodium", "Nitrium", "Sodium mirror", "D lines", "Tetrasodium", "Disodium", "Sodium metabolism",
+      "Sodium applications", "Sodium uses", "Sodium 23", "Liquid sodium", "Sodic", "Chlorine manufacturing process",
+      "Hydrocarbons, chlorinated", "Chlorine-iron fire", "Chlorine compounds", "Chlorine compound",
+      "Chlorine applications", "Chlorine uses", "Chloro group", "Chloro groups", "E925",
     ],
   },
   {
