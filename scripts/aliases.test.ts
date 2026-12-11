@@ -2417,6 +2417,13 @@ describe("aliases as built: what players type", () => {
       ["pharma-companies", "sanofi", "near Sanofi"],
       ["pharma-companies", "janssen", "correct Johnson & Johnson"],
       ["pharma-companies", "glaxo", "near GSK"],
+      // Every ranked port as "Port of <name>"; the short forms the judge typed (Dec 11).
+      ["container-ports", "port of shanghai", "correct Shanghai"],
+      ["container-ports", "port of rotterdam", "near Rotterdam"],
+      ["container-ports", "port of long beach", "near Long Beach"],
+      ["container-ports", "la", "near Los Angeles"],
+      ["container-ports", "hk", "near Hong Kong"],
+      ["container-ports", "tientsin", "correct Tianjin"],
       // South Carolina (#11) is the trap; a Great Lakes state is an answer outside the top 10, as the prompt says.
       ["us-coastline", "mass", "correct Massachusetts"],
       ["us-coastline", "south carolina", "near South Carolina"],
@@ -2533,6 +2540,11 @@ describe("aliases as built: what players type", () => {
       expect(entry("oldest-presidents", "Gerald Ford")?.value).toBe("61 years, 26 days");
       const p: Puzzle = JSON.parse(readFileSync(join(dir, "oldest-presidents.json"), "utf8"));
       expect(p.answers.length + p.extras.length).toBe(45);
+    });
+    it("container-ports: millions of TEU, as the press writes them, for the 2023 figures too", () => {
+      expect(entry("container-ports", "Shanghai")?.value).toBe("51.5 million TEU");
+      expect(entry("container-ports", "Port Klang")?.value).toBe("14.6 million TEU");
+      expect(entry("container-ports", "Jeddah")?.value).toBe("5.6 million TEU (2023)");
     });
     it("body-elements: every row of the table, the traces whose figure lost its exponent included", () => {
       expect(entry("body-elements", "Chlorine")?.value).toBe("0.095 kg");

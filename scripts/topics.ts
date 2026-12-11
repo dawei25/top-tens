@@ -180,6 +180,11 @@ export interface Topic {
    */
   yearsDays?: boolean;
   /**
+   * Divides the table's figures into the unit the list shows (`unit`): 1000 shows a column in thousands of TEU,
+   * "51,506", as "51.5" with `unit` " million TEU". Overrides are in the table's unit.
+   */
+  scale?: number;
+  /**
    * Another column that says the same in another unit: a `value` cell that disagrees with it × `factor` by more
    * than 2% is replaced by the converted number (shown rounded). The US states' km² column has misread cells
    * ("382.936" for Nevada); their square miles × 2.589988 are right.
@@ -532,6 +537,26 @@ const BODY_TRACES = [
   "Lanthanum", "Tellurium", "Yttrium", "Bismuth", "Thallium", "Indium", "Gold", "Scandium", "Tantalum", "Thorium",
   "Uranium", "Samarium", "Tungsten", "Beryllium", "Radium", "Helium", "Neon", "Argon", "Krypton",
 ];
+
+/**
+ * container-ports' 51 ranked ports, by their names there. Each also goes by "Port of <name>" (list judge, Dec 11:
+ * "port of rotterdam" found nothing), except the two whose name already says port.
+ */
+const RANKED_PORTS = [
+  "Shanghai", "Singapore", "Ningbo-Zhoushan", "Shenzhen", "Qingdao", "Guangzhou", "Busan", "Tianjin", "Jebel Ali",
+  "Port Klang", "Rotterdam", "Hong Kong", "Antwerp", "Xiamen", "Tanjung Pelepas", "Los Angeles", "Tanger-Med", "Taicang",
+  "Long Beach", "Laem Chabang", "Kaohsiung", "Ho Chi Minh City", "Beibu Gulf", "New York and New Jersey", "Mundra",
+  "Tanjung Priok", "Hamburg", "Colombo", "Haiphong", "Cai Mep", "Jawaharlal Nehru Port", "Rizhao", "Lianyungang",
+  "Yingkou", "Savannah", "Manila", "Santos", "Valencia", "Abu Dhabi", "Dalian", "Colón", "Yantai", "Piraeus",
+  "Algeciras", "Tokyo", "Bremen", "Tanjung Perak", "Houston", "Dongguan", "Balboa", "Gioia Tauro",
+];
+
+/** `aliases` with "Port of <name>" added for every ranked port. */
+function withPortOf(aliases: Record<string, string[]>): Record<string, string[]> {
+  const out: Record<string, string[]> = { ...aliases };
+  for (const name of RANKED_PORTS) if (!/\bPort\b/.test(name)) out[name] = [...(out[name] ?? []), `Port of ${name}`];
+  return out;
+}
 
 /**
  * The 84 men's teams that have played at a World Cup through 2026 (the records table's rows), by their names on
@@ -6228,7 +6253,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "container-ports",
-    debut: true,
     category: "Business",
     title: "Busiest container ports",
     noun: "ports",
@@ -6241,7 +6265,9 @@ export const TOPICS: Topic[] = [
     name: "Port",
     value: "2024",
     metric: "Containers handled in 2024",
-    unit: " thousand TEU",
+    // The table's thousands of TEU shown in millions, as the press writes them: Shanghai's 51,506 is "51.5 million TEU".
+    scale: 1000,
+    unit: " million TEU",
     dataAsOf: "2024",
     rankedOnly: true,
     // The names players use: Dubai's port, Mumbai's, Saigon's.
@@ -6258,7 +6284,7 @@ export const TOPICS: Topic[] = [
       Shenzhen: "Port of Shenzhen", Qingdao: "Port of Qingdao", Guangzhou: "Port of Guangzhou", Busan: "Port of Busan",
       Tianjin: "Port of Tianjin", "Jebel Ali": "Port of Jebel Ali", "Port Klang": "Port Klang",
     },
-    aliases: {
+    aliases: withPortOf({
       "Ningbo-Zhoushan": ["Ningbo", "Zhoushan", "Ningbo Zhoushan"],
       "Jebel Ali": ["Dubai", "Port of Dubai", "Jebel Ali Port", "Port of Jebel Ali"],
       "Port Klang": ["Klang"],
@@ -6277,14 +6303,23 @@ export const TOPICS: Topic[] = [
       Colón: ["Colon"],
       Bremen: ["Bremerhaven"],
       Balboa: ["Panama City"],
-    },
+      // Short forms and an old spelling the judge typed (Dec 11).
+      "Los Angeles": ["LA"],
+      "Hong Kong": ["HK"],
+      Tianjin: ["Tientsin"],
+    }),
     also: [
-      // Ports with no 2024 figure show their 2023 one ("Jeddah: 5,586 thousand TEU (2023)").
-      { tables: [1], name: "Port", value: "2023", where: { col: "2023", match: /\d/ }, dated: {} },
+      // Ports with no 2024 figure show their 2023 one ("Jeddah: 5.6 million TEU (2023)").
+      { tables: [1], name: "Port", value: "2023", where: { col: "2023", match: /\d/ }, dated: { scale: 1000 } },
     ],
     // Ports the table names with no recent figure, and famous ones it leaves out: free, and real names.
     knownOnly: [{ tables: [1], name: "Port" }],
     knownNames: ["Felixstowe", "Southampton", "London Gateway", "Le Havre", "Marseille", "Genoa", "Vancouver", "Seattle", "Oakland"],
+    // The port cities' districts, a stadium and a neighbourhood among the redirects, no name for a port.
+    junkAliases: [
+      "Bremen enclave", "Rönnebeck", "Schwachhausen", "Grohn", "Arsten", "North Long Beach, California",
+      "Laem Chabang municipal Stadium", "Haiqu", "Shijiusuo", "Xinhailian", "Margarita, Panama",
+    ],
   },
   {
     id: "europe-area",

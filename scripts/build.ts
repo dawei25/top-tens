@@ -473,7 +473,9 @@ export async function readRows(topic: Topic): Promise<Row[]> {
         if (!topic.numberNames && /\d{3,}.*\d{3,}/.test(name)) continue; // ad uploads and other non-titles
         const override = topic.overrides?.[cellText];
         if (override) console.log(`     ${topic.id}: ${cellText} ${valueCell.text} → ${override.value} (${override.source})`);
-        let v = topic.yearsDays ? yearsDaysValue(override?.value ?? valueCell.text) : parseValue(override?.value ?? valueCell.text, topic.signed);
+        let v = topic.yearsDays
+          ? yearsDaysValue(override?.value ?? valueCell.text)
+          : scaledValue(parseValue(override?.value ?? valueCell.text, topic.signed), topic.scale);
         if (topic.fallback && !override) {
           // A cell that disagrees with the other column by more than 2% was misread on the page ("382.936").
           const alt = convertedValue(r[fromCol], topic.fallback.factor);
@@ -695,6 +697,14 @@ export function datedValue(label: string, rank?: number, figure?: string, source
 }
 
 /** A number in the shown unit: 16,500,000 at scale 1e6 is "16.5", 4,238,000 at 1e3 "4,238", 720,000 at 1e6 "0.72". */
+/**
+ * A figure in the unit the list shows (topics.ts `scale`): a column in thousands of TEU, "51,506", with scale 1000
+ * ranks as 51.506 and shows "51.5" (million TEU).
+ */
+export function scaledValue(v: { value: number; display: string } | null, scale?: number): { value: number; display: string } | null {
+  return v && scale ? { value: v.value / scale, display: scaledFigure(v.value, scale) } : v;
+}
+
 export function scaledFigure(value: number, scale: number): string {
   const x = value / scale;
   if (x >= 100) return Math.round(x).toLocaleString("en-US");

@@ -895,8 +895,7 @@
   "id": "container-ports",
   "title": "Busiest container ports",
   "category": "Business",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "europe-area",

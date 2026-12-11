@@ -26,6 +26,7 @@ import {
   regionColumn,
   sameKey,
   scaledFigure,
+  scaledValue,
   shortFormOnly,
   skipName,
   noted,
@@ -615,5 +616,16 @@ describe("yearsDaysValue", () => {
     expect(adams.display).toBe("61 years, 125 days");
     expect(yearsDaysValue("57 years, 1 day")!.display).toBe("57 years, 1 day");
     expect(yearsDaysValue("78")).toBeNull();
+  });
+});
+
+describe("scaledValue", () => {
+  // List judge, Dec 11: container-ports showed "51,506 thousand TEU"; the press writes "51.5 million TEU".
+  it("shows a column in thousands as millions, and ranks by the same number", () => {
+    expect(scaledValue(parseValue("51,506"), 1000)).toEqual({ value: 51.506, display: "51.5" });
+    expect(scaledValue(parseValue("14,645"), 1000)!.display).toBe("14.6");
+    expect(scaledValue(parseValue("856"), 1000)!.display).toBe("0.86");
+    expect(scaledValue(parseValue("51,506"))).toEqual(parseValue("51,506"));
+    expect(scaledValue(null, 1000)).toBeNull();
   });
 });
