@@ -2243,6 +2243,8 @@ describe("aliases as built: what players type", () => {
       ["monuments", "taj", "correct Taj Mahal"],
       ["monuments", "statue of liberty", "near Statue of Liberty"],
       ["monuments", "sagrada familia", "near Sagrada Família"],
+      // "lincoln" alone was a confirm (judge, Dec 11): on this list it is the memorial.
+      ["monuments", "lincoln", "correct Lincoln Memorial"],
       ["monuments", "kremlin", "near Moscow Kremlin"],
       // Exchanges by their letters, their street and their owner's name.
       ["stock-exchanges", "nyse", "correct New York Stock Exchange"],
@@ -2303,6 +2305,9 @@ describe("aliases as built: what players type", () => {
       expect(entry("monuments", "Great Wall of China")?.value).toBe("10,000,000 (nearly, at Badaling in 2018)");
       expect(entry("monuments", "Hagia Sophia")?.value).toBe("6,250,000 (a year, averaged over 2020 to 2024)");
       expect(entry("monuments", "Acropolis")).toBeUndefined();
+      // The table's round "7,000,000 (2017)" gave way to the tower's article (judge, Dec 11): still #9.
+      expect(entry("monuments", "Eiffel Tower")?.value).toBe("6,910,000 (in 2015)");
+      expect(entry("monuments", "Eiffel Tower")?.rank).toBe(9);
       const p: Puzzle = JSON.parse(readFileSync(join(dir, "monuments.json"), "utf8"));
       const dated = /\((in 20\d\d\b|a year\b|nearly, at Badaling in 2018\))/;
       expect([...p.answers, ...p.extras].filter((e) => !dated.test(e.value ?? "")).map((e) => e.name)).toEqual([]);

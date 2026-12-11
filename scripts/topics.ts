@@ -5938,7 +5938,14 @@ export const TOPICS: Topic[] = [
       Neuschwanstein: "Neuschwanstein Castle",
     },
     articles: { "Forbidden City": "Forbidden City", Colosseum: "Colosseum" },
+    // The table's round 7,000,000 for 2017 has no source of its own; the tower's article gives "6.91 million people
+    // ascended it in 2015" (judge, Dec 11). Still #9, between the Colosseum and the Taj Mahal.
+    overrides: {
+      "Eiffel Tower": { value: "6,910,000", source: "Eiffel Tower's article: 6.91 million people ascended it in 2015" },
+    },
     aliases: {
+      // "lincoln" alone was a confirm (judge, Dec 11): on a list of monuments it is the memorial.
+      "Lincoln Memorial": ["Lincoln"],
       "Forbidden City": ["Palace Museum", "Beijing Palace Museum", "Palace Museum Beijing", "Gugong"],
       "St. Peter's Basilica": ["Saint Peter's Basilica", "St Peter's", "St. Peter's", "Apostolic Palace", "Vatican Palace", "Vatican"],
       "Palace of Versailles": ["Versailles", "Chateau de Versailles", "Château de Versailles", "Versailles Palace"],
@@ -5999,7 +6006,7 @@ export const TOPICS: Topic[] = [
       "Palace of Versailles": "in 2018", "Lincoln Memorial": "in 2018",
       Colosseum: "in 2018, with the Roman Forum and the Palatine Hill",
       // "25 million visitors in 4 years" since it became a mosque again: a yearly average, not a 2024 count (judge, Dec 6).
-      "Eiffel Tower": "in 2017", "Taj Mahal": "in 2019", "Hagia Sophia": "a year, averaged over 2020 to 2024",
+      "Eiffel Tower": "in 2015", "Taj Mahal": "in 2019", "Hagia Sophia": "a year, averaged over 2020 to 2024",
       "Cologne Cathedral": "in 2018",
       "Peterhof Palace": "in 2016", "Statue of Unity": "in 2023, at least", "Łazienki Palace": "in 2019",
       "Vietnam Veterans Memorial": "in 2018", "World War II Memorial": "in 2018",
