@@ -6440,7 +6440,8 @@ export const TOPICS: Topic[] = [
         "West Virginia", "Wyoming",
       ].map((s) => [s, "no coastline"]),
     ]),
-  },  {
+  },
+  {
     id: "theme-parks",
     debut: true,
     category: "Entertainment",
@@ -6491,6 +6492,81 @@ export const TOPICS: Topic[] = [
     ],
     // Parks below the worldwide 25 show their 2024 figure from the regional top 20s (Knott's Berry Farm, Tivoli).
     also: [{ tables: [2, 3, 4, 5], name: "Amusement park", value: "2024" }],
+  },
+  {
+    id: "germany-cities",
+    debut: true,
+    category: "Geography",
+    title: "Largest cities in Germany",
+    noun: "cities",
+    placesIn: "Germany",
+    prompt: "Name the 10 most populous cities in Germany (2021 estimates)",
+    page: "List of cities in Germany by population",
+    // The 80 cities over 100,000 (Großstädte), by the statistical offices' 2021 estimates. Bremen (#11, 563,290) is
+    // 16,142 short of Essen.
+    tables: [0],
+    name: "City",
+    value: "2021 estimate",
+    metric: "Population (2021 estimate)",
+    dataAsOf: "2021",
+    // The articles' own titles: "main", "ruhr" and "rhein" are rivers and a region, not part of a city to confirm.
+    rename: {
+      "Frankfurt am Main": "Frankfurt",
+      "Offenbach am Main": "Offenbach",
+      "Mülheim an der Ruhr": "Mülheim",
+      "Ludwigshafen am Rhein": "Ludwigshafen",
+    },
+    // The table puts the German name in brackets, which the name loses; ranks 11+ get no redirects. English and German
+    // spellings, and the forms without umlauts.
+    aliases: {
+      Munich: ["München", "Muenchen"],
+      Cologne: ["Köln", "Koeln"],
+      Frankfurt: ["Frankfurt am Main", "Frankfurt/Main"],
+      Düsseldorf: ["Duesseldorf"],
+      Hanover: ["Hannover"],
+      Nuremberg: ["Nürnberg", "Nuernberg"],
+      Braunschweig: ["Brunswick"],
+      Münster: ["Muenster"],
+      Mönchengladbach: ["Moenchengladbach", "Gladbach"],
+      "Bergisch Gladbach": ["Gladbach"],
+      "Freiburg im Breisgau": ["Freiburg"],
+      Lübeck: ["Luebeck"],
+      Saarbrücken: ["Saarbruecken"],
+      Ludwigshafen: ["Ludwigshafen am Rhein"],
+      Mülheim: ["Mülheim an der Ruhr", "Muelheim"],
+      Osnabrück: ["Osnabrueck"],
+      Offenbach: ["Offenbach am Main"],
+      Fürth: ["Fuerth"],
+      Würzburg: ["Wuerzburg"],
+      Göttingen: ["Goettingen"],
+      Gütersloh: ["Guetersloh"],
+      Aachen: ["Aix-la-Chapelle"],
+      Koblenz: ["Coblenz"],
+    },
+    // Redirects that name a district, a street, a festival, a website, a hospital or the people, not the city.
+    junkAliases: [
+      "Silicon Allee", "Berlin.de", "Berlin-Zentrum", "Poststraße", "Poststrasse", "Munich City Streams", "Muenchen.de",
+      "Lit. Cologne", "Lit.COLOGNE", "Phil.cologne", "Phil. Cologne", "Lit.COLOGNE GmbH", "Silberschweinpreis",
+      "Lit und phil e.V.", "Cologner", "Stuttgart-Vaihingen", "Unterturkheim", "Untertuerkheim", "Möhringen",
+      "Stuttgart-Münster", "Stuttgart Cauldron", "Stuttgarter Kessel", "Stuttgarter", "Plagwitz", "Großzschocher",
+      "Grosszschocher", "Knauthain", "Knautnaundorf", "Kleinzschocher", "Leipzig-Heiterblick", "Buch-Stadt", "Eutritzsch",
+      "Immigration to Frankfurt", "Frankfurt City Council", "Frankfurt-Nordweststadt", "Hombruch", "Huckarde", "Dortmund.de", "Essen-Kray", "Leithe", "Essen City Council", "University Hospital Essen",
+    ],
+    // Famous towns under 100,000 and Berlin's, Hamburg's and Munich's districts: real names, free.
+    knownNames: [
+      "Rothenburg ob der Tauber", "Rothenburg", "Garmisch-Partenkirchen", "Garmisch", "Baden-Baden", "Berchtesgaden",
+      "Füssen", "Neuschwanstein", "Neuschwanstein Castle", "Weimar", "Marburg", "Tübingen", "Konstanz", "Bamberg",
+      "Bayreuth", "Passau", "Dachau", "Wittenberg", "Lutherstadt Wittenberg", "Eisenach", "Coburg", "Lindau",
+      "Oberammergau", "Heligoland", "Helgoland", "Sylt", "Rügen", "Frankfurt (Oder)", "Frankfurt an der Oder", "Cottbus",
+      "Schwerin", "Stralsund", "Wismar", "Quedlinburg", "Goslar", "Meissen", "Meißen", "Görlitz", "Cochem",
+      "Rüdesheim am Rhein", "Speyer", "Worms", "Aschaffenburg", "Kaiserslautern", "Zwickau", "Gera", "Herzogenaurach",
+      "Kreuzberg", "Charlottenburg", "Spandau", "Neukölln", "Prenzlauer Berg", "Friedrichshain", "Altona", "St. Pauli",
+      "Reeperbahn", "Schwabing",
+      // The states' German names (the English ones are known for every list: scripts/lexicon.ts SUBDIVISIONS), and
+      // regions.
+      "Bayern", "Sachsen", "Hessen", "Thüringen", "Niedersachsen", "Nordrhein-Westfalen", "NRW", "Ruhr", "Ruhrgebiet",
+      "Rhineland", "Black Forest", "Schwarzwald", "Swabia", "Franconia", "Westphalia", "East Germany", "West Germany",
+    ],
   },
 ];
 

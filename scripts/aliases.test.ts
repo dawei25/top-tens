@@ -2433,6 +2433,16 @@ describe("aliases as built: what players type", () => {
       ["theme-parks", "cedar point", "near Cedar Point"],
       // Walt Disney World is four parks: the name alone takes no life and asks for more.
       ["theme-parks", "disney world", "vague"],
+      // German names and spellings without umlauts; the bracketed German names the table gives ranks 11+.
+      ["germany-cities", "munchen", "correct Munich"],
+      ["germany-cities", "koln", "correct Cologne"],
+      ["germany-cities", "frankfurt am main", "correct Frankfurt"],
+      ["germany-cities", "duesseldorf", "correct Düsseldorf"],
+      ["germany-cities", "hannover", "near Hanover"],
+      ["germany-cities", "nurnberg", "near Nuremberg"],
+      ["germany-cities", "brunswick", "near Braunschweig"],
+      ["germany-cities", "freiburg", "near Freiburg im Breisgau"],
+      ["germany-cities", "gladbach", "choose Bergisch Gladbach | Mönchengladbach"],
       // The UN's formal names, now aliases of the names the other country lists use.
       ["immigrant-countries", "syrian arab republic", "near Syria"],
       ["immigrant-countries", "czechia", "near Czech Republic"],
@@ -2474,6 +2484,16 @@ describe("aliases as built: what players type", () => {
       ["pharma-companies", "sandoz"],
       // A land is no park.
       ["theme-parks", "harry potter"],
+      // Famous towns under 100,000, states, regions and rivers: free. "ruhr" and "rhein" read as Mülheim an der Ruhr and
+      // Ludwigshafen am Rhein to confirm until the cities took their articles' short names.
+      ["germany-cities", "rothenburg"],
+      ["germany-cities", "neuschwanstein"],
+      ["germany-cities", "bavaria"],
+      ["germany-cities", "saxony"],
+      ["germany-cities", "frankfurt oder"],
+      ["germany-cities", "ruhr"],
+      ["germany-cities", "rhein"],
+      ["germany-cities", "vienna"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });

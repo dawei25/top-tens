@@ -939,5 +939,12 @@
   "category": "Entertainment",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "germany-cities",
+  "title": "Largest cities in Germany",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]

@@ -232,6 +232,12 @@ export const DIVISIONS = {
     "Hiroshima", "Yamaguchi", "Tokushima", "Kagawa", "Ehime", "Kōchi", "Fukuoka", "Saga", "Nagasaki", "Kumamoto", "Ōita",
     "Miyazaki", "Kagoshima", "Okinawa",
   ],
+  // The 16 states; Berlin, Hamburg and Bremen are cities and states at once.
+  Germany: [
+    "Baden-Württemberg", "Bavaria", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hesse", "Lower Saxony",
+    "Mecklenburg-Vorpommern", "North Rhine-Westphalia", "Rhineland-Palatinate", "Saarland", "Saxony", "Saxony-Anhalt",
+    "Schleswig-Holstein", "Thuringia",
+  ],
 } satisfies Record<string, string[]>;
 
 export type DivisionCountry = keyof typeof DIVISIONS;

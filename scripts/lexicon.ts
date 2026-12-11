@@ -38,6 +38,8 @@ const SUBDIVISIONS = [
   // Japan's prefectures, most named like their capital ("kanagawa" was offered as Kanazawa on japan-cities: list judge,
   // Dec 6)
   ...DIVISIONS.Japan,
+  // Germany's states, but not the three that are cities (Berlin, Hamburg, Bremen: answers on germany-cities)
+  ...DIVISIONS.Germany.filter((s) => !["Berlin", "Hamburg", "Bremen"].includes(s)),
   // United Kingdom
   "England", "Scotland", "Wales", "Northern Ireland",
   // Former countries and historic lands ("prussia" was corrected to Russia on a country list)

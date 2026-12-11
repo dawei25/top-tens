@@ -1,0 +1,23 @@
+{
+  "id": "germany-cities",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 6, "livesLost": 5, "guesses": 11 },
+  "fan": { "found": 9, "livesLost": 2, "guesses": 11 },
+  "blitzCasual": { "scored": 12, "named": 15 },
+  "difficulty": 3,
+  "tags": ["geography", "cities", "europe", "germany"],
+  "audience": "anyone",
+  "summary": "Berlin, Hamburg, Munich and Cologne are the million-plus four, then Frankfurt, Stuttgart, Düsseldorf, Leipzig and the Ruhr's Dortmund and Essen. Bremen (#11) misses by 16,142; Dresden, Hanover and Nuremberg are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual named Berlin, Munich, Hamburg, Frankfurt, Cologne and Stuttgart; Dresden, Nuremberg, Bonn, Hanover and Bremen cost lives. A fan adds Düsseldorf, Leipzig and one of the Ruhr cities.",
+    "All 80 cities over 100,000 are answers, with English and German names (München, Köln, Hannover, Nürnberg, Braunschweig) and forms without umlauts. Famous smaller towns (Rothenburg, Heidelberg is an answer at #51, Weimar, Baden-Baden), districts, states, regions and rivers are free.",
+    "The table's figures are 2021 estimates. Later figures in the city articles differ (Dortmund's article gives 614,495, Essen's 573,618), so a judge may want to check the order of #7 to #11 against a newer source.",
+    "\"main\" offers Mainz to confirm (one letter off, #35): fair as a typo, but a player meaning the river would lose a life if they accept it."
+  ],
+  "fixes": []
+}

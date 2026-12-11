@@ -1,0 +1,52 @@
+{
+  "Berlin": {
+    "text": "About a third of Berlin is forests, parks, gardens, rivers, canals and lakes.",
+    "source": "https://en.wikipedia.org/wiki/Berlin",
+    "evidence": "About 1/3 of the city's area is composed of forests, parks and gardens, rivers, canals, and lakes."
+  },
+  "Hamburg": {
+    "text": "Around 2,500 bridges cross Hamburg's rivers and canals, more than in any other city in Europe.",
+    "source": "https://en.wikipedia.org/wiki/Hamburg",
+    "evidence": "Hamburg's rivers and canals are crossed by around 2,500 bridges, making it the city with the highest number of bridges in Europe"
+  },
+  "Munich": {
+    "text": "Bavaria's capital began as a small 10th-century settlement of monks, and its name means \"to the monks\".",
+    "source": "https://en.wikipedia.org/wiki/Munich",
+    "evidence": "Munich ... is the capital and most populous city of the German state of Bavaria. ... Munich was a very small 10th-century monastic settlement, which was named zu den Munchen (\"to the monks\")."
+  },
+  "Cologne": {
+    "text": "The largest city in North Rhine-Westphalia has made Eau de Cologne since 1709. \"Cologne\" is now a word for any such scent.",
+    "source": "https://en.wikipedia.org/wiki/Cologne",
+    "evidence": "Cologne ... is the fourth-most populous city of Germany and the largest city of the German state of North Rhine-Westphalia ... Cologne is famous for Eau de Cologne, which has been produced in the city since 1709; \"cologne\" has since come to be a generic term."
+  },
+  "Frankfurt": {
+    "text": "Hesse's largest city has some of Europe's tallest skyscrapers, hence the nickname Mainhattan.",
+    "source": "https://en.wikipedia.org/wiki/Frankfurt",
+    "evidence": "Frankfurt am Main, usually shortened to Frankfurt, is the most populous city in the German state of Hesse. ... Frankfurt's skyline is shaped by some of Europe's tallest skyscrapers, which has led to the term Mainhattan."
+  },
+  "Stuttgart": {
+    "text": "Baden-Württemberg's capital is called the cradle of the automobile. Mercedes-Benz and Porsche both have their headquarters there.",
+    "source": "https://en.wikipedia.org/wiki/Stuttgart",
+    "evidence": "Stuttgart ... is the capital and largest city of the German state of Baden-Württemberg. ... it is considered to be the starting point of the worldwide automotive industry and is sometimes referred to as the 'cradle of the automobile', and today Mercedes-Benz and Porsche both have their headquarters in Stuttgart"
+  },
+  "Düsseldorf": {
+    "text": "The capital of North Rhine-Westphalia is known for its Japanese community, which grew from the 1950s as Japanese companies opened offices there.",
+    "source": "https://en.wikipedia.org/wiki/D%C3%BCsseldorf",
+    "evidence": "Düsseldorf is the capital city of North Rhine-Westphalia, the most populous state of Germany. ... The city is also known for its influence on electronic/experimental music (Kraftwerk) and its Japanese community. ... Beginning in the 1950s, the Japanese community of Düsseldorf grew significantly as numerous Japanese companies opened offices in the city."
+  },
+  "Leipzig": {
+    "text": "Saxony's largest city was called a Hero City in 1989, for its Monday demonstrations against the East German regime.",
+    "source": "https://en.wikipedia.org/wiki/Leipzig",
+    "evidence": "Leipzig is the most populous city in the German state of Saxony. ... In 1989 Leipzig was dubbed a Hero City (Heldenstadt) ... In Leipzig's case, though, this was an informal allusion to its role in the fall of the East German regime (through the Monday demonstrations)."
+  },
+  "Dortmund": {
+    "text": "North Rhine-Westphalia's third-largest city grew into one of Germany's most important coal, steel and beer centres.",
+    "source": "https://en.wikipedia.org/wiki/Dortmund",
+    "evidence": "Dortmund is the third-largest city in North Rhine-Westphalia, after Cologne and Düsseldorf, and the ninth-largest city in Germany. ... The city then became one of Germany's most important coal, steel, and beer centres."
+  },
+  "Essen": {
+    "text": "Its Zollverein coal mine complex was once the largest of its kind in Europe. Essen is North Rhine-Westphalia's fourth-largest city.",
+    "source": "https://en.wikipedia.org/wiki/Essen",
+    "evidence": "Its population of 573,618 makes it the fourth-largest city of North Rhine-Westphalia after Cologne, Düsseldorf and Dortmund ... the Zollverein Coal Mine Industrial Complex, which had once been the largest of its kind in Europe."
+  }
+}
