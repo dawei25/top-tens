@@ -455,7 +455,8 @@ export function bareWord(alias: string, places: Set<string>): boolean {
 
 /**
  * Alias text glued from several names without spaces: "Mount EverestSagarmathaChomolungma" is the entry's name
- * with another of its names straight after it, no space between.
+ * with another of its names straight after it, no space between. A name that is spelled that way is no glue where it
+ * starts the alias: "AstraZeneca PLC" on AstraZeneca, which is also "Astra" and "Zeneca" (pharma-companies, Dec 11).
  */
 export function gluedAlias(alias: string, forms: string[]): boolean {
   const others = forms.filter((f) => f !== alias && f.length >= 3);
@@ -464,6 +465,7 @@ export function gluedAlias(alias: string, forms: string[]): boolean {
   if (others.some((f) => compact(f) === compact(alias))) return false;
   return others.some((f) => {
     if (!alias.startsWith(f) || !/[\p{L}\d]$/u.test(f)) return false;
+    if (others.some((h) => h.length > f.length && alias.startsWith(h))) return false;
     const rest = alias.slice(f.length);
     return /^\p{Lu}/u.test(rest) && forms.some((g) => g !== f && g !== alias && g.length >= 2 && rest.startsWith(g));
   });

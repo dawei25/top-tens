@@ -101,6 +101,19 @@ export interface Topic {
   skip?: string[];
   /** Extra alias sources: other columns whose text/link text also names the row. */
   aliasCols?: (string | number)[];
+  /**
+   * Every table row also answers to its name, and to its `aliases` that shorten it ("Home Alone 2"), with the year
+   * from the table's year column after it: "Elf 2003", which "Elf (2003)" reads as (christmas-films, the week's audit,
+   * Dec 11). A name that already has a year keeps it alone. validate.ts reads such an alias as curated, not as a
+   * redirect that names an edition.
+   */
+  titleYears?: boolean;
+  /**
+   * Words typed for an answer that are a slip of one of its names, but an English word of their own, so no alias
+   * ("lily" for Eli Lilly's "Lilly": an alias would turn the flower into the company on every reading). Keyed by the
+   * name or alias they slip from; the lexicon stores each pair (`Lexicon.slips`), as it does a misspelling alias.
+   */
+  slips?: Record<string, string[]>;
   /** Add surnames as aliases (when unique within the list). */
   people?: boolean;
   /** Also accept every member of these sets as a real (life-costing) answer, even ones missing from the table. */

@@ -12,7 +12,7 @@ import { fetchCategory, fetchPage, fetchRedirects, NotFound, pageUrl, requestCou
 import { addValues } from "./values";
 import { KNOWN_DIR, writeLexicon } from "./lexicon";
 import { tableDataDate } from "./dates";
-import { CITY_FORMS, COUNTRY_FORMS, INTENT, NICKNAMES, STATE_FORMS } from "./intent";
+import { CITY_FORMS, COUNTRY_FORMS, INTENT, NICKNAMES, STATE_FORMS, STATE_NICKNAMES } from "./intent";
 
 /** Postal codes that are everyday words: never aliases. */
 const WORD_CODES = new Set(["IN", "OR", "ME", "HI", "OK", "OH"]);
@@ -90,6 +90,8 @@ interface Row {
   note?: string;
   /** The cell's other way of giving the figure, shown in its place (`shownAs`): "46.1%" for "461,000 (46.1%)". */
   shown?: string;
+  /** The table's year for the row, for its `titleYears` aliases ("Elf 2003"). */
+  year?: string;
 }
 
 /** An entry as built: the puzzle format, plus the countries a place is in where the topic reads them. */
@@ -523,6 +525,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
         // "461,000 (46.1%)"; gold's "0.004 (4×10%)" lost its exponent, so it shows "0.004 ppm".
         const shownCell = topic.shownCol === undefined ? valueCell : r[column(header, topic.shownCol)];
         const shown = topic.shownAs && !override ? shownCell?.text.match(topic.shownAs)?.[1] : undefined;
+        const year = topic.titleYears && yc >= 0 ? r[yc]?.text.match(YEAR_IN)?.[0] : undefined;
         rows.push({
           name,
           value: v.value,
@@ -535,6 +538,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
           tag: rowTag(yc >= 0 ? r[yc] : undefined, nameCell.link),
           ...(numbered ? { part: { base, link: r[pc]?.link } } : {}),
           ...(ccol >= 0 ? { country: cellCountries(r[ccol], unknownCountries) } : {}),
+          ...(year ? { year } : {}),
         });
       }
     }
@@ -1224,7 +1228,8 @@ function curated(topic: Topic, entries: Entry[], final: boolean): Curated[] {
       const hits = entries.filter((e) => e.name === state);
       // "in", "or", "me", "hi", "ok", "oh" are words a player types for other reasons.
       if (hits.length === 1 && !WORD_CODES.has(code)) out.push({ alias: code, targets: hits, strict: false });
-      for (const alias of STATE_FORMS[state] ?? []) if (hits.length === 1) out.push({ alias, targets: hits, strict: false });
+      const forms = [...(STATE_FORMS[state] ?? []), ...(STATE_NICKNAMES[state] ?? [])];
+      for (const alias of forms) if (hits.length === 1) out.push({ alias, targets: hits, strict: false });
     }
   }
   const intent = INTENT[topic.id];
@@ -1456,6 +1461,13 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
       aliases.add(r);
     }
     for (const a of topic.aliases?.[row.name] ?? []) aliases.add(a);
+    // "Elf 2003": the name and the topic's short forms of it (words of the name only: "Home Alone 2", not "Grinch Jim
+    // Carrey") with the table's year (`titleYears`).
+    if (row.year) {
+      const words = new Set(normalize(row.name).split(" "));
+      const short = (topic.aliases?.[row.name] ?? []).filter((a) => normalize(a).split(" ").every((w) => words.has(w)));
+      for (const a of [row.name, ...short]) if (!YEAR_IN.test(a)) aliases.add(`${a} ${row.year}`);
+    }
     // A lower season's redirects ("Squid Game (season 2)") lose their qualifier: the bare name stays with the top one.
     if (row.part?.lower) for (const a of aliases) if (normalize(baseTitle(a)) === normalize(row.part.base)) aliases.delete(a);
     // A season's redirects can name another season ("Bridgerton season 3" on Season 1) or the show's episode and
