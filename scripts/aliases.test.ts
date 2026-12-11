@@ -2438,6 +2438,16 @@ describe("aliases as built: what players type", () => {
       ["body-elements", "fe", "near Iron"],
       ["body-elements", "gold", "near Gold"],
       ["body-elements", "helium", "near Helium"],
+      // A county by its own short name, a borough by its county's; a name two states share asks which, the famous one
+      // first to confirm.
+      ["us-counties", "los angeles", "correct Los Angeles County"],
+      ["us-counties", "cook", "correct Cook County"],
+      ["us-counties", "brooklyn", "correct Kings County"],
+      ["us-counties", "miami", "correct? Miami-Dade County"],
+      ["us-counties", "orange county", "correct? Orange County, California"],
+      ["us-counties", "clark", "near Clark County"],
+      ["us-counties", "manhattan", "near New York County"],
+      ["us-counties", "montgomery", "choose Montgomery County, Maryland | Montgomery County, Pennsylvania | Montgomery County, Texas"],
       // German names and spellings without umlauts; the bracketed German names the table gives ranks 11+.
       ["germany-cities", "munchen", "correct Munich"],
       ["germany-cities", "koln", "correct Cologne"],
@@ -2501,6 +2511,11 @@ describe("aliases as built: what players type", () => {
       ["body-elements", "water"],
       ["body-elements", "salt"],
       ["body-elements", "plutonium"],
+      // The county seats are cities, not counties; a county under the top 100's line.
+      ["us-counties", "chicago"],
+      ["us-counties", "houston"],
+      ["us-counties", "las vegas"],
+      ["us-counties", "washington"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });

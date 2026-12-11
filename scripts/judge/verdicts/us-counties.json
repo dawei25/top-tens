@@ -1,0 +1,24 @@
+{
+  "id": "us-counties",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 5,
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 5, "livesLost": 3, "guesses": 10 },
+  "fan": { "found": 8, "livesLost": 2, "guesses": 11 },
+  "blitzCasual": { "scored": 12, "named": 18 },
+  "difficulty": 3,
+  "tags": ["geography", "united states", "population"],
+  "audience": "anyone",
+  "summary": "Los Angeles County (9.7 million, more than 40 states), Cook, Harris, Maricopa, San Diego, Orange, Miami-Dade, Dallas, Kings (Brooklyn) and Riverside. Clark County (Las Vegas, #11) misses by 137,690; Queens (#12) and King County (Seattle, #13) are the other traps.",
+  "reasons": [
+    "Builder's own replay. A casual names Los Angeles, Orange, San Diego, Miami-Dade and Dallas from the names alone, and Cook if they know Chicago's county; Clark, King and Manhattan (New York County, #21) cost lives. A fan finds Harris, Maricopa and Brooklyn.",
+    "The source is the Census Bureau's July 2025 estimates for the 100 most populous counties: all 100 are answers. Counties under the line (Tulsa County, #100, has 698,782) and the county seats themselves (Chicago, Houston, Las Vegas) are free.",
+    "Names that two or three states share keep their state (Orange, Montgomery, Suffolk, Middlesex, Essex, El Paso): \"orange county\" puts California's in the box to confirm, \"montgomery\" asks which. New York City's boroughs go by their county names with the borough as an alias (\"brooklyn\" is Kings County).",
+    "A state's name typed alone is a state, not a county, so \"utah\" and \"oklahoma\" are no aliases (the name still offers Utah County to confirm). Offices, sheriffs, courts and places among the redirects are listed as junk.",
+    "Blitz: 100 answers, and many counties share a famous city's name (Philadelphia, San Francisco, Denver, Sacramento, Honolulu, Milwaukee)."
+  ],
+  "fixes": []
+}

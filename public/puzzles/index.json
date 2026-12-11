@@ -941,6 +941,13 @@
   "debut": true
  },
  {
+  "id": "us-counties",
+  "title": "Most populous US counties",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
   "id": "germany-cities",
   "title": "Largest cities in Germany",
   "category": "Geography",
