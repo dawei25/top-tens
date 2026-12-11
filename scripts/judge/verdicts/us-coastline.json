@@ -1,0 +1,22 @@
+{
+  "id": "us-coastline",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 2 },
+  "casual": { "found": 7, "livesLost": 3, "guesses": 10 },
+  "fan": { "found": 9, "livesLost": 2, "guesses": 11 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["geography", "us states", "coasts"],
+  "audience": "anyone",
+  "summary": "Alaska has more coast than the next nine together. Massachusetts (#10) edges South Carolina by 5 miles, and Washington (#12) and New York (#14) are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual named Alaska, Florida, California, Hawaii, Texas, Maine and Louisiana; Washington, New York and Michigan cost lives. A fan adds the Carolinas and Oregon.",
+    "Every state is an answer: the 23 ocean states show their coastline in miles and km; the Great Lakes states say \"Great Lakes shore only\" and the rest \"no coastline\", as the page says (30 states have a coast, 8 of them on the Great Lakes). Territories are free.",
+    "Not Blitz: only 23 states have a figure. A spare: keep it apart from first-states and us-peaks (all US states)."
+  ],
+  "fixes": []
+}

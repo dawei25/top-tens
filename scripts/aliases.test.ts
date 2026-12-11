@@ -2401,6 +2401,11 @@ describe("aliases as built: what players type", () => {
       ["pharma-companies", "astra zeneca", "correct AstraZeneca"],
       ["pharma-companies", "bayer", "near Bayer"],
       ["pharma-companies", "glaxo", "near GSK"],
+      // South Carolina (#11) is the trap; a Great Lakes state is an answer outside the top 10, as the prompt says.
+      ["us-coastline", "mass", "correct Massachusetts"],
+      ["us-coastline", "south carolina", "near South Carolina"],
+      ["us-coastline", "carolina", "choose North Carolina | South Carolina"],
+      ["us-coastline", "michigan", "near Michigan"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2442,6 +2447,12 @@ describe("aliases as built: what players type", () => {
       expect(entry("europe-area", "Canada")?.elsewhere).toBe(true);
       expect(entry("europe-area", "Egypt")?.elsewhere).toBe(true);
       expect(entry("europe-area", "Kazakhstan")?.value).toBe("148,000 km²");
+    });
+    it("us-coastline: every state shows its coast, or says it has none", () => {
+      expect(entry("us-coastline", "Alaska")?.value).toBe("6,640 mi (10,690 km)");
+      expect(entry("us-coastline", "Michigan")?.value).toBe("Great Lakes shore only");
+      expect(entry("us-coastline", "Kansas")?.value).toBe("no coastline");
+      expect(entry("us-coastline", "Puerto Rico")).toBeUndefined();
     });
     it("first-states: a state shows the date it joined, not its place in line", () => {
       expect(entry("first-states", "Delaware")?.value).toBe("December 7, 1787");

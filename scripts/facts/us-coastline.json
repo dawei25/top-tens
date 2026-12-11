@@ -1,0 +1,52 @@
+{
+  "Alaska": {
+    "text": "It is the US state closest to another continent: it faces Russia across the Bering Strait.",
+    "source": "https://en.wikipedia.org/wiki/Alaska",
+    "evidence": "It shares a western maritime border in the Bering Strait with Russia's Chukotka Autonomous Okrug, and is closest U.S. state to another continent (Asia)."
+  },
+  "Florida": {
+    "text": "Its 1,350 miles are the longest coastline in the contiguous US, not counting its many barrier islands.",
+    "source": "https://en.wikipedia.org/wiki/Florida",
+    "evidence": "It has the longest coastline in the contiguous United States, spanning approximately 1,350 miles (2,170 km), not including its many barrier islands."
+  },
+  "California": {
+    "text": "In the 1960s the Beach Boys spread the image of Californians as laid-back, tanned beach-goers.",
+    "source": "https://en.wikipedia.org/wiki/California",
+    "evidence": "In the 1960s, popular music groups such as the Beach Boys promoted the image of Californians as laid-back, tanned beach-goers."
+  },
+  "Hawaii": {
+    "text": "It is the only state completely surrounded by water.",
+    "source": "https://en.wikipedia.org/wiki/Hawaii",
+    "evidence": "It is the only U.S. state not in North America, as it is in Oceania, and the only one completely surrounded by water and entirely an archipelago."
+  },
+  "Louisiana": {
+    "text": "Much of it was built from sediment washed down the Mississippi, leaving vast coastal marsh and swamp.",
+    "source": "https://en.wikipedia.org/wiki/Louisiana",
+    "evidence": "Much of Louisiana's lands were formed from sediment washed down the Mississippi River, leaving enormous deltas and vast areas of coastal marsh and swamp."
+  },
+  "Texas": {
+    "text": "The first known document about Texas is a 1519 Spanish map of its Gulf Coast.",
+    "source": "https://en.wikipedia.org/wiki/Texas",
+    "evidence": "The first historical document related to Texas was a map of the Gulf Coast, created in 1519 by Spanish explorer Alonso Álvarez de Pineda."
+  },
+  "North Carolina": {
+    "text": "So many ships have sunk off Cape Hatteras that it is called the Graveyard of the Atlantic.",
+    "source": "https://en.wikipedia.org/wiki/North_Carolina",
+    "evidence": "So many ships have been lost off Cape Hatteras that the area is known as the \"Graveyard of the Atlantic\"; more than a thousand ships have sunk in these waters since records began in 1526."
+  },
+  "Oregon": {
+    "text": "Spanish explorers were the first Europeans to see it, from the Pacific in 1543.",
+    "source": "https://en.wikipedia.org/wiki/Oregon",
+    "evidence": "The first Europeans to visit Oregon were Spanish explorers led by Juan Rodríguez Cabrillo, who sighted southern Oregon off the Pacific coast in 1543."
+  },
+  "Maine": {
+    "text": "Its Quoddy Head Lighthouse is the closest place in the US to Africa and Europe.",
+    "source": "https://en.wikipedia.org/wiki/Maine",
+    "evidence": "Its Quoddy Head Lighthouse is also the closest place in the United States to Africa and Europe."
+  },
+  "Massachusetts": {
+    "text": "Several large bays shape its coast, hence its nickname: the Bay State.",
+    "source": "https://en.wikipedia.org/wiki/Massachusetts",
+    "evidence": "Several large bays distinctly shape its coast, giving it the nickname \"the Bay State\"."
+  }
+}

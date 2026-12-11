@@ -6327,6 +6327,36 @@ export const TOPICS: Topic[] = [
     ],
     // Famous drug makers below the table's $10 billion line or folded into others: free, and real names.
     knownNames: ["Moderna", "BioNTech", "Biogen", "Novavax", "CSL", "Genentech", "Allergan", "Celgene", "Wyeth"],
+  },  {
+    id: "us-coastline",
+    debut: true,
+    category: "Geography",
+    title: "US states with the longest coastlines",
+    noun: "US states",
+    prompt: "Name the 10 US states with the longest ocean coastlines (the Great Lakes don't count)",
+    page: "List of U.S. states by coastline",
+    // Method 1, the Congressional Research Service's general coastline (tidal inlets left out), which only ocean
+    // states have: Alaska 6,640 mi down to Massachusetts 192; South Carolina (#11, 187) and Washington (#12) are the
+    // traps. NOAA's method 2 adds tidal inlets and the Great Lakes, and ranks Louisiana and Maine far higher.
+    tables: [0],
+    name: 0,
+    value: "Method 1 (CRS) / Coastline",
+    shownAs: /^([\d,]+ mi \([\d,]+ km\))/,
+    metric: "Ocean coastline (general, CRS)",
+    unit: " mi",
+    skip: [...NOT_STATES, "U.S. Minor Outlying Islands", "Total"],
+    universe: "us-states",
+    junkAliases: STATE_JUNK,
+    // The page: "30 states have a coastline: 23 with a coastline on the Arctic Ocean, Atlantic Ocean ... and/or
+    // Pacific Ocean, and 8 with a Great Lakes shoreline" (New York has both). The rest have none.
+    notes: Object.fromEntries([
+      ...["Michigan", "Wisconsin", "Ohio", "Minnesota", "Pennsylvania", "Illinois", "Indiana"].map((s) => [s, "Great Lakes shore only"]),
+      ...[
+        "Arizona", "Arkansas", "Colorado", "Idaho", "Iowa", "Kansas", "Kentucky", "Missouri", "Montana", "Nebraska",
+        "Nevada", "New Mexico", "North Dakota", "Oklahoma", "South Dakota", "Tennessee", "Utah", "Vermont",
+        "West Virginia", "Wyoming",
+      ].map((s) => [s, "no coastline"]),
+    ]),
   },
 ];
 
