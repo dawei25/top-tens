@@ -6091,6 +6091,57 @@ export const TOPICS: Topic[] = [
     universe: "us-states",
     junkAliases: STATE_JUNK,
   },
+  {
+    id: "christmas-films",
+    debut: true,
+    category: "Entertainment",
+    title: "Highest-grossing Christmas films",
+    noun: "films",
+    prompt: "Name the 10 Christmas films that made the most at the box office worldwide (not adjusted for inflation)",
+    page: "List of highest-grossing Christmas films",
+    // The page's 50 Christmas films by worldwide gross, Batman Returns and Die Hard 2 among them.
+    tables: [0],
+    name: "Title",
+    value: "Worldwide gross",
+    metric: "Worldwide box office gross",
+    works: true,
+    // The 2000 film by the name players use; "the grinch" is the 2018 one (#1).
+    rename: { "Dr. Seuss' How the Grinch Stole Christmas": "How the Grinch Stole Christmas" },
+    aliases: {
+      "The Grinch": ["Grinch", "The Grinch 2018", "Grinch 2018"],
+      "How the Grinch Stole Christmas": [
+        "Dr. Seuss' How the Grinch Stole Christmas", "How the Grinch Stole Christmas 2000", "The Grinch 2000", "Grinch 2000",
+        // How the title is often misremembered.
+        "The Grinch Who Stole Christmas", "Grinch Who Stole Christmas",
+      ],
+      "Home Alone 2: Lost in New York": ["Home Alone 2", "Lost in New York", "Home Alone Lost in New York"],
+      "Alvin and the Chipmunks": ["Alvin", "The Chipmunks", "Chipmunks", "Alvin & the Chipmunks"],
+      "The Polar Express": ["Polar Express"],
+      "A Christmas Carol": ["Christmas Carol", "Disney's A Christmas Carol", "A Christmas Carol 2009"],
+      "Die Hard 2": ["Die Hard 2: Die Harder", "Die Harder"],
+      "The Santa Clause": ["Santa Clause"],
+      "The Santa Clause 2": ["Santa Clause 2"],
+      "The Santa Clause 3: The Escape Clause": ["Santa Clause 3", "The Santa Clause 3", "The Escape Clause"],
+      "The Nightmare Before Christmas": ["Nightmare Before Christmas", "A Nightmare Before Christmas"],
+      "National Lampoon's Christmas Vacation": ["Christmas Vacation", "National Lampoons Christmas Vacation"],
+      "Office Christmas Party": ["Office Party"],
+      "A Bad Moms Christmas": ["Bad Moms Christmas"],
+      "Miracle on 34th Street": ["Miracle on 34th Street 1994"],
+    },
+    // Die Hard isn't in the ranking ("its status as a Christmas film is disputed", its article says), but the page's own
+    // franchise table counts it, with its gross: it ranks by that, so "die hard" is that film (#22), not Die Hard 2.
+    textRows: [{ name: "Die Hard", value: "$141,603,197", says: "Die Hard (1988) $141,603,197" }],
+    // A song from the film, a score track, a parody, a house, a board game and a remake among the redirects.
+    junkAliases: [
+      "Lonely Christmas Eve", "Glasgow Love Theme", "How The Grinch Stole Christmas 2", "Home Alone House",
+      "Home alone family fun edition", "Home Alone remake",
+    ],
+    // Every other Christmas film, TV film and special Wikipedia lists: real names, free, since the ranking leaves them
+    // out ("It's a Wonderful Life", "A Christmas Story", "Klaus"), and never corrected into an answer.
+    knownOnly: [{ page: "List of Christmas films", tables: range(0, 20), name: "Title", skip: ["The Grinch that Stole Bitches"] }],
+    knownNames: ["Home Alone 3", "Rise of the Guardians", "The Muppet Christmas Carol", "Jack Frost"],
+    fullPool: "every Christmas film in the page's ranking; every other Christmas film Wikipedia lists is free",
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

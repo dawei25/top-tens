@@ -2359,6 +2359,14 @@ describe("aliases as built: what players type", () => {
       ["first-states", "new york", "near New York"],
       ["first-states", "rhode island", "near Rhode Island"],
       ["first-states", "carolina", "choose North Carolina | South Carolina"],
+      // Die Hard ranks by the gross the page's franchise table gives it, so "die hard" asks which one; Elf is #11.
+      ["christmas-films", "die hard", "choose Die Hard | Die Hard 2"],
+      ["christmas-films", "the grinch", "correct The Grinch"],
+      ["christmas-films", "the grinch who stole christmas", "correct How the Grinch Stole Christmas"],
+      ["christmas-films", "home alone 2", "correct Home Alone 2: Lost in New York"],
+      ["christmas-films", "chipmunks", "correct Alvin and the Chipmunks"],
+      ["christmas-films", "elf", "near Elf"],
+      ["christmas-films", "christmas vacation", "near National Lampoon's Christmas Vacation"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2367,6 +2375,12 @@ describe("aliases as built: what players type", () => {
       ["first-states", "dc"],
       ["first-states", "puerto rico"],
       ["first-states", "boston"],
+      // Christmas films the ranking leaves out: free, never another film in the box.
+      ["christmas-films", "its a wonderful life"],
+      ["christmas-films", "klaus"],
+      ["christmas-films", "home alone 3"],
+      ["christmas-films", "a christmas story"],
+      ["christmas-films", "the muppet christmas carol"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });

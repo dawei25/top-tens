@@ -1,0 +1,22 @@
+{
+  "id": "christmas-films",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 8,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 5, "blitzDepth": 3 },
+  "casual": { "found": 6, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 8, "livesLost": 4, "guesses": 15 },
+  "blitzCasual": { "scored": 12, "named": 18 },
+  "difficulty": 3,
+  "tags": ["entertainment", "film", "christmas"],
+  "audience": "anyone",
+  "summary": "Home Alone and both Grinches are gimmes; Alvin and the Chipmunks, Batman Returns and Die Hard 2 are the surprises, and Elf misses by $7 million at #11. For Christmas Eve or Day.",
+  "reasons": [
+    "Builder's own replay. A casual found Home Alone, The Grinch, The Polar Express, Home Alone 2, A Christmas Carol and Love Actually, then lost lives on Elf (#11), The Santa Clause (#13), Christmas Vacation (#36), Die Hard (#22) and The Nightmare Before Christmas (#31).",
+    "All 50 films in the page's ranking are answers. Die Hard isn't in the ranking (its Christmas status is disputed) but the page's franchise table gives its gross: it ranks #22 by that, and \"die hard\" asks which one. Every other Christmas film Wikipedia lists (It's a Wonderful Life, Klaus, A Christmas Story) is free.",
+    "Fairness is the watch point: famous older films (Christmas Vacation, Scrooged, Miracle on 34th Street) are in the 50 and cost a life far down."
+  ],
+  "fixes": []
+}

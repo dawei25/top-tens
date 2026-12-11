@@ -883,5 +883,12 @@
   "category": "Culture",
   "blitz": false,
   "debut": true
+ },
+ {
+  "id": "christmas-films",
+  "title": "Highest-grossing Christmas films",
+  "category": "Entertainment",
+  "blitz": true,
+  "debut": true
  }
 ]
