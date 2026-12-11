@@ -434,12 +434,16 @@ export function judgeGuess(
   }
   if (first.kind !== "unknown") return first;
   if (fallback) return fallback;
-  if (first.vague || !first.open) return { kind: "unknown", junk: false, ...(first.vague ? { vague: first.vague } : {}) };
-  // Nothing here. A real name says so; keyboard mash doesn't look like an answer, unless the list itself is made of
-  // such strings or shares a word with it ("tk maxx" beside "T.J. Maxx").
+  const head = seriesHead(guess, puzzle, found);
+  if (head) return head;
+  if (first.vague || !(first.open || first.named)) return { kind: "unknown", junk: false, ...(first.vague ? { vague: first.vague } : {}) };
+  // Nothing here. A real name says so, a category word in it or not ("Gilead Sciences" on a list of films); keyboard
+  // mash doesn't look like an answer, unless the list itself is made of such strings or shares a word with it ("tk
+  // maxx" beside "T.J. Maxx"), and a guess with a category word in it is never mash.
   if (lex && (isKnownName(raw, lex) || isKnownName(guess.replace(/ /g, ""), lex) || isPersonWord(raw, lex))) {
     return { kind: "unknown", junk: false, known: true };
   }
+  if (first.named) return { kind: "unknown", junk: false };
   return { kind: "unknown", junk: !literal && isJunk(raw, lex) && !sharesWord(guess, puzzle) };
 }
 
@@ -454,8 +458,12 @@ function definite(r: Verdict | Reading): boolean {
   return r.kind === "duplicate" || ((r.kind === "correct" || r.kind === "near") && !r.corrected);
 }
 
-/** One reading's verdict. `open`: nothing at all fits (no category word, no subject word, no vague fit). */
-type Reading = Exclude<GuessResult, { kind: "unknown" }> | { kind: "unknown"; junk: false; vague?: number; open?: true };
+/**
+ * One reading's verdict. `open`: nothing at all fits (no category word, no subject word, no vague fit). `named`: nothing
+ * fits, and a category word sits in what may be a real name ("Gilead Sciences" on films): never mash, but a known name
+ * still says so.
+ */
+type Reading = Exclude<GuessResult, { kind: "unknown" }> | { kind: "unknown"; junk: false; vague?: number; open?: true; named?: true };
 
 function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<number>, lex?: Lexicon, offered?: string[]): Reading {
   // An ordinary word typed alone ("humans", "water") is a word, not part of a name: names that merely contain it
@@ -763,7 +771,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     if (readings.length <= MAX_CHOICES) return natural(readings, MAX_TYPO_CHOICES);
   }
 
-  return { kind: "unknown", junk: false, ...(category ? {} : { open: true as const }) };
+  return { kind: "unknown", junk: false, ...(category ? { named: true as const } : { open: true as const }) };
 }
 
 /** Whether `a` is `b` with two neighbouring letters swapped ("micheal" / "michael"). */
@@ -803,7 +811,7 @@ const CATEGORIES = new Set(
     "racing motorsport boxing wrestling esport " +
     // Industries ("pharma" put Astellas Pharma in the box on pharma-companies, "health" CVS Health on retailers: the list
     // judge, Dec 11)
-    "pharma pharmaceutical healthcare health laboratory"
+    "pharma pharmaceutical healthcare health laboratory science"
   ).split(" "),
 );
 /**
@@ -903,6 +911,8 @@ function countryEntries(guess: string, puzzle: Puzzle, lex?: Lexicon): Set<Entry
 
 /** Short forms people type for whole words: "mt fuji", "st louis", "ft worth", "law n order". */
 const SHORT_FORMS: Record<string, string[]> = {
+  xmas: ["christmas"],
+  xmases: ["christmases"],
   mt: ["mount"],
   mtn: ["mountain"],
   mount: ["mt"],
@@ -963,6 +973,32 @@ export function readings(guess: string, puzzle: Pick<Puzzle, "noun">): { text: s
     add(words.slice(0, -1).join(" "), true);
   }
   return out;
+}
+
+/**
+ * On a list of series, a title that starts with one series' whole name is likely one of its films or games, though it
+ * is a name of its own: "batman returns" is Batman, "toy story 3" Toy Story. Offered to confirm, since a title can
+ * belong to another series ("batman v superman" is the DC Extended Universe), and only when nothing else fits.
+ */
+const SERIES_NOUN = /\b(franchises|film series)$/;
+function seriesHead(guess: string, puzzle: Puzzle, found: Set<number>): Verdict | undefined {
+  if (!SERIES_NOUN.test(normalize(puzzle.noun ?? ""))) return undefined;
+  const words = guess.split(" ");
+  for (let n = words.length - 1; n >= 1; n--) {
+    const lead = words.slice(0, n);
+    if (lead.every((w) => GENERIC.has(w))) continue;
+    const head = lead.join(" ");
+    // A one-word series name starts other titles too ("fate of ophelia", "Legend: The Best of Bob Marley"): it is the
+    // series only with one more word or a sequel's number after it ("batman returns", "shrek 2").
+    if (n === 1 && (head.length < 3 || words.length > 2)) continue;
+    const hits = [...puzzle.answers, ...puzzle.extras].filter((e) => formsOf(e).forms.includes(head));
+    if (hits.length !== 1) continue;
+    const [entry] = hits;
+    const top = puzzle.answers.includes(entry);
+    if (top && found.has(entry.rank)) return { kind: "duplicate", entry };
+    return { kind: top ? "correct" : "near", entry, corrected: true };
+  }
+  return undefined;
 }
 
 /** Most choices offered for a name the player actually wrote (a shared alias or a shared word). */

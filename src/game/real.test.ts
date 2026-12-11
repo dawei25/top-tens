@@ -361,8 +361,21 @@ describe("coverage audit: matching rules", () => {
     ["pharma-companies", "healthcare"],
     ["pharma-companies", "laboratories"],
     ["retailers", "health"],
+    // (week's audit, Dec 11: "sciences" offered Gilead Sciences, #18, a life if confirmed)
+    ["pharma-companies", "sciences"],
   ])("%s: the category word %s asks for more", (id, guess) => {
     expect(judge(id, guess)).toMatchObject({ kind: "unknown", vague: expect.any(Number) });
+  });
+  // A real name with a category word in it still says it isn't in the ranking, not that it's no answer at all
+  // (old vs new matching, Dec 11: "Gilead Sciences" on christmas-films lost its line once "science" was a category).
+  it.each([
+    ["christmas-films", "gilead sciences"],
+    ["christmas-films", "london science museum"],
+  ])("%s: the real name %s isn't in this ranking", (id, guess) => {
+    expect(judge(id, guess)).toEqual({ kind: "unknown", junk: false, known: true });
+  });
+  it("pharma-companies: science alone is free and offers no company", () => {
+    expect(judge("pharma-companies", "science")).toEqual({ kind: "unknown", junk: false });
   });
 
   // The plural of a name several entries share offers them all, as the name alone does ("carolina"): "carolinas" put
@@ -406,6 +419,42 @@ describe("coverage audit: matching rules", () => {
     ["us-counties", "orange county, florida", "Orange County, Florida"],
     ["us-counties", "orange county", "Orange County, California"],
   ])("%s: %s is still %s", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
+  });
+
+  // On a list of series, a title that starts with a series' whole name is likely one of its films, though it is a
+  // name of its own: "batman returns" said it wasn't in the ranking on film-series once christmas-films made it a known
+  // name (old vs new matching, Dec 11). Offered to confirm, since a title may belong to another series.
+  it.each([
+    ["film-series", "batman returns", "correct", "Batman"],
+    ["film-series", "toy story 3", "near", "Toy Story"],
+    ["film-series", "home alone lost in new york", "near", "Home Alone"],
+  ])("%s: %s is %s %s to confirm", (id, guess, kind, name) => {
+    expect(judge(id, guess)).toMatchObject({ kind, entry: expect.objectContaining({ name }), corrected: true });
+  });
+  // A one-word series name starts other titles too ("Fate", "Legend"): only one more word or a sequel's number after it
+  // makes it the series.
+  it.each([
+    ["media-franchises", "fate of ophelia"],
+    ["media-franchises", "legend: the best of bob marley & the wailers"],
+    ["media-franchises", "x&y"],
+  ])("%s: %s is no series", (id, guess) => {
+    expect(judge(id, guess)).not.toHaveProperty("entry");
+  });
+  it("film-series: frozen 2 is still Frozen to confirm", () => {
+    expect(judge("film-series", "frozen 2")).toMatchObject({ entry: expect.objectContaining({ name: "Frozen" }) });
+  });
+  it("christmas-films: batman returns is still the film itself", () => {
+    expect(judge("christmas-films", "batman returns")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Batman Returns" }), corrected: false });
+  });
+
+  // "xmas" is "christmas" on every list (week's audit, Dec 11: "nightmare before xmas" found nothing on christmas-films).
+  it.each([
+    ["christmas-films", "how the grinch stole xmas", "How the Grinch Stole Christmas"],
+    ["christmas-films", "nightmare before xmas", "The Nightmare Before Christmas"],
+    ["christmas-films", "four xmases", "Four Christmases"],
+    ["christmas-songs", "last xmas", "Last Christmas"],
+  ])("%s: %s is %s", (id, guess, name) => {
     expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
   });
 
