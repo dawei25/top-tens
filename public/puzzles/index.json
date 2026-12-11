@@ -927,6 +927,13 @@
   "debut": true
  },
  {
+  "id": "oldest-presidents",
+  "title": "Oldest US presidents at inauguration",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
+ },
+ {
   "id": "germany-cities",
   "title": "Largest cities in Germany",
   "category": "Geography",

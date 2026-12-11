@@ -175,6 +175,11 @@ export interface Topic {
    */
   signed?: boolean;
   /**
+   * The figure is an age or a span written "78 years, 220 days": it ranks to the day and shows as written. Read as a
+   * number it would be 78, and every president inaugurated at 61 would tie.
+   */
+  yearsDays?: boolean;
+  /**
    * Another column that says the same in another unit: a `value` cell that disagrees with it × `factor` by more
    * than 2% is replaced by the converted number (shown rounded). The US states' km² column has misread cells
    * ("382.936" for Nevada); their square miles × 2.589988 are right.
@@ -6453,6 +6458,62 @@ export const TOPICS: Topic[] = [
         "West Virginia", "Wyoming",
       ].map((s) => [s, "no coastline"]),
     ]),
+  },
+  {
+    id: "oldest-presidents",
+    debut: true,
+    category: "Culture",
+    title: "Oldest US presidents at inauguration",
+    noun: "presidents",
+    prompt: "Name the 10 oldest US presidents on the day they first took office or returned to it (age at inauguration)",
+    page: "List of presidents of the United States by age",
+    // Every president, by his age on the day his presidency began, to the day. Trump (#45 and #47) and Cleveland (#22
+    // and #24) have two rows each: each counts once, at his older start (Trump at 78 years, 220 days in 2025).
+    tables: [0],
+    name: "President",
+    value: "Age at start of presidency",
+    metric: "Age at the start of his presidency",
+    yearsDays: true,
+    people: true,
+    fullPool: "every president of the United States",
+    // Redirects that name a poll, a cabinet, a term, a policy, a quote, a book or a relative, not the man.
+    junkAliases: [
+      "Trumpesque", "Trumponian", "Trumpean", "Trumponians", "Donald Trump popularity", "Trump popularity",
+      "Trump popularity rating", "Trump opinion poll", "Trump poll rating", "Donald Trump opinion poll", "Trump poll",
+      "Donald Trump popularity rating", "Donald Trump poll", "Trump polls", "Opinion pollings on the Trump presidencies",
+      "Incumbent POTUS", "Current POTUS", "Tronald Dump", "Ronald Trump", "Donald John", "45th & 47th", "Draft Biden",
+      "Jill Biden's husband", "Joe Biden cancer", "Biden Blast", "President Robinette", "Uncle Joe", "Reaganesque",
+      "Reaganian", "Remembering Reagan", "William Henry Harrison presidency", "William H. Harrison's presidency",
+      "William H. Harrison presidency", "9th presidency of the United States", "Ninth presidency of the United States",
+      "Shortest-serving president of the United States", "James Buchanan judicial appointments", "\"Vision thing\"",
+      "Taylor cabinet", "Octavia Pannell Taylor", "Octavia Taylor", "Zachary Taylor presidency", "Taylor presidency",
+      "Zachary Taylor presidential transition", "12th presidency of the United States",
+      "Twelfth presidency of the United States", "Taylorite United States", "Taylorite era", "Zachary Tyler",
+      "Dynamic Conservatism", "Elizabeth Hutchinson Jackson", "Robert B. Randolph", "Andrew Jackson assassination attempts",
+      "Thomas Jefferson survives.", "Michael Gerald Ford", "John Gardner Ford", "Ford shooting", "James Monroe and slavery",
+      "Is it the Fourth?", "George Washington between the wars", "'Tis well", "Jacob Johnson", "Nixonian", "Arthur Nixon",
+      "Harold Nixon", "Harold Samuel Nixon", "Arthur Burdg Nixon", "Marion Cleveland", "Grover Cleveland family",
+      "Benjamin Harrison, VI", "Benjamin Harrison VII", "Benjamin Harrison VIII", "Harding Factor", "Send Mike immediately.",
+      "Johnson Treatment", "Jessie Hoover", "Freedom Betrayed", "Jenna and Barbara Bush", "Barbara and Jenna Bush",
+      "Bush twins", "Hayes Arbitration on Chaco", "Martin Van Buren and slavery", "Why not the best", "Peanutgate",
+      "James Carter IV", "Jimmy Carter political positions", "Arthur P. Hinman", "I have a terrific headache.",
+      "The business of America is business", "Calvin Coolidge Supreme Court candidates", "Good morning, Robert.",
+      "Elizabeth Tyler", "Tazewell Tyler", "Tylerism", "Whig In Name Only", "The nourishment is palatable.",
+      "James K. Polks life", "James K. Polk biography", "James K. Polk life", "James K. Polk and slavery",
+      "Janes K. Polk and slavery", "James A. Garfield judicial appointments", "Eliza Garfield", "Garfield cabinet",
+      "Eliza Arabella Garfield", "James Garfield's cabinet", "James Garfield's presidency", "James Garfield presidency",
+      "Garfield presidency", "James A. Garfield presidency", "20th presidency of the United States",
+      "Twentieth presidency of the United States", "Anna Kendrick Pierce", "Frank Robert Pierce", "Franklin Pierce, Jr.",
+      "Obummer", "Roger Clinton, Sr.", "MTV president", "Clintonesque", "Hillary's husband", "Hillary Clinton's husband",
+      "3 Kings", "Camelot era", "John F. Kennedy and civil rights", "Kennedyesque", "Kennedyism",
+      "Please put out that light, James.",
+    ],
+    // Famous Americans who never were president: real names, free.
+    knownNames: [
+      "Benjamin Franklin", "Ben Franklin", "Alexander Hamilton", "Hillary Clinton", "Kamala Harris", "Al Gore",
+      "Mike Pence", "Dick Cheney", "JD Vance", "Bernie Sanders", "John McCain", "Mitt Romney", "Robert F. Kennedy",
+      "Martin Luther King Jr.",
+    ],
   },
   {
     id: "germany-cities",

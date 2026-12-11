@@ -1,0 +1,23 @@
+{
+  "id": "oldest-presidents",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 2 },
+  "casual": { "found": 5, "livesLost": 4, "guesses": 9 },
+  "fan": { "found": 8, "livesLost": 3, "guesses": 11 },
+  "blitzCasual": { "scored": 0, "named": 0 },
+  "difficulty": 3,
+  "tags": ["history", "us presidents", "people"],
+  "audience": "anyone",
+  "summary": "Trump (78 years, 220 days in 2025) and Biden top it, Reagan third; then William Henry Harrison, Buchanan, Bush Sr, Zachary Taylor, Eisenhower, Jackson and John Adams. Gerald Ford (#11) misses by 99 days.",
+  "reasons": [
+    "Builder's own replay. A casual named Trump, Biden, Reagan, Eisenhower and Bush; Ford, Truman, Washington and Nixon cost lives. A fan remembers the 1840s generals (Harrison, Taylor) and Buchanan.",
+    "Every president is an answer (45; Trump and Cleveland count once each, at their older start). Ages rank to the day, a new build option (`yearsDays`), so the three at 61 (Jackson, Adams, Ford) don't tie.",
+    "Shared surnames: \"bush\", \"adams\" and \"harrison\" put the top-10 one in the box to confirm; \"johnson\" and \"roosevelt\" ask which. \"ford\" and \"carter\" put the president in the box (a life if accepted, #11 and #30).",
+    "Not Blitz: only 45 answers, and a casual names few past the top 10."
+  ],
+  "fixes": []
+}

@@ -170,6 +170,17 @@ export function parseValue(text: string, signed = false): { value: number; displ
   };
 }
 
+/**
+ * An age or a span to the day, "78 years, 220 days" (`yearsDays`), as years with the days as a fraction of a year
+ * (366, so a year's last day stays below the next year): it ranks to the day and shows as written.
+ */
+export function yearsDaysValue(text: string): { value: number; display: string } | null {
+  const m = text.match(/(\d+)\s+years?,\s+(\d+)\s+days?/);
+  if (!m) return null;
+  const [years, days] = [Number(m[1]), Number(m[2])];
+  return { value: years + days / 366, display: `${years} years, ${days} day${days === 1 ? "" : "s"}` };
+}
+
 /** A low and a high figure as one range: "400–600 million", "500 million–1 billion", "600 million" if they agree. */
 export function rangeText(low: string, high: string): string {
   if (low === high) return low;
@@ -462,7 +473,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
         if (!topic.numberNames && /\d{3,}.*\d{3,}/.test(name)) continue; // ad uploads and other non-titles
         const override = topic.overrides?.[cellText];
         if (override) console.log(`     ${topic.id}: ${cellText} ${valueCell.text} → ${override.value} (${override.source})`);
-        let v = parseValue(override?.value ?? valueCell.text, topic.signed);
+        let v = topic.yearsDays ? yearsDaysValue(override?.value ?? valueCell.text) : parseValue(override?.value ?? valueCell.text, topic.signed);
         if (topic.fallback && !override) {
           // A cell that disagrees with the other column by more than 2% was misread on the page ("382.936").
           const alt = convertedValue(r[fromCol], topic.fallback.factor);

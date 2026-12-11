@@ -2422,6 +2422,14 @@ describe("aliases as built: what players type", () => {
       ["us-coastline", "south carolina", "near South Carolina"],
       ["us-coastline", "carolina", "choose North Carolina | South Carolina"],
       ["us-coastline", "michigan", "near Michigan"],
+      // Surnames shared by two presidents read as the one in the top 10, to confirm; a pair outside it asks which.
+      ["oldest-presidents", "trump", "correct Donald Trump"],
+      ["oldest-presidents", "ike", "correct Dwight D. Eisenhower"],
+      ["oldest-presidents", "bush sr", "correct George H. W. Bush"],
+      ["oldest-presidents", "bush", "correct? George H. W. Bush"],
+      ["oldest-presidents", "adams", "correct? John Adams"],
+      ["oldest-presidents", "jfk", "near John F. Kennedy"],
+      ["oldest-presidents", "johnson", "choose Andrew Johnson | Lyndon B. Johnson"],
       // German names and spellings without umlauts; the bracketed German names the table gives ranks 11+.
       ["germany-cities", "munchen", "correct Munich"],
       ["germany-cities", "koln", "correct Cologne"],
@@ -2470,6 +2478,8 @@ describe("aliases as built: what players type", () => {
       ["pharma-companies", "sandoz"],
       // Famous towns under 100,000, states, regions and rivers: free. "ruhr" and "rhein" read as Mülheim an der Ruhr and
       // Ludwigshafen am Rhein to confirm until the cities took their articles' short names.
+      ["oldest-presidents", "hillary clinton"],
+      ["oldest-presidents", "ben franklin"],
       ["germany-cities", "rothenburg"],
       ["germany-cities", "neuschwanstein"],
       ["germany-cities", "bavaria"],
@@ -2485,6 +2495,13 @@ describe("aliases as built: what players type", () => {
       expect(entry("europe-area", "Canada")?.elsewhere).toBe(true);
       expect(entry("europe-area", "Egypt")?.elsewhere).toBe(true);
       expect(entry("europe-area", "Kazakhstan")?.value).toBe("148,000 km²");
+    });
+    it("oldest-presidents: every president once, by his age to the day", () => {
+      expect(entry("oldest-presidents", "Donald Trump")?.value).toBe("78 years, 220 days");
+      expect(entry("oldest-presidents", "John Adams")?.rank).toBe(10);
+      expect(entry("oldest-presidents", "Gerald Ford")?.value).toBe("61 years, 26 days");
+      const p: Puzzle = JSON.parse(readFileSync(join(dir, "oldest-presidents.json"), "utf8"));
+      expect(p.answers.length + p.extras.length).toBe(45);
     });
     it("immigrant-countries: the UN's 2024 figures, not the rows edited on the page", () => {
       // List judge, Dec 11: nine rows had been edited away from the UN dataset the column cites, and their share column
