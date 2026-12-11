@@ -698,6 +698,15 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     if (c) return resolve(c, true);
   }
 
+  // The plural of a name several entries share ("carolinas", "virginias", "the congos") is all of them, offered as
+  // equals as the name alone is ("carolina"), not the most prominent one put in the box: South Carolina (#8) was, with
+  // North Carolina at #12 (list judge, first-states, Dec 11).
+  if (guess.endsWith("s")) {
+    const one = guess.replace(/^the /, "").slice(0, -1);
+    const shared = candidates.filter((c) => coreName(c.entry.name) === one);
+    if (shared.length > 1 && shared.length <= MAX_CHOICES) return choose(shared, false);
+  }
+
   // Near-spellings are corrected in the input for the player to confirm. Two equally close readings
   // ("Irak": Iran or Iraq) become a choice; more than that is noise, and listing them would leak answers.
   const len = Math.min(guess.length, best?.len ?? guess.length);
