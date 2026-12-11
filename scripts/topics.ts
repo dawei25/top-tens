@@ -6142,6 +6142,66 @@ export const TOPICS: Topic[] = [
     knownNames: ["Home Alone 3", "Rise of the Guardians", "The Muppet Christmas Carol", "Jack Frost"],
     fullPool: "every Christmas film in the page's ranking; every other Christmas film Wikipedia lists is free",
   },
+  {
+    id: "container-ports",
+    debut: true,
+    category: "Business",
+    title: "Busiest container ports",
+    noun: "ports",
+    placesIn: "world",
+    prompt: "Name the 10 busiest container ports in the world (containers handled in 2024; name the port's city)",
+    page: "List of busiest container ports",
+    // 2024 for all 51 ranked ports (Lloyd's List and the World Shipping Council). The page's 2025 table has figures for
+    // its top 18 only, with the same top 10.
+    tables: [1],
+    name: "Port",
+    value: "2024",
+    metric: "Containers handled in 2024",
+    unit: " thousand TEU",
+    dataAsOf: "2024",
+    rankedOnly: true,
+    // The names players use: Dubai's port, Mumbai's, Saigon's.
+    rename: {
+      "Jebel Ali Dubai": "Jebel Ali",
+      "Ho Chi Minh Saigon": "Ho Chi Minh City",
+      "New York / New Jersey": "New York and New Jersey",
+      "Taicang / Suzhou": "Taicang",
+      "Jawaharlal Nehru": "Jawaharlal Nehru Port",
+    },
+    // The ports' own articles, not their cities' (whose redirects are districts, nicknames and business parks).
+    articles: {
+      Shanghai: "Port of Shanghai", Singapore: "Port of Singapore", "Ningbo-Zhoushan": "Port of Ningbo",
+      Shenzhen: "Port of Shenzhen", Qingdao: "Port of Qingdao", Guangzhou: "Port of Guangzhou", Busan: "Port of Busan",
+      Tianjin: "Port of Tianjin", "Jebel Ali": "Port of Jebel Ali", "Port Klang": "Port Klang",
+    },
+    aliases: {
+      "Ningbo-Zhoushan": ["Ningbo", "Zhoushan", "Ningbo Zhoushan"],
+      "Jebel Ali": ["Dubai", "Port of Dubai", "Jebel Ali Port", "Port of Jebel Ali"],
+      "Port Klang": ["Klang"],
+      Busan: ["Pusan"],
+      // The cities' older names in English.
+      Guangzhou: ["Canton"],
+      Qingdao: ["Tsingtao"],
+      "Ho Chi Minh City": ["Saigon", "Ho Chi Minh"],
+      "New York and New Jersey": ["New York", "New Jersey", "NYC", "Newark", "Port Newark"],
+      "Jawaharlal Nehru Port": ["Nhava Sheva", "JNPT", "Mumbai"],
+      Taicang: ["Suzhou"],
+      "Cai Mep": ["Cái Mép", "Vung Tau", "Vũng Tàu"],
+      "Tanger-Med": ["Tanger Med", "Tangier", "Tanger"],
+      "Tanjung Priok": ["Jakarta"],
+      "Tanjung Perak": ["Surabaya"],
+      Colón: ["Colon"],
+      Bremen: ["Bremerhaven"],
+      Balboa: ["Panama City"],
+    },
+    also: [
+      // Ports with no 2024 figure show their 2023 one ("Jeddah: 5,586 thousand TEU (2023)").
+      { tables: [1], name: "Port", value: "2023", where: { col: "2023", match: /\d/ }, dated: {} },
+    ],
+    // Ports the table names with no recent figure, and famous ones it leaves out: free, and real names.
+    knownOnly: [{ tables: [1], name: "Port" }],
+    knownNames: ["Felixstowe", "Southampton", "London Gateway", "Le Havre", "Marseille", "Genoa", "Vancouver", "Seattle", "Oakland"],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

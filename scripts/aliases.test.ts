@@ -2367,6 +2367,15 @@ describe("aliases as built: what players type", () => {
       ["christmas-films", "chipmunks", "correct Alvin and the Chipmunks"],
       ["christmas-films", "elf", "near Elf"],
       ["christmas-films", "christmas vacation", "near National Lampoon's Christmas Vacation"],
+      // Ports go by their city, Dubai's by the emirate's name; Rotterdam (#11) is the near miss.
+      ["container-ports", "dubai", "correct Jebel Ali"],
+      ["container-ports", "ningbo", "correct Ningbo-Zhoushan"],
+      ["container-ports", "canton", "correct Guangzhou"],
+      ["container-ports", "pusan", "correct Busan"],
+      ["container-ports", "port of shanghai", "correct Shanghai"],
+      ["container-ports", "rotterdam", "near Rotterdam"],
+      ["container-ports", "new york", "near New York and New Jersey"],
+      ["container-ports", "mumbai", "near Jawaharlal Nehru Port"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2381,6 +2390,10 @@ describe("aliases as built: what players type", () => {
       ["christmas-films", "home alone 3"],
       ["christmas-films", "a christmas story"],
       ["christmas-films", "the muppet christmas carol"],
+      // A country is no port (6 of the 10 are in China: typing it must not hand them out); a port with no figure is free.
+      ["container-ports", "china"],
+      ["container-ports", "felixstowe"],
+      ["container-ports", "kuala lumpur"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
     });

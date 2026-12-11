@@ -1,0 +1,22 @@
+{
+  "id": "container-ports",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 5,
+  "scores": { "recognizability": 4, "curve": 3, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 5, "livesLost": 5, "guesses": 11 },
+  "fan": { "found": 8, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": { "scored": 16, "named": 20 },
+  "difficulty": 3,
+  "tags": ["business", "geography", "trade"],
+  "audience": "anyone",
+  "summary": "Six of the ten are in China. Shanghai and Singapore are gimmes, Dubai and Busan gettable; Rotterdam (#11), Hong Kong (#12) and Los Angeles (#16) are the traps.",
+  "reasons": [
+    "Builder's own replay. A casual found Shanghai, Singapore, Shenzhen, Dubai and Busan, and ran out of lives on Rotterdam, Hong Kong, Los Angeles, Hamburg and Antwerp, each showing its figure.",
+    "All 51 ports with a 2024 figure are answers, named by city (\"dubai\" is Jebel Ali, \"mumbai\" Jawaharlal Nehru Port); three with only a 2023 figure show it; ports with none, and famous ones the page leaves out (Felixstowe), are free. A country name hands out nothing.",
+    "Borderline for a daily: a casual 5 puts the crowd near 4. A good Blitz (every Chinese port city scores)."
+  ],
+  "fixes": []
+}
