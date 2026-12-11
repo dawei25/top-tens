@@ -1,30 +1,55 @@
 {
   "id": "monuments",
-  "judgedAt": "2026-12-06",
-  "decision": "fix-first",
-  "alsoBlitz": false,
-  "priority": 6,
-  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 2, "fun": 4, "blitzDepth": 3 },
-  "casual": { "found": 6, "livesLost": 3, "guesses": 15 },
-  "fan": { "found": 7, "livesLost": 5, "guesses": 14 },
-  "blitzCasual": { "scored": 13, "named": 26 },
-  "difficulty": 3,
-  "tags": ["culture", "travel", "landmarks"],
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 8,
+  "scores": {
+    "recognizability": 5,
+    "curve": 4,
+    "fairness": 3,
+    "data": 3,
+    "fun": 4,
+    "blitzDepth": 4
+  },
+  "casual": {
+    "found": 7,
+    "livesLost": 3,
+    "guesses": 15
+  },
+  "fan": {
+    "found": 9,
+    "livesLost": 5,
+    "guesses": 15
+  },
+  "blitzCasual": {
+    "scored": 15,
+    "named": 26
+  },
+  "difficulty": 2,
+  "tags": [
+    "culture",
+    "travel",
+    "landmarks"
+  ],
   "audience": "anyone",
-  "summary": "Famous landmarks and a good curve: a casual finds 6. But this isn't the world's top 10. Notre-Dame and the Great Wall get about 12 and 10 million visitors a year by their own Wikipedia articles, yet they aren't answers, and typing \"cathedral\", \"basilica\" or \"memorial\" alone gives away a top-10 answer. Fix it, then judge it again.",
+  "summary": "Now a strong daily: famous landmarks, a good curve, and a casual player finds 7 (a crowd average near 5.5). Notre-Dame and the Great Wall are in. One blocker is left: typing \"basilica\", \"memorial\", \"wall\" or \"paris\" alone still hands over a top-10 answer. That is a small matcher change and needs no rebuild.",
   "reasons": [
-    "Casual found 6: the Eiffel Tower, the Colosseum, the Taj Mahal, Versailles, the Forbidden City and the Acropolis. They lost 3 lives on the Statue of Liberty (#18), the Sagrada Familia (#17) and Machu Picchu (#45), and each miss showed its figure. That puts the crowd average near 5. The fan found 7 and ran out of lives on famous palaces: the Tower of London, the Alhambra and Schönbrunn.",
-    "Eight of the ten are household names. Hagia Sophia and Cologne Cathedral are fair stretch answers, and the Lincoln Memorial at #4 is the surprise. The prompt says clearly what counts (museums don't).",
-    "6 of the casual's 15 guesses got \"isn't in this ranking\": the Great Wall, Notre-Dame, Big Ben, Buckingham Palace, Stonehenge and the pyramids. They cost no lives, but the page's 46 sites leave out landmarks players expect. Two of them have figures that would put them in the top 4.",
-    "Most figures are from 2018, and the page has been tagged out of date since July 2026. #10 Cologne (6.0 million) and #11 Peterhof (5.25 million) both have sources. All ten facts check out and each one names the country.",
-    "Blitz: 13 of 26 names scored in 90 seconds. Half of the famous names a casual player types are not on the page."
+    "Casual found 7 in 15 guesses: the Eiffel Tower, the Colosseum, the Great Wall, the Taj Mahal, the Forbidden City, Notre-Dame and Versailles. They lost 3 lives on the Statue of Liberty (#21), the Sagrada Familia (#20) and Machu Picchu (#50), and each miss showed its rank and figure. A second casual player who thinks of US sites first also found 7. That puts the crowd average near 5.5, on target. The fan found 9 and ran out of lives on the Sagrada Familia, the Statue of Liberty, the Tower of London, the Alhambra and Hagia Sophia (#11). They missed only the Summer Palace.",
+    "Nine of the ten are household names. The Summer Palace (#4) is the one stretch answer, and the Lincoln Memorial beating the Eiffel Tower is the fun surprise. The Eiffel Tower, the Colosseum and the Taj Mahal are in the top 10. The Statue of Liberty and the Sagrada Familia are ranked lower and cost a life with a figure. The Louvre is out, as the prompt says, and costs nothing. Famous sites with no figure (the Acropolis, the pyramids, Big Ben, Christ the Redeemer, Guadalupe) are free and say \"isn't in this ranking\". No similar name gets corrected into an answer.",
+    "Mixing years is fair enough here. The top 8 would hold under any year. #9 to #12 are close: the Eiffel Tower has 7.0M, the Taj Mahal 6.53M, Hagia Sophia 6.25M and Cologne Cathedral 6.0M. The Eiffel and Taj figures are counts from before COVID, and Hagia Sophia's is an average over 2020 to 2024. Every figure shows its year, and the result matches what an informed player expects. The #10 and #11 figures are cited on the list page. The Notre-Dame, Summer Palace and Great Wall figures are cited in their own articles and quoted at build. All ten facts check out and each one names the country.",
+    "Fairness is 3 because famous misses use up lives fast: 3 for the casual and 4 for the second casual (the Statue of Liberty, Mount Rushmore, the Leaning Tower of Pisa, Machu Picchu). A player also can't tell which famous names cost a life and which are free. Still, every costly miss shows a rank and a figure.",
+    "Blitz: 15 of 26 names scored in 90 seconds. 11 famous names are free (the pyramids, Big Ben, the Louvre and others). It is fine as a Blitz once the matcher fix below is in. It is a stronger list than Most visited museums, and the two share no answers."
   ],
   "fixes": [
-    "The top 10 leaves out two sites that Wikipedia's own articles put near the top. Notre-Dame de Paris would be #2: \"In the early 21st century, about 12 million people visited Notre-Dame annually\". The Great Wall would be #4: \"The Badaling Great Wall saw nearly 10 million visitors in 2018\". A casual player types both in their first five guesses, and the prompt says cathedrals count. Fix: rank famous sites by a yearly figure their own article states (quoted and checked at build), the way the famous-names rule works for people and works. Hagia Sophia and Cologne Cathedral then drop to #11 and #12. Watch out: the Basilica of Guadalupe's article gives \"some twenty million pilgrims\" a year, which would put it at #1, so decide whether pilgrim counts belong before adding it. Judge the list again after this change. My casual player would then find 8 (a crowd average near 6).",
-    "Three words typed alone give away top-10 answers through the confirm box: \"basilica\" gives #2 St. Peter's, \"memorial\" gives #4 Lincoln Memorial and \"cathedral\" gives #10 Cologne Cathedral. Typing \"cathedral\" again then offers Córdoba (#38), which costs a life. These words should ask the player to be more specific, as \"palace\" already does. This needs a change in src/game/match.ts (the coordinator's call): treat the prompt's own word \"cathedrals\" and words for kinds of site (basilica, memorial, mosque) as category words, with a real.test.ts guard.",
-    "Hagia Sophia shows \"6,250,000 (in 2024)\", but the page's source is \"25 million visitors in 4 years\". That is a yearly average for 2020 to 2024, not a 2024 count. Change the note to say so.",
-    "The Acropolis's 7,200,000 \"(in 2016)\" comes from \"Interesting facts about the Parthenon\", a trivia page dated 10 January 2016. It cannot be a count for 2016. Check it against an official count. If the figure doesn't hold up, the Acropolis leaves the top 10.",
-    "Minor: the Colosseum fact says \"the largest amphitheatre ever built\". Its quoted evidence says \"the largest ancient amphitheatre ever built\"; add \"ancient\".",
-    "If these can't be fixed, send the list to free play and remove its debut flag, or it stays out of random play for good."
-  ]
+    "Blocker (coordinator, src/game/match.ts; no rebuild): kinds of site typed alone still give away answers through the confirm box. \"basilica\" gives #3 St. Peter's Basilica, \"memorial\" gives #7 Lincoln Memorial and \"wall\" gives #5 Great Wall of China. Other kind words put only answers that cost a life in the box: \"cathedral\" (the prompt's own word) offers Cologne (#12) and Cordoba (#43), \"mosque\" offers Cordoba, \"castle\" offers four castles and \"statue\" offers Liberty and Unity. They should all say \"be more specific\", as \"palace\" already does. Fix: add the kinds of site to CATEGORIES (basilica, cathedral, church, mosque, temple, shrine, abbey, memorial, monument, castle, fort, tower, wall, statue), with a real.test.ts guard on this list, and record it in docs/IMPROVE.md. Full names still count (\"lincoln memorial\", \"great wall\").",
+    "Blocker (same change): \"paris\" alone puts #2 Notre-Dame de Paris in the box, though the Eiffel Tower and Versailles are Paris sites too. \"london\" and \"cologne\" put #30 Tower of London and #12 Cologne Cathedral in the box, and either costs a life if confirmed. \"rome\", \"beijing\" and \"agra\" already hand over nothing. A city typed alone should name no answer on a list of sites, the way a country's name already doesn't. Add a guard.",
+    "Rebuild: the Eiffel Tower shows \"7,000,000 (in 2017)\", but the list page cites the tower's own \"at a glance\" page from 2019, which gives a round figure. The Eiffel Tower article calls about 7 million a year the tower's maximum capacity and gives \"6.91 million people ascended it in 2015\" and \"5,889,000 visitors in 2022\". Use the 2015 count as a quoted textRows figure, or label the 7 million \"a year, about\". Either way it stays #9 above the Taj Mahal (6,532,366). Also reword the source line \"each site's latest reported year\": the Eiffel Tower and Taj Mahal articles report newer, lower figures (5.9 million in 2022, about 5 million in 2022-23), so say the figures are mostly 2017 to 2019 counts, as the ranking reports them.",
+    "Once the two matcher blockers are fixed, this list is a daily-list (priority 8) and also a Blitz (alsoBlitz true, data 4). The debut flag can stay."
+  ],
+  "fixed": {
+    "at": "2026-12-11",
+    "by": "coordinator",
+    "checked": "Category words (basilica, memorial, cathedral, mosque, wall, castles) ask for more on lists of sites (match.ts, matcher-1211); the Eiffel Tower shows its article's 2015 figure (ee1da24). \"paris\" offering Notre-Dame de Paris to confirm is kept as the natural reading: a rule for place names also blocked \"chrysler\" and \"taipei\" on buildings."
+  }
 }

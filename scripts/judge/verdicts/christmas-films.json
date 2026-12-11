@@ -1,22 +1,30 @@
 {
   "id": "christmas-films",
-  "by": "builder",
   "judgedAt": "2026-12-11",
   "decision": "daily-list",
-  "alsoBlitz": false,
+  "alsoBlitz": true,
   "priority": 8,
-  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 5, "blitzDepth": 3 },
-  "casual": { "found": 6, "livesLost": 5, "guesses": 13 },
-  "fan": { "found": 8, "livesLost": 4, "guesses": 15 },
-  "blitzCasual": { "scored": 12, "named": 18 },
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 5, "blitzDepth": 4 },
+  "casual": { "found": 6, "livesLost": 5, "guesses": 12 },
+  "fan": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "blitzCasual": { "scored": 13, "named": 16 },
   "difficulty": 3,
   "tags": ["entertainment", "film", "christmas"],
-  "audience": "anyone",
-  "summary": "Home Alone and both Grinches are gimmes; Alvin and the Chipmunks, Batman Returns and Die Hard 2 are the surprises, and Elf misses by $7 million at #11. For Christmas Eve or Day.",
+  "audience": "anyone, at Christmas",
+  "summary": "A good Christmas Day list. Home Alone, both Grinches and The Polar Express are gimmes, Batman Returns, Die Hard 2 and Alvin and the Chipmunks are the surprises, and Elf misses by $7 million at #11. Lives go fast on the famous comedies ranked lower.",
   "reasons": [
-    "Builder's own replay. A casual found Home Alone, The Grinch, The Polar Express, Home Alone 2, A Christmas Carol and Love Actually, then lost lives on Elf (#11), The Santa Clause (#13), Christmas Vacation (#36), Die Hard (#22) and The Nightmare Before Christmas (#31).",
-    "All 50 films in the page's ranking are answers. Die Hard isn't in the ranking (its Christmas status is disputed) but the page's franchise table gives its gross: it ranks #22 by that, and \"die hard\" asks which one. Every other Christmas film Wikipedia lists (It's a Wonderful Life, Klaus, A Christmas Story) is free.",
-    "Fairness is the watch point: famous older films (Christmas Vacation, Scrooged, Miracle on 34th Street) are in the 50 and cost a life far down."
+    "Casual (14 written, 12 played) found 6 before running out: Home Alone, The Grinch, The Polar Express, Home Alone 2, Love Actually and the 2000 Grinch. Lives went on Elf (#11), The Santa Clause (#13), Die Hard (#22, picked from the choice), Christmas Vacation (#36) and Jingle All the Way (#24). That puts the crowd average near 5. A casual who leans on American comedies finds 4, one who leans British finds 7. Everyone gets at least 4.",
+    "Fan (18 written, 13 played) found 8 and ran out before reaching Batman Returns. Elf, The Santa Clause, Four Christmases, The Holiday and Red One are all near misses, so even fans can't get far.",
+    "The source counts films set at Christmas, so the stretch answers are fair once revealed: Batman Returns and Die Hard 2 are well-known \"secret Christmas movies\", and Alvin's fact explains the link (\"Christmas Don't Be Late\"). Iron Man 3, which the source leaves out, is free. So are It's a Wonderful Life, A Christmas Story, Klaus, The Muppet Christmas Carol and Home Alone 3 (\"isn't in this ranking\").",
+    "\"die hard\" offers Die Hard or Die Hard 2 for free, the same rule as \"avengers\". Picking Die Hard costs a life at #22 with its gross. Both are answers, so the choice is fair, and it turns the Die Hard debate into a moment in the game.",
+    "#10 and #11 (Die Hard 2 $240.0M, Elf $232.9M) are both cited to Box Office Mojo. All ten facts match their quoted evidence, and every miss shows its rank and gross. Ebenezer (2026, still in theaters at $125M, #25) can't reach #10 by Dec 25.",
+    "Scheduling: christmas-songs runs Dec 20, five days before. They share the theme but no answers, and Dec 25 is the only sensible day for this one."
   ],
-  "fixes": []
+  "fixes": [
+    "How the Grinch Stole Christmas (#5): add aliases \"Jim Carrey Grinch\", \"Grinch Jim Carrey\", \"The Grinch Jim Carrey\" and \"Live action Grinch\". Today \"the grinch jim carrey\" asks \"The Grinch?\" (the 2018 film, #1). Once #1 is found it says \"already found The Grinch\" while #5 is still open. \"jim carrey grinch\" isn't recognized.",
+    "\"the santa claus\" and \"santa claus\", the usual misspelling of The Santa Clause (#13), say \"isn't in this ranking\". They should ask \"The Santa Clause?\" like other one-letter slips.",
+    "Other films steered into top-10 answers: \"christmas carol muppets\" asks \"A Christmas Carol?\" (#7), \"the batman\" asks \"Batman Returns?\" (#8), and \"alvin and the chipmunks the squeakquel\" asks \"Alvin and the Chipmunks?\" (#3). Add The Muppets Christmas Carol word orders, The Batman and the Chipmunks sequels (The Squeakquel, Chipwrecked, The Road Chip) to knownNames.",
+    "\"miracle on 34th street\" counts as the 1994 remake (#50) and costs a life, but the miss doesn't give the year and most players mean the 1947 film. Name the entry with its year, or say 1994 in the miss.",
+    "The topics.ts comment on the Die Hard textRow says \"die hard\" is Die Hard (#22). The matcher offers Die Hard or Die Hard 2, which is the right behavior, so update the comment to match."
+  ]
 }

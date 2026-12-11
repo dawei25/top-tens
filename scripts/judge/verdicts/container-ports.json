@@ -1,22 +1,28 @@
 {
   "id": "container-ports",
-  "by": "builder",
   "judgedAt": "2026-12-11",
   "decision": "free-play",
   "alsoBlitz": true,
-  "priority": 5,
-  "scores": { "recognizability": 4, "curve": 3, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 4 },
+  "priority": 3,
+  "scores": { "recognizability": 4, "curve": 3, "fairness": 3, "data": 4, "fun": 3, "blitzDepth": 4 },
   "casual": { "found": 5, "livesLost": 5, "guesses": 11 },
-  "fan": { "found": 8, "livesLost": 3, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
   "blitzCasual": { "scored": 16, "named": 20 },
   "difficulty": 3,
-  "tags": ["business", "geography", "trade"],
-  "audience": "anyone",
-  "summary": "Six of the ten are in China. Shanghai and Singapore are gimmes, Dubai and Busan gettable; Rotterdam (#11), Hong Kong (#12) and Los Angeles (#16) are the traps.",
+  "tags": ["business", "geography", "trade", "cities"],
+  "audience": "geography and trade nerds",
+  "summary": "Too hard for Today's list. A casual player gets Shanghai, Singapore, Shenzhen, Dubai and Guangzhou, then loses every life on Rotterdam, Hong Kong, Los Angeles and Long Beach. The data is clean and it makes a decent Blitz.",
   "reasons": [
-    "Builder's own replay. A casual found Shanghai, Singapore, Shenzhen, Dubai and Busan, and ran out of lives on Rotterdam, Hong Kong, Los Angeles, Hamburg and Antwerp, each showing its figure.",
-    "All 51 ports with a 2024 figure are answers, named by city (\"dubai\" is Jebel Ali, \"mumbai\" Jawaharlal Nehru Port); three with only a 2023 figure show it; ports with none, and famous ones the page leaves out (Felixstowe), are free. A country name hands out nothing.",
-    "Borderline for a daily: a casual 5 puts the crowd near 4. A good Blitz (every Chinese port city scores)."
+    "Casual replays found 5, and 4 for a player who doesn't switch to Asia after the first misses. Both ran out of lives. The par model puts the crowd near 4.6, under the 5 to 6 target. The fan found 10 of 10 and lost 3 lives (Hong Kong, Rotterdam, Xiamen).",
+    "The ports a player thinks of first are all outside the top 10: Rotterdam #11, Hong Kong #12, Antwerp #13, Los Angeles #16, Long Beach #19, Hamburg #27, Tokyo #45. Each one shows its figure, and #11 to #13 are fair near misses. But six of the ten are Chinese, and Ningbo and Port Klang are stretches, so the lives are gone before most players can switch to Asia.",
+    "Every name a player might use works: ningbo, zhoushan, tsingtao, pusan, canton, klang, and dubai for Jebel Ali. Misspellings (shenzen, guangzou, quingdao, tianjing, shangai) get a \"did you mean\". Country names (china, korea, malaysia, uae) and inland Chinese cities (beijing, wuhan) are free and give nothing away.",
+    "The data is right and sourced. It uses Wikipedia's complete 2024 table (the 2025 table covers only its top 18, with the same top 10). Port Klang (14,645) and Rotterdam (13,820) are both cited at #10 and #11, there are no citation-needed tags, and every fact names the country.",
+    "As a Blitz it works: every port city scores, and a casual player named 20 and scored 16. As a daily it would also come three days after countries-exports (Dec 18), another trade list."
   ],
-  "fixes": []
+  "fixes": [
+    "Judged free-play: remove `debut: true` from container-ports in scripts/topics.ts so it joins random play. Otherwise it waits out of random play for good.",
+    "Show figures in millions like the rest of the bank (\"51.5 million TEU\", not \"51,506 thousand TEU\"). It is the only list using a \"thousand\" unit, and a miss like \"Rotterdam: 13,820 thousand TEU\" is hard to read at a glance.",
+    "Only the top 10 accept the \"Port of X\" form. \"port of los angeles\", \"port of rotterdam\", \"port of hong kong\", \"port of hamburg\", \"port of antwerp\" and \"port of long beach\" are told they aren't answers: free in classic, but they don't score in Blitz. Add \"Port of <name>\" for every ranked port.",
+    "Add \"LA\" for Los Angeles and \"HK\" for Hong Kong (both already work on other city lists: us-metros, metro-cities). Add \"Tientsin\" for Tianjin, to match the old names Canton and Tsingtao that are already accepted."
+  ]
 }
