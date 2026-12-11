@@ -355,6 +355,12 @@ describe("coverage audit: matching rules", () => {
     ["monuments", "mosque"],
     ["monuments", "wall"],
     ["monuments", "castles"],
+    // An industry names no one company (list judge, Dec 11: "pharma" put Astellas Pharma in the box).
+    ["pharma-companies", "pharma"],
+    ["pharma-companies", "pharmaceuticals"],
+    ["pharma-companies", "healthcare"],
+    ["pharma-companies", "laboratories"],
+    ["retailers", "health"],
   ])("%s: the category word %s asks for more", (id, guess) => {
     expect(judge(id, guess)).toMatchObject({ kind: "unknown", vague: expect.any(Number) });
   });

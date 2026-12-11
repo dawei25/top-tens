@@ -790,7 +790,10 @@ const CATEGORIES = new Set(
     "cheeseburger sandwich taco burrito kebab donut doughnut bagel bakery bread pastry cake dessert cookie noodle ramen " +
     "sushi fries salad soup steak chicken seafood fish meat fruit vegetable veg veggie grain cereal nut berry dairy " +
     "sport football soccer basketball baseball hockey rugby cricket tennis golf volleyball handball softball lacrosse " +
-    "racing motorsport boxing wrestling esport"
+    "racing motorsport boxing wrestling esport " +
+    // Industries ("pharma" put Astellas Pharma in the box on pharma-companies, "health" CVS Health on retailers: the list
+    // judge, Dec 11)
+    "pharma pharmaceutical healthcare health laboratory"
   ).split(" "),
 );
 /**
