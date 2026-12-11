@@ -523,7 +523,7 @@ describe("every built list", () => {
   // The surname rules (match.ts, `peopleList`) find the lists of people from the lexicon: a list of people the lexicon
   // misses would quietly lose them ("robinson" on MLB hits).
   it("reads a lone word as a surname on every list of people, and on no other", () => {
-    const people = /\b(players|people|artists|athletes|authors|painters|quarterbacks|accounts)$/i;
+    const people = /\b(players|people|artists|athletes|authors|painters|quarterbacks|accounts|presidents)$/i;
     const wrong = index
       .map(({ id }) => read<Puzzle>(`${id}.json`))
       .filter((p) => peopleList(p, lex) !== people.test(p.noun ?? ""))
