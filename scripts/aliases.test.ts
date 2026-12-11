@@ -2376,6 +2376,11 @@ describe("aliases as built: what players type", () => {
       ["container-ports", "rotterdam", "near Rotterdam"],
       ["container-ports", "new york", "near New York and New Jersey"],
       ["container-ports", "mumbai", "near Jawaharlal Nehru Port"],
+      // The UK (#11) is the trap below Italy; England and Scotland are part of it. Turkey counts its European part only.
+      ["europe-area", "uk", "near United Kingdom"],
+      ["europe-area", "england", "near United Kingdom"],
+      ["europe-area", "turkey", "near Turkey"],
+      ["europe-area", "holland", "near Netherlands"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
@@ -2394,8 +2399,17 @@ describe("aliases as built: what players type", () => {
       ["container-ports", "china"],
       ["container-ports", "felixstowe"],
       ["container-ports", "kuala lumpur"],
+      // Greenland (North America, but Danish and on the page), Kosovo and the dependencies have no rank: free.
+      ["europe-area", "greenland"],
+      ["europe-area", "kosovo"],
+      ["europe-area", "faroe islands"],
     ])("%s: %s is free", (id, guess) => {
       expect(read(id, guess)).toMatch(/^(known|unknown)$/);
+    });
+    it("europe-area: a country outside Europe costs a life and says so; a transcontinental one shows its European part", () => {
+      expect(entry("europe-area", "Canada")?.elsewhere).toBe(true);
+      expect(entry("europe-area", "Egypt")?.elsewhere).toBe(true);
+      expect(entry("europe-area", "Kazakhstan")?.value).toBe("148,000 km²");
     });
     it("first-states: a state shows the date it joined, not its place in line", () => {
       expect(entry("first-states", "Delaware")?.value).toBe("December 7, 1787");

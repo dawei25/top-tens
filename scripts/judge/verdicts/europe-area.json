@@ -1,0 +1,22 @@
+{
+  "id": "europe-area",
+  "by": "builder",
+  "judgedAt": "2026-12-11",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 7, "livesLost": 3, "guesses": 10 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 11 },
+  "blitzCasual": { "scored": 22, "named": 25 },
+  "difficulty": 2,
+  "tags": ["geography", "europe"],
+  "audience": "anyone",
+  "summary": "Russia is the gimme, and the Nordics are the twist: Sweden, Norway and Finland all beat the UK (#11), which most players will guess.",
+  "reasons": [
+    "Builder's own replay. A casual named Russia, France, Spain, Germany, Italy, Ukraine and Poland; the UK, Turkey and Romania cost lives. A fan remembers Scandinavia is big.",
+    "Every European country is an answer and shows its area; transcontinental ones count their European part only (Kazakhstan #14, Turkey near the bottom), which the prompt says. Canada or China costs a life and says it isn't in Europe; dependencies, Kosovo and Greenland are free.",
+    "Different from europe-population: Sweden, Norway and Finland are new to the top 10, and the UK, Turkey and Romania drop out."
+  ],
+  "fixes": []
+}

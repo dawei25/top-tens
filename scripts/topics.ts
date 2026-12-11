@@ -6202,6 +6202,29 @@ export const TOPICS: Topic[] = [
     knownOnly: [{ tables: [1], name: "Port" }],
     knownNames: ["Felixstowe", "Southampton", "London Gateway", "Le Havre", "Marseille", "Genoa", "Vancouver", "Seattle", "Oakland"],
   },
+  {
+    id: "europe-area",
+    debut: true,
+    category: "Geography",
+    title: "Largest European countries by area",
+    noun: "countries",
+    prompt: "Name the 10 largest countries in Europe by area (only the European part of a transcontinental country counts)",
+    page: "List of European countries by area",
+    // Transcontinental countries rank by their European part: Russia's 3,952,550 km² west of the Urals, Kazakhstan's
+    // 148,000 (#14), Turkey's 23,757 (#37). The UK (#11, 244,381) is the trap just below Italy.
+    tables: [0],
+    name: "Country or dependency",
+    value: "Europe area",
+    metric: "Area in Europe",
+    unit: " km²",
+    // Dependencies (the Faroes, Jersey), Kosovo and the breakaway states have no rank: free. So is Greenland, which
+    // the page lists as sometimes counted as European, though it lies in North America: not a life.
+    rankedOnly: true,
+    unrankedRowsFree: true,
+    skip: ["Europe", "Greenland"],
+    universe: "countries",
+    region: "Europe",
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

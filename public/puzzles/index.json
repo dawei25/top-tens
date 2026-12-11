@@ -897,5 +897,12 @@
   "category": "Business",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "europe-area",
+  "title": "Largest European countries by area",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]
