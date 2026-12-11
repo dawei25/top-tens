@@ -4874,7 +4874,8 @@ export const TOPICS: Topic[] = [
     },
     notes: { Salsette: "2011 census of its cities" },
     // The table names the row "Unguja (Zanzibar)", whose bracket the name loses: "zanzibar" found nothing.
-    aliases: { Unguja: ["Zanzibar", "Zanzibar Island"] },
+    // Formosa is Taiwan's historic name, not a word of Kinmen's (audit, Dec 11).
+    aliases: { Unguja: ["Zanzibar", "Zanzibar Island"], Taiwan: ["Formosa"] },
     // Mainland Australia is one of the table's unranked landmasses, so "australia" is free, not Tasmania (#78) to
     // confirm (list judge, Nov 20). "tasmania" still is.
     landmassCountries: ["Australia"],

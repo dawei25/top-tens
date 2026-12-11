@@ -1852,6 +1852,8 @@ describe("aliases as built: what players type", () => {
       ["populous-islands", "tasmania", "near Tasmania"],
       ["populous-islands", "zanzibar", "near Unguja"],
       ["populous-islands", "zanzibar island", "near Unguja"],
+      // Formosa is Taiwan's historic name: it offered Kinmen and Taiwan to choose from (audit, Dec 11).
+      ["populous-islands", "formosa", "correct Taiwan"],
       // "united states" is two generic words to the game; it offers what "usa" offers.
       ["populous-islands", "united states", "choose Long Island | Manhattan Island | Oʻahu | Puerto Rico"],
       ["populous-islands", "usa", "choose Long Island | Manhattan Island | Oʻahu | Puerto Rico"],
