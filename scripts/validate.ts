@@ -236,6 +236,20 @@ export function countryTwice(p: Pick<Puzzle, "answers" | "extras">): string[] {
 /** Lists built from this day merge one country's two names (build.ts); older builds only warn until rebuilt. */
 export const COUNTRY_TWICE_FROM = "2026-11-04";
 
+/** The whole country's names, which no state takes: "us" is not Hawaii. */
+const US_NAMES = new Set(["us", "u s", "usa", "u s a", "united states", "united states of america", "america"]);
+
+/**
+ * Aliases on a list of US states that name the whole country: "U.S." was a redirect to Hawaii, so "us" put Hawaii in
+ * the box on us-coastline (list judge, Dec 11). The country is never one of its states.
+ */
+export function countryAliasOnState(p: Pick<Puzzle, "answers" | "extras">, topic?: Pick<Topic, "universe">): string[] {
+  if (![topic?.universe ?? []].flat().includes("us-states")) return [];
+  return [...p.answers, ...p.extras].flatMap((e) =>
+    e.aliases.filter((a) => US_NAMES.has(normalize(a))).map((a) => `${e.name}: alias "${a}" names the whole country`),
+  );
+}
+
 /**
  * Teams of a team universe the list can't take by nickname: every member's other names ("Cubs", "Nats") must be
  * names of the entry that is that team, ranked or not (judge, cycle 6: the teams in the source table had none).
@@ -550,6 +564,7 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   for (const e of sameAsUniverse(p, topic)) warn(e);
   for (const e of countryTwice(p)) ((p.source?.asOf ?? "") >= COUNTRY_TWICE_FROM ? err : warn)(e);
   for (const e of missingNicknames(p, topic)) err(`team nickname: ${e}`);
+  for (const e of countryAliasOnState(p, topic)) err(e);
 
   // A regional list's places outside its region cost a life and say so: "Japan isn't in Europe." (owner, cycle 7).
   const named = undeclaredRegion(topic);

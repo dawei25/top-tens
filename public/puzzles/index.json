@@ -923,8 +923,7 @@
   "id": "us-coastline",
   "title": "US states with the longest coastlines",
   "category": "Geography",
-  "blitz": false,
-  "debut": true
+  "blitz": false
  },
  {
   "id": "oldest-presidents",

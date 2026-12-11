@@ -430,6 +430,10 @@ const STATE_JUNK = [
   "New Jersey State Song", "State.nj.us", "Southern New Hampshire", "Upside-down Vermont", "Pennsylvania, PA",
   // Postal codes that are everyday words, among the redirects ("oh" was Ohio).
   "IN", "OR", "ME", "HI", "OK", "OH",
+  // The country, a police force, a people and its residents, a newcomer's nickname, an agency and places, found by the
+  // us-coastline judge (Dec 11): "U.S." put Hawaii in the box (validate.ts `countryAliasOnState`).
+  "U.S.", "Hawaii State Police", "Hawaiian Population", "Hawaii people", "Hawai'i Resident", "From Away",
+  "Maine Forest Service", "Casco Terrace", "Maine Lake Country", "Maine lakes",
 ];
 
 /** People among the earlier years' richest who have died: naming one is free. */
@@ -6439,7 +6443,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "us-coastline",
-    debut: true,
     category: "Geography",
     title: "US states with the longest coastlines",
     noun: "US states",
@@ -6452,7 +6455,7 @@ export const TOPICS: Topic[] = [
     name: 0,
     value: "Method 1 (CRS) / Coastline",
     shownAs: /^([\d,]+ mi \([\d,]+ km\))/,
-    metric: "Ocean coastline (general, CRS)",
+    metric: "Ocean coastline (bays and inlets not counted)",
     unit: " mi",
     skip: [...NOT_STATES, "U.S. Minor Outlying Islands", "Total"],
     universe: "us-states",
