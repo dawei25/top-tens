@@ -902,8 +902,7 @@
   "id": "europe-area",
   "title": "Largest European countries by area",
   "category": "Geography",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "immigrant-countries",

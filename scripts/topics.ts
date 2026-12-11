@@ -6288,7 +6288,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "europe-area",
-    debut: true,
     category: "Geography",
     title: "Largest European countries by area",
     noun: "countries",
@@ -6302,10 +6301,12 @@ export const TOPICS: Topic[] = [
     metric: "Area in Europe",
     unit: " km²",
     // Dependencies (the Faroes, Jersey), Kosovo and the breakaway states have no rank: free. So is Greenland, which
-    // the page lists as sometimes counted as European, though it lies in North America: not a life.
+    // the page lists as sometimes counted as European, though it lies in North America: not a life. Svalbard and Jan
+    // Mayen, which the table leaves out, came from the countries universe as an answer outside the top 10, though
+    // Norway's 385,207 km² takes both in (list judge, Dec 11): free like the other dependencies.
     rankedOnly: true,
     unrankedRowsFree: true,
-    skip: ["Europe", "Greenland"],
+    skip: ["Europe", "Greenland", "Svalbard and Jan Mayen"],
     universe: "countries",
     region: "Europe",
   },

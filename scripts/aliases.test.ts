@@ -2483,6 +2483,9 @@ describe("aliases as built: what players type", () => {
       ["europe-area", "greenland"],
       ["europe-area", "kosovo"],
       ["europe-area", "faroe islands"],
+      // Norway's area takes in Svalbard and Jan Mayen: the territory is no second answer.
+      ["europe-area", "svalbard"],
+      ["europe-area", "jan mayen"],
       // A territory is no country; a city is no country.
       ["immigrant-countries", "hong kong"],
       ["immigrant-countries", "dubai"],
