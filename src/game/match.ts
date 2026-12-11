@@ -613,8 +613,10 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const subject = subjectWords(puzzle.noun);
   const words = guess.split(" ");
   const smallNumber = (w: string) => /^\d{1,2}$/.test(w);
-  const category = words.some(isCategory);
-  const aboutList = (w: string) => GENERIC.has(w) || subject.has(w) || smallNumber(w) || isCategory(w);
+  const sites = siteList(puzzle);
+  const kind = (w: string) => isCategory(w) || (sites && (SITE_KINDS.has(w) || SITE_KINDS.has(singularOf(w)) || SITE_KINDS.has(w.replace(/es$/, ""))));
+  const category = words.some(kind);
+  const aboutList = (w: string) => GENERIC.has(w) || subject.has(w) || smallNumber(w) || kind(w);
   // A category fits its singular too: "burgers" fits Burger King.
   const fitCount = () => {
     const singular = category ? words.map(singularOf).join(" ") : guess;
@@ -782,6 +784,21 @@ const CATEGORIES = new Set(
     "racing motorsport boxing wrestling esport"
   ).split(" "),
 );
+/**
+ * Kinds of site, which name no one site on a list of sites (`SITE_NOUNS`): "basilica" put St. Peter's (#3) in the box
+ * on monuments, "memorial" the Lincoln Memorial (the builder, Dec 11). Elsewhere they are words of names: "abbey" is
+ * Abbey Road on albums.
+ */
+const SITE_KINDS = new Set(
+  (
+    "monument memorial basilica cathedral church chapel mosque temple shrine abbey palace castle fort fortress tower " +
+    "wall statue tomb mausoleum bridge"
+  ).split(" "),
+);
+const SITE_NOUNS = new Set("monuments landmarks attractions sites palaces castles buildings".split(" "));
+function siteList(puzzle: Puzzle): boolean {
+  return SITE_NOUNS.has(normalize(puzzle.noun ?? ""));
+}
 function singularOf(w: string): string {
   if (w.endsWith("ies")) return `${w.slice(0, -3)}y`;
   if (w.endsWith("es") && CATEGORIES.has(w.slice(0, -2))) return w.slice(0, -2);

@@ -348,6 +348,13 @@ describe("coverage audit: matching rules", () => {
     ["sports-leagues", "rugby"],
     ["farm-products", "meat"],
     ["farm-products", "fruit"],
+    // A kind of place names no one site (the builder, Dec 11: "basilica" put St. Peter's, #3, in the box).
+    ["monuments", "basilica"],
+    ["monuments", "memorial"],
+    ["monuments", "cathedral"],
+    ["monuments", "mosque"],
+    ["monuments", "wall"],
+    ["monuments", "castles"],
   ])("%s: the category word %s asks for more", (id, guess) => {
     expect(judge(id, guess)).toMatchObject({ kind: "unknown", vague: expect.any(Number) });
   });
