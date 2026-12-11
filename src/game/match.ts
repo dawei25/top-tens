@@ -461,10 +461,14 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   // An ordinary word typed alone ("humans", "water") is a word, not part of a name: names that merely contain it
   // aren't readings of it. Names and partial names ("jordan", "shenzhen", "kevin") still are.
   const plain = isPlainWord(raw, lex) && !notableWords(puzzle).has(guess);
+  // On a list of places, a word of where a place is ("Orange County, California") is not a word of its name.
+  const places = placeList(puzzle);
   const candidates = [
     ...closestPerEntry(guess, puzzle.answers, true, !plain, puzzle),
     ...closestPerEntry(guess, puzzle.extras, false, !plain, puzzle),
-  ].sort((a, b) => a.dist - b.dist);
+  ]
+    .filter((c) => !(places && c.viaWord && onlyWhere(c.entry.name, c.pair[1])))
+    .sort((a, b) => a.dist - b.dist);
 
   const best = candidates[0];
   const resolve = (c: Candidate, corrected: boolean): Reading => {
@@ -520,7 +524,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     // free, rather than a life charged for the less likely reading. When the longer names are no more prominent
     // ("Matterhorn" vs Klein Matterhorn), the exact name is the obvious reading and counts.
     const n = named[0];
-    const better = wordMatches(guess, candidates)
+    const better = wordMatches(guess, candidates, places)
       .filter((c) => c !== n && prominence(c) < prominence(n) && !(c.inTop10 && found.has(c.entry.rank)))
       .sort((a, b) => prominence(a) - prominence(b));
     const likelier = better.some((c) => c.inTop10 || (n.entry.rank === 0 && c.entry.rank > 0));
@@ -626,7 +630,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   // A category fits its singular too: "burgers" fits Burger King.
   const fitCount = () => {
     const singular = category ? words.map(singularOf).join(" ") : guess;
-    return new Set([...allExact, ...wordMatches(guess, candidates), ...wordMatches(singular, candidates)].map((c) => c.entry)).size;
+    return new Set([...allExact, ...wordMatches(guess, candidates, places), ...wordMatches(singular, candidates, places)].map((c) => c.entry)).size;
   };
   if (words.every(aboutList) && !words.every(smallNumber)) {
     if (strong.length) return fits(strong, false);
@@ -684,7 +688,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
 
   // A whole word (or run of words) from a longer name is a short form, not a misspelling. It is checked before
   // near-spellings, which are weaker evidence ("wilt" is two letters from "West").
-  const partial = plain ? [] : wordMatches(guess, candidates);
+  const partial = plain ? [] : wordMatches(guess, candidates, places);
   if (partial.length > 0) {
     const r = fits(partial, true);
     if (!stray(r)) return r;
@@ -824,6 +828,19 @@ function siteList(puzzle: Puzzle): boolean {
 const OFFICE_NOUNS = new Set("presidents ministers monarchs kings queens popes emperors chancellors governors".split(" "));
 function officeList(puzzle: Puzzle): boolean {
   return OFFICE_NOUNS.has(normalize(puzzle.noun ?? "").split(" ").pop() ?? "");
+}
+/** Lists of places, whose names may end in where they are after a comma ("River Ash, Surrey"). */
+const PLACE_NOUNS = new Set(
+  "counties cities areas metros islands lakes rivers mountains museums stadiums monuments landmarks parks airports ports deserts".split(" "),
+);
+function placeList(puzzle: Puzzle): boolean {
+  return PLACE_NOUNS.has(normalize(puzzle.noun ?? "").split(" ").pop() ?? "");
+}
+/** Whether a word of a place's name is only in where it is, after the comma: "california" in Orange County, California. */
+function onlyWhere(name: string, word: string): boolean {
+  const comma = name.lastIndexOf(",");
+  if (comma <= 0) return false;
+  return normalize(name.slice(comma + 1)).split(" ").includes(word) && !normalize(name.slice(0, comma)).split(" ").includes(word);
 }
 function singularOf(w: string): string {
   if (w.endsWith("ies")) return `${w.slice(0, -3)}y`;
@@ -1353,7 +1370,7 @@ function nameWords(name: string): string[] {
  * Entries whose name contains the guess as whole words. Names only: redirect aliases include phrases like
  * "Russell–Chamberlain rivalry", which would make "Russell" point at Wilt Chamberlain.
  */
-function wordMatches(guess: string, candidates: Candidate[]): Candidate[] {
+function wordMatches(guess: string, candidates: Candidate[], places = false): Candidate[] {
   const words = guess.split(" ");
   const compact = guess.replace(/ /g, "");
   if (compact.length < 4 || words.every((w) => GENERIC.has(w))) return [];
@@ -1362,7 +1379,12 @@ function wordMatches(guess: string, candidates: Candidate[]): Candidate[] {
   const gapped = words.filter((w) => !GENERIC.has(w)).length >= 2;
   return candidates.filter(({ entry }) => {
     const nameWords = normalize(entry.name).split(" ");
-    return hasWordSpan(nameWords, compact) || (gapped && inOrder(nameWords, words));
+    // On a list of places, what follows the name's comma is where it is ("Orange County, California"): it adds to the
+    // name and never makes one by itself, so "california" is no county (`placeList`).
+    const comma = places ? entry.name.lastIndexOf(",") : -1;
+    const head = comma > 0 ? normalize(entry.name.slice(0, comma)).split(" ") : nameWords;
+    const inHead = (w: string) => head.includes(w) && !GENERIC.has(w);
+    return hasWordSpan(head, compact) || (gapped && inOrder(nameWords, words) && (head === nameWords || words.some(inHead)));
   });
 }
 

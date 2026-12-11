@@ -387,6 +387,28 @@ describe("coverage audit: matching rules", () => {
   it("oldest-presidents: a first name two presidents share offers both", () => {
     expect(judge("oldest-presidents", "andrew")).toEqual({ kind: "typo", suggestions: ["Andrew Jackson", "Andrew Johnson"] });
   });
+  // On a list of places, what follows a name's comma says where it is: "california" put Orange County, California
+  // (#6) in the box on US counties (list judge, Dec 11). A state is no county; the name with it still counts.
+  it.each([
+    ["us-counties", "california"],
+    ["us-counties", "texas"],
+    ["us-counties", "florida"],
+    ["rivers", "surrey"],
+  ])("%s: %s, only the place a name is in, is no answer", (id, guess) => {
+    expect(judge(id, guess)).not.toHaveProperty("entry");
+    expect(judge(id, guess)).not.toHaveProperty("suggestions");
+  });
+  it("us-metros: kansas is Kansas City to confirm, never Manhattan, Kansas", () => {
+    expect(judge("us-metros", "kansas")).toMatchObject({ entry: expect.objectContaining({ name: "Kansas City" }), corrected: true });
+  });
+  it.each([
+    ["us-counties", "orange county california", "Orange County, California"],
+    ["us-counties", "orange county, florida", "Orange County, Florida"],
+    ["us-counties", "orange county", "Orange County, California"],
+  ])("%s: %s is still %s", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
+  });
+
   // Elsewhere the list's order is fame enough: a first name is still its star.
   it.each([
     ["nba-points", "michael", "Michael Jordan"],
