@@ -591,6 +591,12 @@ export const STATE_FORMS: Record<string, string[]> = {
   Washington: ["Washington State"],
   "New York": ["New York State", "NY State"],
   Virginia: ["Virgina"],
+  // The direction shortened, as on forms: "n carolina", "w. virginia" (first-states judge, Dec 11).
+  "North Carolina": ["N. Carolina"],
+  "South Carolina": ["S. Carolina"],
+  "North Dakota": ["N. Dakota"],
+  "South Dakota": ["S. Dakota"],
+  "West Virginia": ["W. Virginia"],
 };
 
 export const INTENT: Record<string, Intent> = {

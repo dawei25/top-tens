@@ -439,6 +439,8 @@ const STATE_JUNK = [
   // us-coastline judge (Dec 11): "U.S." put Hawaii in the box (validate.ts `countryAliasOnState`).
   "U.S.", "Hawaii State Police", "Hawaiian Population", "Hawaii people", "Hawai'i Resident", "From Away",
   "Maine Forest Service", "Casco Terrace", "Maine Lake Country", "Maine lakes",
+  // A law, a team and jokes among ranks 11+ once their redirects were cached (first-states, Dec 11).
+  "Utah law", "Salt Lake Seagulls", "Taxifornia", "Haweewee", "Montucky",
 ];
 
 /** People among the earlier years' richest who have died: naming one is free. */

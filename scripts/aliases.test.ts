@@ -2375,6 +2375,14 @@ describe("aliases as built: what players type", () => {
       ["first-states", "new york", "near New York"],
       ["first-states", "rhode island", "near Rhode Island"],
       ["first-states", "carolina", "choose North Carolina | South Carolina"],
+      // A state's direction shortened, as people write it on forms (intent.ts STATE_FORMS; judge, Dec 11).
+      ["first-states", "s carolina", "correct South Carolina"],
+      ["first-states", "s. carolina", "correct South Carolina"],
+      ["first-states", "n carolina", "near North Carolina"],
+      ["first-states", "n. carolina", "near North Carolina"],
+      ["first-states", "w virginia", "near West Virginia"],
+      ["first-states", "n dakota", "near North Dakota"],
+      ["first-states", "s. dakota", "near South Dakota"],
       // Die Hard ranks by the gross the page's franchise table gives it, so "die hard" asks which one; Elf is #11.
       ["christmas-films", "die hard", "choose Die Hard | Die Hard 2"],
       ["christmas-films", "the grinch", "correct The Grinch"],
