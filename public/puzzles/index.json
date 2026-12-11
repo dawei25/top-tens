@@ -934,13 +934,6 @@
   "debut": true
  },
  {
-  "id": "theme-parks",
-  "title": "Most visited theme parks",
-  "category": "Entertainment",
-  "blitz": true,
-  "debut": true
- },
- {
   "id": "germany-cities",
   "title": "Largest cities in Germany",
   "category": "Geography",
