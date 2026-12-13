@@ -84,6 +84,13 @@ measure of how well the picks match his taste.
 | Dec 14 | Fri 18 | countries-exports / pixar-films | no answer, scheduled as proposed | ten days after gold-reserves (five shared answers) |
 | Dec 14 | Sat 19 | peak-countries / fast-food-chains | no answer, scheduled as proposed | a hard day (casual 6); late in the week, eight days after high-capitals |
 | Dec 14 | Sun 20 | christmas-songs / canada-cities | no answer, scheduled as proposed | offered Christmas Eve instead (needs one more new list for Dec 20): no answer |
+| Dec 21 | Mon 21 | first-states / container-ports | no answer, scheduled as proposed | Sun Dec 13 18:00 HKT fallback (the lineup went out Fri Dec 11); all seven new, judged daily-list and audited (84 to 196 guesses each); casual 8 |
+| Dec 21 | Tue 22 | pharma-companies / europe-area | no answer, scheduled as proposed | fixed before approval (one exchange rate, Bayer #10); casual 8 |
+| Dec 21 | Wed 23 | monuments / films-gross | no answer, scheduled as proposed | last week's fix-first list, now with Notre-Dame and the Great Wall; casual 7 |
+| Dec 21 | Thu 24 | germany-cities / languages | no answer, scheduled as proposed | end-of-2025 figures (Bremen #10); ten days after japan-cities; casual 7 |
+| Dec 21 | Fri 25 | christmas-films / military-spending | no answer, scheduled as proposed | Christmas Day; casual 6 |
+| Dec 21 | Sat 26 | body-elements / expensive-films | no answer, scheduled as proposed | late in the week (the elements-crust format again); casual 8 |
+| Dec 21 | Sun 27 | immigrant-countries / nobel-countries | no answer, scheduled as proposed | UN 2024 figures for nine edited rows; an easy Sunday (casual 9). Spares: oldest-presidents (held a week: US history beside first-states), us-counties |
 
 Players' signals (not the owner's): painters (Nov 17 daily) drew one note and one down, too hard: "obscure for the
 average player; free play, not a daily". One player, so logged, not acted on; judges should weigh it for art lists.

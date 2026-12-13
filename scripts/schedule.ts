@@ -151,7 +151,8 @@ export function nextEntries(
 
 /**
  * Give each entry without one its own Today's Blitz, a different topic from the day's list. First a list that never
- * ran either way, deepest Blitz first, keeping lists that could be a daily list for that pool. When none is left, a
+ * ran either way, deepest Blitz first, never one approved for Today's list (a Blitz is free play, so it would no
+ * longer be fresh for its own day). When none is left, a
  * day doesn't wait for one (owner): a rerun of a list that already ran (so it is in random play), never the day's
  * list's category, never one that ran as a Blitz in the last `BLITZ_RERUN_DAYS` days or runs again on a later day, the
  * one that ran longest ago first. For variety it avoids the day's list's category and the day before's Blitz
@@ -163,11 +164,12 @@ export function assignBlitz(entries: DailyEntry[], schedule: DailyEntry[], verdi
   const all = [...schedule, ...entries];
   const taken = usedIds(all);
   const depth = (id: string) => verdicts.get(id)?.blitzCasual?.scored ?? 0;
-  const listCandidate = (id: string) => (listOk(verdicts.get(id)) ? 1 : 0);
   const ok = lists.map((l) => l.id).filter((id) => blitzOk(info.get(id), verdicts.get(id)));
+  // A day's Blitz is free play (owner, Nov 9): a list approved for Today's list that hasn't run waits for its own day,
+  // fresh, and is never a Blitz before it (Dec 13: the two spare dailies were picked for Dec 23 and 24).
   const pool = ok
-    .filter((id) => !taken.has(id))
-    .sort((a, b) => listCandidate(a) - listCandidate(b) || depth(b) - depth(a) || (verdicts.get(b)?.priority ?? 0) - (verdicts.get(a)?.priority ?? 0));
+    .filter((id) => !taken.has(id) && !listOk(verdicts.get(id)))
+    .sort((a, b) => depth(b) - depth(a) || (verdicts.get(b)?.priority ?? 0) - (verdicts.get(a)?.priority ?? 0));
   // Tags past the first (broad) one: "usa", "cities", "basketball".
   const same: Record<string, string> = { us: "usa", "united states": "usa", "us states": "usa" };
   const tags = (id?: string) => (id ? (verdicts.get(id)?.tags ?? []).slice(1).map((t) => same[t] ?? t) : []);

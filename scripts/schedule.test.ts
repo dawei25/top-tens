@@ -108,6 +108,21 @@ describe("Today's Blitz", () => {
     // No fresh Blitz left: the rerun that ran longest ago, outside the day's category (ran-sport is Sports, like day2).
     expect(entries[1].blitz).toBe("ran-geo");
   });
+  // A day's Blitz is free play since Nov 9: a list named as one joins random play that day. An approved daily that hasn't
+  // run is a spare waiting for its own day, so it never becomes a Blitz (Dec 13: the fill took the Dec 21 week's two
+  // spare dailies, oldest-presidents and us-counties, for Dec 23 and 24).
+  it("never takes an approved daily that hasn't run, which would put it in free play before its day", () => {
+    const spare = [...lists, list("spare", "Culture")];
+    const sv = verdicts(...[...v.values()], verdict("spare", { blitz: true, list: true }));
+    const entries: DailyEntry[] = [
+      { n: 4, date: "2026-11-20", id: "day1" },
+      { n: 5, date: "2026-11-21", id: "day2" },
+      { n: 6, date: "2026-11-22", id: "day1" },
+    ];
+    assignBlitz(entries, schedule, sv, spare);
+    expect(entries.map((e) => e.blitz)).not.toContain("spare");
+  });
+
   it("never reruns the day's category, a Blitz from the last 30 days, a later day's list, or a list not Blitz-ready", () => {
     const days = Array.from({ length: 5 }, (_, i): DailyEntry => ({ n: 10 + i, date: addDays("2026-11-20", i), id: "day2" }));
     assignBlitz(days, [...schedule, { n: 3, date: "2026-11-19", id: "s", blitz: "fresh" }], v, lists);

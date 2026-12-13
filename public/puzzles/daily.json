@@ -370,5 +370,47 @@
   "date": "2026-12-20",
   "id": "christmas-songs",
   "blitz": "canada-cities"
+ },
+ {
+  "n": 63,
+  "date": "2026-12-21",
+  "id": "first-states",
+  "blitz": "container-ports"
+ },
+ {
+  "n": 64,
+  "date": "2026-12-22",
+  "id": "pharma-companies",
+  "blitz": "europe-area"
+ },
+ {
+  "n": 65,
+  "date": "2026-12-23",
+  "id": "monuments",
+  "blitz": "films-gross"
+ },
+ {
+  "n": 66,
+  "date": "2026-12-24",
+  "id": "germany-cities",
+  "blitz": "languages"
+ },
+ {
+  "n": 67,
+  "date": "2026-12-25",
+  "id": "christmas-films",
+  "blitz": "military-spending"
+ },
+ {
+  "n": 68,
+  "date": "2026-12-26",
+  "id": "body-elements",
+  "blitz": "expensive-films"
+ },
+ {
+  "n": 69,
+  "date": "2026-12-27",
+  "id": "immigrant-countries",
+  "blitz": "nobel-countries"
  }
 ]

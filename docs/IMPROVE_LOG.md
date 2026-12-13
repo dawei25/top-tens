@@ -2,6 +2,15 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-13, weekly lineup (Dec 21-27), Sunday fallback
+
+- No answer from the owner by Sun Dec 13 18:00 HKT (no edits or comments on the doc): scheduled as proposed, n=63
+  to 69. Spares oldest-presidents and us-counties stay held for a later week.
+- The Blitz fill first picked the two spares as the Dec 23 and 24 Blitzes, which would have released them into free
+  play before their own day. Fixed in `assignBlitz` with a test; the Blitzes are the two new free-play lists
+  (container-ports, europe-area), then reruns.
+- Supabase is still paused (its address doesn't resolve), so no notes, ratings or misses again.
+
 ## 2026-12-11, weekly lineup (Dec 21-27), proposed
 
 - The Supabase project has been paused since about Dec 6: its address no longer resolves, and the last good read was
