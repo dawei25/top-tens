@@ -2804,6 +2804,74 @@ describe("aliases as built: what players type", () => {
       expect(entry("monuments", "Buckingham Palace")?.rank).toBe(53);
     });
   });
+
+  describe("list judges, Dec 14", () => {
+    // The verdicts on the Dec 21-27 dailies and Blitz lists: names a fan types, and plain words that were aliases.
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it.each([
+      // Frankfurt's old English name. Once Frankfort, Kentucky was a known name (state-capitals), "frankfort" read as
+      // that city, not a slip of Frankfurt's (intent.ts CITY_FORMS).
+      ["germany-cities", "frankfort", "correct Frankfurt"],
+      // Dell was Dell Computer until 2003; the others by their full names, which read as free known names.
+      ["tech-companies", "dell computer", "correct Dell Technologies"],
+      ["tech-companies", "dell computers", "correct Dell Technologies"],
+      ["tech-companies", "dell inc.", "correct Dell Technologies"],
+      ["tech-companies", "cisco systems", "near Cisco"],
+      ["tech-companies", "international business machines", "near IBM"],
+      ["tech-companies", "sony group", "near Sony"],
+      // The films by their Japanese titles, as fans write them.
+      ["anime-films", "sen to chihiro no kamikakushi", "correct Spirited Away"],
+      ["anime-films", "sen to chihiro", "correct Spirited Away"],
+      ["anime-films", "sen and chihiro", "correct Spirited Away"],
+      ["anime-films", "hauru no ugoku shiro", "correct Howl's Moving Castle"],
+      ["anime-films", "how do you live?", "correct The Boy and the Heron"],
+      ["anime-films", "kimitachi wa do ikiru ka", "correct The Boy and the Heron"],
+      ["anime-films", "mugen ressha", "correct Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train"],
+      ["anime-films", "mugen ressha-hen", "correct Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train"],
+      ["anime-films", "gake no ue no ponyo", "near Ponyo"],
+      ["anime-films", "tenki no ko", "near Weathering with You"],
+      // Smash spelled out ("smash brothers ultimate" already worked); Pokémon games by their fans' short forms.
+      ["switch-games", "super smash brothers", "correct Super Smash Bros. Ultimate"],
+      ["switch-games", "smash brothers", "correct Super Smash Bros. Ultimate"],
+      ["switch-games", "pokemon za", "near Pokémon Legends: Z-A"],
+      ["switch-games", "swsh", "correct Pokémon Sword and Shield"],
+    ])("%s: %s -> %s", (id, guess, expected) => {
+      expect(read(id, guess)).toBe(expected);
+    });
+    it.each([
+      // Plain words that were aliases: "superhero" cost a life at #32, "first movie" at #16.
+      ["anime-films", "superhero"],
+      ["anime-films", "super hero"],
+      ["anime-films", "first movie"],
+      // A government and a region, not the country.
+      ["africa-area", "sisi regime"],
+      // No worldwide Switch figure: the page's 6.77 million is physical copies in Japan, France and Spain.
+      ["switch-games", "minecraft"],
+    ])("%s: %s is no miss", (id, guess) => {
+      expect(read(id, guess)).not.toMatch(/^near /);
+    });
+    it("anime-films and africa-area: the plain-word and region aliases are gone", () => {
+      expect(entry("anime-films", "Dragon Ball Super: Super Hero")?.aliases).not.toContain("Super Hero");
+      expect(entry("anime-films", "Pokémon: The First Movie")?.aliases).not.toContain("The First Movie");
+      expect(entry("africa-area", "Egypt")?.aliases).not.toContain("Sisi regime");
+      const drc = entry("africa-area", "Democratic Republic of the Congo")?.aliases ?? [];
+      expect(drc.filter((a) => /^east/i.test(a))).toEqual([]);
+    });
+    it("switch-games: Minecraft is free and said plainly; figures the page counts in Japan alone say so", () => {
+      expect(read("switch-games", "minecraft")).toBe("known");
+      expect(entry("switch-games", "Minecraft")).toBeUndefined();
+      expect(entry("switch-games", "Human: Fall Flat")?.value).toBe("2 million (Japan only, May 2024)");
+      expect(entry("switch-games", "Dragon Quest III HD-2D Remake")?.value).toBe("1 million (Japan only, March 2025)");
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {
