@@ -7247,11 +7247,28 @@ export const TOPICS: Topic[] = [
     // The rest have no army (Andorra, Liechtenstein, Tuvalu) or are ones the page leaves out ("Not included in the list
     // are the militaries of ... Andorra, Bhutan, Comoros, Eswatini, Monaco ... and Tonga").
     unlistedValue: "not counted",
-    // Armed forces by name, as "indian army" and "us military" already read (list judge, Dec 14).
+    // Armed forces by name, as "indian army" and "us military" already read (list judge, Dec 14). The lexicon gives
+    // armed forces no country (aliases.ts `armedForce`), so the names military-spending's redirects give are here too:
+    // until Dec 14 they reached this list only through the lexicon.
     aliases: {
       China: ["PLA", "People's Liberation Army"],
       "North Korea": ["KPA", "Korean People's Army"],
       Israel: ["IDF", "Israel Defense Forces", "Israeli Defense Forces"],
+      Russia: [
+        "Russian Armed Forces", "Russian military", "Armed Forces of the Russian Federation", "Russian Federation Armed Forces",
+        "Russian Defence Forces", "Russia armed forces", "Russia military", "Russian Federation Army",
+      ],
+      Japan: [
+        "Japan Self-Defense Forces", "Japanese Self-Defense Forces", "Japan Self-Defence Forces", "Japanese Self-Defence Forces",
+        "Japanese armed forces", "Japanese military", "Japanese Defense Force", "Japanese Defence Force",
+      ],
+      Australia: ["Australian Defence Force"],
+      Netherlands: ["Netherlands Armed Forces"],
+      Algeria: ["Algerian People's National Army"],
+      Singapore: ["Singapore Armed Forces"],
+      Pakistan: ["Pakistan Armed Forces"],
+      Kuwait: ["Kuwait Armed Forces"],
+      Iraq: ["Iraqi Armed Forces"],
     },
     // Armed groups and alliances are no country: free, said plainly ("taliban" offered Taiwan).
     knownNames: ["Taliban", "Hamas", "Hezbollah", "Houthis", "Wagner Group", "ISIS", "Islamic State", "al-Qaeda", "NATO"],
