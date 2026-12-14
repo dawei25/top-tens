@@ -7682,12 +7682,22 @@ export const TOPICS: Topic[] = [
     skip: ["The Red Turtle"],
     aliases: {
       "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": ["Infinity Castle", "Demon Slayer Infinity Castle"],
-      "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train": ["Mugen Train", "Demon Slayer Mugen Train"],
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train": [
+        "Mugen Train", "Demon Slayer Mugen Train", "Mugen Ressha-hen", "Mugen Ressha",
+      ],
       "Your Name": ["Kimi no Na wa"],
+      // The Japanese titles fans write (judge, Dec 14).
+      "Spirited Away": ["Sen to Chihiro no Kamikakushi", "Sen to Chihiro", "Sen and Chihiro"],
+      "Howl's Moving Castle": ["Hauru no Ugoku Shiro"],
+      "The Boy and the Heron": ["How Do You Live?", "Kimitachi wa Dō Ikiru ka"],
+      Ponyo: ["Gake no Ue no Ponyo"],
+      "Weathering with You": ["Tenki no Ko"],
       "The First Slam Dunk": ["Slam Dunk"],
       "One Piece Film: Red": ["One Piece Red"],
       "My Neighbor Totoro": ["Totoro"],
     },
+    // Subtitles that are plain words: "superhero" cost a life at #32, "first movie" at #16 (judge, Dec 14).
+    junkAliases: ["Super Hero", "The First Movie"],
   },
 ];
 
