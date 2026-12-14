@@ -992,5 +992,47 @@
   "category": "Entertainment",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "africa-area",
+  "title": "Largest African countries by area",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "state-income",
+  "title": "US states with the highest household income",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "tech-companies",
+  "title": "Largest tech companies by revenue",
+  "category": "Business",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "spanish-countries",
+  "title": "Countries with the most Spanish speakers",
+  "category": "Culture",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "switch-games",
+  "title": "Best-selling Nintendo Switch games",
+  "category": "Entertainment",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "anime-films",
+  "title": "Highest-grossing anime films",
+  "category": "Entertainment",
+  "blitz": true,
+  "debut": true
  }
 ]
