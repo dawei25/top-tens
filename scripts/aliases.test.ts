@@ -2976,6 +2976,18 @@ describe("aliases as built: what players type", () => {
       expect(deepest("solar-countries")).toBe(17);
     });
 
+    it("pharma-companies and container-ports (Dec 22 daily, Dec 21 Blitz): no rank an unranked figure may beat", () => {
+      // "Teva is #20" while Boehringer Ingelheim's $29.37 billion (2024) is bigger; Savannah #35 below Jeddah's 2023 5.6
+      // million TEU, and Yingkou #34 too: Jeddah's 5,586 thousand beats its 5,560, though both show as 5.6 million.
+      for (const id of ["pharma-companies", "container-ports"]) expect(rankedBelowUnranked(built(id)), id).toEqual([]);
+      const deepest = (id: string) => Math.max(...[...built(id).answers, ...built(id).extras].map((e) => e.rank));
+      expect(deepest("pharma-companies")).toBe(17);
+      expect(entry("pharma-companies", "Teva")).toMatchObject({ rank: 0, value: "$17.26 billion" });
+      expect(entry("pharma-companies", "Gilead Sciences")).toMatchObject({ rank: 0, value: "$29.44 billion" });
+      expect(deepest("container-ports")).toBe(33);
+      expect(entry("container-ports", "Yingkou")).toMatchObject({ rank: 0, value: "5.6 million TEU" });
+    });
+
     it.each([
       // Both Demon Slayer films are "the movie" (it was Mugen Train's alone, scoring #2 for a player who meant #1). Both
       // in the top 10, neither stands out: both are offered, free, as "demon slayer" is; once one is found, the other
