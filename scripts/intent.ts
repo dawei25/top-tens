@@ -401,6 +401,10 @@ export const CITY_FORMS: string[][] = [
   ["Vienna", "Wien"],
   ["Munich", "München", "Muenchen"],
   ["Cologne", "Köln", "Koeln"],
+  // Its old English name ("Frankfort-on-the-Main"): once Frankfort, Kentucky was a known name (state-capitals),
+  // "frankfort" read as that city, not a slip of Frankfurt (judge, Dec 14). A city list with Frankfort, Kentucky and
+  // no Frankfurt would give it these names; none has it (state-capitals' noun is "state capitals", not "cities").
+  ["Frankfurt", "Frankfurt am Main", "Frankfort"],
   ["Nuremberg", "Nürnberg"],
   ["Hanover", "Hannover"],
   ["Naples", "Napoli"],
