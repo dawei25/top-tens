@@ -981,8 +981,7 @@
   "id": "rice-countries",
   "title": "Countries that grow the most rice",
   "category": "Business",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "film-directors",

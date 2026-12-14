@@ -7252,7 +7252,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "rice-countries",
-    debut: true,
     category: "Business",
     title: "Countries that grow the most rice",
     noun: "countries",
