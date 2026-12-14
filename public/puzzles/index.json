@@ -969,8 +969,7 @@
   "id": "solar-countries",
   "title": "Countries with the most solar power",
   "category": "Science",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "military-personnel",

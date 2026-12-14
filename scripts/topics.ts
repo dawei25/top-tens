@@ -7160,7 +7160,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "solar-countries",
-    debut: true,
     category: "Science",
     title: "Countries with the most solar power",
     noun: "countries",
@@ -7169,7 +7168,7 @@ export const TOPICS: Topic[] = [
     // Ember's figures for the end of 2025: China has more than all the others together. France (#10, 31.23 GW) leads
     // South Korea (#11, 30.35 GW) by 0.88 GW; Italy and Australia (#8 and #9) are 0.12 GW apart. Rows the page marks
     // with another year ("United Arab Emirates (2024)", "Algeria (2026)") are left out of the ranking and show that
-    // year's figure. Pakistan's rooftop panels barely show in its 3.72 GW, which counts grid-reported capacity.
+    // year's figure.
     tables: [0],
     name: "Country",
     value: "Cap. (GW)",
@@ -7186,8 +7185,12 @@ export const TOPICS: Topic[] = [
         dated: { perYear: { col: "Country" } },
       },
     ],
-    // Sovereign states only: Puerto Rico, Hong Kong, Guam and New Caledonia (the table's) are free.
-    skip: ["World", ...DEPENDENCIES],
+    // Sovereign states only: Puerto Rico, Hong Kong, Guam and New Caledonia (the table's) are free. So are three
+    // countries whose capacity can't have made the power the same row says it did (list judge, Dec 14): Pakistan's
+    // 3.72 GW gave 36.61 TWh, a 112% capacity factor (the world's is 13%; at that, its output means about 32 GW,
+    // above France's 31.23), as the figure counts grid-reported plants and leaves out its rooftop boom; DR Congo's
+    // 0.03 GW gave 2.51 TWh and Iraq's 0.04 GW 0.43 TWh, the same impossible ratio. No rank, no life.
+    skip: ["World", ...DEPENDENCIES, "Pakistan", "DR Congo", "Democratic Republic of the Congo", "Iraq"],
     universe: "countries",
   },
   {
