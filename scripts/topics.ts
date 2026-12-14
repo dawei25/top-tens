@@ -7192,7 +7192,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "military-personnel",
-    debut: true,
     category: "Geography",
     title: "Countries with the largest armed forces",
     noun: "countries",
@@ -7230,7 +7229,21 @@ export const TOPICS: Topic[] = [
     // The rest have no army (Andorra, Liechtenstein, Tuvalu) or are ones the page leaves out ("Not included in the list
     // are the militaries of ... Andorra, Bhutan, Comoros, Eswatini, Monaco ... and Tonga").
     unlistedValue: "not counted",
-    junkAliases: ["North Korean languages", "North Corean languages", "Federal troops", "Ayatollah regime", "Derg Peoples army"],
+    // Armed forces by name, as "indian army" and "us military" already read (list judge, Dec 14).
+    aliases: {
+      China: ["PLA", "People's Liberation Army"],
+      "North Korea": ["KPA", "Korean People's Army"],
+      Israel: ["IDF", "Israel Defense Forces", "Israeli Defense Forces"],
+    },
+    // Armed groups and alliances are no country: free, said plainly ("taliban" offered Taiwan).
+    knownNames: ["Taliban", "Hamas", "Hezbollah", "Houthis", "Wagner Group", "ISIS", "Islamic State", "al-Qaeda", "NATO"],
+    // Redirects that are no name of the country's forces today: a 1770s army, a sports team, the Derg's army and a
+    // wartime coalition (list judge, Dec 14).
+    junkAliases: [
+      "North Korean languages", "North Corean languages", "Federal troops", "Ayatollah regime", "Derg Peoples army",
+      "Continental Military", "Continental Armed Forces", "Team USA", "Ethiopian Revolutionary Army",
+      "Coalition of Ethiopian security forces",
+    ],
     skip: DEPENDENCIES,
     universe: "countries",
   },

@@ -976,8 +976,7 @@
   "id": "military-personnel",
   "title": "Countries with the largest armed forces",
   "category": "Geography",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "rice-countries",
