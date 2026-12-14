@@ -6610,6 +6610,2238 @@
    ],
    "easy": false,
    "verified": true
+  },
+  {
+   "id": "shakespeare-plays",
+   "kind": "culture",
+   "question": "How many plays did Shakespeare write?",
+   "unit": "plays",
+   "answer": 39,
+   "definition": "counting the ones he wrote with others",
+   "fact": "The First Folio, printed after his death, collected 36 of them, and he also wrote 154 sonnets.",
+   "source": {
+    "title": "William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+   },
+   "easy": true
+  },
+  {
+   "id": "most-oscars-one-film",
+   "kind": "culture",
+   "question": "What is the most Oscars a single film has won?",
+   "unit": "awards",
+   "answer": 11,
+   "fact": "Three films share the record: Ben-Hur, Titanic and The Lord of the Rings: The Return of the King.",
+   "source": {
+    "title": "List of Academy Award–winning films",
+    "url": "https://en.wikipedia.org/wiki/List_of_Academy_Award%E2%80%93winning_films"
+   },
+   "easy": true
+  },
+  {
+   "id": "titanic-film-length",
+   "kind": "culture",
+   "question": "How long is James Cameron's film Titanic?",
+   "unit": "minutes",
+   "answer": 195,
+   "definition": "the cinema release",
+   "fact": "The studio asked for an hour to be cut, and its budget came to about a million dollars for every minute on screen.",
+   "source": {
+    "title": "Titanic (1997 film)",
+    "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+   },
+   "easy": true
+  },
+  {
+   "id": "uno-cards",
+   "kind": "culture",
+   "question": "How many cards are in a deck of Uno?",
+   "unit": "cards",
+   "answer": 112,
+   "definition": "decks made since 2015",
+   "fact": "Each of the four colours has 25 cards, and the rest are Wild cards, three of them blank for house rules.",
+   "source": {
+    "title": "Uno (card game)",
+    "url": "https://en.wikipedia.org/wiki/Uno_(card_game)"
+   },
+   "easy": false
+  },
+  {
+   "id": "agatha-christie-novels",
+   "kind": "culture",
+   "question": "How many detective novels did Agatha Christie write?",
+   "unit": "detective novels",
+   "answer": 66,
+   "fact": "She is the best-selling novelist of all time, with more than two billion copies sold.",
+   "source": {
+    "title": "Agatha Christie",
+    "url": "https://en.wikipedia.org/wiki/Agatha_Christie"
+   },
+   "easy": false
+  },
+  {
+   "id": "twelfth-day-gifts",
+   "kind": "culture",
+   "question": "How many gifts does the true love send on the twelfth day alone?",
+   "unit": "gifts",
+   "answer": 78,
+   "definition": "in The Twelve Days of Christmas",
+   "fact": "Each day repeats every gift that came before, so by the end of the song the total comes to 364.",
+   "source": {
+    "title": "The Twelve Days of Christmas (song)",
+    "url": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
+   },
+   "easy": false
+  },
+  {
+   "id": "white-christmas-sales",
+   "kind": "culture",
+   "question": "How many copies has Bing Crosby's White Christmas sold?",
+   "unit": "million copies",
+   "answer": 50,
+   "definition": "his recording alone",
+   "fact": "It is the best-selling single of all time, and other singers' versions of the song more than double that.",
+   "source": {
+    "title": "White Christmas (song)",
+    "url": "https://en.wikipedia.org/wiki/White_Christmas_(song)"
+   },
+   "easy": false
+  },
+  {
+   "id": "sherlock-holmes-stories",
+   "kind": "culture",
+   "question": "How many stories did Arthur Conan Doyle write about Sherlock Holmes?",
+   "unit": "stories",
+   "answer": 60,
+   "definition": "novels and short stories",
+   "fact": "There are 56 short stories and 4 novels, even though Doyle killed Holmes off in The Final Problem.",
+   "source": {
+    "title": "Canon of Sherlock Holmes",
+    "url": "https://en.wikipedia.org/wiki/Canon_of_Sherlock_Holmes"
+   },
+   "easy": false
+  },
+  {
+   "id": "peanuts-strips",
+   "kind": "culture",
+   "question": "How many comic strips of Peanuts did Charles Schulz draw?",
+   "unit": "comic strips",
+   "answer": 17897,
+   "definition": "daily and Sunday, over nearly 50 years",
+   "fact": "He drew every one himself with no assistants, even the lettering.",
+   "source": {
+    "title": "Peanuts",
+    "url": "https://en.wikipedia.org/wiki/Peanuts"
+   },
+   "easy": false
+  },
+  {
+   "id": "super-mario-levels",
+   "kind": "culture",
+   "question": "How many levels are in the original Super Mario Bros.?",
+   "unit": "levels",
+   "answer": 32,
+   "fact": "It has eight worlds of four levels each, and the NES game sold more than 40 million copies.",
+   "source": {
+    "title": "Super Mario Bros.",
+    "url": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+   },
+   "easy": true
+  },
+  {
+   "id": "longest-dictionary-word",
+   "kind": "culture",
+   "question": "How many letters are in the longest word in major English dictionaries?",
+   "unit": "letters",
+   "answer": 45,
+   "fact": "Pneumonoultramicroscopicsilicovolcanoconiosis, a lung disease from fine volcanic dust, was made up to be the longest word.",
+   "source": {
+    "title": "Longest word in English",
+    "url": "https://en.wikipedia.org/wiki/Longest_word_in_English"
+   },
+   "easy": true
+  },
+  {
+   "id": "chess-first-moves",
+   "kind": "culture",
+   "question": "How many moves can White choose from to open a game of chess?",
+   "unit": "moves",
+   "answer": 20,
+   "fact": "Each pawn can go one or two squares and each knight has two, and after two moves each side, 72,078 positions are possible.",
+   "source": {
+    "title": "Shannon number",
+    "url": "https://en.wikipedia.org/wiki/Shannon_number"
+   },
+   "easy": true
+  },
+  {
+   "id": "longest-test-match",
+   "kind": "sports",
+   "question": "How long did the longest Test cricket match go on?",
+   "unit": "days",
+   "answer": 12,
+   "definition": "start to finish, rest days included",
+   "fact": "After nine days of play England had reached 654 for 5, and it was left a draw so they would not miss the boat home.",
+   "source": {
+    "title": "Timeless Test",
+    "url": "https://en.wikipedia.org/wiki/Timeless_Test"
+   },
+   "easy": false
+  },
+  {
+   "id": "long-jump-record",
+   "kind": "sports",
+   "question": "How far is the men's long jump world record?",
+   "unit": "metres",
+   "answer": 8.95,
+   "fact": "Mike Powell set it in Tokyo, beating Bob Beamon's 8.90 m, which had stood for almost 23 years.",
+   "source": {
+    "title": "Long jump",
+    "url": "https://en.wikipedia.org/wiki/Long_jump"
+   },
+   "easy": true
+  },
+  {
+   "id": "hour-record",
+   "kind": "sports",
+   "question": "How far has a cyclist ridden in one hour on a track?",
+   "unit": "kilometres",
+   "answer": 56.792,
+   "definition": "the men's hour record",
+   "fact": "Filippo Ganna set it in Grenchen, Switzerland, and the women's record, set by Vittoria Bussi, is 50.455 km.",
+   "source": {
+    "title": "Hour record",
+    "url": "https://en.wikipedia.org/wiki/Hour_record"
+   },
+   "easy": false
+  },
+  {
+   "id": "fastest-world-cup-goal",
+   "kind": "sports",
+   "question": "How soon after kick-off was the fastest goal in a World Cup match?",
+   "unit": "seconds",
+   "answer": 11,
+   "fact": "Hakan Şükür scored it for Turkey against South Korea, in less time than it takes to read this sentence.",
+   "source": {
+    "title": "List of FIFA World Cup records and statistics",
+    "url": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_records_and_statistics"
+   },
+   "easy": false
+  },
+  {
+   "id": "fewest-darts-501",
+   "kind": "sports",
+   "question": "How many darts does it take, at least, to finish a game of 501?",
+   "unit": "darts",
+   "answer": 9,
+   "fact": "Three darts score at most three treble 20s, so nobody can finish from 501 in fewer than three turns.",
+   "source": {
+    "title": "Nine-dart finish",
+    "url": "https://en.wikipedia.org/wiki/Nine-dart_finish"
+   },
+   "easy": true
+  },
+  {
+   "id": "tour-de-france-fastest",
+   "kind": "sports",
+   "question": "How fast was the fastest Tour de France ever won, on average?",
+   "unit": "kilometres per hour",
+   "answer": 43.4,
+   "definition": "the winner's average speed, to 2026",
+   "fact": "Tadej Pogačar rode it, nearly twice as fast as the slowest winner, Firmin Lambot, at 24.1 km/h.",
+   "source": {
+    "title": "Tour de France records and statistics",
+    "url": "https://en.wikipedia.org/wiki/Tour_de_France_records_and_statistics"
+   },
+   "easy": false
+  },
+  {
+   "id": "serena-grand-slams",
+   "kind": "sports",
+   "question": "How many titles did Serena Williams win in Grand Slam singles?",
+   "unit": "titles",
+   "answer": 23,
+   "fact": "That is the most of any player in the Open Era, and the second most of all time.",
+   "source": {
+    "title": "Serena Williams",
+    "url": "https://en.wikipedia.org/wiki/Serena_Williams"
+   },
+   "easy": true
+  },
+  {
+   "id": "biggest-international-win",
+   "kind": "sports",
+   "question": "What is the biggest winning margin in an international football match?",
+   "unit": "goals",
+   "answer": 31,
+   "fact": "Australia beat American Samoa 31 to 0 in a World Cup qualifier, and Archie Thompson scored 13 of the goals.",
+   "source": {
+    "title": "Australia 31–0 American Samoa",
+    "url": "https://en.wikipedia.org/wiki/Australia_31%E2%80%930_American_Samoa"
+   },
+   "easy": false
+  },
+  {
+   "id": "nba-shot-clock",
+   "kind": "sports",
+   "question": "How long does an NBA team have to take a shot?",
+   "unit": "seconds",
+   "answer": 24,
+   "definition": "the shot clock",
+   "fact": "Before the clock, teams in the lead could just hold the ball, and the Fort Wayne Pistons once beat the Minneapolis Lakers 19 to 18.",
+   "source": {
+    "title": "Shot clock",
+    "url": "https://en.wikipedia.org/wiki/Shot_clock"
+   },
+   "easy": true
+  },
+  {
+   "id": "golf-balls-on-the-moon",
+   "kind": "sports",
+   "question": "How many golf balls did Alan Shepard hit on the Moon?",
+   "unit": "golf balls",
+   "answer": 2,
+   "fact": "He used a six iron head fixed to a sample tool, and a study of the images found the second ball went about 40 yards.",
+   "source": {
+    "title": "Apollo 14",
+    "url": "https://en.wikipedia.org/wiki/Apollo_14"
+   },
+   "easy": true
+  },
+  {
+   "id": "longest-boxing-match",
+   "kind": "sports",
+   "question": "How long did the longest boxing match last?",
+   "unit": "hours",
+   "answer": 7.3,
+   "fact": "Andy Bowen and Jack Burke fought 110 rounds, until both were too dazed and tired to leave their corners.",
+   "source": {
+    "title": "Andy Bowen",
+    "url": "https://en.wikipedia.org/wiki/Andy_Bowen"
+   },
+   "easy": false
+  },
+  {
+   "id": "cricket-pitch-length",
+   "kind": "sports",
+   "question": "How long is a cricket pitch?",
+   "unit": "metres",
+   "answer": 20.12,
+   "definition": "from one set of stumps to the other",
+   "fact": "That is 22 yards, the length of Gunter's chain, which land surveyors used and cricketers probably borrowed.",
+   "source": {
+    "title": "Cricket pitch",
+    "url": "https://en.wikipedia.org/wiki/Cricket_pitch"
+   },
+   "easy": false
+  },
+  {
+   "id": "horse-sleep",
+   "kind": "animals",
+   "question": "How long does a horse sleep each day?",
+   "unit": "hours",
+   "answer": 2.9,
+   "definition": "on average",
+   "fact": "Horses can doze standing up, but they have to lie down for the deep REM sleep they need.",
+   "source": {
+    "title": "Horse",
+    "url": "https://en.wikipedia.org/wiki/Horse"
+   },
+   "easy": false
+  },
+  {
+   "id": "wild-giant-pandas",
+   "kind": "animals",
+   "question": "How many giant pandas live in the wild?",
+   "unit": "giant pandas",
+   "answer": 1900,
+   "definition": "2024 estimate",
+   "fact": "Their numbers have grown enough that they were moved from endangered to vulnerable.",
+   "source": {
+    "title": "Giant panda",
+    "url": "https://en.wikipedia.org/wiki/Giant_panda"
+   },
+   "easy": false
+  },
+  {
+   "id": "t-rex-length",
+   "kind": "animals",
+   "question": "How long was Tyrannosaurus rex, nose to tail?",
+   "unit": "metres",
+   "answer": 12.3,
+   "definition": "the most complete skeleton found",
+   "fact": "It stood about 4 m tall at the hips and weighed around 8.8 tonnes.",
+   "source": {
+    "title": "Tyrannosaurus",
+    "url": "https://en.wikipedia.org/wiki/Tyrannosaurus"
+   },
+   "easy": false
+  },
+  {
+   "id": "kangaroos-australia",
+   "kind": "animals",
+   "question": "How many kangaroos are there in Australia?",
+   "unit": "million kangaroos",
+   "answer": 42.8,
+   "definition": "2019, in the areas where they are counted",
+   "fact": "The count is made for the commercial harvest, and six years earlier it had been 53.2 million.",
+   "source": {
+    "title": "Kangaroo",
+    "url": "https://en.wikipedia.org/wiki/Kangaroo"
+   },
+   "easy": false
+  },
+  {
+   "id": "emperor-penguin-height",
+   "kind": "animals",
+   "question": "How tall is an emperor penguin, the biggest penguin?",
+   "unit": "metres",
+   "answer": 1.1,
+   "fact": "It weighs about 35 kg, while the smallest, the little blue penguin, stands only about 30 cm tall.",
+   "source": {
+    "title": "Penguin",
+    "url": "https://en.wikipedia.org/wiki/Penguin"
+   },
+   "easy": true
+  },
+  {
+   "id": "flea-jump",
+   "kind": "animals",
+   "question": "How far can a flea jump?",
+   "unit": "centimetres",
+   "answer": 33,
+   "definition": "along the ground, at best",
+   "fact": "That is over a hundred times its own body length, and it can jump 18 cm straight up.",
+   "source": {
+    "title": "Flea",
+    "url": "https://en.wikipedia.org/wiki/Flea"
+   },
+   "easy": false
+  },
+  {
+   "id": "sperm-whale-brain",
+   "kind": "animals",
+   "question": "How heavy is a sperm whale's brain?",
+   "unit": "kilograms",
+   "answer": 7.8,
+   "fact": "It is the largest brain of any animal known, more than five times as heavy as a human's.",
+   "source": {
+    "title": "Sperm whale",
+    "url": "https://en.wikipedia.org/wiki/Sperm_whale"
+   },
+   "easy": false
+  },
+  {
+   "id": "orangutan-arm-span",
+   "kind": "animals",
+   "question": "How wide is a male orangutan's arm span?",
+   "unit": "metres",
+   "answer": 2,
+   "definition": "fingertip to fingertip",
+   "fact": "That is far more than his height, since males stand only about 1.4 m tall.",
+   "source": {
+    "title": "Orangutan",
+    "url": "https://en.wikipedia.org/wiki/Orangutan"
+   },
+   "easy": false
+  },
+  {
+   "id": "hippo-underwater",
+   "kind": "animals",
+   "question": "How long can an adult hippo stay underwater?",
+   "unit": "minutes",
+   "answer": 6,
+   "definition": "before it must come up for air",
+   "fact": "Calves have to come up every two to three minutes, and a hippo asleep underwater rises to breathe without waking.",
+   "source": {
+    "title": "Hippopotamus",
+    "url": "https://en.wikipedia.org/wiki/Hippopotamus"
+   },
+   "easy": false
+  },
+  {
+   "id": "grizzly-bear-speed",
+   "kind": "animals",
+   "question": "How fast can a grizzly bear run?",
+   "unit": "kilometres per hour",
+   "answer": 48,
+   "definition": "highest reliably recorded speed",
+   "fact": "Faster speeds have been claimed but not reliably measured, and even this is faster than any human sprinter.",
+   "source": {
+    "title": "Grizzly bear",
+    "url": "https://en.wikipedia.org/wiki/Grizzly_bear"
+   },
+   "easy": false
+  },
+  {
+   "id": "pisa-lean",
+   "kind": "landmarks",
+   "question": "How far off vertical is the top of the Leaning Tower of Pisa?",
+   "unit": "metres",
+   "answer": 3.9,
+   "definition": "measured sideways from above its base",
+   "fact": "Work to stop it falling pulled it back by 45 cm, after the tilt had reached 5.5 degrees.",
+   "source": {
+    "title": "Leaning Tower of Pisa",
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+   },
+   "easy": false
+  },
+  {
+   "id": "trevi-coins",
+   "kind": "landmarks",
+   "question": "How much money was thrown into Rome's Trevi Fountain in 2016?",
+   "unit": "million euros",
+   "answer": 1.4,
+   "fact": "The coins are collected and given to Caritas, a charity, though people regularly try to steal them.",
+   "source": {
+    "title": "Trevi Fountain",
+    "url": "https://en.wikipedia.org/wiki/Trevi_Fountain"
+   },
+   "easy": false
+  },
+  {
+   "id": "london-eye-capsules",
+   "kind": "landmarks",
+   "question": "How many capsules does the London Eye have?",
+   "unit": "capsules",
+   "answer": 32,
+   "fact": "One stands for each London borough, and they are numbered up to 33 because number 13 is left out.",
+   "source": {
+    "title": "London Eye",
+    "url": "https://en.wikipedia.org/wiki/London_Eye"
+   },
+   "easy": false
+  },
+  {
+   "id": "christ-the-redeemer-height",
+   "kind": "landmarks",
+   "question": "How tall is the Christ the Redeemer statue in Rio de Janeiro?",
+   "unit": "metres",
+   "answer": 30,
+   "definition": "the statue, without its pedestal",
+   "fact": "Its arms stretch 28 m wide, and the whole statue weighs 635 tonnes.",
+   "source": {
+    "title": "Christ the Redeemer (statue)",
+    "url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
+   },
+   "easy": true
+  },
+  {
+   "id": "sagrada-familia-tower",
+   "kind": "landmarks",
+   "question": "How tall is the Sagrada Família's tallest tower?",
+   "unit": "metres",
+   "answer": 172.5,
+   "definition": "finished in 2026",
+   "fact": "That makes it the tallest church in the world, and Gaudí kept it a metre below the hill of Montjuïc.",
+   "source": {
+    "title": "Sagrada Família",
+    "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+   },
+   "easy": false
+  },
+  {
+   "id": "paris-bridges",
+   "kind": "landmarks",
+   "question": "How many bridges cross the Seine in Paris?",
+   "unit": "bridges",
+   "answer": 37,
+   "fact": "The oldest of them, despite its name, is the Pont Neuf, which means New Bridge.",
+   "source": {
+    "title": "List of bridges in Paris",
+    "url": "https://en.wikipedia.org/wiki/List_of_bridges_in_Paris"
+   },
+   "easy": false
+  },
+  {
+   "id": "grand-central-platforms",
+   "kind": "landmarks",
+   "question": "How many platforms does Grand Central Terminal in New York have?",
+   "unit": "platforms",
+   "answer": 44,
+   "fact": "That is more than any other station in the world, serving 67 tracks on two levels.",
+   "source": {
+    "title": "Grand Central Terminal",
+    "url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal"
+   },
+   "easy": false
+  },
+  {
+   "id": "spanish-steps",
+   "kind": "landmarks",
+   "question": "How many steps climb up from the Piazza di Spagna in Rome?",
+   "unit": "steps",
+   "answer": 135,
+   "definition": "the Spanish Steps",
+   "fact": "They lead up to the Trinità dei Monti church, and sitting down on them can now get you a €250 fine.",
+   "source": {
+    "title": "Spanish Steps",
+    "url": "https://en.wikipedia.org/wiki/Spanish_Steps"
+   },
+   "easy": false
+  },
+  {
+   "id": "apollo-10-speed",
+   "kind": "space",
+   "question": "What is the fastest speed humans have ever travelled?",
+   "unit": "kilometres per hour",
+   "answer": 39897,
+   "definition": "relative to Earth",
+   "fact": "The Apollo 10 crew reached it heading home from the Moon, and Artemis II came close but fell just short.",
+   "source": {
+    "title": "Apollo 10",
+    "url": "https://en.wikipedia.org/wiki/Apollo_10"
+   },
+   "easy": false
+  },
+  {
+   "id": "new-horizons-trip",
+   "kind": "space",
+   "question": "How long did New Horizons take to fly from Earth to Pluto?",
+   "unit": "years",
+   "answer": 9.5,
+   "fact": "It passed the Moon's orbit in just nine hours, and a swing past Jupiter cut three years off the trip.",
+   "source": {
+    "title": "New Horizons",
+    "url": "https://en.wikipedia.org/wiki/New_Horizons"
+   },
+   "easy": false
+  },
+  {
+   "id": "naked-eye-stars",
+   "kind": "space",
+   "question": "How many stars can you see without a telescope?",
+   "unit": "stars",
+   "answer": 5600,
+   "definition": "across the whole sky, on a dark night",
+   "fact": "In a brightly lit city centre, that can drop to as few as 50.",
+   "source": {
+    "title": "Naked eye",
+    "url": "https://en.wikipedia.org/wiki/Naked_eye"
+   },
+   "easy": false
+  },
+  {
+   "id": "opportunity-distance",
+   "kind": "space",
+   "question": "How far did NASA's Opportunity rover drive on Mars?",
+   "unit": "kilometres",
+   "answer": 45.16,
+   "fact": "It was meant to last 90 Martian days but kept going for more than 14 years.",
+   "source": {
+    "title": "Opportunity (rover)",
+    "url": "https://en.wikipedia.org/wiki/Opportunity_(rover)"
+   },
+   "easy": false
+  },
+  {
+   "id": "big-dipper-stars",
+   "kind": "space",
+   "question": "How many stars make up the Big Dipper?",
+   "unit": "stars",
+   "answer": 7,
+   "fact": "It is part of the constellation Ursa Major, and in Britain and Ireland it is called the Plough.",
+   "source": {
+    "title": "Big Dipper",
+    "url": "https://en.wikipedia.org/wiki/Big_Dipper"
+   },
+   "easy": true
+  },
+  {
+   "id": "astronaut-height-gain",
+   "kind": "space",
+   "question": "How much taller do astronauts get in space?",
+   "unit": "centimetres",
+   "answer": 2.5,
+   "fact": "With no gravity pressing on it, the spine stretches out fully within about a month.",
+   "source": {
+    "title": "Effect of spaceflight on the human body",
+    "url": "https://en.wikipedia.org/wiki/Effect_of_spaceflight_on_the_human_body"
+   },
+   "easy": false
+  },
+  {
+   "id": "constellations",
+   "kind": "space",
+   "question": "How many constellations are officially recognised?",
+   "unit": "constellations",
+   "answer": 88,
+   "fact": "Ptolemy listed 48 in ancient times, and the International Astronomical Union fixed the full set.",
+   "source": {
+    "title": "IAU designated constellations",
+    "url": "https://en.wikipedia.org/wiki/IAU_designated_constellations"
+   },
+   "easy": false
+  },
+  {
+   "id": "mars-year",
+   "kind": "space",
+   "question": "How long is a year on Mars?",
+   "unit": "days",
+   "answer": 687,
+   "definition": "in Earth days",
+   "fact": "That is 1.88 Earth years, while a day there, called a sol, is only a little longer than ours, at 24.6 hours.",
+   "source": {
+    "title": "Mars",
+    "url": "https://en.wikipedia.org/wiki/Mars"
+   },
+   "easy": true
+  },
+  {
+   "id": "body-surface-area",
+   "kind": "body",
+   "question": "How much skin covers an adult man's body?",
+   "unit": "square metres",
+   "answer": 2.06,
+   "definition": "average body surface area",
+   "fact": "Doctors use this figure to work out doses for chemotherapy, and for women the average is 1.83.",
+   "source": {
+    "title": "Body surface area",
+    "url": "https://en.wikipedia.org/wiki/Body_surface_area"
+   },
+   "easy": false
+  },
+  {
+   "id": "reaction-time",
+   "kind": "body",
+   "question": "How fast can a person react to something they see?",
+   "unit": "milliseconds",
+   "answer": 190,
+   "definition": "on average",
+   "fact": "A sound gets a faster response, at about 160, which is why a sprinter who moves within a tenth of a second of the gun is out.",
+   "source": {
+    "title": "Mental chronometry",
+    "url": "https://en.wikipedia.org/wiki/Mental_chronometry"
+   },
+   "easy": true
+  },
+  {
+   "id": "sleep-cycle",
+   "kind": "body",
+   "question": "How long does one cycle of sleep last?",
+   "unit": "minutes",
+   "answer": 90,
+   "definition": "on average",
+   "fact": "Cycles run from 70 to 110 minutes, and a night of seven or eight hours holds about five of them.",
+   "source": {
+    "title": "Sleep cycle",
+    "url": "https://en.wikipedia.org/wiki/Sleep_cycle"
+   },
+   "easy": true
+  },
+  {
+   "id": "vertebrae",
+   "kind": "body",
+   "question": "How many vertebrae are in the human spine?",
+   "unit": "vertebrae",
+   "answer": 33,
+   "definition": "fused ones included",
+   "fact": "Only 24 can move, while five fuse into the sacrum and four into the tailbone.",
+   "source": {
+    "title": "Vertebral column",
+    "url": "https://en.wikipedia.org/wiki/Vertebral_column"
+   },
+   "easy": true
+  },
+  {
+   "id": "habit-formation",
+   "kind": "body",
+   "question": "How long does it take for a new habit to become automatic?",
+   "unit": "days",
+   "answer": 66,
+   "definition": "on average, in one study",
+   "fact": "The people studied took anywhere from 18 to 254 days, depending on the person and the habit.",
+   "source": {
+    "title": "Habit",
+    "url": "https://en.wikipedia.org/wiki/Habit"
+   },
+   "easy": false
+  },
+  {
+   "id": "oil-barrel",
+   "kind": "everyday",
+   "question": "How much oil is in a barrel, the unit used to price it?",
+   "unit": "litres",
+   "answer": 159,
+   "fact": "Oil is rarely shipped in actual barrels; the unit, exactly 42 US gallons, comes from Pennsylvania's first oil fields.",
+   "source": {
+    "title": "Barrel (unit)",
+    "url": "https://en.wikipedia.org/wiki/Barrel_(unit)"
+   },
+   "easy": false
+  },
+  {
+   "id": "london-knowledge-streets",
+   "kind": "everyday",
+   "question": "How many streets must a London cabbie learn for The Knowledge?",
+   "unit": "streets",
+   "answer": 25000,
+   "definition": "within six miles of Charing Cross",
+   "fact": "Learning them takes three to four years, and brain scans show it changes the part of the brain linked to memory.",
+   "source": {
+    "title": "The Knowledge",
+    "url": "https://en.wikipedia.org/wiki/The_Knowledge"
+   },
+   "easy": false
+  },
+  {
+   "id": "pin-combinations",
+   "kind": "everyday",
+   "question": "How many codes can a four-digit PIN be?",
+   "unit": "codes",
+   "answer": 10000,
+   "fact": "Yet people choose so predictably that trying just four guesses would open about a fifth of all cards.",
+   "source": {
+    "title": "Personal identification number",
+    "url": "https://en.wikipedia.org/wiki/Personal_identification_number"
+   },
+   "easy": true
+  },
+  {
+   "id": "plastic-bottles-2017",
+   "kind": "everyday",
+   "question": "How many plastic bottles were sold worldwide in 2017?",
+   "unit": "billion plastic bottles",
+   "answer": 480,
+   "fact": "That is about a million a minute, and fewer than half were collected for recycling.",
+   "source": {
+    "title": "Plastic bottle",
+    "url": "https://en.wikipedia.org/wiki/Plastic_bottle"
+   },
+   "easy": false
+  },
+  {
+   "id": "phoebus-bulb-life",
+   "kind": "everyday",
+   "question": "How long did the Phoebus cartel let a light bulb last?",
+   "unit": "hours",
+   "answer": 1000,
+   "definition": "the limit the makers agreed on",
+   "fact": "Bulbs had lasted up to 2,500 hours before, and makers were fined if theirs lasted longer than the limit.",
+   "source": {
+    "title": "Phoebus cartel",
+    "url": "https://en.wikipedia.org/wiki/Phoebus_cartel"
+   },
+   "easy": false
+  },
+  {
+   "id": "rubber-duck-spill",
+   "kind": "everyday",
+   "question": "How many bath toys fell off a ship into the Pacific in one storm?",
+   "unit": "bath toys",
+   "answer": 28800,
+   "definition": "lost in three containers",
+   "fact": "About two-thirds washed up on the shores of Indonesia, Australia and South America, and others reached the North Atlantic years later.",
+   "source": {
+    "title": "Rubber duck",
+    "url": "https://en.wikipedia.org/wiki/Rubber_duck"
+   },
+   "easy": false
+  },
+  {
+   "id": "popcorn-temperature",
+   "kind": "food",
+   "question": "How hot does a popcorn kernel get before it pops?",
+   "unit": "degrees Celsius",
+   "answer": 180,
+   "fact": "Water inside the kernel turns to steam until the hull bursts at about nine times the pressure of the air.",
+   "source": {
+    "title": "Popcorn",
+    "url": "https://en.wikipedia.org/wiki/Popcorn"
+   },
+   "easy": true
+  },
+  {
+   "id": "wimbledon-strawberries",
+   "kind": "food",
+   "question": "How many portions of strawberries are sold at Wimbledon?",
+   "unit": "portions",
+   "answer": 191930,
+   "definition": "over the fortnight, 2019",
+   "fact": "In an earlier year the tournament got through 34,000 kg of the fruit, served with cream.",
+   "source": {
+    "title": "The Championships, Wimbledon",
+    "url": "https://en.wikipedia.org/wiki/The_Championships,_Wimbledon"
+   },
+   "easy": false
+  },
+  {
+   "id": "uk-christmas-turkeys",
+   "kind": "food",
+   "question": "How many turkeys do people in the UK eat at Christmas?",
+   "unit": "million turkeys",
+   "answer": 9,
+   "definition": "2021",
+   "fact": "Turkey has been on English Christmas tables since the 16th century, and Scrooge sends Bob Cratchit a prize one.",
+   "source": {
+    "title": "Christmas dinner",
+    "url": "https://en.wikipedia.org/wiki/Christmas_dinner"
+   },
+   "easy": false
+  },
+  {
+   "id": "pressure-cooker-temperature",
+   "kind": "food",
+   "question": "How hot does water get inside a pressure cooker?",
+   "unit": "degrees Celsius",
+   "answer": 120,
+   "definition": "at full pressure",
+   "fact": "Water can't boil until it is that hot, so food cooks in a half to a quarter of the usual time.",
+   "source": {
+    "title": "Pressure cooking",
+    "url": "https://en.wikipedia.org/wiki/Pressure_cooking"
+   },
+   "easy": true
+  },
+  {
+   "id": "instant-noodles",
+   "kind": "food",
+   "question": "How many servings of instant noodles are eaten a year?",
+   "unit": "billion servings",
+   "answer": 103,
+   "definition": "worldwide, 2018",
+   "fact": "China eats 39% of them, but South Koreans eat the most each, about 75 servings a person.",
+   "source": {
+    "title": "Instant noodles",
+    "url": "https://en.wikipedia.org/wiki/Instant_noodles"
+   },
+   "easy": false
+  },
+  {
+   "id": "new-year-grapes",
+   "kind": "food",
+   "question": "How many grapes do Spaniards eat at midnight on New Year's Eve?",
+   "unit": "grapes",
+   "answer": 12,
+   "fact": "They eat one at each stroke of the clock, a custom spread by growers in Alicante with a big harvest to sell.",
+   "source": {
+    "title": "Twelve Grapes",
+    "url": "https://en.wikipedia.org/wiki/Twelve_Grapes"
+   },
+   "easy": true
+  },
+  {
+   "id": "hottest-temperature",
+   "kind": "nature",
+   "question": "What is the hottest temperature ever recorded on Earth?",
+   "unit": "degrees Celsius",
+   "answer": 56.7,
+   "definition": "the official record",
+   "fact": "It was measured at Furnace Creek in Death Valley, though many experts doubt it, and 54.0 is the highest they trust.",
+   "source": {
+    "title": "Highest temperature recorded on Earth",
+    "url": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth"
+   },
+   "easy": true
+  },
+  {
+   "id": "tide-interval",
+   "kind": "nature",
+   "question": "How long is it from one high tide to the next?",
+   "unit": "hours",
+   "answer": 12.42,
+   "definition": "on average",
+   "fact": "Tides follow the Moon, which takes 24 hours and 50 minutes to come back to the same place in the sky.",
+   "source": {
+    "title": "Tide",
+    "url": "https://en.wikipedia.org/wiki/Tide"
+   },
+   "easy": true
+  },
+  {
+   "id": "snowflake-arms",
+   "kind": "nature",
+   "question": "How many arms does a snowflake have?",
+   "unit": "arms",
+   "answer": 6,
+   "definition": "a typical star-shaped one",
+   "fact": "Ice crystals are hexagonal, so the arms grow out from the corners of a tiny six-sided plate.",
+   "source": {
+    "title": "Snowflake",
+    "url": "https://en.wikipedia.org/wiki/Snowflake"
+   },
+   "easy": true
+  },
+  {
+   "id": "roy-sullivan-lightning",
+   "kind": "nature",
+   "question": "How many lightning strikes did park ranger Roy Sullivan survive?",
+   "unit": "lightning strikes",
+   "answer": 7,
+   "fact": "He was hit over 35 years while working in Shenandoah National Park, a world record.",
+   "source": {
+    "title": "Roy Sullivan",
+    "url": "https://en.wikipedia.org/wiki/Roy_Sullivan"
+   },
+   "easy": false
+  },
+  {
+   "id": "eight-thousanders",
+   "kind": "nature",
+   "question": "How many mountains on Earth are more than 8,000 m high?",
+   "unit": "mountains",
+   "answer": 14,
+   "fact": "All of them are in the Himalaya and Karakoram, and Reinhold Messner was the first to climb every one.",
+   "source": {
+    "title": "Eight-thousander",
+    "url": "https://en.wikipedia.org/wiki/Eight-thousander"
+   },
+   "easy": false
+  },
+  {
+   "id": "paris-arrondissements",
+   "kind": "places",
+   "question": "How many arrondissements is Paris divided into?",
+   "unit": "arrondissements",
+   "answer": 20,
+   "fact": "They spiral out clockwise from the centre like a snail's shell, replacing twelve older ones.",
+   "source": {
+    "title": "Arrondissements of Paris",
+    "url": "https://en.wikipedia.org/wiki/Arrondissements_of_Paris"
+   },
+   "easy": true
+  },
+  {
+   "id": "bangkok-name-letters",
+   "kind": "places",
+   "question": "How many letters are in Bangkok's full ceremonial name?",
+   "unit": "letters",
+   "answer": 168,
+   "definition": "in Thai",
+   "fact": "Guinness lists it as the longest place name, and it starts with words meaning city of angels.",
+   "source": {
+    "title": "Bangkok",
+    "url": "https://en.wikipedia.org/wiki/Bangkok"
+   },
+   "easy": false
+  },
+  {
+   "id": "pacific-states",
+   "kind": "places",
+   "question": "How many states of the US border the Pacific Ocean?",
+   "unit": "states",
+   "answer": 5,
+   "fact": "Alaska and Hawaii count too, though people usually mean California, Oregon and Washington.",
+   "source": {
+    "title": "Pacific states",
+    "url": "https://en.wikipedia.org/wiki/Pacific_states"
+   },
+   "easy": true
+  },
+  {
+   "id": "benz-motorwagen-speed",
+   "kind": "science",
+   "question": "How fast could the first car, Karl Benz's Motorwagen, go?",
+   "unit": "kilometres per hour",
+   "answer": 16,
+   "definition": "its top speed",
+   "fact": "Bertha Benz proved it could go the distance by driving one about 97 km to Pforzheim.",
+   "source": {
+    "title": "Benz Patent-Motorwagen",
+    "url": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen"
+   },
+   "easy": false
+  },
+  {
+   "id": "four-colour-theorem",
+   "kind": "science",
+   "question": "How many colours are enough for any map, with no two neighbours alike?",
+   "unit": "colours",
+   "answer": 4,
+   "fact": "It was the first major theorem proved with a computer, by Kenneth Appel and Wolfgang Haken.",
+   "source": {
+    "title": "Four color theorem",
+    "url": "https://en.wikipedia.org/wiki/Four_color_theorem"
+   },
+   "easy": false
+  },
+  {
+   "id": "riffle-shuffles",
+   "kind": "science",
+   "question": "How many riffle shuffles does it take to mix a deck of cards well?",
+   "unit": "riffle shuffles",
+   "answer": 7,
+   "definition": "a standard 52-card deck",
+   "fact": "Mathematicians Dave Bayer and Persi Diaconis showed that fewer leave the order far from random.",
+   "source": {
+    "title": "Shuffling",
+    "url": "https://en.wikipedia.org/wiki/Shuffling"
+   },
+   "easy": false
+  },
+  {
+   "id": "sr-71-speed",
+   "kind": "science",
+   "question": "How fast has a jet plane ever flown?",
+   "unit": "kilometres per hour",
+   "answer": 3529.6,
+   "definition": "the record for a jet with a crew",
+   "fact": "A Lockheed SR-71 Blackbird set it at about three times the speed of sound, and it still stands.",
+   "source": {
+    "title": "Lockheed SR-71 Blackbird",
+    "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird"
+   },
+   "easy": false
+  },
+  {
+   "id": "primes-below-100",
+   "kind": "science",
+   "question": "How many prime numbers are there below 100?",
+   "unit": "prime numbers",
+   "answer": 25,
+   "fact": "They run from 2 to 97, and 2 is the only even one.",
+   "source": {
+    "title": "Prime number",
+    "url": "https://en.wikipedia.org/wiki/Prime_number"
+   },
+   "easy": true
+  },
+  {
+   "id": "north-island-share",
+   "kind": "places",
+   "round": "percent",
+   "question": "What share of New Zealanders live on the North Island?",
+   "unit": "percent",
+   "answer": 76,
+   "definition": "2026",
+   "fact": "That's about 4.1 million people, though the South Island is the larger of the two.",
+   "source": {
+    "title": "North Island",
+    "url": "https://en.wikipedia.org/wiki/North_Island"
+   },
+   "easy": true
+  },
+  {
+   "id": "india-china-population-share",
+   "kind": "places",
+   "round": "percent",
+   "question": "What share of the world's people live in India or China?",
+   "unit": "percent",
+   "answer": 36,
+   "fact": "Each has about 17% of the world's people, India now slightly ahead.",
+   "source": {
+    "title": "World population",
+    "url": "https://en.wikipedia.org/wiki/World_population"
+   },
+   "easy": true
+  },
+  {
+   "id": "china-tea-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's tea does China grow?",
+   "unit": "percent",
+   "answer": 49,
+   "definition": "2022",
+   "fact": "India grows another 20%, so the two together grow over two thirds of it.",
+   "source": {
+    "title": "Tea",
+    "url": "https://en.wikipedia.org/wiki/Tea"
+   },
+   "easy": false
+  },
+  {
+   "id": "farmed-seafood-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's fish and seafood is farmed, not caught?",
+   "unit": "percent",
+   "answer": 53,
+   "definition": "aquatic animals, 2024",
+   "fact": "Farming's share has about doubled since the turn of the century, and 2024's farmed harvest was a record.",
+   "source": {
+    "title": "Aquaculture",
+    "url": "https://en.wikipedia.org/wiki/Aquaculture"
+   },
+   "easy": false
+  },
+  {
+   "id": "premier-league-home-wins",
+   "kind": "sports",
+   "round": "percent",
+   "question": "What share of Premier League matches did the home team win?",
+   "unit": "percent",
+   "answer": 47,
+   "definition": "2018-19 season",
+   "fact": "Away teams won 34%, and the other 19% were draws.",
+   "source": {
+    "title": "Home advantage",
+    "url": "https://en.wikipedia.org/wiki/Home_advantage"
+   },
+   "easy": false
+  },
+  {
+   "id": "chess-white-wins",
+   "kind": "sports",
+   "round": "percent",
+   "question": "What share of chess games does White win?",
+   "unit": "percent",
+   "answer": 37.5,
+   "definition": "739,769 games on chessgames.com, 2015",
+   "fact": "Black won 27.6%, and the other 34.9% were draws: moving first is a small but real edge.",
+   "source": {
+    "title": "First-move advantage in chess",
+    "url": "https://en.wikipedia.org/wiki/First-move_advantage_in_chess"
+   },
+   "easy": false
+  },
+  {
+   "id": "the-word-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "How much of written English is the word 'the'?",
+   "unit": "percent",
+   "answer": 7,
+   "definition": "share of words in a million-word sample",
+   "fact": "The next word, 'of', makes up just over 3.5%, about half as much, as Zipf's law predicts.",
+   "source": {
+    "title": "Zipf's law",
+    "url": "https://en.wikipedia.org/wiki/Zipf%27s_law"
+   },
+   "easy": false
+  },
+  {
+   "id": "english-words-from-french",
+   "kind": "culture",
+   "round": "percent",
+   "question": "How much of English vocabulary comes from French?",
+   "unit": "percent",
+   "answer": 29,
+   "definition": "words in a dictionary",
+   "fact": "Latin gave about as many again, but the most common everyday words are still mostly Old English.",
+   "source": {
+    "title": "Foreign language influences in English",
+    "url": "https://en.wikipedia.org/wiki/Foreign_language_influences_in_English"
+   },
+   "easy": false
+  },
+  {
+   "id": "kim-surname-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of South Koreans have the surname Kim?",
+   "unit": "percent",
+   "answer": 21.5,
+   "definition": "2015 census",
+   "fact": "That's about 10.7 million people, split among many clans, the biggest the Gimhae Kims.",
+   "source": {
+    "title": "Kim (Korean surname)",
+    "url": "https://en.wikipedia.org/wiki/Kim_(Korean_surname)"
+   },
+   "easy": false
+  },
+  {
+   "id": "anime-share-of-cartoons",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of the world's animated TV shows are Japanese anime?",
+   "unit": "percent",
+   "answer": 60,
+   "definition": "2016",
+   "fact": "By 2025 the global anime market was worth about 30 billion US dollars a year.",
+   "source": {
+    "title": "Anime",
+    "url": "https://en.wikipedia.org/wiki/Anime"
+   },
+   "easy": false
+  },
+  {
+   "id": "freshwater-fish-share",
+   "kind": "animals",
+   "round": "percent",
+   "question": "What share of fish species live in fresh water?",
+   "unit": "percent",
+   "answer": 41.24,
+   "definition": "of all known species",
+   "fact": "Lakes and rivers are scattered and cut off from one another, like islands, so new species form quickly.",
+   "source": {
+    "title": "Freshwater fish",
+    "url": "https://en.wikipedia.org/wiki/Freshwater_fish"
+   },
+   "easy": false
+  },
+  {
+   "id": "migratory-birds-share",
+   "kind": "animals",
+   "round": "percent",
+   "question": "What share of bird species are long-distance migrants?",
+   "unit": "percent",
+   "answer": 18,
+   "fact": "Food is the main reason they go, and the Arctic tern flies furthest, between the Arctic and the Antarctic.",
+   "source": {
+    "title": "Bird migration",
+    "url": "https://en.wikipedia.org/wiki/Bird_migration"
+   },
+   "easy": false
+  },
+  {
+   "id": "coral-reef-species-share",
+   "kind": "animals",
+   "round": "percent",
+   "question": "What share of all sea species do coral reefs support?",
+   "unit": "percent",
+   "answer": 25,
+   "fact": "Yet reefs cover less than 0.1% of the ocean, an area about half the size of France.",
+   "source": {
+    "title": "Coral reef",
+    "url": "https://en.wikipedia.org/wiki/Coral_reef"
+   },
+   "easy": false
+  },
+  {
+   "id": "venomous-snakes-share",
+   "kind": "animals",
+   "round": "percent",
+   "question": "What share of snake species are venomous?",
+   "unit": "percent",
+   "answer": 25,
+   "fact": "Venom is a kind of saliva, used to subdue prey and in self-defence.",
+   "source": {
+    "title": "Venomous snake",
+    "url": "https://en.wikipedia.org/wiki/Venomous_snake"
+   },
+   "easy": false
+  },
+  {
+   "id": "primates-threatened-share",
+   "kind": "animals",
+   "round": "percent",
+   "question": "What share of primate species are threatened with extinction?",
+   "unit": "percent",
+   "answer": 60,
+   "fact": "Clearing tropical forest for farming is the biggest threat, along with hunting.",
+   "source": {
+    "title": "Primate",
+    "url": "https://en.wikipedia.org/wiki/Primate"
+   },
+   "easy": false
+  },
+  {
+   "id": "earth-reflected-sunlight",
+   "kind": "space",
+   "round": "percent",
+   "question": "How much of the sunlight reaching Earth is reflected back into space?",
+   "unit": "percent",
+   "answer": 30,
+   "definition": "on average",
+   "fact": "Fresh snow can reflect up to 90% of the light that falls on it, open ocean just 6%.",
+   "source": {
+    "title": "Albedo",
+    "url": "https://en.wikipedia.org/wiki/Albedo"
+   },
+   "easy": false
+  },
+  {
+   "id": "milky-way-hidden-share",
+   "kind": "space",
+   "round": "percent",
+   "question": "What share of the world's people can no longer see the Milky Way?",
+   "unit": "percent",
+   "answer": 33.33,
+   "definition": "2016",
+   "fact": "About 83% of people, including 99% of Europeans and Americans, live under light-polluted skies.",
+   "source": {
+    "title": "Light pollution",
+    "url": "https://en.wikipedia.org/wiki/Light_pollution"
+   },
+   "easy": false
+  },
+  {
+   "id": "ceres-asteroid-belt-share",
+   "kind": "space",
+   "round": "percent",
+   "question": "How much of the asteroid belt's mass is its biggest body, Ceres?",
+   "unit": "percent",
+   "answer": 39,
+   "fact": "All the belt's asteroids together have only about 3% of the Moon's mass.",
+   "source": {
+    "title": "Asteroid belt",
+    "url": "https://en.wikipedia.org/wiki/Asteroid_belt"
+   },
+   "easy": false
+  },
+  {
+   "id": "earth-iron-share",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the Earth's mass is iron?",
+   "unit": "percent",
+   "answer": 32.1,
+   "definition": "the whole planet",
+   "fact": "Oxygen is close behind at 30.1%, and the core, where most of the iron sank, is almost 89% iron.",
+   "source": {
+    "title": "Earth",
+    "url": "https://en.wikipedia.org/wiki/Earth"
+   },
+   "easy": false
+  },
+  {
+   "id": "hydropower-share",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the world's electricity comes from hydropower?",
+   "unit": "percent",
+   "answer": 15,
+   "definition": "2023",
+   "fact": "That makes dams about half of all the electricity made from renewable sources.",
+   "source": {
+    "title": "Hydroelectricity",
+    "url": "https://en.wikipedia.org/wiki/Hydroelectricity"
+   },
+   "easy": false
+  },
+  {
+   "id": "aluminium-still-in-use",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of all the aluminium ever made is still in use?",
+   "unit": "percent",
+   "answer": 75,
+   "fact": "Recycling it takes about 5% of the energy needed to make new aluminium from ore.",
+   "source": {
+    "title": "Aluminium recycling",
+    "url": "https://en.wikipedia.org/wiki/Aluminium_recycling"
+   },
+   "easy": false
+  },
+  {
+   "id": "plants-share-of-life",
+   "kind": "nature",
+   "round": "percent",
+   "question": "How much of all life on Earth, by weight, is plants?",
+   "unit": "percent",
+   "answer": 80,
+   "definition": "measured by its carbon",
+   "fact": "They are the base of the food web in most land ecosystems, holding about 450 billion tonnes of carbon.",
+   "source": {
+    "title": "Plant",
+    "url": "https://en.wikipedia.org/wiki/Plant"
+   },
+   "easy": false
+  },
+  {
+   "id": "lightning-ground-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "What share of lightning flashes strike the ground?",
+   "unit": "percent",
+   "answer": 25,
+   "definition": "worldwide",
+   "fact": "In the tropics only 10% do, but half do at Norway's latitude, where clouds freeze lower down.",
+   "source": {
+    "title": "Lightning",
+    "url": "https://en.wikipedia.org/wiki/Lightning"
+   },
+   "easy": false
+  },
+  {
+   "id": "lost-bitcoin-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "What share of all bitcoins are thought to be lost for good?",
+   "unit": "percent",
+   "answer": 20,
+   "fact": "Losing the private key means losing the coins: one man threw away a hard drive with the key to 7,500 of them.",
+   "source": {
+    "title": "Bitcoin",
+    "url": "https://en.wikipedia.org/wiki/Bitcoin"
+   },
+   "easy": false
+  },
+  {
+   "id": "fingerprint-loops-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of fingerprints have a loop pattern?",
+   "unit": "percent",
+   "answer": 62.5,
+   "definition": "the others are whorls and arches",
+   "fact": "Whorls make up 30 to 35%, and arches about 5%.",
+   "source": {
+    "title": "Fingerprint",
+    "url": "https://en.wikipedia.org/wiki/Fingerprint"
+   },
+   "easy": false
+  },
+  {
+   "id": "rem-sleep-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "How much of a night's sleep is REM sleep?",
+   "unit": "percent",
+   "answer": 22.5,
+   "definition": "adults",
+   "fact": "A newborn baby spends more than 80% of its sleep in REM.",
+   "source": {
+    "title": "Rapid eye movement sleep",
+    "url": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep"
+   },
+   "easy": false
+  },
+  {
+   "id": "pompeii-excavated-share",
+   "kind": "landmarks",
+   "round": "percent",
+   "question": "How much of Pompeii has been excavated?",
+   "unit": "percent",
+   "answer": 66.67,
+   "fact": "The ruins already uncovered are deteriorating fast.",
+   "source": {
+    "title": "Pompeii",
+    "url": "https://en.wikipedia.org/wiki/Pompeii"
+   },
+   "easy": false
+  },
+  {
+   "id": "burj-khalifa-spire-share",
+   "kind": "landmarks",
+   "round": "percent",
+   "question": "How much of the Burj Khalifa's height is unusable spire?",
+   "unit": "percent",
+   "answer": 29,
+   "definition": "above its highest usable floor",
+   "fact": "Its highest usable floor is 585 m up, and the 244 m above that is spire.",
+   "source": {
+    "title": "Vanity height",
+    "url": "https://en.wikipedia.org/wiki/Vanity_height"
+   },
+   "easy": false
+  },
+  {
+   "id": "mississippi-basin-share",
+   "kind": "places",
+   "round": "percent",
+   "question": "How much of the continental US drains into the Mississippi River?",
+   "unit": "percent",
+   "answer": 40,
+   "fact": "Its basin takes in all or part of 32 US states and two Canadian provinces.",
+   "source": {
+    "title": "Mississippi River",
+    "url": "https://en.wikipedia.org/wiki/Mississippi_River"
+   },
+   "easy": false
+  },
+  {
+   "id": "cow-milk-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "What share of the world's milk comes from cows?",
+   "unit": "percent",
+   "answer": 85,
+   "definition": "2011",
+   "fact": "Water buffalo give another 11%, then goats 2%, sheep 1.4% and camels 0.2%.",
+   "source": {
+    "title": "Milk",
+    "url": "https://en.wikipedia.org/wiki/Milk"
+   },
+   "easy": false
+  },
+  {
+   "id": "food-wasted-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's food is lost or thrown away?",
+   "unit": "percent",
+   "answer": 33.33,
+   "fact": "About 14% is lost between farm and shop, and 17% of what reaches shops ends up in the bins of shops, restaurants and homes.",
+   "source": {
+    "title": "Food loss and waste",
+    "url": "https://en.wikipedia.org/wiki/Food_loss_and_waste"
+   },
+   "easy": false
+  },
+  {
+   "id": "china-steel-share",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the world's steel does China make?",
+   "unit": "percent",
+   "answer": 54,
+   "definition": "2023",
+   "fact": "Eighteen years earlier it made about a third, already the most of any country.",
+   "source": {
+    "title": "Steel",
+    "url": "https://en.wikipedia.org/wiki/Steel"
+   },
+   "easy": false
+  },
+  {
+   "id": "salt-food-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "How much of the salt produced worldwide goes into food?",
+   "unit": "percent",
+   "answer": 17.5,
+   "fact": "The biggest single use is as a raw material for chemicals, and much of the rest goes to farms, water treatment and icy roads.",
+   "source": {
+    "title": "Salt",
+    "url": "https://en.wikipedia.org/wiki/Salt"
+   },
+   "easy": false
+  },
+  {
+   "id": "nineteen-eighty-four-published",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was George Orwell's novel Nineteen Eighty-Four published?",
+   "unit": "year",
+   "answer": 1949,
+   "fact": "Orwell finished it ill with tuberculosis on the remote Scottish island of Jura, in a farmhouse with no electricity.",
+   "source": {
+    "title": "Nineteen Eighty-Four",
+    "url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"
+   },
+   "easy": true
+  },
+  {
+   "id": "frankenstein-published",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was Mary Shelley's Frankenstein first published?",
+   "unit": "year",
+   "answer": 1818,
+   "fact": "She began it at 18, after Lord Byron challenged his guests by Lake Geneva to each write a ghost story.",
+   "source": {
+    "title": "Frankenstein",
+    "url": "https://en.wikipedia.org/wiki/Frankenstein"
+   },
+   "easy": false
+  },
+  {
+   "id": "jazz-singer-premiere",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did The Jazz Singer, the first feature film with talking, come out?",
+   "unit": "year",
+   "answer": 1927,
+   "fact": "It has barely two minutes of synchronised talking, including Al Jolson's famous line 'You ain't heard nothing yet'.",
+   "source": {
+    "title": "The Jazz Singer",
+    "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-lp-record",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did the first long-playing vinyl record, the LP, come out?",
+   "unit": "year",
+   "answer": 1948,
+   "fact": "Each side played for about 25 minutes, against under five for the 78s it replaced.",
+   "source": {
+    "title": "LP record",
+    "url": "https://en.wikipedia.org/wiki/LP_record"
+   },
+   "easy": false
+  },
+  {
+   "id": "safety-pin-patented",
+   "kind": "everyday",
+   "round": "year",
+   "question": "When was the modern safety pin patented?",
+   "unit": "year",
+   "answer": 1849,
+   "fact": "Walter Hunt sold the patent for $400, though brooches that work the same way, fibulae, are over 3,000 years old.",
+   "source": {
+    "title": "Safety pin",
+    "url": "https://en.wikipedia.org/wiki/Safety_pin"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-air-conditioner",
+   "kind": "everyday",
+   "round": "year",
+   "question": "When was the first modern air conditioner designed?",
+   "unit": "year",
+   "answer": 1902,
+   "fact": "Willis Carrier built it for a Brooklyn printing firm, to control the humidity that warped paper and misaligned inks.",
+   "source": {
+    "title": "Air conditioning",
+    "url": "https://en.wikipedia.org/wiki/Air_conditioning"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-digital-camera",
+   "kind": "everyday",
+   "round": "year",
+   "question": "When was the first digital camera built?",
+   "unit": "year",
+   "answer": 1975,
+   "definition": "a self-contained one",
+   "fact": "Steven Sasson's prototype at Kodak weighed 3.6 kg, took 0.01-megapixel pictures and needed 23 seconds to save each to tape.",
+   "source": {
+    "title": "Steven Sasson",
+    "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+   },
+   "easy": true
+  },
+  {
+   "id": "gif-introduced",
+   "kind": "everyday",
+   "round": "year",
+   "question": "When was the GIF image format introduced?",
+   "unit": "year",
+   "answer": 1987,
+   "fact": "CompuServe made it so colour pictures would download quickly over slow modems, and it became one of the web's first two image formats.",
+   "source": {
+    "title": "GIF",
+    "url": "https://en.wikipedia.org/wiki/GIF"
+   },
+   "easy": true
+  },
+  {
+   "id": "first-self-service-store",
+   "kind": "food",
+   "round": "year",
+   "question": "When did the first self-service grocery store open?",
+   "unit": "year",
+   "answer": 1916,
+   "fact": "Before Piggly Wiggly, shoppers handed a list to a clerk, who fetched each item from around the store.",
+   "source": {
+    "title": "Piggly Wiggly",
+    "url": "https://en.wikipedia.org/wiki/Piggly_Wiggly"
+   },
+   "easy": false
+  },
+  {
+   "id": "pasteurisation-invented",
+   "kind": "food",
+   "round": "year",
+   "question": "When did Louis Pasteur invent pasteurisation?",
+   "unit": "year",
+   "answer": 1864,
+   "fact": "He first used it to stop wine and beer souring, and it was many years before milk was pasteurised.",
+   "source": {
+    "title": "Pasteurization",
+    "url": "https://en.wikipedia.org/wiki/Pasteurization"
+   },
+   "easy": false
+  },
+  {
+   "id": "nescafe-launched",
+   "kind": "food",
+   "round": "year",
+   "question": "When did Nestlé launch Nescafé, its instant coffee?",
+   "unit": "year",
+   "answer": 1938,
+   "fact": "Nestlé made it to use up a surplus of Brazilian coffee, and it became an American staple in the Second World War.",
+   "source": {
+    "title": "Nescafé",
+    "url": "https://en.wikipedia.org/wiki/Nescaf%C3%A9"
+   },
+   "easy": false
+  },
+  {
+   "id": "m-and-ms-first-made",
+   "kind": "food",
+   "round": "year",
+   "question": "When were M&M's first made?",
+   "unit": "year",
+   "answer": 1941,
+   "fact": "Forrest Mars got the idea from soldiers in the Spanish Civil War eating Smarties, and the US Army was his first big customer.",
+   "source": {
+    "title": "M&M's",
+    "url": "https://en.wikipedia.org/wiki/M%26M%27s"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-contact-lens",
+   "kind": "body",
+   "round": "year",
+   "question": "When was the first contact lens made?",
+   "unit": "year",
+   "answer": 1888,
+   "fact": "Adolf Fick's lens was a heavy shell of blown glass that could be worn for only a couple of hours at a time.",
+   "source": {
+    "title": "Contact lens",
+    "url": "https://en.wikipedia.org/wiki/Contact_lens"
+   },
+   "easy": false
+  },
+  {
+   "id": "blood-circulation-published",
+   "kind": "body",
+   "round": "year",
+   "question": "When did William Harvey show that blood circulates around the body?",
+   "unit": "year",
+   "answer": 1628,
+   "definition": "in print",
+   "fact": "Doctors had followed the ancient Greek Galen, who thought blood came from the liver, and Harvey's idea took 20 years to catch on.",
+   "source": {
+    "title": "William Harvey",
+    "url": "https://en.wikipedia.org/wiki/William_Harvey"
+   },
+   "easy": false
+  },
+  {
+   "id": "band-aid-invented",
+   "kind": "body",
+   "round": "year",
+   "question": "When was the Band-Aid sticking plaster invented?",
+   "unit": "year",
+   "answer": 1920,
+   "fact": "Earle Dickson, a Johnson & Johnson employee, made it so his wife, who often cut herself cooking, could dress her own wounds.",
+   "source": {
+    "title": "Band-Aid",
+    "url": "https://en.wikipedia.org/wiki/Band-Aid"
+   },
+   "easy": false
+  },
+  {
+   "id": "celsius-scale-created",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Anders Celsius create his temperature scale?",
+   "unit": "year",
+   "answer": 1742,
+   "fact": "It ran upside down, with 0 for boiling water and 100 for freezing, until others flipped it soon after.",
+   "source": {
+    "title": "Celsius",
+    "url": "https://en.wikipedia.org/wiki/Celsius"
+   },
+   "easy": false
+  },
+  {
+   "id": "franklin-kite-experiment",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Benjamin Franklin fly his kite in a thunderstorm?",
+   "unit": "year",
+   "answer": 1752,
+   "fact": "The kite was never struck: a storm cloud charged it, showing that lightning is electricity.",
+   "source": {
+    "title": "Kite experiment",
+    "url": "https://en.wikipedia.org/wiki/Kite_experiment"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-steam-engine",
+   "kind": "science",
+   "round": "year",
+   "question": "When was the first practical steam engine built?",
+   "unit": "year",
+   "answer": 1712,
+   "definition": "Thomas Newcomen's",
+   "fact": "It pumped water out of a coal mine, the first practical machine to turn steam into work.",
+   "source": {
+    "title": "Newcomen atmospheric engine",
+    "url": "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine"
+   },
+   "easy": false
+  },
+  {
+   "id": "transatlantic-telegraph-cable",
+   "kind": "science",
+   "round": "year",
+   "question": "When did a telegraph cable under the Atlantic first carry a message?",
+   "unit": "year",
+   "answer": 1858,
+   "fact": "Queen Victoria's 98-word message took 16 hours to send, and the cable failed within weeks.",
+   "source": {
+    "title": "Transatlantic telegraph cable",
+    "url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+   },
+   "easy": false
+  },
+  {
+   "id": "galileo-jupiter-moons",
+   "kind": "space",
+   "round": "year",
+   "question": "When did Galileo discover Jupiter's four largest moons?",
+   "unit": "year",
+   "answer": 1610,
+   "fact": "They were the first objects found orbiting a planet other than Earth, a blow to the idea that everything circles us.",
+   "source": {
+    "title": "Galilean moons",
+    "url": "https://en.wikipedia.org/wiki/Galilean_moons"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-jupiter-flyby",
+   "kind": "space",
+   "round": "year",
+   "question": "When did a spacecraft first fly past Jupiter?",
+   "unit": "year",
+   "answer": 1973,
+   "fact": "To get there, Pioneer 10 became the first spacecraft to cross the asteroid belt.",
+   "source": {
+    "title": "Pioneer 10",
+    "url": "https://en.wikipedia.org/wiki/Pioneer_10"
+   },
+   "easy": false
+  },
+  {
+   "id": "vesuvius-last-eruption",
+   "kind": "nature",
+   "round": "year",
+   "question": "When did Mount Vesuvius last erupt?",
+   "unit": "year",
+   "answer": 1944,
+   "fact": "That eruption destroyed several villages, and about 3 million people now live near enough to be affected by the next.",
+   "source": {
+    "title": "Mount Vesuvius",
+    "url": "https://en.wikipedia.org/wiki/Mount_Vesuvius"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-weather-forecast",
+   "kind": "nature",
+   "round": "year",
+   "question": "When did a newspaper first print daily weather forecasts?",
+   "unit": "year",
+   "answer": 1861,
+   "fact": "Robert FitzRoy, who coined the term, began them after a storm sank the ship Royal Charter, using reports sent by telegraph.",
+   "source": {
+    "title": "Weather forecasting",
+    "url": "https://en.wikipedia.org/wiki/Weather_forecasting"
+   },
+   "easy": false
+  },
+  {
+   "id": "gorilla-first-described",
+   "kind": "animals",
+   "round": "year",
+   "question": "When did Western scientists first describe the gorilla?",
+   "unit": "year",
+   "answer": 1847,
+   "fact": "Two Americans described it from specimens from Liberia, naming it after an ancient Greek word for a tribe of hairy women.",
+   "source": {
+    "title": "Gorilla",
+    "url": "https://en.wikipedia.org/wiki/Gorilla"
+   },
+   "easy": false
+  },
+  {
+   "id": "hollywood-sign-erected",
+   "kind": "landmarks",
+   "round": "year",
+   "question": "When was the Hollywood Sign first put up?",
+   "unit": "year",
+   "answer": 1923,
+   "fact": "It read HOLLYWOODLAND, a temporary advert for a new housing development.",
+   "source": {
+    "title": "Hollywood Sign",
+    "url": "https://en.wikipedia.org/wiki/Hollywood_Sign"
+   },
+   "easy": false
+  },
+  {
+   "id": "christ-the-redeemer-completed",
+   "kind": "landmarks",
+   "round": "year",
+   "question": "When was Rio's Christ the Redeemer statue completed?",
+   "unit": "year",
+   "answer": 1931,
+   "fact": "Made of reinforced concrete and soapstone, it took nine years to build.",
+   "source": {
+    "title": "Christ the Redeemer (statue)",
+    "url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
+   },
+   "easy": false
+  },
+  {
+   "id": "louvre-opens-as-museum",
+   "kind": "landmarks",
+   "round": "year",
+   "question": "When did the Louvre, once a royal palace, open as a public museum?",
+   "unit": "year",
+   "answer": 1793,
+   "fact": "The French Revolution turned the palace into a museum, which opened with 537 paintings.",
+   "source": {
+    "title": "Louvre",
+    "url": "https://en.wikipedia.org/wiki/Louvre"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-channel-swim",
+   "kind": "sports",
+   "round": "year",
+   "question": "When did someone first swim across the English Channel?",
+   "unit": "year",
+   "answer": 1875,
+   "definition": "with no aids",
+   "fact": "Matthew Webb took nearly 22 hours, zigzagging about 63 km, with porpoise oil on his skin to keep warm.",
+   "source": {
+    "title": "Matthew Webb",
+    "url": "https://en.wikipedia.org/wiki/Matthew_Webb"
+   },
+   "easy": false
+  },
+  {
+   "id": "matterhorn-first-climbed",
+   "kind": "sports",
+   "round": "year",
+   "question": "When was the Matterhorn first climbed?",
+   "unit": "year",
+   "answer": 1865,
+   "definition": "to the summit",
+   "fact": "It was one of the last great Alpine peaks to be climbed, held back by fear more than difficulty.",
+   "source": {
+    "title": "Matterhorn",
+    "url": "https://en.wikipedia.org/wiki/Matterhorn"
+   },
+   "easy": false
+  },
+  {
+   "id": "womens-olympic-marathon",
+   "kind": "sports",
+   "round": "year",
+   "question": "When was the women's marathon added to the Olympics?",
+   "unit": "year",
+   "answer": 1984,
+   "fact": "Joan Benoit of the US won it, in 2 hours 24 minutes; for a long time there had been no marathons for women at all.",
+   "source": {
+    "title": "Marathon",
+    "url": "https://en.wikipedia.org/wiki/Marathon"
+   },
+   "easy": false
+  },
+  {
+   "id": "greenwich-meridian-chosen",
+   "kind": "places",
+   "round": "year",
+   "question": "When was Greenwich chosen as the world's prime meridian?",
+   "unit": "year",
+   "answer": 1884,
+   "definition": "the line of 0° longitude",
+   "fact": "Delegates from 25 nations chose it in Washington, but France abstained and kept the Paris meridian on its maps for decades.",
+   "source": {
+    "title": "Prime meridian (Greenwich)",
+    "url": "https://en.wikipedia.org/wiki/Prime_meridian_(Greenwich)"
+   },
+   "easy": false
+  },
+  {
+   "id": "antarctica-first-seen",
+   "kind": "places",
+   "round": "year",
+   "question": "When was Antarctica first sighted?",
+   "unit": "year",
+   "answer": 1820,
+   "fact": "A Russian expedition led by Bellingshausen and Lazarev probably saw its ice shelves first; the first confirmed landing came decades later.",
+   "source": {
+    "title": "Antarctica",
+    "url": "https://en.wikipedia.org/wiki/Antarctica"
+   },
+   "easy": false
+  },
+  {
+   "id": "name-city-as-many-people-as-arizona",
+   "kind": "places",
+   "round": "name",
+   "list": "cities-population",
+   "target": 7623818,
+   "question": "Name a city with about as many people as Arizona",
+   "definition": "its whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "target is Arizona's 7,623,818 on the US state population page (July 2025); check Hong Kong, Houston, Philadelphia, Philly, Madrid, Toronto, Boston, Dallas register; Phoenix scores 67 (5.05 million); Arizona says US state"
+  },
+  {
+   "id": "name-city-as-many-people-as-belgium",
+   "kind": "places",
+   "round": "name",
+   "list": "cities-population",
+   "target": 11944011,
+   "question": "Name a city with about as many people as Belgium",
+   "definition": "its whole built-up area, 2026",
+   "fact": "The built-up area of Paris holds about as many people as all of Belgium.",
+   "easy": false,
+   "verified": false,
+   "note": "target is Belgium's 11,944,011 on the country list (the page now says 11,956,868); check Paris, Lima, Bogota, Chicago, London, Chennai/Madras, Rio register; 1.19x from name-city-10m-people (Nov 15) but none of its best four; Belgium says country"
+  },
+  {
+   "id": "name-city-as-many-people-as-zimbabwe",
+   "kind": "places",
+   "round": "name",
+   "list": "cities-population",
+   "target": 16175966,
+   "question": "Name a city with about as many people as Zimbabwe",
+   "definition": "its whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "target is Zimbabwe's 16,175,966 on the country list; check Istanbul, London, Buenos Aires, Los Angeles/LA, Tehran, Osaka, Saigon register; 1.24x from name-city-20m-people (Nov 18), none of its best four; Harare scores 37; Zimbabwe says country"
+  },
+  {
+   "id": "name-us-state-as-many-people-as-copenhagen",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 1830000,
+   "question": "Name a US state with about as many people as Copenhagen",
+   "definition": "Copenhagen's whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "target is Copenhagen's 1.83 million on the city list (citypopulation.de, 2026); check West Virginia, Nebraska, Idaho, New Mexico, Hawaii, New Hampshire, Maine register; Copenhagen says city, Denmark country"
+  },
+  {
+   "id": "name-us-state-as-many-people-as-rio",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 13600000,
+   "question": "Name a US state with about as many people as Rio de Janeiro",
+   "definition": "Rio's whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "target is Rio's 13.6 million on the city list; check Pennsylvania, PA, Illinois, Ohio, Georgia, North Carolina, Michigan register; Pennsylvania and Illinois are also two of the four 70+ answers to name-us-state-as-many-people-as-netherlands (Dec 16), at 72 and 70 there; Rio says city"
+  },
+  {
+   "id": "name-us-state-as-big-as-cuba",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-area",
+   "target": 109884,
+   "question": "Name a US state with about the same area as Cuba",
+   "definition": "total area, lakes and coastal water included",
+   "easy": false,
+   "verified": false,
+   "note": "target is Cuba's 109,884 km2 on the country area page; check Tennessee, Virginia, Kentucky, Ohio, Pennsylvania, Mississippi register; it sits 1.19x from Portugal (Dec 17, Kentucky shared in the best four) and 1.21x from England (Nov 22): a near-copy call; Cuba says country"
+  },
+  {
+   "id": "name-country-as-many-people-as-new-york-state",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 20002427,
+   "question": "Name a country with about as many people as New York State",
+   "easy": false,
+   "verified": false,
+   "note": "target is New York's 20,002,427 on the US state population page (July 2025); check Chile, Romania, Kazakhstan, Netherlands/Holland, Sri Lanka, Senegal, Ecuador register; New York and NYC say city, Florida US state"
+  },
+  {
+   "id": "name-country-as-many-people-as-madrid",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 7000000,
+   "question": "Name a country with about as many people as Madrid",
+   "definition": "Madrid's whole built-up area, 2026",
+   "fact": "Serbia and Bulgaria each have about as many people as the built-up area of Madrid.",
+   "easy": false,
+   "verified": false,
+   "note": "target is Madrid's 7.0 million on the city list; check Serbia, Bulgaria, Denmark, Paraguay, Laos, Libya, Switzerland, Austria, Finland register; Spain scores 34; Madrid says city"
+  },
+  {
+   "id": "name-country-as-many-people-as-hawaii",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 1432820,
+   "question": "Name a country with about as many people as Hawaii",
+   "easy": false,
+   "verified": false,
+   "note": "target is Hawaii's 1,432,820 on the US state population page (July 2025); check Estonia, Trinidad, East Timor, Kosovo, Bahrain, Mauritius, Swaziland, Macedonia register; 1.43x from name-country-1m-people, none of its best four; Hawaii says US state"
+  },
+  {
+   "id": "name-country-as-big-as-florida",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-area",
+   "target": 170312,
+   "question": "Name a country with about the same area as Florida",
+   "definition": "Florida's total area, water included",
+   "easy": false,
+   "verified": false,
+   "note": "target is Florida's 170,312 km2 total area on the US state area page (land alone 138,887); check Tunisia, Uruguay, Cambodia, Syria, Bangladesh, Nepal, Greece register; England says part of the UK, Florida US state"
+  },
+  {
+   "id": "name-country-as-big-as-south-africa",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-area",
+   "target": 1219090,
+   "question": "Name a country with about the same area as South Africa",
+   "except": [
+    "South Africa"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "target is South Africa's own 1,219,090 km2 on the list; check Mali, Angola, Niger, Chad, Peru, Colombia, Ethiopia, Bolivia register; 1.22x from Egypt (Nov 20), none of its best four; South Africa and RSA read as the yardstick"
+  },
+  {
+   "id": "name-country-as-big-as-sweden",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-area",
+   "target": 450295,
+   "question": "Name a country with about the same area as Sweden",
+   "except": [
+    "Sweden"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "target is Sweden's own 450,295 km2 on the list; check Morocco, Iraq, Uzbekistan, Yemen, PNG, Cameroon, Spain, Thailand register; 1.19x from Japan (Dec 7) and 1.22x from France, none of their best four; Sweden and Sverige read as the yardstick"
+  },
+  {
+   "id": "name-country-as-dense-as-mexico",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 67,
+   "question": "Name a country about as densely populated as Mexico",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Mexico"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "target is Mexico's 67 per km2 on the list; check Croatia, Ukraine, Ireland, Greece, Iran, Bulgaria, Panama register; Mexico reads as the yardstick, Texas says US state"
+  },
+  {
+   "id": "name-country-as-dense-as-italy",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 201,
+   "question": "Name a country about as densely populated as Italy",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Italy"
+   ],
+   "fact": "Switzerland, mountains and all, is a little more densely populated than Italy.",
+   "easy": false,
+   "verified": false,
+   "note": "target is Italy's 201 per km2 on the list; the reveal's best four are Nepal and three small states, so the fact names Switzerland (226); check Switzerland, Germany, Nepal, Malawi, Guatemala register; Italy and Italia read as the yardstick, Sicily says island"
+  },
+  {
+   "id": "name-country-as-dense-as-argentina",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 17,
+   "question": "Name a country about as densely populated as Argentina",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Argentina"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "target is Argentina's 17 per km2 on the list; check Finland, Norway, New Zealand, Saudi Arabia, Uruguay, Algeria, Paraguay register; Argentina reads as the yardstick, Patagonia says region"
+  },
+  {
+   "id": "name-country-as-dense-as-netherlands",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 541,
+   "question": "Name a country about as densely populated as the Netherlands",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Netherlands"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "target is the Netherlands' 541 per km2 on the list (its row's own figures give about 537); check South Korea/Korea, Lebanon, Rwanda, Israel, India, Taiwan, Belgium register; 1.23x from India (Dec 14), none of its best four; Holland reads as the yardstick"
   }
  ]
 }
