@@ -24,5 +24,10 @@
     "Not blocking, matcher (coordinator, src/game/match.ts): company-type words typed alone hand over answers through 'did you mean'. 'electronics' and 'electronic' offer Samsung Electronics (#5), 'platforms' offers Meta Platforms (#7), and 'computer' and 'computers' offer Quanta Computer (#18, costs a life if confirmed). Like the monuments SITE_KINDS fix, words like electronics, platforms, computer and technologies could be category words on company lists. 'samsung c&t' (a different company) is also corrected to Samsung Electronics",
     "Aliases (topics.ts): add 'Dell Computer', 'Dell Computers' and 'Dell Inc.' to Dell Technologies, which was called Dell Computer until 2003. 'dell computers' is now NOT RECOGNIZED, and 'dell inc' only works through a 'did you mean'. Add 'Cisco Systems' to Cisco, 'International Business Machines' to IBM and 'Sony Group' to Sony: these now read as free known names, while 'cisco', 'ibm' and 'sony' cost a life",
     "Optional wording: the TSMC fact says it 'makes about 70% of the world's contract-made chips', but its evidence gives about 70% of the foundry market (a market share, not a chip count). 'holds about 70% of the contract chipmaking market' says what the source says"
-  ]
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "Aliases Dell Computer, Dell Computers, Dell Inc., Cisco Systems, International Business Machines and Sony Group; TSMC's fact says 'about 70% of the contract chipmaking market' (fe35e17). The company-word matcher items are the coordinator's."
+  }
 }

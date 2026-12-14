@@ -20,5 +20,10 @@
   ],
   "fixes": [
     "Judged free-play, so remove `debut: true` from spanish-countries in scripts/topics.ts. Otherwise it waits out of random play for good."
-  ]
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "debut removed: free play (cc237a5)."
+  }
 }

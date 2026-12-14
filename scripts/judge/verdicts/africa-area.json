@@ -24,5 +24,10 @@
     "Matcher (src/game, coordinator; open since the Nov 5 coffee-countries verdict): \"africa\" on its own offers \"did you mean South Africa?\" (#9). On this list it is the region word: make it free with no offer, as \"north africa\" and \"east africa\" already are.",
     "Low priority, comment only: topics.ts says Egypt's 1,002,450 km² is its African part (1,010,408 with Sinai), repeating the page's footnote. But Sinai is about 60,000 km², so 1,002,450 is Egypt's whole area (the CIA Factbook gives 1,001,450). The top 10 doesn't change (Mauritania #11 has 1,030,700). Only Egypt's rank depends on it: its African part alone (about 940,000) would be #13, behind Tanzania (946,088). Fix the comment so it doesn't mislead.",
     "Low priority: drop the junk aliases \"Sisi regime\" (Egypt) and \"Eastern Democratic Republic of Congo\", \"East Congo\" and \"Eastern congo\" (DR Congo). The first names a government, the others a region, not the country."
-  ]
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "Junk aliases 'Sisi regime', 'East Congo', 'Eastern congo' and 'Eastern Democratic Republic of Congo' dropped; the Egypt comment corrected (29c6513). Top 10 unchanged."
+  }
 }

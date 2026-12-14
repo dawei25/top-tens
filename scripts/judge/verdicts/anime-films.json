@@ -28,5 +28,10 @@
     "Drop two generic aliases that cost lives: \"Super Hero\" on Dragon Ball Super: Super Hero (\"superhero\" costs a life at #32) and \"The First Movie\" on Pokémon: The First Movie (\"first movie\" costs a life at #16).",
     "Your Name fact: \"Makoto Shinkai's film was Japan's top earner until 2020\" reads as the Japanese box office, which Spirited Away led until 2020. Reword it to match its evidence: \"the highest-grossing Japanese film worldwide until Mugen Train in 2020\".",
     "Matcher note for the coordinator (src/game): typing the exact name \"Pokémon: The First Movie\" (with or without the accent) asks \"did you mean Pokémon: The First Movie?\" instead of judging it, while \"pokemon first movie\" is judged directly. Recheck after the generic alias is dropped."
-  ]
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "Japanese-title aliases on Spirited Away, Howl's Moving Castle, The Boy and the Heron, Mugen Train, Ponyo and Weathering with You; 'Super Hero' and 'The First Movie' dropped; Your Name's fact reworded to its evidence (e7c36fd). The exact-title matcher note is the coordinator's."
+  }
 }

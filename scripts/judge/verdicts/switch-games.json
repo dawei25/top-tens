@@ -25,5 +25,10 @@
     "Matcher (src/game/match.ts, coordinator): \"super mario bros\" and \"mario bros\" ask \"did you mean\" with only #10 New Super Mario Bros. U Deluxe. But Super Mario Bros. Wonder is the title that starts with those words, and \"Super Mario Bros.\" is in the lexicon as a known name (the 1985 game). Offer both as choices, the way \"bros\" does. Today the series name gives away the stretch answer (the non-owner casual got #10 this way).",
     "Matcher: \"pokemon go\" is corrected to Pokémon: Let's Go (a life if confirmed), although \"Pokémon Go\" is in this topic's knownNames and the lexicon. A known name should stay free and never be corrected (same class as \"this christmas\" on christmas-songs). Likewise \"sonic\" is corrected to Mario & Sonic at the Olympic Games Tokyo 2020; it should be free.",
     "Minor: add \"Pokémon ZA\" to #12 Pokémon Legends: Z-A (\"pokemon za\" isn't recognized, \"pokemon z-a\" is) and \"SwSh\" to #7."
-  ]
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "Aliases Super Smash Brothers, Smash Brothers, SwSh, Pokémon ZA; Minecraft free as a known name (no worldwide Switch figure); Human: Fall Flat and Dragon Quest III HD-2D Remake show 'Japan only' as the page's notes say (180120b). The matcher items are the coordinator's."
+  }
 }
