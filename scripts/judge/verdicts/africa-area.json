@@ -1,0 +1,28 @@
+{
+  "id": "africa-area",
+  "judgedAt": "2026-12-14",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 0, "guesses": 10 },
+  "blitzCasual": { "scored": 21, "named": 21 },
+  "difficulty": 3,
+  "tags": ["geography", "africa", "area"],
+  "audience": "anyone who likes maps",
+  "summary": "A good daily, at the easy end of the target. Egypt (#12), Nigeria (#14) and Kenya cost lives early, and the last spots go to players who picture Chad, Niger, Mali and Angola. Harder and more surprising than europe-area, where the answers are the countries everyone names first.",
+  "reasons": [
+    "Four casual orders found 10, 6, 10 and 8. My first one, written before reading the build, found 10 (3 lives lost), but it reached Chad, Niger, Mali and Angola before Morocco or Madagascar, and that takes a mental map most casual players lack. A player who goes famous-first runs out of lives at 6. I recorded the mixed order (8 found, all 5 lives lost): by par.ts's formula the crowd averages about 5.9, at the top of the 5 to 6 target.",
+    "Against europe-area (casual 9, moved to free play Dec 11): there, seven answers are the countries everyone names first. Here, four of the five best-known African countries (Egypt, Nigeria, Kenya, Morocco) are misses, so scores sit lower and vary more with map sense. Players who know the map do as well here as on europe-area; everyone else falls well short.",
+    "Curve: South Africa, DR Congo, Sudan, Libya and Algeria come easily; Ethiopia, Chad and Mali take some thought; Niger and Angola are the stretch. Egypt at #12 (1,002,450 km²) is the surprise nearly everyone walks into, and its figure shows how close it was.",
+    "Data: every country's figure comes from the UN Demographic Yearbook 2021, and the top 10 matches the CIA Factbook's, order included. Ethiopia #10 (1,104,300) leads Mauritania #11 (1,030,700) by 73,600 km², both from the page's cited source, with no citation-needed tags. Each fact matches its quote, every miss shows its area, and validate.ts reports nothing.",
+    "Matching: \"congo\" offers both Congos. drc, zaire, rsa, demonyms and common misspellings all work. Capitals, region names, Western Sahara and Somaliland are free. Countries outside Africa cost a life with the \"isn't in Africa\" line.",
+    "Chad, Niger, Mali and Ethiopia were also in landlocked-countries (Today's list, Nov 14), so space the two apart. The owner put Africa's cities in free play as a list for some players only; African countries are far better known than African cities. As a Blitz, 21 of 21 casual names scored."
+  ],
+  "fixes": [
+    "Matcher (src/game, coordinator; open since the Nov 5 coffee-countries verdict): \"africa\" on its own offers \"did you mean South Africa?\" (#9). On this list it is the region word: make it free with no offer, as \"north africa\" and \"east africa\" already are.",
+    "Low priority, comment only: topics.ts says Egypt's 1,002,450 km² is its African part (1,010,408 with Sinai), repeating the page's footnote. But Sinai is about 60,000 km², so 1,002,450 is Egypt's whole area (the CIA Factbook gives 1,001,450). The top 10 doesn't change (Mauritania #11 has 1,030,700). Only Egypt's rank depends on it: its African part alone (about 940,000) would be #13, behind Tanzania (946,088). Fix the comment so it doesn't mislead.",
+    "Low priority: drop the junk aliases \"Sisi regime\" (Egypt) and \"Eastern Democratic Republic of Congo\", \"East Congo\" and \"Eastern congo\" (DR Congo). The first names a government, the others a region, not the country."
+  ]
+}
