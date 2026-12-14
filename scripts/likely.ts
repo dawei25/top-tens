@@ -39,6 +39,9 @@ export const NO_VALUE: Record<string, Record<string, string>> = {
   islands: {
     "British Indian Ocean Territory": "infobox area (54,400 km²) is mostly sea; the islands' land is about 60 km²",
   },
+  "anime-films": {
+    "Grave of the Fireflies": "infobox's US$ figure ($4.7 million) is overseas only; Japan's ¥1.7 billion is apart",
+  },
 };
 
 /**

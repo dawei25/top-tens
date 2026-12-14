@@ -17,10 +17,13 @@ import {
   figureShare,
   invertedName,
   missingNicknames,
+  NOUN_PLACE_FROM,
+  nounPlaceAliases,
   PLACES_NOUN,
   REGION_REQUIRED_FROM,
   regionGaps,
   shortPool,
+  textRowsBelowTable,
   undeclaredRegion,
 } from "./validate";
 
@@ -345,6 +348,78 @@ describe("validate: a state named like the country", () => {
   });
 });
 
+describe("validate: an alias that is the list's own noun and a place", () => {
+  // List judge, Dec 14: nine state capitals carried redirects like "Capital of Ohio", so "capital of georgia" scored
+  // Atlanta without knowing it: the category plus a place, not a name.
+  it("fails an alias made of the list's noun and a place that isn't the entry", () => {
+    const p = puzzle({ unranked: 0 });
+    p.noun = "state capitals";
+    p.answers[0] = { ...p.answers[0], name: "Columbus", aliases: ["Capital of Ohio", "Cbus", "Racing Capital of the World"] };
+    p.answers[1] = { ...p.answers[1], name: "Denver", aliases: ["Colorado state capital", "State capital of Colorado", "Mile High City"] };
+    p.extras.push({ rank: 11, name: "Raleigh", aliases: ["Capital of North Carolina", "City of Oaks"] });
+    expect(nounPlaceAliases(p)).toEqual([
+      'Columbus: alias "Capital of Ohio" is the list\'s noun and a place, not a name',
+      'Denver: alias "Colorado state capital" is the list\'s noun and a place, not a name',
+      'Denver: alias "State capital of Colorado" is the list\'s noun and a place, not a name',
+      'Raleigh: alias "Capital of North Carolina" is the list\'s noun and a place, not a name',
+    ]);
+    // "Capital city of Bangladesh" on world capitals is the same; "City of Toronto" names the city itself.
+    const world = puzzle({ unranked: 0 });
+    world.noun = "capital cities";
+    world.answers[0] = { ...world.answers[0], name: "Dhaka", aliases: ["Capital city of bangladesh", "Dacca"] };
+    world.answers[1] = { ...world.answers[1], name: "Toronto", aliases: ["City of Toronto"] };
+    expect(nounPlaceAliases(world)).toEqual(['Dhaka: alias "Capital city of bangladesh" is the list\'s noun and a place, not a name']);
+  });
+
+  it("keeps the entry's own place, a nickname, and a name written by hand", () => {
+    const p = puzzle({ unranked: 0 });
+    p.noun = "countries";
+    p.answers[0] = { ...p.answers[0], name: "India", aliases: ["Bharat country", "Bharat"] };
+    p.answers[1] = { ...p.answers[1], name: "Algeria", aliases: ["Algerian country"] };
+    expect(nounPlaceAliases(p)).toEqual([]);
+    const rivers = puzzle({ unranked: 0 });
+    rivers.noun = "rivers";
+    rivers.answers[0] = { ...rivers.answers[0], name: "Congo", aliases: ["Zaire River"] };
+    expect(nounPlaceAliases(rivers)).toEqual(['Congo: alias "Zaire River" is the list\'s noun and a place, not a name']);
+    expect(nounPlaceAliases(rivers, { aliases: { Congo: ["Zaire River"] } })).toEqual([]);
+  });
+
+  it("fails a list built from the day it was found, and warns on older ones until rebuilt", () => {
+    const list = (asOf: string) => {
+      const p = puzzle({ unranked: 0, asOf });
+      p.noun = "state capitals";
+      p.answers[0] = { ...p.answers[0], name: "Atlanta", aliases: ["Capital of Georgia"] };
+      return p;
+    };
+    const msg = 'Atlanta: alias "Capital of Georgia" is the list\'s noun and a place, not a name';
+    expect(errors(list(NOUN_PLACE_FROM))).toContain(msg);
+    expect(errors(list("2026-11-20"))).not.toContain(msg);
+    expect(warnings(list("2026-11-20")).some((w) => w.includes(msg))).toBe(true);
+  });
+});
+
+describe("validate: a figure from another article ranked below a top-N table", () => {
+  // List judge, Dec 14: the directors' table stops at #50, and "Quentin Tarantino is #53 with $1,900,000,000" was made
+  // up: directors between $2.68 billion and $1.9 billion are on no list.
+  const directors = (tarantinoRank: number) => {
+    const p = puzzle({ ranked: 50, unranked: 0 });
+    p.extras.push({ rank: tarantinoRank, name: "Quentin Tarantino", aliases: ["Tarantino"], value: "$1,900,000,000", n: 1.9e9 });
+    return p;
+  };
+  const row = { name: "Quentin Tarantino", page: "Quentin Tarantino", value: "$1.9 billion", says: "more than $1.9 billion worldwide" };
+  it("warns on a ranked text row from another article below the table's last row", () => {
+    expect(textRowsBelowTable(directors(51), { page: "List of highest-grossing film directors", textRows: [row] })).toEqual([
+      "#51 Quentin Tarantino",
+    ]);
+  });
+  it("keeps one shown without a rank, one inside the table, and one from the list's own page", () => {
+    const topic = { page: "List of highest-grossing film directors" };
+    expect(textRowsBelowTable(directors(0), { ...topic, textRows: [{ ...row, unranked: true }] })).toEqual([]);
+    expect(textRowsBelowTable(directors(30), { ...topic, textRows: [row] })).toEqual([]);
+    expect(textRowsBelowTable(directors(51), { ...topic, textRows: [{ ...row, page: undefined }] })).toEqual([]);
+  });
+});
+
 describe("validate: regional lists", () => {
   const unranked = (...names: string[]): Entry[] => names.map((name) => ({ rank: 0, name, aliases: [] }));
   const elsewhere = (...names: string[]): Entry[] => names.map((name) => ({ rank: 0, name, aliases: [], elsewhere: true }));
@@ -440,6 +515,10 @@ describe("validate: regional lists", () => {
     expect(undeclaredRegion({ ...china, also: [{ page: "World cities", tables: [0], name: "City" }] })).toBe("China");
     expect(undeclaredRegion({ ...china, also: [{ tables: [4], name: "City" }] })).toBeUndefined();
     expect(undeclaredRegion({ ...base, title: "Most populous countries", prompt: "Name the 10 most populous countries", universe: "countries" })).toBeUndefined();
+    // A language before "speakers" names the language, not its country (spanish-countries, Dec 14).
+    const spanish = { title: "Countries with the most Spanish speakers", prompt: "Name the 10 countries with the most native Spanish speakers", noun: "countries", page: "P" };
+    expect(undeclaredRegion({ ...spanish, universe: "countries" })).toBeUndefined();
+    expect(undeclaredRegion({ ...spanish, title: "Spanish cities with the most speakers", universe: "countries" })).toBe("Spanish");
   });
 
   // Reads every built regional list: slow when another verify runs alongside (it timed out at 5 s twice).

@@ -16,6 +16,7 @@ import {
   lowerParts,
   matchFacts,
   mergeIndex,
+  monthYear,
   qualifiedLink,
   rangeText,
   rankedSources,
@@ -340,6 +341,15 @@ describe("dated values", () => {
     expect(lastYear("3 (2023, 2025, 2026)")).toBe("2026");
     expect(lastYear("2018–2019")).toBe("2018–2019");
     expect(datedValue(datedLabel({}, [lastYear("1 (2024)")], "")!, undefined, "$100 million+")).toBe("$100 million+ (2024)");
+  });
+
+  it("label a row by the month its own date names, when the rows' figures are from different days", () => {
+    // switch-games ranks Nintendo's September 30, 2026 figures; Switch Sports' latest is March's.
+    expect(monthYear("March 31, 2026")).toBe("March 2026");
+    expect(monthYear("September 2, 2018")).toBe("September 2018");
+    expect(monthYear("December 2025")).toBe("December 2025");
+    expect(monthYear("2019")).toBe("2019");
+    expect(datedValue(monthYear("March 31, 2026"), undefined, "18.32 million")).toBe("18.32 million (March 2026)");
   });
 
   it("give a show's name to its highest-ranked season only", () => {

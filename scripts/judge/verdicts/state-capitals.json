@@ -1,0 +1,28 @@
+{
+  "id": "state-capitals",
+  "judgedAt": "2026-12-14",
+  "decision": "fix-first",
+  "alsoBlitz": false,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 3, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 26, "named": 28 },
+  "difficulty": 2,
+  "tags": ["geography", "united states", "cities", "capitals"],
+  "audience": "anyone, Americans most",
+  "summary": "A friendly daily on the easy side: seven big-city capitals come fast, Columbus, Indianapolis and Oklahoma City take thought, and Raleigh, Honolulu and St. Paul are the near misses. Fix one thing first: typing \"capital of ohio\" and similar phrases gives away 9 of the 10 answers.",
+  "reasons": [
+    "The prompt is clear: \"with the most people (the city itself, 2020 census)\" rules out Juneau (largest by area) and metro sizes. Big cities that aren't capitals (New York, LA, Seattle, Vegas, DC, Charlotte) are free and say \"isn't in this ranking\".",
+    "Three casual players: an American found 9, losing lives on Honolulu, Salt Lake City, Richmond, Raleigh and St. Paul. A less sure American found 8 (Albany and Tallahassee came before Indianapolis). A British player found 7 with a life left. The fan got 10/10 and lost 2 (Raleigh, Honolulu). The crowd should average about 6, the easy edge of the target.",
+    "Curve 3: seven gimmes (Phoenix, Austin, Boston, Atlanta, Denver, Sacramento, Nashville), three that take thought, no real stretch. The challenge is guessing which mid-size capitals are big. Each miss shows its population (Salt Lake City 199,723), so players learn from it.",
+    "The figures are 2020 census counts and match the source table, with no citation-needed tags. Atlanta (#10, 498,715) leads Raleigh (467,665). Honolulu is the census's urban Honolulu (350,964), the figure Wikipedia's city rankings use. All ten facts name the state and match their quotes. Short forms and misspellings work: indy, okc, ok city, atl, cbus, sacto, pheonix, colombus, sacremento, indianopolis.",
+    "The leak: 9 of the top 10 carry \"Capital of <state>\" redirects as aliases (all but Austin), and none of the other 40 do. So \"capital of ohio\" or \"capital of georgia\" scores free, and the phrases that work show which states are in the top 10. This is the list's whole skill handed over. Data is 3 until the aliases go.",
+    "Blitz: a casual American scored 26 of 28 in 90 s (every capital scores), a non-US player about 10. With the fix in, this is a daily-list and a Blitz. It doesn't repeat the closest lists: only Phoenix and Austin are also on the US cities list."
+  ],
+  "fixes": [
+    "Before it runs (scripts/topics.ts, state-capitals junkAliases): drop the description redirects \"Capital of Arizona\", \"Capital of Ohio\", \"Capital of Indiana\", \"Capital of Colorado\", \"State capital of Colorado\", \"Colorado state capital\", \"Capital of Tennessee\", \"Capital of Oklahoma\", \"Capital of Massachusetts\", \"Capital of california\" and \"Capital of Georgia\". After the rebuild, \"capital of ohio\", \"capital of georgia\" and \"colorado state capital\" should be free, the same as \"capital of texas\" already is. Guard: a validate.ts check that fails any alias reading \"capital of X\" or \"X (state) capital\" on a list whose answers are capitals, recorded in docs/IMPROVE.md.",
+    "Add \"PHX\" to Phoenix's aliases: \"phx\" now says \"isn't in this ranking\", though \"Phx, az\" is already an alias.",
+    "Low priority: a city name with a different state gets corrected to a capital. \"charleston sc\" offers Charleston, West Virginia (#40), and \"salem massachusetts\" offers Salem, Oregon (#25); both cost a life if confirmed. \"columbus georgia\" offers Columbus, Ohio (#3). \"charleston south carolina\" and \"augusta georgia\" are already free. Adding Charleston, SC; Salem, Massachusetts; Columbus, Georgia to knownNames should make these free too."
+  ]
+}

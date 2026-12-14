@@ -1,0 +1,28 @@
+{
+  "id": "rice-countries",
+  "judgedAt": "2026-12-14",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 4,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 10, "livesLost": 4, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 11 },
+  "blitzCasual": { "scored": 25, "named": 26 },
+  "difficulty": 2,
+  "tags": ["geography", "food", "rice"],
+  "audience": "anyone",
+  "summary": "Clean and fair, but too easy for Today's list: rice means Asia, and walking the map of Asia finds all ten. Japan at #12 is the one great trap. A strong Blitz.",
+  "reasons": [
+    "Casual (written before reading the key) found 10/10 in 14 guesses. Lives went on Japan (#12), Korea (#17), the US (#14) and Malaysia (#26), and Pakistan and Myanmar were the last two found. The same player sweeping Southeast Asia through Malaysia, Singapore and Laos stops at 7. Fan: 10/10 in 11 guesses, one life lost on Japan. The crowd average lands around 6.5, over the 5 to 6 target.",
+    "The fun is Japan at #12 (600,000 t behind Pakistan), Bangladesh at #3 and Nigeria above the US. The rest is naming Asian countries, and 7 of the 10 are also asia-population's answers.",
+    "The China and India override is sound. The page's India 265.1M and China 255.2M are not FAO figures: with them its 117 rows add up to 892M, against the 776.5M world total it states. With FAOSTAT's 208,494,800 and 193,473,300 (Our World in Data's FAO series, which the page cites, matches to the tonne) they add up to 774M. China at #1 is right for 2022.",
+    "#10 and #11 hold up. Pakistan's 10,983,081 and Brazil's 10,776,268 are on the page, cited to FAOSTAT, with no tag. FAO's current release, and its 2023 and 2024 figures, have the same ten with Brazil at #11. The other rows come from the page's Feb 2024 FAOSTAT pull (Thailand 34.3M, now 32.9M; Myanmar 24.7M, now 28.0M), and no rank changes.",
+    "What a player sees: China at #1, next to a source link whose table puts India first, and an India fact that links a page opening with \"India is the world's largest producer of rice\". India has been FAO's #1 since 2023. The order doesn't change the score, but it invites \"this is wrong\" notes.",
+    "Matching is clean. burma, viet nam, phillipines, bangledesh, kampuchea, thai and prc all work. Rice words (basmati, jasmine, paddy, sushi, risotto), regions, Indian states and cities are free. Singapore and the UK cost a life, shown as \"none recorded\". Every miss shows a figure. Blitz: 25 of 26 names score."
+  ],
+  "fixes": [
+    "scripts/facts/rice-countries.json, India: say it has since passed China, e.g. \"India has since overtaken China as the biggest rice grower, and it exports more rice than anyone.\" Evidence (Rice production in India): \"India is the world's largest producer of rice, and the largest exporter of rice in the world\". Then rebuild rice-countries only.",
+    "scripts/topics.ts, rice-countries: drop debut: true. It goes to free play, so otherwise it waits out of random play for good.",
+    "Matcher (src/game, coordinator; open since the coffee-countries verdict of Nov 5): \"africa\" and \"south america\" still offer \"did you mean South Africa?\" on country lists. They should be free, with no offer."
+  ]
+}

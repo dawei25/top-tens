@@ -257,7 +257,7 @@ const LIKELY_DIR = join(import.meta.dirname, "unranked");
  * plain name means the same thing. Any other qualifier names a place or a namesake.
  */
 const KIND_QUALIFIER =
-  /^(mountain|volcano|island|islands|archipelago|massif|peak|gamer|youtuber|internet personality|presenter|entertainer|comedian|band|web series|media franchise|basketball|basketball player|.*\bborn \d{4})$/i;
+  /^(mountain|volcano|island|islands|archipelago|massif|peak|gamer|youtuber|internet personality|presenter|entertainer|comedian|band|web series|media franchise|basketball|basketball player|(\d{4} )?(animated )?film|.*\bborn \d{4})$/i;
 
 /**
  * A qualifier made of the entry's own words names whose it is, not a namesake: "Where We Are Tour (One Direction)"

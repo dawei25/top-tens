@@ -1,0 +1,26 @@
+{
+  "id": "solar-countries",
+  "judgedAt": "2026-12-14",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 3,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 3, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": { "scored": 20, "named": 22 },
+  "difficulty": 2,
+  "tags": ["science", "energy", "solar", "countries"],
+  "audience": "anyone",
+  "summary": "Clean, famous and too easy: eight of its ten are also the ten biggest economies, so the casual player found 9 even after losing every life to sunny desert countries. A strong Blitz and fine free play, not Today's list.",
+  "reasons": [
+    "Casual found 9 of 10 (crowd average about 6.3, over the 5 to 6 target). Naming big economies nearly solves it: China, US, Germany, Japan, India, France, Italy and Brazil are all on the GDP top 10 too.",
+    "The twist is good: China alone has half the world's capacity, and Saudi Arabia, the UAE, Morocco and Egypt are nowhere. But those sunny guesses cost a life each and burned all five of the casual player's lives.",
+    "The ranking holds up: one Ember source for end of 2025, #10 France leads South Korea by 0.88 GW (3%) under the table's citation, and the rows dated 2024 (UAE 6.5, Saudi Arabia 6.2) are far too small to reach the top 10. Italy and Australia, 0.12 GW apart, only swap #8 and #9.",
+    "Facts all match their quoted evidence and the figures shown. Every casual miss shows a figure. Aliases are right (korea, holland, uae, ksa, deutschland), and solar, sun, europe and eu give nothing away.",
+    "Blitz: 20 of the casual player's 22 names score in 90 seconds."
+  ],
+  "fixes": [
+    "Pakistan: Ember's row gives 36.61 TWh from 3.72 GW (a 112% capacity factor, 0.0% growth, no capacity factor shown), so the capacity counts only grid-reported plants and leaves out the rooftop boom. At the world's 13% capacity factor that generation means about 32 GW, more than France's 31.23. Make Pakistan free (no life, no rank) instead of '#37, 3.72 GW', ideally with a line saying its rooftop panels aren't in the reported figure. DR Congo (0.03 GW from 2.51 TWh) and Iraq (0.04 GW from 0.43 TWh) show the same impossible ratio; low stakes, same treatment.",
+    "Sent to free play: remove debut: true from solar-countries in scripts/topics.ts so it joins random play instead of waiting for a debut."
+  ]
+}

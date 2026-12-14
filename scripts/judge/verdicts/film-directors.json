@@ -1,0 +1,28 @@
+{
+  "id": "film-directors",
+  "judgedAt": "2026-12-14",
+  "decision": "fix-first",
+  "alsoBlitz": false,
+  "priority": 6,
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 4, "data": 2, "fun": 4, "blitzDepth": 3 },
+  "casual": { "found": 9, "livesLost": 3, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 4, "guesses": 14 },
+  "blitzCasual": { "scored": 13, "named": 18 },
+  "difficulty": 2,
+  "tags": ["entertainment", "movies", "directors", "box office"],
+  "audience": "anyone who goes to the movies",
+  "summary": "Spielberg, Cameron and Nolan come fast and most of the rest are names moviegoers know, but #10 is wrong: Jon Favreau's total leaves out The Mandalorian and Grogu ($345.8M), which puts him above J. J. Abrams. Fixed, a casual player finds 8. Run it in January, not right after the Christmas film list.",
+  "reasons": [
+    "Casual found 9 and lost 3 lives on George Lucas (#27), Tarantino (#53) and James Gunn (#31). Only David Yates was missed. Scorsese, Gerwig and Wes Anderson were free. A less film-minded casual found 7. The fan found all 10 and lost 4 lives on the #11-#19 near misses (Favreau, Columbus, Zemeckis, Ron Howard). As built, a casual score of 9 is too easy (crowd average about 6.3). With Favreau at #10, Abrams becomes the #11 near miss and the casual finds 8 (average about 6).",
+    "Favreau's $4,336,018,074 is the sum of his films before 2026 (The Lion King, The Jungle Book, Iron Man 1 and 2, Elf and the rest). The page's other 2026 films are counted in their directors' totals: The Odyssey, Toy Story 5, Spider-Man: Brand New Day, Minions & Monsters. The page has been tagged 'may contain original research' since November 2026, and its only citation is a dead link retrieved in August 2025, so the 2026 totals are editors' own sums. Abrams' and Zemeckis' figures have not changed since that citation.",
+    "The prompt is clear (worldwide, as director, not adjusted), and the bank has no other film people list. Misses show their rank and figure. Famous directors with no figure say 'isn't in this ranking' at no cost. The subject, studios and film titles (avatar, star wars, harry potter) never give away a director.",
+    "Variety: the answers are people, not film titles, but film-series ran Dec 13 and christmas-films runs Dec 25. Running it Mon-Thu Dec 28-31 would put two film lists within a week. Sat Jan 2 is the earliest, and the week of Jan 4 is better. Avengers: Doomsday (Dec 18) will push the Russos up, possibly past Nolan, so rebuild just before it runs.",
+    "Blitz: 13 of 18 score. Five of the most famous names a casual fires off (Scorsese, Gerwig, Wes Anderson, del Toro, Peele) score nothing, so it isn't a Blitz."
+  ],
+  "fixes": [
+    "Jon Favreau (#13 as built, decides #10): override his figure in topics.ts to $4,681,818,074. That is the page's $4,336,018,074 plus The Mandalorian and Grogu (directed by Favreau, May 2026), source https://en.wikipedia.org/wiki/The_Mandalorian_and_Grogu: \"for a total of $345.8 million worldwide\". Favreau becomes #10 ($4.68B), J. J. Abrams #11 ($4.64B, $44M behind), Zemeckis #12. Add a Favreau fun fact with a source. Update the topics.ts comment on #10/#11. Rebuild after Avengers: Doomsday (Dec 18) so the Russo row is current.",
+    "Ranks 51-57 are made up. The table stops at #50 ($2.68B) and many directors fall between that and $1.9B, so 'Quentin Tarantino is #53 with $1,900,000,000' is false (same for Soderbergh #51, Fincher #52, Villeneuve #54, Stone #55, Harlin #56, Yamazaki #57). Make these seven unranked (e.g. `cited` instead of `textRows`) so they read 'outside the top 50, with $1,900,000,000'. Guard: a validate.ts warning when a textRows figure from another article ranks below a table that is a top-N cut.",
+    "David Yates (#7): \"david yeats\" reads as not an answer (the poet's spelling), which tells the player Yates isn't on the list. Add \"David Yeats\" as an alias. Also missing, but minor: \"jj abraham\", \"jim cameron\".",
+    "J. J. Abrams' fact says The Force Awakens is 'the most expensive film ever made'. The bank's expensive-films list (Dec 26) has Jurassic World Dominion at #1 and The Force Awakens at #2. If Abrams stays in the top 10, use another fact (e.g. The Force Awakens is his highest-grossing film, at $2.07B)."
+  ]
+}

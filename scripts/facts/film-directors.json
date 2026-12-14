@@ -45,8 +45,13 @@
     "evidence": "He frequently collaborates with musician Danny Elfman, who has scored all but three of his films."
   },
   "J. J. Abrams": {
-    "text": "J. J. Abrams co-created Lost and won two Emmys for it. His The Force Awakens is the most expensive film ever made.",
+    "text": "J. J. Abrams co-created Lost and won two Emmys for it, then directed Star Wars: The Force Awakens.",
     "source": "https://en.wikipedia.org/wiki/J._J._Abrams",
-    "evidence": "Lost (co-creator, 2004–2010) ... He won two Emmy Awards for Lost: Outstanding Directing for a Drama Series and Outstanding Drama Series. ... The film is his highest grossing, the seventh-highest-grossing film of all time not adjusted for inflation, as well as the most expensive film ever made."
+    "evidence": "He won two Emmy Awards for Lost: Outstanding Directing for a Drama Series and Outstanding Drama Series. ... He also directed, co-produced, and co-wrote The Force Awakens (2015)"
+  },
+  "Jon Favreau": {
+    "text": "Favreau directed Iron Man and played Happy Hogan in it. He also created The Mandalorian for Disney+.",
+    "source": "https://en.wikipedia.org/wiki/Jon_Favreau",
+    "evidence": "He directed, produced, and appeared as Happy Hogan in the films Iron Man (2008) and Iron Man 2 (2010). ... creating the Disney+ original series The Mandalorian (2019–2023)"
   }
 }

@@ -554,6 +554,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
     return texts.get(page)!;
   };
   for (const t of topic.textRows ?? []) {
+    if (t.unranked) continue; // read by readAlso, as an answer without a rank
     const page = t.page ?? topic.page;
     const row = textRow(await textOf(page), t, topic.unit, await textOf(t.recordPage ?? page));
     // A title that is also a word ("Hello", "Baby") names its own article in `articles`: its redirects, not the word's.
@@ -683,6 +684,17 @@ export function datedLabel(d: Pick<Dated, "label">, headers: string[], title: st
  */
 export function lastYear(text: string): string {
   return [...text.matchAll(new RegExp(YEARS.source, "g"))].at(-1)?.[0] ?? text;
+}
+
+/**
+ * The latest month and year a cell names, for a table whose rows each give the day their figure is from (`perYear`
+ * with `month`): "March 31, 2026" is "March 2026", so a miss reads "18.32 million (March 2026)" beside a ranking of
+ * September's figures. A cell with no month gives its year, as `lastYear` does.
+ */
+export function monthYear(text: string): string {
+  const months = "January|February|March|April|May|June|July|August|September|October|November|December";
+  const m = [...text.matchAll(new RegExp(`\\b(${months})\\s+(?:\\d{1,2},\\s*)?((?:19|20)\\d{2})(?!\\d)`, "g"))].at(-1);
+  return m ? `${m[1]} ${m[2]}` : lastYear(text);
 }
 
 /** The last year a label names: "1987–1989" is 1989, "Q4 2025" is 2025. */
@@ -1001,7 +1013,11 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
         // A place outside the region: a costly miss that says so ("Tokyo isn't in Europe."), with no figure.
         if (where === "outside") entry.elsewhere = true;
         const v = entry.elsewhere || topic.lowerIsBetter ? null : glued ? parseValue(glued[1]) : vc >= 0 ? parseValue(r[vc]?.text ?? "") : null;
-        const label = perYear ? datedLabel(src.dated!, [lastYear(r[yc]?.text ?? "")], "") : tableLabel;
+        const label = !perYear
+          ? tableLabel
+          : perYear.month
+            ? (src.dated!.label ?? "{year}").replace("{year}", monthYear(r[yc]?.text ?? ""))
+            : datedLabel(src.dated!, [lastYear(r[yc]?.text ?? "")], "");
         if (src.dated && label && !entry.elsewhere) {
           const d = src.dated;
           const sign = d.prefix ?? v?.display.match(/^[$€£]/)?.[0] ?? "";
@@ -1051,13 +1067,49 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
       out.push(entry);
     }
   }
-  for (const [name, aliases] of Object.entries(topic.more ?? {})) out.push({ rank: 0, name, aliases: [...aliases] });
+  for (const [name, aliases] of Object.entries(topic.more ?? {})) {
+    const entry: Entry = { rank: 0, name, aliases: [...aliases] };
+    // Its own article, where the name alone is another page ("Akira" is a disambiguation; the film is "Akira (1988
+    // film)"), so its redirects and infobox figure are the film's.
+    if (topic.articles?.[name]) ARTICLE.set(entry, topic.articles[name]);
+    out.push(entry);
+  }
   for (const [name, c] of Object.entries(topic.cited ?? {})) {
     if (!(c.n < limit)) throw new Error(`cited "${name}": ${c.n} is not below the last ranked row's ${limit}`);
     console.log(`     ${topic.id}: ${name} ${c.value} (${c.source})`);
     out.push({ rank: 0, name, aliases: [...c.aliases], value: c.value, n: statNumber(c.n) });
   }
+  // A figure an article gives below a table that stops at its top N: shown, checked like any `textRows`, but with no
+  // rank, as no one knows how many others come between (Tarantino's $1.9 billion was "#53" below a top 50).
+  for (const t of (topic.textRows ?? []).filter((t) => t.unranked)) {
+    const page = t.page ?? topic.page;
+    const row = textRow(await bodyText(page), t, topic.unit, await bodyText(t.recordPage ?? page));
+    if (!(row.value < limit)) throw new Error(`textRows "${t.name}": ${t.value} is not below the last ranked row's ${limit}; rank it`);
+    const worded = /\b(million|billion|trillion)$/.test(row.valueText);
+    const shown = worded ? (row.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(parseValue(row.valueText)?.value ?? row.value).toLocaleString("en-US") : row.valueText;
+    const entry: Entry = {
+      rank: 0,
+      name: t.name,
+      aliases: [],
+      value: (topic.prefix ?? "") + shown + (topic.unit ?? "") + (t.year ? ` (${t.year})` : ""),
+      n: statNumber(row.value),
+    };
+    ARTICLE.set(entry, topic.articles?.[t.name] ?? page);
+    console.log(`     ${topic.id}: ${t.name} ${t.value}${t.year ? ` (${t.year})` : ""}, unranked, from "${page}" ("${t.says}")`);
+    out.push(entry);
+  }
   return out;
+}
+
+/** A page's text for `textRows`, read once. */
+const BODY_TEXT = new Map<string, string>();
+async function bodyText(page: string): Promise<string> {
+  if (!BODY_TEXT.has(page)) {
+    const $ = await fetchPage(page);
+    $("style, script").remove();
+    BODY_TEXT.set(page, $("body").text());
+  }
+  return BODY_TEXT.get(page)!;
 }
 
 /**
@@ -1065,7 +1117,10 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
  * aren't answers. Written to scripts/known/<id>.json.
  */
 async function writeKnown(topic: Topic, entries: Entry[]): Promise<void> {
-  const free = await readAlso({ ...topic, also: topic.knownOnly, more: undefined, cited: undefined, universeCategories: undefined }, Infinity);
+  const free = await readAlso(
+    { ...topic, also: topic.knownOnly, more: undefined, cited: undefined, textRows: undefined, universeCategories: undefined },
+    Infinity,
+  );
   const answers = new Set(entries.flatMap((e) => [e.name, ...e.aliases]).map(normalize));
   // A renamed cell's own text ("Cavoodle or Cavapoo") is no name to know.
   const renamed = new Set((topic.knownOnly ?? []).flatMap((s) => Object.keys(s.rename ?? {})));

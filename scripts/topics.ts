@@ -400,7 +400,12 @@ export interface Dated {
    * held that year: "#1 in 2025
    * ($407,600,113)" for the year's highest-grossing tour.
    */
-  perYear?: { col: string | number; rank?: number };
+  perYear?: {
+    col: string | number;
+    rank?: number;
+    /** Label each row with the month and year its cell names ("March 2026"), not the year alone (build.ts `monthYear`). */
+    month?: boolean;
+  };
 }
 
 /** A ranked row from the page's text (`textRows`): its name, its figure as the page writes it, and the words saying so. */
@@ -431,6 +436,11 @@ export interface TextRow {
    */
   record?: string;
   recordPage?: string;
+  /**
+   * Below a table that stops at its top N (the directors' top 50): an answer with the figure and no rank, since others
+   * may come between ("Quentin Tarantino is #53" was made up). validate.ts warns on a ranked text row below the table.
+   */
+  unranked?: boolean;
 }
 
 /** Redirects to US states that are jokes, documents, agencies or teams, found by the list judges. */
@@ -454,6 +464,17 @@ const STATE_JUNK = [
   "Maine Forest Service", "Casco Terrace", "Maine Lake Country", "Maine lakes",
   // A law, a team and jokes among ranks 11+ once their redirects were cached (first-states, Dec 11).
   "Utah law", "Salt Lake Seagulls", "Taxifornia", "Haweewee", "Montucky",
+];
+
+/**
+ * Redirects to capitals that are the category and a country: "capital city of bangladesh" scored Dhaka without
+ * knowing it (validate.ts `nounPlaceAliases`, after the state-capitals judge, Dec 14). Dropped at the next rebuild.
+ */
+const CAPITAL_CITY_OF = [
+  "Capital city of bangladesh", "Capital city of peru", "Capital city of England", "Capital city of the United Kingdom",
+  "England capital city", "United Kingdom capital city", "Capital city of the UK", "UK capital city",
+  "Capital city of Ukraine", "Capital city of italy", "Capital city of azerbaijan", "Capital city of philippines",
+  "Capital city of canada", "Canada capital city", "Capital city of Ethiopia",
 ];
 
 /** People among the earlier years' richest who have died: naming one is free. */
@@ -1012,6 +1033,9 @@ export const TOPICS: Topic[] = [
       "Chao Phraya River": ["Chao Phraya"],
       "Snake River": [],
     },
+    // Real names that read like the category and a place (validate.ts `nounPlaceAliases`): the Congo was the Zaire
+    // from 1971 to 1997, and Heilongjiang ("Black Dragon River") is the Amur's Chinese name.
+    aliases: { Congo: ["Zaire River", "River Zaire"], Amur: ["Heilongjiang River"] },
     junkAliases: ["Piaro"],
   },
   {
@@ -1464,8 +1488,9 @@ export const TOPICS: Topic[] = [
     categorySkip: /^(languages|classical languages|multilingualism|indian states)\b|\b(people|peoples|dialects|macaronic language)$/i,
     // "Maldivian language" in the categories is the ISO table's Dhivehi.
     skip: ["Hijra Farsi", "Punjabi dialects", "German-Russian macaronic language", "Maldivian language"],
-    // "Greek, Modern (1453–)" and "Interlingue, Occidental" in the ISO table: plain words, not names to type.
-    junkAliases: ["Frenches", "Modern", "Occidental"],
+    // "Greek, Modern (1453–)" and "Interlingue, Occidental" in the ISO table: plain words, not names to type. "Indian
+    // language" on Hindi is the category and a country (validate.ts `nounPlaceAliases`).
+    junkAliases: ["Frenches", "Modern", "Occidental", "Indian language"],
   },
   {
     id: "buildings",
@@ -2636,6 +2661,8 @@ export const TOPICS: Topic[] = [
       "EMC Mortgage Corporation", "ICBC.com.cn", "ICBC Leasing",
       ...["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"].map((n) => `BAC Capital Trust ${n}`),
     ],
+    // BNY's own name until 2007 (validate.ts `nounPlaceAliases` reads it as the category and a place).
+    aliases: { BNY: ["Bank of New York"] },
   },
   {
     id: "hedge-funds",
@@ -3061,6 +3088,7 @@ export const TOPICS: Topic[] = [
       "Tokyo in pop culture", "Kotly, Moscow", "Kotly, Moscow Oblast", "Western Moscow", "Abdeen", "Cairo in the middle ages",
       "Sangwon Middle School", "Five Grand Palaces of Joseon-Dynasty Seoul", "Five Grand Palaces", "Seoul castle",
       "South Seoul", "North Seoul", "Mexican Federal District Transit System", "Londonise", "Londonize", "Baku Oilfields",
+      ...CAPITAL_CITY_OF,
     ],
     // Vietnam's biggest city is no capital, free: "ho chi minh" read as "not one of the capital cities" (coverage
     // audit, Nov 17), where Saigon already said it isn't in the ranking.
@@ -5027,6 +5055,7 @@ export const TOPICS: Topic[] = [
       "Liberation from the Alberoni Occupation", "Immigration to Madrid", "Brasília, Taguatinga", "Antrim, Ontario", "NCBL",
       "Technically Beautiful", "Roman Catholicism in Rome", "St. Joseph's Fountain", "Vatican citizenship", "Catholic City",
       "Cecchignola", "6-resurrection", "Baku Oilfields", "Baku Today",
+      ...CAPITAL_CITY_OF,
     ],
   },
   {
@@ -7000,7 +7029,11 @@ export const TOPICS: Topic[] = [
   // estimates in one column), highest-grossing actors (the lead-roles table stops at #10; the all-roles one, 21 rows,
   // is led by Stan Lee's cameos and voice actors, with no other source for the rest), Muslims by country (mixed sources
   // and years, ranges) and islands by country (the page says its counts use different rules and "can't necessarily be
-  // compared").
+  // compared"). Second round: most translated authors (the Index Translationum table is a top 10 and no other page
+  // ranks authors by translations), bird species by country (no table counts them for every country; Megadiverse
+  // countries covers only 20), French speakers by country (the OIF table is tagged as not from the official 2022 OIF
+  // report) and oil companies by revenue (the 2023 column holds 2022's figures for Saudi Aramco, ExxonMobil, Shell,
+  // BP and Chevron: years mixed).
   {
     id: "state-capitals",
     debut: true,
@@ -7021,17 +7054,44 @@ export const TOPICS: Topic[] = [
     // Only capitals are answers: Los Angeles, Chicago or New York is free and said plainly (every city in the US cities
     // table is a known name), never a life. DC is the nation's capital, no state's: free too.
     knownOnly: [{ page: "List of United States cities by population", tables: [1], name: "Municipality" }],
-    knownNames: ["Washington, D.C.", "Washington DC", "DC", "New York City", "NYC", "Las Vegas", "Miami", "Seattle", "Portland"],
+    // Cities that share a capital's name in another state, by state name and postal code: "charleston sc" offered
+    // Charleston, West Virginia (#40), "salem massachusetts" Salem, Oregon, and "columbus georgia" scored Columbus,
+    // Ohio (list judge, Dec 14). Known in full, they are free and never offer the capital. Swept from the US cities
+    // table (every one over 100,000) and the famous smaller ones.
+    knownNames: [
+      "Washington, D.C.", "Washington DC", "DC", "New York City", "NYC", "Las Vegas", "Miami", "Seattle", "Portland",
+      ...(
+        [
+          ["Charleston", "South Carolina", "SC"], ["Salem", "Massachusetts", "MA"], ["Salem", "New Hampshire", "NH"],
+          ["Columbus", "Georgia", "GA"], ["Columbus", "Indiana", "IN"], ["Columbus", "Mississippi", "MS"],
+          ["Augusta", "Georgia", "GA"], ["Springfield", "Missouri", "MO"], ["Springfield", "Massachusetts", "MA"],
+          ["Springfield", "Ohio", "OH"], ["Springfield", "Oregon", "OR"], ["Columbia", "Missouri", "MO"],
+          ["Columbia", "Maryland", "MD"], ["Columbia", "Tennessee", "TN"], ["Concord", "California", "CA"],
+          ["Concord", "North Carolina", "NC"], ["Concord", "Massachusetts", "MA"], ["Richmond", "California", "CA"],
+          ["Richmond", "Kentucky", "KY"], ["Richmond", "Indiana", "IN"], ["Jackson", "Tennessee", "TN"],
+          ["Jackson", "Wyoming", "WY"], ["Jackson", "Michigan", "MI"], ["Albany", "Georgia", "GA"], ["Albany", "Oregon", "OR"],
+          ["Dover", "New Hampshire", "NH"], ["Lincoln", "California", "CA"], ["Madison", "Alabama", "AL"],
+          ["Helena", "Alabama", "AL"], ["Trenton", "Michigan", "MI"], ["Austin", "Minnesota", "MN"], ["Lansing", "Illinois", "IL"],
+        ] as const
+      ).flatMap(([city, state, code]) => [`${city}, ${state}`, `${city}, ${code}`]),
+      "Santa Fe Springs", "Jackson Hole",
+    ],
     // Short forms people use. Ranks 11+ get no redirects.
     aliases: {
+      Phoenix: ["PHX"],
       "Oklahoma City": ["OKC"],
       Indianapolis: ["Indy"],
       Atlanta: ["ATL"],
       "Saint Paul": ["St. Paul", "St Paul"],
       "Salt Lake City": ["SLC", "Salt Lake"],
     },
-    // Redirects to the capitals that name a building, a person, a group or an event in the city, or its people.
+    // Redirects to the capitals that name a building, a person, a group or an event in the city, or its people. Then
+    // the category and a state ("capital of georgia" scored Atlanta: list judge, Dec 14; validate.ts
+    // `nounPlaceAliases`).
     junkAliases: [
+      "Capital of Arizona", "Capital of Ohio", "Capital of Indiana", "Capital of Colorado", "State capital of Colorado",
+      "Colorado state capital", "Capital of Tennessee", "Capital of Oklahoma", "Capital of Massachusetts",
+      "Capital of california", "Capital of Georgia",
       "Archway Veritas", "John A. Chenowth", "Jim Favorite", "Tom Barnum", "The Phoenix Charter Bill", "Arizona Opera Center",
       "Dorrance Theater", "Centre Dance Ensemble", "ITheatre Collaborative", "Arizona Military Museum",
       "Hall of Flame Firefighting Museum", "Wendell Burnette", "Haver Home", "Pueblo Grande Indian Market",
@@ -7100,7 +7160,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "solar-countries",
-    debut: true,
     category: "Science",
     title: "Countries with the most solar power",
     noun: "countries",
@@ -7109,7 +7168,7 @@ export const TOPICS: Topic[] = [
     // Ember's figures for the end of 2025: China has more than all the others together. France (#10, 31.23 GW) leads
     // South Korea (#11, 30.35 GW) by 0.88 GW; Italy and Australia (#8 and #9) are 0.12 GW apart. Rows the page marks
     // with another year ("United Arab Emirates (2024)", "Algeria (2026)") are left out of the ranking and show that
-    // year's figure. Pakistan's rooftop panels barely show in its 3.72 GW, which counts grid-reported capacity.
+    // year's figure.
     tables: [0],
     name: "Country",
     value: "Cap. (GW)",
@@ -7126,13 +7185,16 @@ export const TOPICS: Topic[] = [
         dated: { perYear: { col: "Country" } },
       },
     ],
-    // Sovereign states only: Puerto Rico, Hong Kong, Guam and New Caledonia (the table's) are free.
-    skip: ["World", ...DEPENDENCIES],
+    // Sovereign states only: Puerto Rico, Hong Kong, Guam and New Caledonia (the table's) are free. So are three
+    // countries whose capacity can't have made the power the same row says it did (list judge, Dec 14): Pakistan's
+    // 3.72 GW gave 36.61 TWh, a 112% capacity factor (the world's is 13%; at that, its output means about 32 GW,
+    // above France's 31.23), as the figure counts grid-reported plants and leaves out its rooftop boom; DR Congo's
+    // 0.03 GW gave 2.51 TWh and Iraq's 0.04 GW 0.43 TWh, the same impossible ratio. No rank, no life.
+    skip: ["World", ...DEPENDENCIES, "Pakistan", "DR Congo", "Democratic Republic of the Congo", "Iraq"],
     universe: "countries",
   },
   {
     id: "military-personnel",
-    debut: true,
     category: "Geography",
     title: "Countries with the largest armed forces",
     noun: "countries",
@@ -7170,13 +7232,26 @@ export const TOPICS: Topic[] = [
     // The rest have no army (Andorra, Liechtenstein, Tuvalu) or are ones the page leaves out ("Not included in the list
     // are the militaries of ... Andorra, Bhutan, Comoros, Eswatini, Monaco ... and Tonga").
     unlistedValue: "not counted",
-    junkAliases: ["North Korean languages", "North Corean languages", "Federal troops", "Ayatollah regime", "Derg Peoples army"],
+    // Armed forces by name, as "indian army" and "us military" already read (list judge, Dec 14).
+    aliases: {
+      China: ["PLA", "People's Liberation Army"],
+      "North Korea": ["KPA", "Korean People's Army"],
+      Israel: ["IDF", "Israel Defense Forces", "Israeli Defense Forces"],
+    },
+    // Armed groups and alliances are no country: free, said plainly ("taliban" offered Taiwan).
+    knownNames: ["Taliban", "Hamas", "Hezbollah", "Houthis", "Wagner Group", "ISIS", "Islamic State", "al-Qaeda", "NATO"],
+    // Redirects that are no name of the country's forces today: a 1770s army, a sports team, the Derg's army and a
+    // wartime coalition (list judge, Dec 14).
+    junkAliases: [
+      "North Korean languages", "North Corean languages", "Federal troops", "Ayatollah regime", "Derg Peoples army",
+      "Continental Military", "Continental Armed Forces", "Team USA", "Ethiopian Revolutionary Army",
+      "Coalition of Ethiopian security forces",
+    ],
     skip: DEPENDENCIES,
     universe: "countries",
   },
   {
     id: "rice-countries",
-    debut: true,
     category: "Business",
     title: "Countries that grow the most rice",
     noun: "countries",
@@ -7211,8 +7286,10 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 directors whose films have made the most at the box office (worldwide, as director, not adjusted)",
     page: "List of highest-grossing film directors",
     // The Numbers' career totals as director, as of December 2026 (the page's one table; its link to The Numbers is
-    // marked dead, and the figures take in 2026's films). J. J. Abrams (#10, $4.64 billion) leads Robert Zemeckis
-    // (#11, $4.40 billion) by $241 million. The Russos share one row, as they share their films.
+    // marked dead, and the figures take in 2026's films). The Russos share one row, as they share their films. Jon
+    // Favreau's total leaves out The Mandalorian and Grogu (May 2026), while the page counts every other 2026 film
+    // (The Odyssey, Toy Story 5): with its $345.8 million he is #10 at $4.68 billion, and J. J. Abrams (#11, $4.64
+    // billion) is $44 million behind; Robert Zemeckis (#12, $4.40 billion) is next (list judge, Dec 14).
     tables: [0],
     name: "Name",
     value: "Worldwide box office",
@@ -7222,11 +7299,19 @@ export const TOPICS: Topic[] = [
     // The brothers' row names them both; the table's link is Anthony's.
     rename: { "Anthony Russo": "Anthony and Joe Russo" },
     articles: { "Anthony and Joe Russo": "Russo brothers" },
+    overrides: {
+      "Jon Favreau": {
+        value: "$4,681,818,074",
+        source: "the page's $4,336,018,074 plus The Mandalorian and Grogu's article: \"for a total of $345.8 million worldwide\"",
+      },
+    },
     aliases: {
       "Anthony and Joe Russo": ["Russo brothers", "The Russo brothers", "Russos", "Joe Russo", "Anthony Russo", "Joe and Anthony Russo"],
-      // Surnames the people rule leaves out ("Yates" and "Burton" are other people's too); they own them here.
-      "David Yates": ["Yates"],
+      // Surnames the people rule leaves out ("Yates" and "Burton" are other people's too); they own them here. "Yeats"
+      // is the poet's spelling: on a list of directors it means Yates, and "not an answer" would say he isn't on it.
+      "David Yates": ["Yates", "David Yeats", "Yeats"],
       "Tim Burton": ["Burton"],
+      "James Cameron": ["Jim Cameron"],
     },
     // Redirects that name a relative, a company, a film or book, or a song.
     junkAliases: [
@@ -7235,18 +7320,20 @@ export const TOPICS: Topic[] = [
       "Bay Films", "451 Media Group", "St. Nazaire", "Your Voice In My Head", "Wychwood Media", "Wychwood Pictures",
       "Ridley Scott Associates", "Wraiths of the Broken Land", "You Should Be Dancing", "The Tim Burton Collective",
       "Euthora timburtoni", "The Addams Family", "The Catch", "J. J. Binks", "The Heavy", "Anthony Russo, Joe Russo",
+      "Fairview Entertainment", "Golem Creations",
     ],
-    // Directors the table (top 50) leaves out, by the career total their article gives: all below #50's $2.68 billion.
-    // Free, as known names said plainly: the famous ones whose article gives no total (Scorsese, Kubrick, Hitchcock,
-    // Spike Lee, Gerwig; searched Dec 14). So the pool stays at 57 (scripts/validate.test.ts names it).
+    // Directors the table (top 50) leaves out, by the career total their article gives: all below #50's $2.68 billion,
+    // so shown without a rank (others may come between: "Tarantino #53" was made up, list judge, Dec 14). Free, as
+    // known names said plainly: the famous ones whose article gives no total (Scorsese, Kubrick, Hitchcock, Spike Lee,
+    // Gerwig; searched Dec 14). So the pool stays at 57 (scripts/validate.test.ts names it).
     textRows: [
-      { name: "Steven Soderbergh", page: "Steven Soderbergh", value: "US$2.2 billion", says: "His films have grossed over US$2.2 billion worldwide" },
-      { name: "David Fincher", page: "David Fincher", value: "$2.1 billion", says: "his films have collectively grossed over $2.1 billion worldwide" },
-      { name: "Quentin Tarantino", page: "Quentin Tarantino", value: "$1.9 billion", says: "His films have collectively grossed more than $1.9 billion worldwide." },
-      { name: "Denis Villeneuve", page: "Denis Villeneuve", value: "US$1.8 billion", says: "Villeneuve's films have grossed more than US$1.8 billion worldwide." },
-      { name: "Oliver Stone", page: "Oliver Stone", value: "$1.3 billion", says: "Collectively, his films have grossed $1.3 billion worldwide." },
-      { name: "Renny Harlin", page: "Renny Harlin", value: "$1.2 billion", says: "over $1.2 billion in the worldwide aggregate box office", year: "2022" },
-      { name: "Takashi Yamazaki", page: "Takashi Yamazaki", value: "$560 million", says: "His films have collectively grossed over $560 million worldwide." },
+      { name: "Steven Soderbergh", page: "Steven Soderbergh", value: "US$2.2 billion", says: "His films have grossed over US$2.2 billion worldwide", unranked: true },
+      { name: "David Fincher", page: "David Fincher", value: "$2.1 billion", says: "his films have collectively grossed over $2.1 billion worldwide", unranked: true },
+      { name: "Quentin Tarantino", page: "Quentin Tarantino", value: "$1.9 billion", says: "His films have collectively grossed more than $1.9 billion worldwide.", unranked: true },
+      { name: "Denis Villeneuve", page: "Denis Villeneuve", value: "US$1.8 billion", says: "Villeneuve's films have grossed more than US$1.8 billion worldwide.", unranked: true },
+      { name: "Oliver Stone", page: "Oliver Stone", value: "$1.3 billion", says: "Collectively, his films have grossed $1.3 billion worldwide.", unranked: true },
+      { name: "Renny Harlin", page: "Renny Harlin", value: "$1.2 billion", says: "over $1.2 billion in the worldwide aggregate box office", year: "2022", unranked: true },
+      { name: "Takashi Yamazaki", page: "Takashi Yamazaki", value: "$560 million", says: "His films have collectively grossed over $560 million worldwide.", unranked: true },
     ],
     knownNames: [
       "Martin Scorsese", "Scorsese", "Stanley Kubrick", "Kubrick", "Alfred Hitchcock", "Hitchcock", "Francis Ford Coppola",
@@ -7269,6 +7356,301 @@ export const TOPICS: Topic[] = [
       "Antoine Fuqua", "Brett Ratner", "Jay Roach", "Paul Feig", "Mike Newell", "Catherine Hardwicke", "Makoto Shinkai",
       "Mamoru Hosoda", "Zhang Yimou", "Stephen Chow", "Rajkumar Hirani", "Jiaozi",
     ],
+  },
+  // Dec 14, second round: more candidates for the week of Dec 28 and later (the dropped ones are in the comment above
+  // state-capitals).
+  {
+    id: "africa-area",
+    debut: true,
+    category: "Geography",
+    title: "Largest African countries by area",
+    noun: "countries",
+    prompt: "Name the 10 largest countries in Africa by area",
+    page: "List of African countries by area",
+    // All 54 countries, by the UN Demographic Yearbook's 2021 figures (the page's source "unless otherwise specified";
+    // none of the top 12 is). Ethiopia (#10, 1,104,300 km²) leads Mauritania (#11, 1,030,700) by 73,600 km²; Egypt
+    // (#12) counts its African part only (1,002,450; 1,010,408 with Sinai, which is in Asia). Morocco's figure leaves out
+    // Western Sahara, Somalia's takes in Somaliland.
+    tables: [0],
+    name: "Country",
+    value: "Africa area",
+    metric: "Area",
+    unit: " km²",
+    dataAsOf: "2021 (UN Demographic Yearbook)",
+    rankedOnly: true,
+    rename: {
+      "Democratic Republic of Congo": "Democratic Republic of the Congo",
+      "Republic of Congo": "Republic of the Congo",
+      "Guinea Bissau": "Guinea-Bissau",
+    },
+    // Dependencies (Réunion, Mayotte, Saint Helena) and Western Sahara, which the table leaves out, are free.
+    skip: DEPENDENCIES,
+    universe: "countries",
+    region: "Africa",
+    // Redirects that name clothing, a joke and a past regime, not the country.
+    junkAliases: ["Sudanese clothing", "Doctor Congo", "Seventh Republic"],
+  },
+  {
+    id: "state-income",
+    debut: true,
+    category: "Geography",
+    title: "US states with the highest household income",
+    noun: "US states",
+    prompt: "Name the 10 US states with the highest median household income (Census Bureau survey, 2023)",
+    page: "List of U.S. states and territories by income",
+    // The American Community Survey's one-year estimates for 2023 (Census table S1901, the column's source), the same
+    // survey for every state. Connecticut (#10, $91,665) leads Virginia (#11, $89,931) by $1,734; Colorado (#9) has
+    // $92,911. DC ($108,210) would top it but is no state: free, as on the other state lists ("not one of the 50 US
+    // states"), and so are the territories.
+    tables: [0],
+    name: "States and D.C.",
+    value: "2023",
+    metric: "Median household income (2023)",
+    dataAsOf: "2023",
+    universe: "us-states",
+    skip: ["United States", "Washington, D.C.", ...NOT_STATES],
+    junkAliases: STATE_JUNK,
+  },
+  {
+    id: "tech-companies",
+    debut: true,
+    category: "Business",
+    title: "Largest tech companies by revenue",
+    noun: "tech companies",
+    prompt: "Name the 10 tech companies with the most revenue (Fortune Global 500, 2026; Amazon counts as a retailer)",
+    page: "List of largest technology companies by revenue",
+    // Fortune's 2026 Global 500, its technology sector: revenue for fiscal years that ended by March 31, 2026, every row
+    // from the same list. Dell (#10, $113.5 billion) leads Tencent (#11, $104.6 billion) by $8.9 billion; Huawei and
+    // TSMC (#8 and #9) are $0.3 billion apart. The page's older lists (2018 to 2025) name no company the 2026 one lacks
+    // but Amazon and JD.com, which Fortune now files under retailing.
+    tables: [0],
+    name: "Company",
+    value: "Revenue",
+    metric: "Revenue (Fortune Global 500, 2026)",
+    unit: " billion",
+    dataAsOf: "2026 (fiscal years ended by March 31, 2026)",
+    aliases: {
+      Alphabet: ["Google", "Alphabet Inc."],
+      "Meta Platforms": ["Meta", "Facebook"],
+      Foxconn: ["Hon Hai", "Hon Hai Precision Industry"],
+      "Samsung Electronics": ["Samsung"],
+      TSMC: ["Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing Company"],
+      "Dell Technologies": ["Dell"],
+      "LG Electronics": ["LG"],
+      "SK Hynix": ["Hynix"],
+      HP: ["HP Inc.", "Hewlett-Packard"],
+    },
+    // Fortune files these outside its technology sector (retailing, motor vehicles, media), or they are under its $50
+    // billion cut: real tech names, free and said plainly, never corrected into an answer.
+    knownNames: [
+      "Amazon", "Amazon.com", "Alibaba", "Alibaba Group", "JD.com", "Tesla", "Netflix", "Adobe", "Salesforce", "AMD",
+      "Advanced Micro Devices", "Qualcomm", "Spotify", "ByteDance", "TikTok", "OpenAI", "Baidu", "SpaceX", "Palantir",
+      "ASML", "SAP", "Nokia", "Ericsson", "Siemens", "Toshiba", "Canon", "Fujitsu", "NEC", "Infosys",
+      "Tata Consultancy Services", "TCS", "Micron", "Micron Technology", "Texas Instruments", "Western Digital", "Pegatron",
+      "Compal", "Jabil", "Hewlett Packard Enterprise", "HPE", "Twitter", "X Corp", "Snap", "Pinterest", "eBay", "PayPal",
+      "Booking Holdings", "Airbnb", "Shopify", "Zoom", "Nintendo", "Activision Blizzard", "Electronic Arts", "Philips",
+      "Motorola", "BlackBerry", "Yahoo", "Uber Eats", "Lyft", "Arm", "Anthropic", "Xbox",
+    ],
+    // Redirects that are no name for the company: people, products, slogans, offices, programs and jokes (the brands
+    // list's, and the same kinds here).
+    junkAliases: [
+      "Katherine L. Adams", "Boycott Apple", "Directly Responsible Individual", "Wearables, Home and Accessories",
+      "Apple Wearables, Home and Accessories", "Spruce Technologies", "Raycer", "Apple Fellow", "Apple Energy",
+      "Apple Energy, LLC", "Apple Newsroom", "Apple Services", "Blibbet", "GIANT Company Software",
+      "GIANT Company Software, Inc", "Microsoft Way", "Lift London", "WebsiteSpark", "Extended Security Updates",
+      "Services Provider License Agreement", "Microsoft Services Provider License Agreement", "Microsoft SPLA",
+      "Microcomputer and Software", "Microsoft Logo", "Microsoft logos", "Microsoft Designer", "Microsoft 4Afrika",
+      "Microsoft Virtual Labs", "Microsoft Security Response Center", "Microsoft Tech Community", "Mickeysoft",
+      "Windows Corporation", "MSN Corporation", "Aka.ms", "IPod City", "Zhengzhou Technology Park", "Ennoconn Corporation",
+      "FIH Mobile", "Dramurai", "Samsung mobile phones", "SGH-A737", "Samsung R&D Institute Bangladesh Ltd.",
+      "Samsung Smart TVs", "Samsung Smart TV", "SBRC", "SRBD", "Samsung Smart Monitors", "Samsung Odyssey Neo G8",
+      "Odyssey Neo G8", "Odyssey Ark", "Samsung Odyssey Ark", "Neo G8", "Samsung Odyssey", "Samsung Neo G8",
+      "Han Jong-hee", "Samsung Care+", "Scamsung", "Forceware", "NVIDIA Shield", "Nvidia Surround",
+      "Nvidia Lightspeed Studios", "NVIDIA Maxine", "Nvidia product families", "Project GROOT",
+      "Generalist Robot 00 Technology", "Nvidia GROOT", "Project GR00T", "NVIDIA Project GR00T", "NVIDIA GR00T",
+      "Nvidia Mosaic", "Nvidia Grace", "Move fast and break things", "Facebook Ads", "Facebook stock",
+      "Facebook’s stock", "Metas stock", "Hacker Way", "One Hacker Way", "1 Hacker Way", "Facebook Gameroom",
+      "Huawei E172", "Huawei E160", "Spice Up", "HUAWEI G750-T00", "Emotion User Interface", "Huawei Routers",
+      "HUAWEI TAG-L21", "Huawei v. United States", "MetaERP", "Huawei Video", "WaferTech", "TSMC Washington", "FX100",
+      "Dell EMC Services", "GOOG",
+    ],
+  },
+  {
+    id: "spanish-countries",
+    debut: true,
+    category: "Culture",
+    title: "Countries with the most Spanish speakers",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most native Spanish speakers (Instituto Cervantes, 2025)",
+    page: "Hispanophone",
+    // The Instituto Cervantes' 2025 yearbook (in English, "Spanish: A Language to the World"), which the column cites
+    // whole: people with native command of Spanish in the 20 Spanish-speaking countries, Puerto Rico and the US.
+    // Guatemala (#10, 13,722,652) leads the Dominican Republic (#11, 10,323,570) by 3.4 million; the US (#5) is close
+    // behind Argentina. Every other country is an answer outside the ranking, with its native speakers from the
+    // "Spanish language" article's own table where it gives them (Brazil 1,350,000, France 557,001; mixed sources,
+    // so shown as other estimates and never scored).
+    tables: [0],
+    name: "Country/territory",
+    value: "Spanish-speaking population",
+    metric: "Native Spanish speakers (Instituto Cervantes, 2025)",
+    dataAsOf: "2025 (Instituto Cervantes)",
+    rankedOnly: true,
+    also: [
+      {
+        page: "Spanish language",
+        tables: [3],
+        name: "Country",
+        value: "native language",
+        dated: { label: "other estimates" },
+      },
+    ],
+    // A country neither table counts has no figure for its Spanish speakers.
+    unlistedValue: "not counted",
+    // Puerto Rico (#21 on the page) and Gibraltar are no country: free, as are the other dependencies.
+    skip: ["Total", "Curaçao, Sint Maarten, Bonaire, Sint Eustatius & Saba", "US Virgin Islands", ...DEPENDENCIES],
+    universe: "countries",
+    // "spanish" is the language here, not Spain: free.
+    notCountryForms: ["Spanish"],
+    junkAliases: ["Ecuadorian Independence Day", "Immigration to Ecuador"],
+  },
+  {
+    id: "switch-games",
+    debut: true,
+    category: "Entertainment",
+    title: "Best-selling Nintendo Switch games",
+    noun: "Switch games",
+    prompt: "Name the 10 best-selling Nintendo Switch games (copies sold by September 30, 2026)",
+    page: "List of best-selling Nintendo Switch video games",
+    // The publishers' own figures for September 30, 2026: Nintendo's for its top 10 and its new games (Super Mario Party
+    // Jamboree, Pokémon Legends: Z-A, Tomodachi Life), Capcom's for its three. New Super Mario Bros. U Deluxe (#10,
+    // 19.22 million) leads Super Mario Party Jamboree (#11, 10.73 million). Rows whose latest figure is from another
+    // day are left out of the ranking and show it with its month: Nintendo Switch Sports' 18.32 million is from March
+    // 2026, when it was #11 (Nintendo's September list of its top sellers stops at New Super Mario Bros. U Deluxe).
+    tables: [0],
+    name: "Title",
+    value: "Copies sold",
+    metric: "Copies sold (September 30, 2026)",
+    dataAsOf: "September 30, 2026",
+    works: true,
+    where: { col: "As of", match: /September 30, 2026/ },
+    also: [
+      {
+        tables: [0],
+        name: "Title",
+        value: "Copies sold",
+        where: { col: "As of", match: /^(?!September 30, 2026)/ },
+        dated: { perYear: { col: "As of", month: true } },
+      },
+    ],
+    aliases: {
+      "Mario Kart 8 Deluxe": ["Mario Kart 8", "MK8", "MK8D", "Mario Kart"],
+      "Animal Crossing: New Horizons": ["Animal Crossing", "ACNH"],
+      "Super Smash Bros. Ultimate": ["Smash Bros", "Smash Bros Ultimate", "Smash Ultimate", "Super Smash Bros", "Smash"],
+      "The Legend of Zelda: Breath of the Wild": ["Breath of the Wild", "BOTW", "Zelda Breath of the Wild", "Zelda BOTW"],
+      "Super Mario Odyssey": ["Mario Odyssey"],
+      "Pokémon Scarlet and Violet": ["Pokemon Scarlet", "Pokemon Violet", "Scarlet and Violet", "Pokemon SV"],
+      "Pokémon Sword and Shield": ["Pokemon Sword", "Pokemon Shield", "Sword and Shield"],
+      "The Legend of Zelda: Tears of the Kingdom": ["Tears of the Kingdom", "TOTK", "Zelda Tears of the Kingdom", "Zelda TOTK"],
+      "Super Mario Party": ["Mario Party"],
+      "New Super Mario Bros. U Deluxe": ["New Super Mario Bros U", "New Super Mario Bros", "NSMBU", "NSMBU Deluxe"],
+      "Nintendo Switch Sports": ["Switch Sports"],
+      "Super Mario Bros. Wonder": ["Mario Wonder", "Mario Bros Wonder"],
+    },
+    // Redirects that name a song, a cereal, a kind of Pokémon, or a plain word ("ultimate").
+    junkAliases: ["Ultimate", "Let's Do the Odyssey", "Jump Up, Super Star", "Jump Up Superstar", "Super Mario Cereal", "Paradox Pokémon"],
+    // Switch 2 games and famous Switch games the table leaves out: real names, free and said plainly.
+    knownNames: [
+      "Mario Kart World", "Donkey Kong Bananza", "Kirby Air Riders", "Hollow Knight", "Hollow Knight: Silksong",
+      "Hades", "Celeste", "Cuphead", "Undertale", "Fortnite", "Rocket League", "Fall Guys", "Overcooked", "Overcooked 2",
+      "The Witcher 3", "Skyrim", "The Elder Scrolls V: Skyrim", "Doom", "Metroid Prime 4", "Metroid Prime 4: Beyond",
+      "Xenoblade Chronicles X", "Pokémon Unite", "Apex Legends", "Genshin Impact", "Dead Cells", "Cult of the Lamb",
+      "Unpacking", "Super Mario Maker", "Mario Kart 8", "Splatoon", "Super Mario 64", "The Legend of Zelda",
+      "Ocarina of Time", "Tetris 99", "Puyo Puyo Tetris", "Sonic Mania", "Sonic Frontiers", "Lego Star Wars",
+      "FIFA", "EA Sports FC", "NBA 2K", "Just Dance", "Pokémon Go", "Animal Crossing: Pocket Camp",
+    ],
+  },
+  {
+    id: "anime-films",
+    debut: true,
+    category: "Entertainment",
+    title: "Highest-grossing anime films",
+    noun: "anime films",
+    prompt: "Name the 10 anime films that made the most at the box office worldwide (not adjusted for inflation)",
+    page: "List of highest-grossing Japanese films",
+    // The page's worldwide top 50 of Japanese films, anime rows only (its live-action ones, Godzilla Minus One and the
+    // Bayside Shakedown films, are known names, free). Princess Mononoke (#10, $231.3 million) leads Ponyo (#11, $204.8
+    // million) by $26.4 million. The page says its figures are incomplete for some films (worldwide data before 1997
+    // is scarce), so the ranking is only approximate below the top; the top 12 all have their own citations.
+    tables: [0],
+    name: "Title",
+    value: "Worldwide gross",
+    metric: "Worldwide box office (US$)",
+    works: true,
+    where: { col: "Format", match: /^Anime/ },
+    also: [
+      // The year-by-year table: Pokémon 3, The Cat Returns, Tales from Earthsea and others under the top 50, with
+      // their worldwide grosses.
+      { tables: [3], name: "Title", value: "Worldwide gross", where: { col: "Format", match: /^Anime/ } },
+    ],
+    // Every Studio Ghibli feature, for the famous ones no table lists (Totoro, Kiki's Delivery Service): answers. Its
+    // shorts (museum films, a music video) and the category's own overview page are not.
+    universeCategories: ["Studio Ghibli animated films"],
+    categorySkip:
+      /^(Short films by Studio Ghibli|Boro the Caterpillar|Hoshi o Katta Hi|Iblard Jikan|Koro's Big Day Out|Kūsō no Sora Tobu Kikaitachi|Looking for a Home|Mizugumo Monmon|On Your Mark|Sora Iro no Tane|A Sumo Wrestler's Tail|The Whale Hunt|The Red Turtle)( \(.*\))?$/,
+    // Famous anime films no table lists: answers outside the ranking.
+    more: {
+      Akira: [],
+      "Ghost in the Shell": [],
+      "Perfect Blue": [],
+      Paprika: [],
+      "Millennium Actress": [],
+      "Tokyo Godfathers": [],
+      "A Silent Voice": [],
+      "The Girl Who Leapt Through Time": [],
+      "Summer Wars": [],
+      "Wolf Children": [],
+      "The Boy and the Beast": [],
+      Mirai: [],
+      Belle: [],
+      "5 Centimeters per Second": [],
+      "The Garden of Words": [],
+      "Look Back": [],
+      "Josee, the Tiger and the Fish": [],
+      Promare: [],
+      Redline: [],
+      "Lupin III: The Castle of Cagliostro": ["The Castle of Cagliostro"],
+      "Dragon Ball Z: Battle of Gods": ["Battle of Gods"],
+      "My Hero Academia: Heroes Rising": ["Heroes Rising"],
+      "My Hero Academia: World Heroes' Mission": ["World Heroes' Mission"],
+      "Sword Art Online the Movie: Ordinal Scale": ["Ordinal Scale"],
+      "The End of Evangelion": [],
+      "Neon Genesis Evangelion: Death and Rebirth": [],
+    },
+    // The films' own articles, where the name alone is another page (a disambiguation, the manga).
+    articles: {
+      Akira: "Akira (1988 film)",
+      "Ghost in the Shell": "Ghost in the Shell (1995 film)",
+      Paprika: "Paprika (2006 film)",
+      "A Silent Voice": "A Silent Voice (film)",
+      "The Girl Who Leapt Through Time": "The Girl Who Leapt Through Time (2006 film)",
+      Mirai: "Mirai (2018 film)",
+      Belle: "Belle (2021 film)",
+      "Look Back": "Look Back (film)",
+      Redline: "Redline (2009 film)",
+      "Josee, the Tiger and the Fish": "Josee, the Tiger and the Fish (2020 film)",
+    },
+    values: { kind: "gross", below: "last" },
+    knownOnly: [{ tables: [0], name: "Title", where: { col: "Format", match: /Live/ } }],
+    // A French and Japanese co-production, which the page's lists leave out.
+    skip: ["The Red Turtle"],
+    aliases: {
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": ["Infinity Castle", "Demon Slayer Infinity Castle"],
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train": ["Mugen Train", "Demon Slayer Mugen Train"],
+      "Your Name": ["Kimi no Na wa"],
+      "The First Slam Dunk": ["Slam Dunk"],
+      "One Piece Film: Red": ["One Piece Red"],
+      "My Neighbor Totoro": ["Totoro"],
+    },
   },
 ];
 

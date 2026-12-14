@@ -258,6 +258,63 @@ export function countryAliasOnState(p: Pick<Puzzle, "answers" | "extras">, topic
 }
 
 /**
+ * Ranked `textRows` from another article that land below every row of the table: "#53 Quentin Tarantino" under a
+ * table that stops at #50 (list judge, Dec 14). If the table is a top-N cut, others may come between and the rank is
+ * made up; such a row takes `unranked`. Rows from the list's own page (the UN's note on Monaco) are the table's own.
+ */
+export function textRowsBelowTable(p: Pick<Puzzle, "answers" | "extras">, topic?: Pick<Topic, "textRows" | "page">): string[] {
+  const rows = (topic?.textRows ?? []).filter((t) => !t.unranked && t.page && t.page !== topic?.page);
+  if (!rows.length) return [];
+  const names = new Set(rows.map((t) => normalize(t.name)));
+  const all = [...p.answers, ...p.extras];
+  const last = Math.max(0, ...all.filter((e) => e.rank > 0 && !names.has(normalize(e.name))).map((e) => e.rank));
+  return all.filter((e) => e.rank > last && names.has(normalize(e.name))).map((e) => `#${e.rank} ${e.name}`);
+}
+
+/** Lists built from this day fail an alias made of their noun and a place (`nounPlaceAliases`); older ones warn. */
+export const NOUN_PLACE_FROM = "2026-12-14";
+
+const DIVISION_NAMES = new Set(Object.values(DIVISIONS).flat().map(normalize));
+/** "capitals" → "capital", "cities" → "city", "people" → "person". */
+const singularWord = (w: string) =>
+  w === "people" ? "person" : /(?:ss|us|is)$/.test(w) ? w : w.endsWith("ies") ? `${w.slice(0, -3)}y` : /(?:ch|sh|x)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, "");
+
+/**
+ * Aliases made of the list's own noun and a place that isn't the entry: "Capital of Ohio" on state capitals, "Capital
+ * city of Bangladesh" on world capitals. Typing the category and a place scores the answer without knowing it (list
+ * judge, Dec 14: "capital of georgia" scored Atlanta, and the phrases that worked showed which states were in the top
+ * 10). A place is a country, a state or province (gazetteer DIVISIONS) or a continent. The entry's own place is no
+ * clue ("Bharat country" on India), and nor is a name with the noun in it ("City of Toronto"). A real name of this
+ * shape ("Zaire River", the Congo's name from 1971 to 1997) goes in the topic's `aliases`, which count as meant.
+ */
+export function nounPlaceAliases(p: Pick<Puzzle, "answers" | "extras" | "noun">, topic?: Pick<Topic, "aliases">): string[] {
+  const nounWords = normalize(p.noun ?? "").split(" ").filter(Boolean);
+  const head = nounWords.at(-1);
+  if (!head) return [];
+  const heads = new Set([head, singularWord(head)]);
+  const filler = new Set([...nounWords, ...nounWords.map(singularWord), "of", "the", "s", "in"]);
+  const meant = new Set(Object.values(topic?.aliases ?? {}).flat().map(normalize));
+  const out: string[] = [];
+  for (const e of [...p.answers, ...p.extras]) {
+    const nameWords = normalize(e.name).split(" ");
+    if (nameWords.some((w) => heads.has(w))) continue;
+    const forms = new Set([e.name, ...e.aliases].map(normalize));
+    const own = countryOf(e.name)?.name;
+    for (const a of e.aliases) {
+      const words = normalize(a).split(" ");
+      if (meant.has(normalize(a)) || !words.some((w) => heads.has(w))) continue;
+      const rest = words.filter((w) => !filler.has(w)).join(" ");
+      if (!rest || forms.has(rest) || rest.split(" ").some((w) => nameWords.includes(w))) continue;
+      const country = countryOf(rest)?.name;
+      const continent = isContinent(rest.replace(/\b\w/g, (c) => c.toUpperCase()) as Parameters<typeof isContinent>[0]);
+      if (!(country || continent || DIVISION_NAMES.has(rest)) || (country && country === own)) continue;
+      out.push(`${e.name}: alias "${a}" is the list's noun and a place, not a name`);
+    }
+  }
+  return out;
+}
+
+/**
  * Teams of a team universe the list can't take by nickname: every member's other names ("Cubs", "Nats") must be
  * names of the entry that is that team, ranked or not (judge, cycle 6: the teams in the source table had none).
  * A nickname another member owns ("Giants" on NFL and MLB lists is one team each) is that member's.
@@ -298,11 +355,13 @@ export function undeclaredRegion(topic?: Pick<Topic, "title" | "prompt" | "noun"
   if (!world && !others) return undefined;
   const continent = `${topic.title} ${topic.prompt}`.match(CONTINENT_WORDS)?.[0];
   if (continent) return continent;
-  // A country by name in the title: "US", "mainland China", "United Kingdom" (capitalized words, up to three).
+  // A country by name in the title: "US", "mainland China", "United Kingdom" (capitalized words, up to three). A
+  // language before "speakers" ("the most Spanish speakers") names the language, not its country.
   const words = topic.title.split(/\s+/);
   for (let i = 0; i < words.length; i++) {
     for (let n = 1; n <= 3 && i + n <= words.length; n++) {
       const gram = words.slice(i, i + n);
+      if (/^speak(ers?|ing)$/i.test(words[i + n] ?? "")) continue;
       if (gram.every((w) => /^\p{Lu}/u.test(w)) && countryOf(gram.join(" "))) return gram.join(" ");
     }
   }
@@ -574,6 +633,13 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   for (const e of countryTwice(p)) ((p.source?.asOf ?? "") >= COUNTRY_TWICE_FROM ? err : warn)(e);
   for (const e of missingNicknames(p, topic)) err(`team nickname: ${e}`);
   for (const e of countryAliasOnState(p, topic)) err(e);
+  const below = textRowsBelowTable(p, topic);
+  if (below.length) {
+    warn(`${below.length} text row(s) from other articles rank below the table's last row (${below.join(", ")}): if the table stops at its top N, set \`unranked\``);
+  }
+  const nounPlace = nounPlaceAliases(p, topic);
+  if ((p.source?.asOf ?? "") >= NOUN_PLACE_FROM) for (const m of nounPlace) err(m);
+  else if (nounPlace.length) warn(`${nounPlace.length} alias(es) the list's noun and a place; junk them before a rebuild: ${nounPlace.join("; ")}`);
 
   // A regional list's places outside its region cost a life and say so: "Japan isn't in Europe." (owner, cycle 7).
   const named = undeclaredRegion(topic);
