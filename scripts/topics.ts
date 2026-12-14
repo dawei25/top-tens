@@ -87,6 +87,13 @@ export interface Topic {
   stripWords?: RegExp | RegExp[];
   /** Keep the table's order instead of sorting by value (descending). */
   keepOrder?: boolean;
+  /**
+   * Rank only this many rows; the rest keep their figure and show it with no rank. For a table whose rows past it may
+   * be passed by an unranked answer's figure: switch-games ranks the rows with a September 2026 figure, and Super Mario
+   * Bros. Wonder's 17.44 million in March 2026 beats every one past #10 (coordinator, Dec 14). validate.ts fails a rank
+   * past 10 below an unranked figure (`rankedBelowUnranked`). A tie at the cut fails the build.
+   */
+  rankedTop?: number;
   /** Skip rows whose first column is not a number (unranked rows like "World"). */
   rankedOnly?: boolean;
   /**
@@ -7183,7 +7190,10 @@ export const TOPICS: Topic[] = [
     // Ember's figures for the end of 2025: China has more than all the others together. France (#10, 31.23 GW) leads
     // South Korea (#11, 30.35 GW) by 0.88 GW; Italy and Australia (#8 and #9) are 0.12 GW apart. Rows the page marks
     // with another year ("United Arab Emirates (2024)", "Algeria (2026)") are left out of the ranking and show that
-    // year's figure.
+    // year's figure. Those can only have grown since: the UAE's 6.50 GW (2024) beats #29 Romania's 6.24, and the
+    // Gulf states build fast, so the ranking stops at #17 (Taiwan, 15.47 GW: more than twice the UAE's and Saudi
+    // Arabia's 2024 figures). Past it, a row shows its figure with no rank (`rankedTop`; coordinator, Dec 14).
+    rankedTop: 17,
     tables: [0],
     name: "Country",
     value: "Cap. (GW)",

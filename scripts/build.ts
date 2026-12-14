@@ -1486,6 +1486,10 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
   if (rows.length > 10 && sameValue(rows[9], rows[10])) {
     throw new Error(`tie at #10/#11: ${rows[9].name} / ${rows[10].name}`);
   }
+  // Ranked only as deep as the ranking is true (`rankedTop`): the rows past it keep their figure and show no rank.
+  const cut = topic.rankedTop ?? Infinity;
+  if (cut < 10) throw new Error(`rankedTop ${cut} is under 10`);
+  if (rows.length > cut && sameValue(rows[cut - 1], rows[cut])) throw new Error(`tie at the rankedTop cut: ${rows[cut - 1].name} / ${rows[cut].name}`);
 
   const facts = readFacts(topic.id);
   const entries: Entry[] = [];
@@ -1544,7 +1548,7 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
     // its own order has broken its ties already.
     const tied = i >= 10 && !topic.keepOrder && sameValue(row, rows[i - 1]);
     const entry: BuiltEntry = {
-      rank: tied ? entries[i - 1].rank : i + 1,
+      rank: i >= cut ? 0 : tied ? entries[i - 1].rank : i + 1,
       name: row.name,
       aliases: [...aliases],
       value: (row.shown ?? (topic.prefix ?? "") + row.valueText + (topic.unit ?? "")) + (row.note ? ` (${row.note})` : ""),
