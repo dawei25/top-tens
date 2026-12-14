@@ -39,17 +39,28 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
       military-personnel, solar-countries, anime-films, tech-companies, africa-area, italy-cities, film-directors,
       state-income, state-capitals (aliases.test.ts "coverage audit, Dec 14").
       - **Ranks past 10 below an unranked figure (validate.ts `rankedBelowUnranked`, a warning before Dec 14):**
-        car-countries (from #30: Taiwan's 2024 figure), container-ports (#35: Jeddah, 2023), islands (#24: Visayas),
-        lakes (#16: Lake Maracaibo), pharma-companies (#19: Boehringer Ingelheim, 2024), rivers (#76: Snake River). At
-        each list's next rebuild, either set `rankedTop` where the ranking stops being true (an older figure of a
-        growing count is a floor: leave a margin, as solar-countries does), or, where the unranked row measures
-        something else (Visayas is an island group, not an island), make that row free or give it a note. It errors
-        once the list is rebuilt.
+        car-countries (from #30: Taiwan's 2024 figure), islands (#24: Visayas), lakes (#16: Lake Maracaibo), rivers
+        (#76: Snake River). At each list's next rebuild, either set `rankedTop` where the ranking stops being true (an
+        older figure of a growing count is a floor: leave a margin, as solar-countries does), or, where the unranked
+        row measures something else (Visayas is an island group, not an island), make that row free or give it a note.
+        It errors once the list is rebuilt. pharma-companies (`rankedTop` 17) and container-ports (33) are done (batch
+        4, Dec 14). The check compares the figures as shown, so a tie at the shown precision hides a beaten rank:
+        Jeddah's 5.6 million (2023: 5,586 thousand) beat #34 Yingkou's 5.6 million (5,560) without a warning. When
+        cutting, read the near-equal rows' figures on the page.
+      - **container-ports was patched, not rebuilt (batch 4):** a rebuild from today's cache gives Tokyo (unranked)
+        about 33 new aliases from redirects cached since its last build ("Tokyo, Japan", "Tokyo prefecture", "JP-13",
+        "Tokei", "To kyo"...). Review them at its next rebuild; a code like "JP-13" and the old romanizations are not
+        what a player types for the port.
       - **military-spending lost its armed-force readings:** the lexicon no longer gives an armed force a country
         (aliases.ts `armedForce`), so "people's liberation army" and "korean people's army" are free there ("isn't in
-        this ranking") until its next rebuild; its own redirects keep "idf" and "israel defense forces". Give it military-personnel's armed-force aliases then (topics.ts, the Russia, Japan,
-        Pakistan... lines). It had them only since military-personnel existed (Dec 14); military-spending is the Dec
-        25 Blitz.
+        this ranking") until its next rebuild; its own redirects keep "idf" and "israel defense forces". Give it
+        military-personnel's armed-force aliases then (topics.ts, the Russia, Japan, Pakistan... lines). It had them
+        only since military-personnel existed (Dec 14); military-spending is the Dec 25 Blitz.
+      - **Plain words after the batch 4 cuts:** "baxter", "vertex", "colon", "valencia" and "balboa" became plain (their
+        only ranked names lost their rank), so alone they no longer offer a free entry with no figure: "valencia"
+        (Antonio or Enner Valencia) on premier-league-goals, "vertex" and "baxter" on companies-revenue, "baxter" on
+        youtube-channels. Full names still match. That is the lexicon's rule for unranked pool members; it worked
+        before only because container-ports ranked the port of Valencia.
       - **Country junk on older lists (validate.ts `countryJunkAliases`, a warning):** about 27 lists still carry a
         regime, a region or a language as a country's alias ("Sisi regime"); the build drops them at each rebuild.
       - **Shared forms that reach other lists at their rebuild:** "Eternal City" (Rome, CITY_FORMS) on the other city
