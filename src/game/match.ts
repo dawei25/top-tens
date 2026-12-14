@@ -412,14 +412,19 @@ export function judgeGuess(
   // Giving up is never an answer, unless the list has one called exactly that ("whatever" is a password).
   if (!literal && isGiveUp(raw) && !formIndex(puzzle).has(guess)) return { kind: "unknown", junk: false, giveUp: true };
   if (!guess) return { kind: "empty" };
-  // "squid game second season", "second season of squid game": read as "squid game 2" first.
+  // "squid game second season", "second season of squid game": read as "squid game 2" first. That reading only
+  // corrects or offers when the guess as typed names nothing exactly: "Pokémon: The First Movie" is that title, not a
+  // correction of "pokemon movie 1".
   const numbered = numberedForm(guess);
+  let byNumber: Reading | undefined;
   if (numbered && numbered !== guess) {
     const r = judgeReading(numbered, numbered, puzzle, found, lex, offered);
-    if (r.kind !== "unknown") return r;
+    if (definite(r)) return r;
+    if (r.kind !== "unknown") byNumber = r;
   }
   const first = judgeReading(raw, guess, puzzle, found, lex, offered);
   if (definite(first)) return first;
+  if (byNumber) return byNumber;
   // Other readings of what was typed ("mt fuji", "la rams", "law n order", "baby shark song", "sims 4" on a list of
   // franchises). One that names an answer exactly beats a correction of the reading as typed ("ncis la" is NCIS: Los
   // Angeles, not NCIS); any beats nothing.
@@ -818,7 +823,9 @@ const CATEGORIES = new Set(
     "racing motorsport boxing wrestling esport " +
     // Industries ("pharma" put Astellas Pharma in the box on pharma-companies, "health" CVS Health on retailers: the list
     // judge, Dec 11)
-    "pharma pharmaceutical healthcare health laboratory science"
+    "pharma pharmaceutical healthcare health laboratory science " +
+    // ("electronics" put Samsung Electronics in the box on tech-companies, "platforms" Meta Platforms: Dec 14)
+    "electronic electronics computer platform software semiconductor internet technology"
   ).split(" "),
 );
 /**

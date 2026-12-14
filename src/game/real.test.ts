@@ -363,6 +363,12 @@ describe("coverage audit: matching rules", () => {
     ["retailers", "health"],
     // (week's audit, Dec 11: "sciences" offered Gilead Sciences, #18, a life if confirmed)
     ["pharma-companies", "sciences"],
+    // (list judge, Dec 14: "electronics" put Samsung Electronics in the box, "platforms" Meta Platforms, "computer"
+    // Quanta Computer, #18, a life if confirmed)
+    ["tech-companies", "electronics"],
+    ["tech-companies", "platforms"],
+    ["tech-companies", "computer"],
+    ["tech-companies", "computers"],
   ])("%s: the category word %s asks for more", (id, guess) => {
     expect(judge(id, guess)).toMatchObject({ kind: "unknown", vague: expect.any(Number) });
   });
@@ -457,6 +463,22 @@ describe("coverage audit: matching rules", () => {
   // (list judge, Dec 14). The list knows it as a name.
   it("military-personnel: taliban is no Taiwan", () => {
     expect(judge("military-personnel", "taliban")).not.toHaveProperty("entry");
+  });
+  // A title typed exactly is that title, whatever the instalment reading makes of it: "Pokémon: The First Movie" was
+  // read as "pokemon movie 1" first and came back as a correction to confirm (list judge, Dec 14). An audit of every
+  // entry's own name found 73 more ("of", "the", "part" beside a number).
+  it.each([
+    ["anime-films", "Pokémon: The First Movie", "Pokémon: The First Movie"],
+    ["anime-films", "pokemon the first movie", "Pokémon: The First Movie"],
+    ["anime-films", "Pokémon 3: The Movie", "Pokémon 3: The Movie"],
+    ["anime-films", "Pokémon the Movie 2000", "Pokémon the Movie 2000"],
+    ["films-gross", "Harry Potter and the Deathly Hallows – Part 2", "Harry Potter and the Deathly Hallows – Part 2"],
+    ["films-gross", "Guardians of the Galaxy Vol. 2", "Guardians of the Galaxy Vol. 2"],
+    ["video-games", "Gears of War 2", "Gears of War 2"],
+    ["video-games", "Age of Empires III", "Age of Empires III"],
+    ["spotify-songs", "Confessions Part II", "Confessions Part II"],
+  ])("%s: %s, typed exactly, needs no confirming", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ corrected: false, entry: expect.objectContaining({ name }) });
   });
 
   // On a list of series, a title that starts with a series' whole name is likely one of its films, though it is a
