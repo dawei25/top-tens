@@ -238,6 +238,12 @@ export const DIVISIONS = {
     "Mecklenburg-Vorpommern", "North Rhine-Westphalia", "Rhineland-Palatinate", "Saarland", "Saxony", "Saxony-Anhalt",
     "Schleswig-Holstein", "Thuringia",
   ],
+  // The 20 regions, as the table names them (Trentino-Alto Adige/Südtirol in full), and their usual short forms.
+  Italy: [
+    "Abruzzo", "Aosta Valley", "Apulia", "Basilicata", "Calabria", "Campania", "Emilia-Romagna", "Friuli-Venezia Giulia",
+    "Lazio", "Liguria", "Lombardy", "Marche", "Molise", "Piedmont", "Sardinia", "Sicily", "Trentino-Alto Adige/Südtirol",
+    "Trentino-Alto Adige", "South Tyrol", "Tuscany", "Umbria", "Veneto",
+  ],
 } satisfies Record<string, string[]>;
 
 export type DivisionCountry = keyof typeof DIVISIONS;

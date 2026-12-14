@@ -40,6 +40,8 @@ const SUBDIVISIONS = [
   ...DIVISIONS.Japan,
   // Germany's states, but not the three that are cities (Berlin, Hamburg, Bremen: answers on germany-cities)
   ...DIVISIONS.Germany.filter((s) => !["Berlin", "Hamburg", "Bremen"].includes(s)),
+  // Italy's regions ("veneto" is no Venice, "lazio" no Latina on italy-cities)
+  ...DIVISIONS.Italy,
   // United Kingdom
   "England", "Scotland", "Wales", "Northern Ireland",
   // Former countries and historic lands ("prussia" was corrected to Russia on a country list)
