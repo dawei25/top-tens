@@ -7450,7 +7450,11 @@ export const TOPICS: Topic[] = [
       Foxconn: ["Hon Hai", "Hon Hai Precision Industry"],
       "Samsung Electronics": ["Samsung"],
       TSMC: ["Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing Company"],
-      "Dell Technologies": ["Dell"],
+      // Dell was Dell Computer until 2003; the others by their full names (judge, Dec 14).
+      "Dell Technologies": ["Dell", "Dell Computer", "Dell Computers", "Dell Inc."],
+      Cisco: ["Cisco Systems"],
+      IBM: ["International Business Machines"],
+      Sony: ["Sony Group"],
       "LG Electronics": ["LG"],
       "SK Hynix": ["Hynix"],
       HP: ["HP Inc.", "Hewlett-Packard"],
