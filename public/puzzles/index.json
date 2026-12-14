@@ -950,5 +950,47 @@
   "category": "Geography",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "state-capitals",
+  "title": "Most populous US state capitals",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "italy-cities",
+  "title": "Largest cities in Italy",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "solar-countries",
+  "title": "Countries with the most solar power",
+  "category": "Science",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "military-personnel",
+  "title": "Countries with the largest armed forces",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "rice-countries",
+  "title": "Countries that grow the most rice",
+  "category": "Business",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "film-directors",
+  "title": "Highest-grossing film directors",
+  "category": "Entertainment",
+  "blitz": true,
+  "debut": true
  }
 ]
