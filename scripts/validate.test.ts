@@ -126,8 +126,9 @@ describe("validate: people and works lists with a short pool", () => {
       }
     }).map((t) => t.id);
     // Reported (Nov 18), not yet fixed: athletes-earnings keeps past stars free on purpose (judge, cycle 4); Netflix's
-    // views exist only for its top 10; tiktok-accounts was Nov 20's Blitz, too close to rebuild.
-    expect(short.sort()).toEqual(["athletes-earnings", "netflix-seasons", "tiktok-accounts"]);
+    // views exist only for its top 10; tiktok-accounts was Nov 20's Blitz, too close to rebuild. film-directors (Dec 14,
+    // 57): Wikipedia gives a career total for only 7 directors outside the table's 50; the famous rest are free.
+    expect(short.sort()).toEqual(["athletes-earnings", "film-directors", "netflix-seasons", "tiktok-accounts"]);
   });
 });
 

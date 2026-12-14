@@ -754,6 +754,20 @@ const SPOTIFY_MORE: Record<string, string[]> = {
   "Rosalía": ["Rosalia"], "Dolly Parton": [], Lorde: [], "Zach Bryan": [], "Snoop Dogg": ["Snoop"], "50 Cent": ["Fifty Cent"],
 };
 
+/**
+ * military-personnel's rows the ranking leaves out: the 47 forces whose figure the page takes from the IISS's 2024
+ * edition (every other row cites 2025's), which show it dated, and the countries with no army or no figure.
+ */
+const MILITARY_ASIDE = [
+  "Albania", "Algeria", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Bangladesh",
+  "Belarus", "Brunei", "Burkina Faso", "Cambodia", "Cameroon", "Central African Republic", "Chad", "Cuba", "Cyprus",
+  "Djibouti", "Iraq", "Israel", "Jordan", "Laos", "Lebanon", "Libya", "Malaysia", "Maldives", "Mali", "Mauritius",
+  "Mongolia", "Montenegro", "Morocco", "Mozambique", "Nigeria", "Oman", "Palestine", "Paraguay", "Peru", "Portugal",
+  "Senegal", "Singapore", "Somalia", "South Sudan", "Switzerland", "Tunisia", "Venezuela", "Yemen",
+  // IISS 2025 rows with no active force (Costa Rica, Iceland, Panama) or no figure (Syria).
+  "Costa Rica", "Iceland", "Panama", "Syria",
+];
+
 export const TOPICS: Topic[] = [
   // Geography
   {
@@ -6979,6 +6993,281 @@ export const TOPICS: Topic[] = [
       // regions.
       "Bayern", "Sachsen", "Hessen", "Thüringen", "Niedersachsen", "Nordrhein-Westfalen", "NRW", "Ruhr", "Ruhrgebiet",
       "Rhineland", "Black Forest", "Schwarzwald", "Swabia", "Franconia", "Westphalia", "East Germany", "West Germany",
+    ],
+  },
+  // Dec 14: candidates for the week of Dec 28. Dropped before building: Catholics by country (every row a range from
+  // several sources, Brazil "100,200,000–115,250,000"), video game companies by revenue (fiscal years 2021 to 2026 and
+  // estimates in one column), highest-grossing actors (the lead-roles table stops at #10; the all-roles one, 21 rows,
+  // is led by Stan Lee's cameos and voice actors, with no other source for the rest), Muslims by country (mixed sources
+  // and years, ranges) and islands by country (the page says its counts use different rules and "can't necessarily be
+  // compared").
+  {
+    id: "state-capitals",
+    debut: true,
+    category: "Geography",
+    title: "Most populous US state capitals",
+    noun: "state capitals",
+    placesIn: "United States",
+    prompt: "Name the 10 US state capitals with the most people (the city itself, 2020 census)",
+    page: "List of capitals in the United States",
+    // The 50 state capitals by the 2020 census count of the city itself (not its metro area), the same count for all.
+    // Atlanta (#10, 498,715) leads Raleigh (#11, 467,665) by 31,050; Honolulu (#12) is next. Nashville and Indianapolis
+    // are their consolidated cities' balance, as the census gives them.
+    tables: [1],
+    name: "Capital",
+    value: 4,
+    metric: "Population (2020 census, city proper)",
+    dataAsOf: "2020",
+    // Only capitals are answers: Los Angeles, Chicago or New York is free and said plainly (every city in the US cities
+    // table is a known name), never a life. DC is the nation's capital, no state's: free too.
+    knownOnly: [{ page: "List of United States cities by population", tables: [1], name: "Municipality" }],
+    knownNames: ["Washington, D.C.", "Washington DC", "DC", "New York City", "NYC", "Las Vegas", "Miami", "Seattle", "Portland"],
+    // Short forms people use. Ranks 11+ get no redirects.
+    aliases: {
+      "Oklahoma City": ["OKC"],
+      Indianapolis: ["Indy"],
+      Atlanta: ["ATL"],
+      "Saint Paul": ["St. Paul", "St Paul"],
+      "Salt Lake City": ["SLC", "Salt Lake"],
+    },
+    // Redirects to the capitals that name a building, a person, a group or an event in the city, or its people.
+    junkAliases: [
+      "Archway Veritas", "John A. Chenowth", "Jim Favorite", "Tom Barnum", "The Phoenix Charter Bill", "Arizona Opera Center",
+      "Dorrance Theater", "Centre Dance Ensemble", "ITheatre Collaborative", "Arizona Military Museum",
+      "Hall of Flame Firefighting Museum", "Wendell Burnette", "Haver Home", "Pueblo Grande Indian Market",
+      "Grand Menorah Lighting", "Scottish Gathering & Highland Games", "Tohono O'odham Nation Rodeo & Fair",
+      "Monti's La Casa Vieja", "Macayo's", "Garcia's", "Manuel's", "Kidnapping capital of the USA", "Phoenix Herald",
+      "John C. Lincoln North Mountain Hospital", "Paragon prep", "Austin City Connection", "Arboretum Oaks Apartments",
+      "Greenfield Estates", "Columbus City Township, Ohio", "The Vogue", "Deep Rock Tunnel Connector", "Denverite",
+      "Denver East", "Graland", "Nashvillian", "Downtown Nashville", "Little kurdistan", "North Nashville",
+      "South Nashville", "West Nashville", "West Nashville, Tennessee", "Edgefield, Tennessee", "Valliance Bank Tower",
+      "Oklas", "Oklas City", "OCOK", "Macramento", "Newton Booth Historic District", "Ciudad Aztlán", "Atlantan",
+      "Atlantans",
+    ],
+  },
+  {
+    id: "italy-cities",
+    debut: true,
+    category: "Geography",
+    title: "Largest cities in Italy",
+    noun: "cities",
+    placesIn: "Italy",
+    prompt: "Name the 10 most populous cities in Italy (the comune itself, 2026 figures)",
+    page: "List of cities in Italy",
+    // Every comune over 50,000, by ISTAT's count for 1 January 2026 (preliminary; the table's 2025 column is the year
+    // before, with the same top 10). Catania (#10, 296,984) leads Verona (#11, 255,139) by 41,845; Venice (#12) is
+    // next, its comune taking in Mestre on the mainland.
+    tables: [0],
+    name: "City",
+    value: "2026",
+    metric: "Population (1 January 2026)",
+    dataAsOf: "1 January 2026 (ISTAT, preliminary)",
+    rename: { "Bolzano-Bozen": "Bolzano" },
+    // The table puts the Italian name in brackets, which the name loses; ranks 11+ get no redirects.
+    aliases: {
+      Rome: ["Roma"],
+      Milan: ["Milano"],
+      Naples: ["Napoli"],
+      Turin: ["Torino"],
+      Genoa: ["Genova"],
+      Florence: ["Firenze"],
+      Venice: ["Venezia", "Mestre"],
+      Padua: ["Padova"],
+      Syracuse: ["Siracusa"],
+      Mantua: ["Mantova"],
+      Bolzano: ["Bozen", "Bolzano-Bozen"],
+      Livorno: ["Leghorn"],
+      "Reggio Calabria": ["Reggio di Calabria"],
+      "Reggio Emilia": ["Reggio nell'Emilia"],
+    },
+    // Famous towns under 50,000, islands and regions by their Italian names: real names, free.
+    knownNames: [
+      "Pompeii", "Pompei", "Sorrento", "Amalfi", "Positano", "Ravello", "Capri", "Ischia", "Portofino", "Cinque Terre",
+      "Vernazza", "Riomaggiore", "Manarola", "Monterosso al Mare", "San Gimignano", "Assisi", "Orvieto", "Montepulciano",
+      "Cortona", "Volterra", "Spoleto", "Gubbio", "Urbino", "Taormina", "Cefalù", "Noto", "Alberobello", "Polignano a Mare",
+      "Ostuni", "Tropea", "Cortina d'Ampezzo", "Cortina", "Bellagio", "Varenna", "Sirmione", "Aosta", "Courmayeur",
+      "Merano", "Murano", "Burano", "Lido", "Elba", "Lampedusa", "Maranello", "Ostia", "Frascati", "Tivoli",
+      "Lake Como", "Lake Garda", "Toscana", "Lombardia", "Piemonte", "Puglia", "Sicilia", "Sardegna", "Emilia",
+      "Romagna", "Trentino", "Dolomites", "Vatican", "Vatican City", "San Marino",
+    ],
+    // Redirects to the top 10 that name a district, a building, a fair, a book or the people.
+    junkAliases: [
+      "Gente di roma", "Rome, Republic and Empire", "Cecchignola", "Milan, Spain", "Milanese duchy", "Naplese",
+      "In Naples", "Lucento", "San Donato District", "Torinese", "Little Tondo", "Palermitan",
+      "Palazzo Bianco and Palazzo Rosso Genoa", "Quarto di Genova", "Porto Antico", "Gualfonda", "Montughi", "Rovezzano",
+      "ATAF&Li-nea", "Mungivacca", "Fiera del Levante", "Barese",
+    ],
+  },
+  {
+    id: "solar-countries",
+    debut: true,
+    category: "Science",
+    title: "Countries with the most solar power",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most solar power capacity installed (in gigawatts, end of 2025)",
+    page: "Solar power by country",
+    // Ember's figures for the end of 2025: China has more than all the others together. France (#10, 31.23 GW) leads
+    // South Korea (#11, 30.35 GW) by 0.88 GW; Italy and Australia (#8 and #9) are 0.12 GW apart. Rows the page marks
+    // with another year ("United Arab Emirates (2024)", "Algeria (2026)") are left out of the ranking and show that
+    // year's figure. Pakistan's rooftop panels barely show in its 3.72 GW, which counts grid-reported capacity.
+    tables: [0],
+    name: "Country",
+    value: "Cap. (GW)",
+    metric: "Solar capacity (end of 2025)",
+    unit: " GW",
+    dataAsOf: "2025",
+    where: { col: "Country", match: /^[^(]*$/ },
+    also: [
+      {
+        tables: [0],
+        name: "Country",
+        value: "Cap. (GW)",
+        where: { col: "Country", match: /\((?:19|20)\d\d\)/ },
+        dated: { perYear: { col: "Country" } },
+      },
+    ],
+    // Sovereign states only: Puerto Rico, Hong Kong, Guam and New Caledonia (the table's) are free.
+    skip: ["World", ...DEPENDENCIES],
+    universe: "countries",
+  },
+  {
+    id: "military-personnel",
+    debut: true,
+    category: "Geography",
+    title: "Countries with the largest armed forces",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most active-duty military personnel (not reserves or paramilitary; IISS 2025)",
+    page: "List of countries by number of military and paramilitary personnel",
+    // Active troops only, by the IISS's Military Balance 2025, which every row from #1 to #23 cites. South Korea (#10,
+    // 500,000) leads Vietnam (#11, 450,000) by 50,000; Ethiopia (#9) has 503,000. The 47 smaller forces the page takes
+    // from the 2024 edition (Israel, Morocco, Iraq) and the countries with no army (or no figure) are left out of the
+    // ranking: the first show their 2024 figure, the others say why they have none.
+    tables: [0],
+    name: "Country",
+    value: "Active military",
+    metric: "Active military personnel (IISS 2025)",
+    dataAsOf: "2025",
+    where: { col: "Country", match: new RegExp(`^(?!(?:${MILITARY_ASIDE.join("|")})$)`) },
+    also: [
+      {
+        tables: [0],
+        name: "Country",
+        value: "Active military",
+        where: { col: "Country", match: new RegExp(`^(?:${MILITARY_ASIDE.join("|")})$`) },
+        dated: { label: "2024" },
+      },
+    ],
+    // The page: "Mauritius and Panama, have no national armies, but only a paramilitary force"; its notes on the rest.
+    notes: {
+      "Costa Rica": "none, it has no army",
+      Iceland: "none, it has no army",
+      Panama: "none, it has no army",
+      Mauritius: "none, it has no army",
+      Libya: "no figure (civil war)",
+      Syria: "no figure (civil war)",
+      Palestine: "no figure",
+    },
+    // The rest have no army (Andorra, Liechtenstein, Tuvalu) or are ones the page leaves out ("Not included in the list
+    // are the militaries of ... Andorra, Bhutan, Comoros, Eswatini, Monaco ... and Tonga").
+    unlistedValue: "not counted",
+    junkAliases: ["North Korean languages", "North Corean languages", "Federal troops", "Ayatollah regime", "Derg Peoples army"],
+    skip: DEPENDENCIES,
+    universe: "countries",
+  },
+  {
+    id: "rice-countries",
+    debut: true,
+    category: "Business",
+    title: "Countries that grow the most rice",
+    noun: "countries",
+    prompt: "Name the 10 countries that grow the most rice (FAO, 2022, harvested paddy rice)",
+    page: "List of countries by rice production",
+    // FAOSTAT's 2022 harvest. Pakistan (#10, 10,983,081 t, after its floods) leads Brazil (#11, 10,776,268 t) by 207,000
+    // t; Japan (#12) is next. FAO's 2024 figures have the same ten (Pakistan and Cambodia higher, Brazil still #11).
+    tables: [0],
+    name: "Country/region",
+    value: "Rice production",
+    metric: "Rice harvested (2022)",
+    unit: " tonnes",
+    dataAsOf: "2022",
+    // India's 265,098,885 and China's 255,245,235 on the page are no FAO figure (together two thirds of the world's
+    // 776,461,457, which the page gives); every other top-12 row matches FAO's 2022 one.
+    overrides: {
+      China: { value: "208,494,800", source: "FAOSTAT 2022, rice (paddy) (Our World in Data, rice-production)" },
+      India: { value: "193,473,300", source: "FAOSTAT 2022, rice (paddy) (Our World in Data, rice-production)" },
+    },
+    // The table's tier rows ("<1,000 tonnes") are no country; a country it doesn't list grew none FAO recorded.
+    rankedOnly: true,
+    unlistedValue: "none recorded",
+    skip: ["World", ...DEPENDENCIES],
+    universe: "countries",
+  },
+  {
+    id: "film-directors",
+    debut: true,
+    category: "Entertainment",
+    title: "Highest-grossing film directors",
+    noun: "directors",
+    prompt: "Name the 10 directors whose films have made the most at the box office (worldwide, as director, not adjusted)",
+    page: "List of highest-grossing film directors",
+    // The Numbers' career totals as director, as of December 2026 (the page's one table; its link to The Numbers is
+    // marked dead, and the figures take in 2026's films). J. J. Abrams (#10, $4.64 billion) leads Robert Zemeckis
+    // (#11, $4.40 billion) by $241 million. The Russos share one row, as they share their films.
+    tables: [0],
+    name: "Name",
+    value: "Worldwide box office",
+    metric: "Worldwide box office as director (US$)",
+    dataAsOf: "December 2026",
+    people: true,
+    // The brothers' row names them both; the table's link is Anthony's.
+    rename: { "Anthony Russo": "Anthony and Joe Russo" },
+    articles: { "Anthony and Joe Russo": "Russo brothers" },
+    aliases: {
+      "Anthony and Joe Russo": ["Russo brothers", "The Russo brothers", "Russos", "Joe Russo", "Anthony Russo", "Joe and Anthony Russo"],
+      // Surnames the people rule leaves out ("Yates" and "Burton" are other people's too); they own them here.
+      "David Yates": ["Yates"],
+      "Tim Burton": ["Burton"],
+    },
+    // Redirects that name a relative, a company, a film or book, or a song.
+    junkAliases: [
+      "Steven spielberg biography", "Theo Speilberg", "It's What I Do", "Leah Adler", "Leah Posner", "Spielbergian",
+      "Wingnut Entertainment", "Wingnut Wings", "The Vintage Aviator", "Gideon's Sword", "451 Interactive Publishing",
+      "Bay Films", "451 Media Group", "St. Nazaire", "Your Voice In My Head", "Wychwood Media", "Wychwood Pictures",
+      "Ridley Scott Associates", "Wraiths of the Broken Land", "You Should Be Dancing", "The Tim Burton Collective",
+      "Euthora timburtoni", "The Addams Family", "The Catch", "J. J. Binks", "The Heavy", "Anthony Russo, Joe Russo",
+    ],
+    // Directors the table (top 50) leaves out, by the career total their article gives: all below #50's $2.68 billion.
+    // Free, as known names said plainly: the famous ones whose article gives no total (Scorsese, Kubrick, Hitchcock,
+    // Spike Lee, Gerwig; searched Dec 14). So the pool stays at 57 (scripts/validate.test.ts names it).
+    textRows: [
+      { name: "Steven Soderbergh", page: "Steven Soderbergh", value: "US$2.2 billion", says: "His films have grossed over US$2.2 billion worldwide" },
+      { name: "David Fincher", page: "David Fincher", value: "$2.1 billion", says: "his films have collectively grossed over $2.1 billion worldwide" },
+      { name: "Quentin Tarantino", page: "Quentin Tarantino", value: "$1.9 billion", says: "His films have collectively grossed more than $1.9 billion worldwide." },
+      { name: "Denis Villeneuve", page: "Denis Villeneuve", value: "US$1.8 billion", says: "Villeneuve's films have grossed more than US$1.8 billion worldwide." },
+      { name: "Oliver Stone", page: "Oliver Stone", value: "$1.3 billion", says: "Collectively, his films have grossed $1.3 billion worldwide." },
+      { name: "Renny Harlin", page: "Renny Harlin", value: "$1.2 billion", says: "over $1.2 billion in the worldwide aggregate box office", year: "2022" },
+      { name: "Takashi Yamazaki", page: "Takashi Yamazaki", value: "$560 million", says: "His films have collectively grossed over $560 million worldwide." },
+    ],
+    knownNames: [
+      "Martin Scorsese", "Scorsese", "Stanley Kubrick", "Kubrick", "Alfred Hitchcock", "Hitchcock", "Francis Ford Coppola",
+      "Sofia Coppola", "Coppola", "Spike Lee", "Ang Lee", "Greta Gerwig", "Gerwig", "Wes Anderson", "Paul Thomas Anderson",
+      "Paul W. S. Anderson", "Guillermo del Toro", "del Toro", "Taika Waititi", "Waititi", "Rian Johnson", "Pete Docter",
+      "Lee Unkrich", "John Lasseter", "Danny Boyle", "Mel Gibson", "Kenneth Branagh", "Matthew Vaughn", "Hayao Miyazaki",
+      "Miyazaki", "Jordan Peele", "Kathryn Bigelow", "Bigelow", "Bong Joon-ho", "Coen brothers", "Joel Coen", "Ethan Coen",
+      "Patty Jenkins", "Woody Allen", "Akira Kurosawa", "Kurosawa", "Darren Aronofsky", "Ari Aster", "Robert Eggers",
+      "Edgar Wright", "Baz Luhrmann", "John Carpenter", "The Wachowskis", "Wachowskis", "Lana Wachowski", "Lilly Wachowski",
+      "Sergio Leone", "Mel Brooks", "Tyler Perry", "Ben Affleck", "Damien Chazelle", "Alfonso Cuarón", "Robert Rodriguez",
+      "Paul Greengrass", "James Mangold", "Adam McKay", "Judd Apatow", "Andy Muschietti", "Wolfgang Petersen", "Tony Scott",
+      "Richard Donner", "John Hughes", "Ivan Reitman", "Brian De Palma", "Orson Welles", "Billy Wilder", "John Ford",
+      "David Lynch", "Terrence Malick", "Federico Fellini", "Ingmar Bergman", "Jean-Luc Godard", "François Truffaut",
+      "Pedro Almodóvar", "Park Chan-wook", "Wong Kar-wai", "Satyajit Ray", "S. S. Rajamouli", "Rajamouli", "Chloé Zhao",
+      "Sam Peckinpah", "Sidney Lumet", "Frank Capra", "Mike Nichols", "Rob Reiner", "Penny Marshall",
+      "Nora Ephron", "Nancy Meyers", "Ava DuVernay", "Barry Jenkins", "Steve McQueen", "Kevin Smith", "Tim Story",
+      "Marc Forster", "Tom Hooper", "David Leitch", "Chad Stahelski", "Peyton Reed", "Gareth Edwards", "Ron Clements",
+      "John Musker", "Andrew Adamson", "Barry Sonnenfeld", "Doug Liman", "Martin Campbell", "Rob Minkoff", "Chris Wedge",
+      "Jon Turteltaub", "Gary Ross", "Peter Farrelly", "Jaume Collet-Serra", "F. Gary Gray", "Louis Leterrier",
+      "Antoine Fuqua", "Brett Ratner", "Jay Roach", "Paul Feig", "Mike Newell", "Catherine Hardwicke", "Makoto Shinkai",
+      "Mamoru Hosoda", "Zhang Yimou", "Stephen Chow", "Rajkumar Hirani", "Jiaozi",
     ],
   },
 ];
