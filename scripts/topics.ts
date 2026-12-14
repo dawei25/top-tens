@@ -7226,9 +7226,12 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 countries with the most active-duty military personnel (not reserves or paramilitary; IISS 2025)",
     page: "List of countries by number of military and paramilitary personnel",
     // Active troops only, by the IISS's Military Balance 2025, which every row from #1 to #23 cites. South Korea (#10,
-    // 500,000) leads Vietnam (#11, 450,000) by 50,000; Ethiopia (#9) has 503,000. The 47 smaller forces the page takes
-    // from the 2024 edition (Israel, Morocco, Iraq) and the countries with no army (or no figure) are left out of the
-    // ranking: the first show their 2024 figure, the others say why they have none.
+    // 500,000) leads Vietnam (#11, 450,000) by 50,000; Ethiopia (#9) has 503,000. The 47 forces the page takes from the
+    // 2024 edition (Israel, Morocco, Iraq) and the countries with no army (or no figure) are left out of the ranking:
+    // the first show their 2024 figure, the others say why they have none. Morocco's 195,800 (2024) is more than #24
+    // Germany's 179,850, so the ranking stops at #23 (France, 202,000) and the rows past it show their figure with no
+    // rank (`rankedTop`; coordinator, Dec 14).
+    rankedTop: 23,
     tables: [0],
     name: "Country",
     value: "Active military",

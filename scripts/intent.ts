@@ -203,7 +203,11 @@ const BASE_COUNTRY_FORMS: string[][] = [
   ["Soviet Union", "USSR", "U.S.S.R.", "Soviet", "CCCP"],
   ["South Korea", "Korea", "Republic of Korea", "ROK", "S. Korea"],
   ["North Korea", "DPRK", "Democratic People's Republic of Korea", "N. Korea"],
-  ["DR Congo", "Democratic Republic of the Congo", "DRC", "Congo-Kinshasa", "Zaire", "Congo DR", "DR of Congo"],
+  // Its French initials and its colonial name, as players write them (coverage audit, Dec 14: africa-area).
+  [
+    "DR Congo", "Democratic Republic of the Congo", "DRC", "Congo-Kinshasa", "Zaire", "Congo DR", "DR of Congo", "RDC",
+    "Belgian Congo",
+  ],
   ["Republic of the Congo", "Congo-Brazzaville", "Congo Republic", "Republic of Congo"],
   ["Ivory Coast", "Côte d'Ivoire", "Cote d'Ivoire"],
   ["Czech Republic", "Czechia", "Czech"],
