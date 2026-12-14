@@ -1,4 +1,4 @@
-import { UNIVERSES, type DivisionCountry, type Region, type Universe } from "./gazetteer";
+import { UNIVERSES, US_STATE_CODES, type DivisionCountry, type Region, type Universe } from "./gazetteer";
 import type { ValueKind } from "./values";
 
 export interface Topic {
@@ -807,6 +807,36 @@ const MILITARY_ASIDE = [
   // IISS 2025 rows with no active force (Costa Rica, Iceland, Panama) or no figure (Syria).
   "Costa Rica", "Iceland", "Panama", "Syria",
 ];
+
+/** The 50 state capitals, as state-capitals names them, and their states. */
+const STATE_CAPITALS: Record<string, string> = {
+  Phoenix: "Arizona", Austin: "Texas", Columbus: "Ohio", Indianapolis: "Indiana", Denver: "Colorado",
+  Nashville: "Tennessee", "Oklahoma City": "Oklahoma", Boston: "Massachusetts", Sacramento: "California",
+  Atlanta: "Georgia", Raleigh: "North Carolina", Honolulu: "Hawaii", "Saint Paul": "Minnesota", Lincoln: "Nebraska",
+  Madison: "Wisconsin", Boise: "Idaho", "Baton Rouge": "Louisiana", Richmond: "Virginia", "Des Moines": "Iowa",
+  "Little Rock": "Arkansas", Montgomery: "Alabama", "Salt Lake City": "Utah", Tallahassee: "Florida",
+  Providence: "Rhode Island", Salem: "Oregon", Jackson: "Mississippi", Columbia: "South Carolina", Topeka: "Kansas",
+  Hartford: "Connecticut", Springfield: "Illinois", Lansing: "Michigan", Albany: "New York", Trenton: "New Jersey",
+  "Santa Fe": "New Mexico", Bismarck: "North Dakota", Cheyenne: "Wyoming", "Carson City": "Nevada",
+  Olympia: "Washington", Harrisburg: "Pennsylvania", Charleston: "West Virginia", Concord: "New Hampshire",
+  "Jefferson City": "Missouri", Annapolis: "Maryland", Dover: "Delaware", Juneau: "Alaska", Helena: "Montana",
+  Frankfort: "Kentucky", Augusta: "Maine", Pierre: "South Dakota", Montpelier: "Vermont",
+};
+
+/**
+ * A capital with its state, as addresses write it: "Honolulu, Hawaii", "Honolulu, HI" ("honolulu hi" too: the comma is
+ * no letter). The top 10 have these among their redirects; ranks 11+ get none (coverage audit, Dec 14: "raleigh, nc"
+ * and "honolulu, hawaii" were only offered). `short` adds a capital's other names: "ATX", "St. Paul".
+ */
+function capitalAliases(short: Record<string, string[]>): Record<string, string[]> {
+  const code = new Map(US_STATE_CODES);
+  return Object.fromEntries(
+    Object.entries(STATE_CAPITALS).map(([city, state]) => {
+      const names = [city, ...(city === "Saint Paul" ? ["St. Paul"] : [])];
+      return [city, [...(short[city] ?? []), ...names.flatMap((n) => [`${n}, ${state}`, `${n}, ${code.get(state)}`])]];
+    }),
+  );
+}
 
 export const TOPICS: Topic[] = [
   // Geography
@@ -7098,15 +7128,16 @@ export const TOPICS: Topic[] = [
       ).flatMap(([city, state, code]) => [`${city}, ${state}`, `${city}, ${code}`]),
       "Santa Fe Springs", "Jackson Hole",
     ],
-    // Short forms people use. Ranks 11+ get no redirects.
-    aliases: {
+    // Short forms people use, and each capital with its state (`capitalAliases`). Ranks 11+ get no redirects.
+    aliases: capitalAliases({
       Phoenix: ["PHX"],
+      Austin: ["ATX"],
       "Oklahoma City": ["OKC"],
       Indianapolis: ["Indy"],
       Atlanta: ["ATL"],
       "Saint Paul": ["St. Paul", "St Paul"],
       "Salt Lake City": ["SLC", "Salt Lake"],
-    },
+    }),
     // Redirects to the capitals that name a building, a person, a group or an event in the city, or its people. Then
     // the category and a state ("capital of georgia" scored Atlanta: list judge, Dec 14; validate.ts
     // `nounPlaceAliases`).
@@ -7148,12 +7179,13 @@ export const TOPICS: Topic[] = [
     // The table puts the Italian name in brackets, which the name loses; ranks 11+ get no redirects.
     aliases: {
       Rome: ["Roma"],
-      Milan: ["Milano"],
+      // Milan and Venice by their German names too (coverage audit, Dec 14).
+      Milan: ["Milano", "Mailand"],
       Naples: ["Napoli"],
       Turin: ["Torino"],
       Genoa: ["Genova"],
       Florence: ["Firenze"],
-      Venice: ["Venezia", "Mestre"],
+      Venice: ["Venezia", "Mestre", "Venedig"],
       Padua: ["Padova"],
       Syracuse: ["Siracusa"],
       Mantua: ["Mantova"],
@@ -7341,6 +7373,9 @@ export const TOPICS: Topic[] = [
     metric: "Worldwide box office as director (US$)",
     dataAsOf: "December 2026",
     people: true,
+    fullPool:
+      "the table's top 50 and every director outside it whose article gives a career total; the famous rest are known " +
+      "names, free",
     // The brothers' row names them both; the table's link is Anthony's.
     rename: { "Anthony Russo": "Anthony and Joe Russo" },
     articles: { "Anthony and Joe Russo": "Russo brothers" },
@@ -7357,6 +7392,8 @@ export const TOPICS: Topic[] = [
       "David Yates": ["Yates", "David Yeats", "Yeats"],
       "Tim Burton": ["Burton"],
       "James Cameron": ["Jim Cameron"],
+      // As it sounds (coverage audit, Dec 14).
+      "Jon Favreau": ["Favro", "Jon Favro"],
     },
     // Redirects that name a relative, a company, a film or book, or a song.
     junkAliases: [
@@ -7370,7 +7407,7 @@ export const TOPICS: Topic[] = [
     // Directors the table (top 50) leaves out, by the career total their article gives: all below #50's $2.68 billion,
     // so shown without a rank (others may come between: "Tarantino #53" was made up, list judge, Dec 14). Free, as
     // known names said plainly: the famous ones whose article gives no total (Scorsese, Kubrick, Hitchcock, Spike Lee,
-    // Gerwig; searched Dec 14). So the pool stays at 57 (scripts/validate.test.ts names it).
+    // Gerwig; searched Dec 14). So the pool stays at 57 (`fullPool`).
     textRows: [
       { name: "Steven Soderbergh", page: "Steven Soderbergh", value: "US$2.2 billion", says: "His films have grossed over US$2.2 billion worldwide", unranked: true },
       { name: "David Fincher", page: "David Fincher", value: "$2.1 billion", says: "his films have collectively grossed over $2.1 billion worldwide", unranked: true },
@@ -7479,15 +7516,16 @@ export const TOPICS: Topic[] = [
     unit: " billion",
     dataAsOf: "2026 (fiscal years ended by March 31, 2026)",
     aliases: {
-      Alphabet: ["Google", "Alphabet Inc."],
+      // Its ticker, TSMC's slip and short form, IBM's nickname (coverage audit, Dec 14).
+      Alphabet: ["Google", "Alphabet Inc.", "GOOG"],
       "Meta Platforms": ["Meta", "Facebook"],
       Foxconn: ["Hon Hai", "Hon Hai Precision Industry"],
       "Samsung Electronics": ["Samsung"],
-      TSMC: ["Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing Company"],
+      TSMC: ["Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing Company", "TMSC", "Taiwan Semi"],
       // Dell was Dell Computer until 2003; the others by their full names (judge, Dec 14).
       "Dell Technologies": ["Dell", "Dell Computer", "Dell Computers", "Dell Inc."],
       Cisco: ["Cisco Systems"],
-      IBM: ["International Business Machines"],
+      IBM: ["International Business Machines", "Big Blue"],
       Sony: ["Sony Group"],
       "LG Electronics": ["LG"],
       "SK Hynix": ["Hynix"],
@@ -7525,7 +7563,7 @@ export const TOPICS: Topic[] = [
       "Facebook’s stock", "Metas stock", "Hacker Way", "One Hacker Way", "1 Hacker Way", "Facebook Gameroom",
       "Huawei E172", "Huawei E160", "Spice Up", "HUAWEI G750-T00", "Emotion User Interface", "Huawei Routers",
       "HUAWEI TAG-L21", "Huawei v. United States", "MetaERP", "Huawei Video", "WaferTech", "TSMC Washington", "FX100",
-      "Dell EMC Services", "GOOG",
+      "Dell EMC Services",
     ],
   },
   {

@@ -300,6 +300,8 @@ export const CITY_FORMS: string[][] = [
   ["Detroit", "Motor City", "Motown"],
   ["Houston", "H-Town"],
   ["Boston", "Beantown"],
+  // "eternal city" found nothing on italy-cities (coverage audit, Dec 14).
+  ["Rome", "Eternal City", "The Eternal City"],
   ["Atlanta", "ATL"],
   ["Oklahoma City", "OKC"],
   ["Salt Lake City", "SLC"],
@@ -596,7 +598,8 @@ export const NICKNAMES: Record<string, string[]> = {
 export const STATE_FORMS: Record<string, string[]> = {
   Massachusetts: ["Mass"],
   California: ["Cali"],
-  Washington: ["Washington State"],
+  // "wa state" and "wash." found nothing on state-income (coverage audit, Dec 14); "Wash." is the AP's abbreviation.
+  Washington: ["Washington State", "WA State", "Wash."],
   "New York": ["New York State", "NY State"],
   Virginia: ["Virgina"],
   // The direction shortened, as on forms: "n carolina", "w. virginia" (first-states judge, Dec 11), "so carolina" (the
