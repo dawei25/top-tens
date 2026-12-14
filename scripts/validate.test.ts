@@ -440,6 +440,10 @@ describe("validate: regional lists", () => {
     expect(undeclaredRegion({ ...china, also: [{ page: "World cities", tables: [0], name: "City" }] })).toBe("China");
     expect(undeclaredRegion({ ...china, also: [{ tables: [4], name: "City" }] })).toBeUndefined();
     expect(undeclaredRegion({ ...base, title: "Most populous countries", prompt: "Name the 10 most populous countries", universe: "countries" })).toBeUndefined();
+    // A language before "speakers" names the language, not its country (spanish-countries, Dec 14).
+    const spanish = { title: "Countries with the most Spanish speakers", prompt: "Name the 10 countries with the most native Spanish speakers", noun: "countries", page: "P" };
+    expect(undeclaredRegion({ ...spanish, universe: "countries" })).toBeUndefined();
+    expect(undeclaredRegion({ ...spanish, title: "Spanish cities with the most speakers", universe: "countries" })).toBe("Spanish");
   });
 
   // Reads every built regional list: slow when another verify runs alongside (it timed out at 5 s twice).

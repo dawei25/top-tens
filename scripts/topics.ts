@@ -400,7 +400,12 @@ export interface Dated {
    * held that year: "#1 in 2025
    * ($407,600,113)" for the year's highest-grossing tour.
    */
-  perYear?: { col: string | number; rank?: number };
+  perYear?: {
+    col: string | number;
+    rank?: number;
+    /** Label each row with the month and year its cell names ("March 2026"), not the year alone (build.ts `monthYear`). */
+    month?: boolean;
+  };
 }
 
 /** A ranked row from the page's text (`textRows`): its name, its figure as the page writes it, and the words saying so. */

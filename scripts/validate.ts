@@ -298,11 +298,13 @@ export function undeclaredRegion(topic?: Pick<Topic, "title" | "prompt" | "noun"
   if (!world && !others) return undefined;
   const continent = `${topic.title} ${topic.prompt}`.match(CONTINENT_WORDS)?.[0];
   if (continent) return continent;
-  // A country by name in the title: "US", "mainland China", "United Kingdom" (capitalized words, up to three).
+  // A country by name in the title: "US", "mainland China", "United Kingdom" (capitalized words, up to three). A
+  // language before "speakers" ("the most Spanish speakers") names the language, not its country.
   const words = topic.title.split(/\s+/);
   for (let i = 0; i < words.length; i++) {
     for (let n = 1; n <= 3 && i + n <= words.length; n++) {
       const gram = words.slice(i, i + n);
+      if (/^speak(ers?|ing)$/i.test(words[i + n] ?? "")) continue;
       if (gram.every((w) => /^\p{Lu}/u.test(w)) && countryOf(gram.join(" "))) return gram.join(" ");
     }
   }

@@ -685,6 +685,17 @@ export function lastYear(text: string): string {
   return [...text.matchAll(new RegExp(YEARS.source, "g"))].at(-1)?.[0] ?? text;
 }
 
+/**
+ * The latest month and year a cell names, for a table whose rows each give the day their figure is from (`perYear`
+ * with `month`): "March 31, 2026" is "March 2026", so a miss reads "18.32 million (March 2026)" beside a ranking of
+ * September's figures. A cell with no month gives its year, as `lastYear` does.
+ */
+export function monthYear(text: string): string {
+  const months = "January|February|March|April|May|June|July|August|September|October|November|December";
+  const m = [...text.matchAll(new RegExp(`\\b(${months})\\s+(?:\\d{1,2},\\s*)?((?:19|20)\\d{2})(?!\\d)`, "g"))].at(-1);
+  return m ? `${m[1]} ${m[2]}` : lastYear(text);
+}
+
 /** The last year a label names: "1987–1989" is 1989, "Q4 2025" is 2025. */
 export const labelYear = (label: string) => Math.max(0, ...[...label.matchAll(/(?<!\d)(?:19|20)\d{2}(?!\d)/g)].map((m) => Number(m[0])));
 
@@ -1001,7 +1012,11 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
         // A place outside the region: a costly miss that says so ("Tokyo isn't in Europe."), with no figure.
         if (where === "outside") entry.elsewhere = true;
         const v = entry.elsewhere || topic.lowerIsBetter ? null : glued ? parseValue(glued[1]) : vc >= 0 ? parseValue(r[vc]?.text ?? "") : null;
-        const label = perYear ? datedLabel(src.dated!, [lastYear(r[yc]?.text ?? "")], "") : tableLabel;
+        const label = !perYear
+          ? tableLabel
+          : perYear.month
+            ? (src.dated!.label ?? "{year}").replace("{year}", monthYear(r[yc]?.text ?? ""))
+            : datedLabel(src.dated!, [lastYear(r[yc]?.text ?? "")], "");
         if (src.dated && label && !entry.elsewhere) {
           const d = src.dated;
           const sign = d.prefix ?? v?.display.match(/^[$€£]/)?.[0] ?? "";
@@ -1051,7 +1066,13 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
       out.push(entry);
     }
   }
-  for (const [name, aliases] of Object.entries(topic.more ?? {})) out.push({ rank: 0, name, aliases: [...aliases] });
+  for (const [name, aliases] of Object.entries(topic.more ?? {})) {
+    const entry: Entry = { rank: 0, name, aliases: [...aliases] };
+    // Its own article, where the name alone is another page ("Akira" is a disambiguation; the film is "Akira (1988
+    // film)"), so its redirects and infobox figure are the film's.
+    if (topic.articles?.[name]) ARTICLE.set(entry, topic.articles[name]);
+    out.push(entry);
+  }
   for (const [name, c] of Object.entries(topic.cited ?? {})) {
     if (!(c.n < limit)) throw new Error(`cited "${name}": ${c.n} is not below the last ranked row's ${limit}`);
     console.log(`     ${topic.id}: ${name} ${c.value} (${c.source})`);
