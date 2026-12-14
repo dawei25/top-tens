@@ -7049,17 +7049,44 @@ export const TOPICS: Topic[] = [
     // Only capitals are answers: Los Angeles, Chicago or New York is free and said plainly (every city in the US cities
     // table is a known name), never a life. DC is the nation's capital, no state's: free too.
     knownOnly: [{ page: "List of United States cities by population", tables: [1], name: "Municipality" }],
-    knownNames: ["Washington, D.C.", "Washington DC", "DC", "New York City", "NYC", "Las Vegas", "Miami", "Seattle", "Portland"],
+    // Cities that share a capital's name in another state, by state name and postal code: "charleston sc" offered
+    // Charleston, West Virginia (#40), "salem massachusetts" Salem, Oregon, and "columbus georgia" scored Columbus,
+    // Ohio (list judge, Dec 14). Known in full, they are free and never offer the capital. Swept from the US cities
+    // table (every one over 100,000) and the famous smaller ones.
+    knownNames: [
+      "Washington, D.C.", "Washington DC", "DC", "New York City", "NYC", "Las Vegas", "Miami", "Seattle", "Portland",
+      ...(
+        [
+          ["Charleston", "South Carolina", "SC"], ["Salem", "Massachusetts", "MA"], ["Salem", "New Hampshire", "NH"],
+          ["Columbus", "Georgia", "GA"], ["Columbus", "Indiana", "IN"], ["Columbus", "Mississippi", "MS"],
+          ["Augusta", "Georgia", "GA"], ["Springfield", "Missouri", "MO"], ["Springfield", "Massachusetts", "MA"],
+          ["Springfield", "Ohio", "OH"], ["Springfield", "Oregon", "OR"], ["Columbia", "Missouri", "MO"],
+          ["Columbia", "Maryland", "MD"], ["Columbia", "Tennessee", "TN"], ["Concord", "California", "CA"],
+          ["Concord", "North Carolina", "NC"], ["Concord", "Massachusetts", "MA"], ["Richmond", "California", "CA"],
+          ["Richmond", "Kentucky", "KY"], ["Richmond", "Indiana", "IN"], ["Jackson", "Tennessee", "TN"],
+          ["Jackson", "Wyoming", "WY"], ["Jackson", "Michigan", "MI"], ["Albany", "Georgia", "GA"], ["Albany", "Oregon", "OR"],
+          ["Dover", "New Hampshire", "NH"], ["Lincoln", "California", "CA"], ["Madison", "Alabama", "AL"],
+          ["Helena", "Alabama", "AL"], ["Trenton", "Michigan", "MI"], ["Austin", "Minnesota", "MN"], ["Lansing", "Illinois", "IL"],
+        ] as const
+      ).flatMap(([city, state, code]) => [`${city}, ${state}`, `${city}, ${code}`]),
+      "Santa Fe Springs", "Jackson Hole",
+    ],
     // Short forms people use. Ranks 11+ get no redirects.
     aliases: {
+      Phoenix: ["PHX"],
       "Oklahoma City": ["OKC"],
       Indianapolis: ["Indy"],
       Atlanta: ["ATL"],
       "Saint Paul": ["St. Paul", "St Paul"],
       "Salt Lake City": ["SLC", "Salt Lake"],
     },
-    // Redirects to the capitals that name a building, a person, a group or an event in the city, or its people.
+    // Redirects to the capitals that name a building, a person, a group or an event in the city, or its people. Then
+    // the category and a state ("capital of georgia" scored Atlanta: list judge, Dec 14; validate.ts
+    // `nounPlaceAliases`).
     junkAliases: [
+      "Capital of Arizona", "Capital of Ohio", "Capital of Indiana", "Capital of Colorado", "State capital of Colorado",
+      "Colorado state capital", "Capital of Tennessee", "Capital of Oklahoma", "Capital of Massachusetts",
+      "Capital of california", "Capital of Georgia",
       "Archway Veritas", "John A. Chenowth", "Jim Favorite", "Tom Barnum", "The Phoenix Charter Bill", "Arizona Opera Center",
       "Dorrance Theater", "Centre Dance Ensemble", "ITheatre Collaborative", "Arizona Military Museum",
       "Hall of Flame Firefighting Museum", "Wendell Burnette", "Haver Home", "Pueblo Grande Indian Market",
