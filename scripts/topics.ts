@@ -6636,7 +6636,11 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 pharmaceutical companies with the most revenue in 2025",
     page: "List of largest pharmaceutical companies by revenue",
     // Johnson & Johnson first, China's Sinopharm second; Sanofi (#11) is the trap below Bayer. Companies with no 2025
-    // figure yet (Boehringer Ingelheim, Takeda) show their 2024 one.
+    // figure yet (Boehringer Ingelheim, Takeda) show their 2024 one. Boehringer's $29.37 billion (2024) is $0.07
+    // billion under #18 Gilead's 2025 figure, so its own 2025 could pass it: the ranking stops at #17 (Amgen, $36.75
+    // billion, a quarter more), and the rows past it show their figure with no rank (`rankedTop`; coordinator, Dec 14:
+    // "Teva is #20" was false).
+    rankedTop: 17,
     tables: [0],
     name: "Company",
     value: "2025",
