@@ -3035,6 +3035,17 @@ describe("aliases as built: what players type", () => {
       expect(read(id, guess)).toBe(expected);
     });
 
+    it("manga: Dragon Ball Super is its own series, free", () => {
+      // The coordinator's compare: "dragon ball super" reached Dragon Ball (#5) to confirm until anime-films made it a
+      // name. The page's Dragon Ball row is Toriyama's 42 volumes (1984-1995): "Its collected tankōbon volumes have
+      // 160 million copies sold in Japan and 260 million sold worldwide" (Dragon Ball (manga)). Toyotarou's Dragon Ball
+      // Super "had over 12 million copies in circulation" (April 2025), under the page's tables: not an answer, so
+      // "isn't in this ranking" is true, and no alias of the original.
+      expect(read("manga", "dragon ball super")).toBe("known");
+      expect(read("manga", "dragon ball")).toBe("correct Dragon Ball");
+      expect(entry("manga", "Dragon Ball")?.aliases).not.toContain("Dragon Ball Super");
+    });
+
     it("italy-cities: Rom is no name of Rome", () => {
       expect(read("italy-cities", "rom")).not.toMatch(/Rome$/);
     });
