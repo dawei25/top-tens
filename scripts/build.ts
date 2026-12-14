@@ -1086,7 +1086,10 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
     const row = textRow(await bodyText(page), t, topic.unit, await bodyText(t.recordPage ?? page));
     if (!(row.value < limit)) throw new Error(`textRows "${t.name}": ${t.value} is not below the last ranked row's ${limit}; rank it`);
     const worded = /\b(million|billion|trillion)$/.test(row.valueText);
-    const shown = worded ? (row.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(parseValue(row.valueText)?.value ?? row.value).toLocaleString("en-US") : row.valueText;
+    // A figure in another currency (`n` gives it in the list's) is shown as the text writes it: "¥4.47 billion".
+    const sign = row.valueText.match(/^[$€£]/)?.[0] ?? "";
+    const spelled = sign + Math.round(parseValue(row.valueText)?.value ?? row.value).toLocaleString("en-US");
+    const shown = t.n !== undefined ? t.value : worded ? spelled : row.valueText;
     const entry: Entry = {
       rank: 0,
       name: t.name,

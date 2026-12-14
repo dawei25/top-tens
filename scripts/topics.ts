@@ -7669,13 +7669,12 @@ export const TOPICS: Topic[] = [
     universeCategories: ["Studio Ghibli animated films"],
     categorySkip:
       /^(Short films by Studio Ghibli|Boro the Caterpillar|Hoshi o Katta Hi|Iblard Jikan|Koro's Big Day Out|Kūsō no Sora Tobu Kikaitachi|Looking for a Home|Mizugumo Monmon|On Your Mark|Sora Iro no Tane|A Sumo Wrestler's Tail|The Whale Hunt|The Red Turtle)( \(.*\))?$/,
-    // Famous anime films no table lists: answers outside the ranking.
+    // Famous anime films no table lists: answers outside the ranking, with the gross their article gives.
     more: {
       Akira: [],
       "Ghost in the Shell": [],
       "Perfect Blue": [],
       Paprika: [],
-      "Millennium Actress": [],
       "Tokyo Godfathers": [],
       "A Silent Voice": [],
       "The Girl Who Leapt Through Time": [],
@@ -7684,12 +7683,8 @@ export const TOPICS: Topic[] = [
       "The Boy and the Beast": [],
       Mirai: [],
       Belle: [],
-      "5 Centimeters per Second": [],
-      "The Garden of Words": [],
       "Look Back": [],
-      "Josee, the Tiger and the Fish": [],
       Promare: [],
-      Redline: [],
       "Lupin III: The Castle of Cagliostro": ["The Castle of Cagliostro"],
       "Dragon Ball Z: Battle of Gods": ["Battle of Gods"],
       "My Hero Academia: Heroes Rising": ["Heroes Rising"],
@@ -7707,18 +7702,50 @@ export const TOPICS: Topic[] = [
       "The Girl Who Leapt Through Time": "The Girl Who Leapt Through Time (2006 film)",
       Mirai: "Mirai (2018 film)",
       Belle: "Belle (2021 film)",
-      "Look Back": "Look Back (film)",
-      Redline: "Redline (2009 film)",
-      "Josee, the Tiger and the Fish": "Josee, the Tiger and the Fish (2020 film)",
+      "Look Back": "Look Back (2024 film)",
     },
+    // Misses with no figure from the tables or an infobox in dollars read "outside the top 36" and nothing more
+    // (coverage audit, Dec 14): the gross their article states, checked at build. A figure in yen is the Japanese box
+    // office and says so ("Japan only", as switch-games writes it); it scores on Blitz in dollars at the year's average
+    // rate (Federal Reserve: ¥168.35 to the dollar in 1986, 128.17 in 1988, 134.59 in 1991, 102.18 in 1994, 121.06 in
+    // 1997, 116.31 in 2006), or at the rate the article gives. Earwig's "worldwide total of US$842,744" leaves out
+    // Japan, where it made ¥300 million.
+    textRows: [
+      { name: "Castle in the Sky", page: "Castle in the Sky", value: "¥1.16 billion", says: "earning an estimated ¥1.16 billion at the box office", year: "Japan only, 1986", n: 6_890_407, unranked: true },
+      { name: "Grave of the Fireflies", page: "Grave of the Fireflies", value: "¥1.7 billion", says: "was a modest success at the Japanese box office, grossing ¥1.7 billion", year: "Japan only", n: 13_263_634, unranked: true },
+      { name: "Only Yesterday", page: "Only Yesterday (1991 film)", value: "¥3.18 billion", says: "grossing ¥3.18 billion at the Japanese box office", year: "Japan only", n: 23_627_313, unranked: true },
+      { name: "Pom Poko", page: "Pom Poko", value: "¥4.47 billion", says: "grossing ¥4.47 billion in total box office revenue", year: "Japan only", n: 43_746_330, unranked: true },
+      { name: "Neon Genesis Evangelion: Death and Rebirth", page: "Neon Genesis Evangelion: Death and Rebirth", value: "¥1.87 billion", says: "The feature had a total gross of ¥1.87 billion", year: "Japan only", n: 15_446_886, unranked: true },
+      { name: "The Girl Who Leapt Through Time", page: "The Girl Who Leapt Through Time (2006 film)", value: "¥300 million", says: "¥300 million (Japan)", year: "Japan only", n: 2_579_314, unranked: true },
+      { name: "Earwig and the Witch", page: "Earwig and the Witch", value: "¥300 million", says: "the film grossed ¥300 million (approximately US$2.2 million) domestically", year: "Japan only", n: 2_200_000, unranked: true },
+      { name: "My Neighbors the Yamadas", page: "My Neighbors the Yamadas", value: "US$11.91 million", says: "¥1.56 billion(US$11.91 million)", unranked: true },
+      { name: "Whisper of the Heart", page: "Whisper of the Heart", value: "$34.9 million", says: "It grossed $34.9 million worldwide", unranked: true },
+      { name: "When Marnie Was There", page: "When Marnie Was There (film)", value: "$35,732,996", says: "for a worldwide total of approximately $35,732,996", unranked: true },
+      { name: "Sword Art Online the Movie: Ordinal Scale", page: "Sword Art Online the Movie: Ordinal Scale", value: "$38,256,354", says: "for a worldwide total of $38,256,354", unranked: true },
+      { name: "Look Back", page: "Look Back (2024 film)", value: "US$25.2 million", says: "for a worldwide total of US$25.2 million", unranked: true },
+      { name: "Lupin III: The Castle of Cagliostro", page: "Lupin III: The Castle of Cagliostro", value: "$3,753,200", says: "adding up to at least $3,753,200 grossed in Asia, Italy and the United States", unranked: true },
+      { name: "Tokyo Godfathers", page: "Tokyo Godfathers", value: "$847,106", says: "Box office$847,106", unranked: true },
+    ],
+    // Famous films whose article gives no gross (Redline "was unsuccessful at the box office", Ocean Waves was made for
+    // television), or only a part that reads as the whole (Millennium Actress's US run): real names, free and said
+    // plainly.
+    knownNames: [
+      "Millennium Actress", "5 Centimeters per Second", "The Garden of Words", "Josee, the Tiger and the Fish",
+      "Redline", "Ocean Waves",
+    ],
     values: { kind: "gross", below: "last" },
     knownOnly: [{ tables: [0], name: "Title", where: { col: "Format", match: /Live/ } }],
-    // A French and Japanese co-production, which the page's lists leave out.
-    skip: ["The Red Turtle"],
+    // A French and Japanese co-production, which the page's lists leave out. Ocean Waves is a known name (above).
+    skip: ["The Red Turtle", "Ocean Waves"],
     aliases: {
-      "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": ["Infinity Castle", "Demon Slayer Infinity Castle"],
+      // Both are "the movie": the bigger one first, the other once it is found (coverage audit, Dec 14).
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": [
+        "Infinity Castle", "Demon Slayer Infinity Castle", "Demon Slayer the Movie", "Demon Slayer Movie",
+        "Mugen-jō-hen", "Kimetsu no Yaiba Mugen-jō-hen",
+      ],
       "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train": [
-        "Mugen Train", "Demon Slayer Mugen Train", "Mugen Ressha-hen", "Mugen Ressha",
+        "Mugen Train", "Demon Slayer Mugen Train", "Mugen Ressha-hen", "Mugen Ressha", "Demon Slayer the Movie",
+        "Demon Slayer Movie", "Kimetsu no Yaiba Mugen Ressha-hen", "Gekijōban Kimetsu no Yaiba Mugen Ressha-hen",
       ],
       "Your Name": ["Kimi no Na wa"],
       // The Japanese titles fans write (judge, Dec 14).
@@ -7729,7 +7756,13 @@ export const TOPICS: Topic[] = [
       "Weathering with You": ["Tenki no Ko"],
       "The First Slam Dunk": ["Slam Dunk"],
       "One Piece Film: Red": ["One Piece Red"],
-      "My Neighbor Totoro": ["Totoro"],
+      "My Neighbor Totoro": ["Totoro", "Tonari no Totoro"],
+      // The English release titles and the Japanese ones (coverage audit, Dec 14).
+      Arrietty: ["The Secret World of Arrietty", "Kari-gurashi no Arrietty"],
+      "The Wind Rises": ["Kaze Tachinu"],
+      "A Silent Voice": ["Koe no Katachi"],
+      "Pokémon: The First Movie": ["Mewtwo Strikes Back"],
+      "Jujutsu Kaisen 0": ["JJK 0", "Gekijōban Jujutsu Kaisen 0"],
     },
     // Subtitles that are plain words: "superhero" cost a life at #32, "first movie" at #16 (judge, Dec 14).
     junkAliases: ["Super Hero", "The First Movie"],
