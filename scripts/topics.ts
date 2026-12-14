@@ -7562,16 +7562,31 @@ export const TOPICS: Topic[] = [
         value: "Copies sold",
         where: { col: "As of", match: /^(?!September 30, 2026)/ },
         dated: { perYear: { col: "As of", month: true } },
+        // Minecraft's 6.77 million is physical copies in Japan, France and Spain (the page's note): no worldwide
+        // figure, so no rank either way. Free and said plainly (knownNames), not a miss (judge, Dec 14).
+        skip: ["Minecraft", "Human: Fall Flat", "Dragon Quest III HD-2D Remake"],
+      },
+      {
+        // Figures the page's notes count in Japan alone ("Japan only", "Japan only retail"): shown so.
+        tables: [0],
+        name: "Title",
+        value: "Copies sold",
+        where: { col: "Title", match: /^(Human: Fall Flat|Dragon Quest III HD-2D Remake)$/ },
+        dated: { perYear: { col: "As of", month: true }, source: "Japan only" },
       },
     ],
     aliases: {
       "Mario Kart 8 Deluxe": ["Mario Kart 8", "MK8", "MK8D", "Mario Kart"],
       "Animal Crossing: New Horizons": ["Animal Crossing", "ACNH"],
-      "Super Smash Bros. Ultimate": ["Smash Bros", "Smash Bros Ultimate", "Smash Ultimate", "Super Smash Bros", "Smash"],
+      "Super Smash Bros. Ultimate": [
+        "Smash Bros", "Smash Bros Ultimate", "Smash Ultimate", "Super Smash Bros", "Smash", "Super Smash Brothers",
+        "Smash Brothers",
+      ],
       "The Legend of Zelda: Breath of the Wild": ["Breath of the Wild", "BOTW", "Zelda Breath of the Wild", "Zelda BOTW"],
       "Super Mario Odyssey": ["Mario Odyssey"],
       "Pokémon Scarlet and Violet": ["Pokemon Scarlet", "Pokemon Violet", "Scarlet and Violet", "Pokemon SV"],
-      "Pokémon Sword and Shield": ["Pokemon Sword", "Pokemon Shield", "Sword and Shield"],
+      "Pokémon Sword and Shield": ["Pokemon Sword", "Pokemon Shield", "Sword and Shield", "SwSh"],
+      "Pokémon Legends: Z-A": ["Pokémon ZA"],
       "The Legend of Zelda: Tears of the Kingdom": ["Tears of the Kingdom", "TOTK", "Zelda Tears of the Kingdom", "Zelda TOTK"],
       "Super Mario Party": ["Mario Party"],
       "New Super Mario Bros. U Deluxe": ["New Super Mario Bros U", "New Super Mario Bros", "NSMBU", "NSMBU Deluxe"],
@@ -7583,12 +7598,12 @@ export const TOPICS: Topic[] = [
     // Switch 2 games and famous Switch games the table leaves out: real names, free and said plainly.
     knownNames: [
       "Mario Kart World", "Donkey Kong Bananza", "Kirby Air Riders", "Hollow Knight", "Hollow Knight: Silksong",
-      "Hades", "Celeste", "Cuphead", "Undertale", "Fortnite", "Rocket League", "Fall Guys", "Overcooked", "Overcooked 2",
-      "The Witcher 3", "Skyrim", "The Elder Scrolls V: Skyrim", "Doom", "Metroid Prime 4", "Metroid Prime 4: Beyond",
-      "Xenoblade Chronicles X", "Pokémon Unite", "Apex Legends", "Genshin Impact", "Dead Cells", "Cult of the Lamb",
-      "Unpacking", "Super Mario Maker", "Mario Kart 8", "Splatoon", "Super Mario 64", "The Legend of Zelda",
-      "Ocarina of Time", "Tetris 99", "Puyo Puyo Tetris", "Sonic Mania", "Sonic Frontiers", "Lego Star Wars",
-      "FIFA", "EA Sports FC", "NBA 2K", "Just Dance", "Pokémon Go", "Animal Crossing: Pocket Camp",
+      "Minecraft", "Hades", "Celeste", "Cuphead", "Undertale", "Fortnite", "Rocket League", "Fall Guys", "Overcooked",
+      "Overcooked 2", "The Witcher 3", "Skyrim", "The Elder Scrolls V: Skyrim", "Doom", "Metroid Prime 4",
+      "Metroid Prime 4: Beyond", "Xenoblade Chronicles X", "Pokémon Unite", "Apex Legends", "Genshin Impact",
+      "Dead Cells", "Cult of the Lamb", "Unpacking", "Super Mario Maker", "Mario Kart 8", "Splatoon", "Super Mario 64",
+      "The Legend of Zelda", "Ocarina of Time", "Tetris 99", "Puyo Puyo Tetris", "Sonic Mania", "Sonic Frontiers",
+      "Lego Star Wars", "FIFA", "EA Sports FC", "NBA 2K", "Just Dance", "Pokémon Go", "Animal Crossing: Pocket Camp",
     ],
   },
   {
