@@ -2,6 +2,28 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-14, list build for the Dec 28 lineup, and Fathom runway
+
+- Started early, as the Dec 21 lineup doc promised: the bank of fresh approved dailies was down to the two spares.
+  Twelve new lists built in two data rounds and judged (nine more ideas dropped at build).
+  Dailies: italy-cities, state-capitals, film-directors, state-income, tech-companies, anime-films, switch-games,
+  africa-area. Free play: military-personnel, solar-countries, rice-countries, spanish-countries. With the spares
+  (oldest-presidents, us-counties) that is ten fresh dailies for Friday's lineup. Spacing from the judges:
+  film-directors not before the week of Jan 4 (and rebuilt after Avengers: Doomsday, queued), italy-cities,
+  tech-companies and anime-films mid-January, state-income a week after first-states.
+- Coverage audit of the eight new dailies: 83 to 192 blind guesses per list, 91 to 99 percent landing as expected. Fixed:
+  false ranks past 10 on switch-games (Super Mario Bros. Wonder at 17.4 million read "outside the top 17"), the same
+  check then caught pharma-companies (the Dec 22 daily: Teva "#20" below unranked Boehringer Ingelheim) and
+  container-ports (the Dec 21 Blitz); anime misses with no number; the missing names they found.
+- Matcher: regions are never an answer inside them ("africa" offered South Africa since Nov 5), exact titles with
+  "the", "of" or "part" beside a number no longer ask to confirm (an audit of all 69,353 names found 74), industry
+  words, even slips offered as a choice ("nigera"), spaced initials ("washington d c"). Rows in docs/IMPROVE.md.
+- Old vs new matching on every list (321,000 guesses) found the new country lists' armed forces and junk redirects
+  reading as countries on 46 other lists ("israeli defense forces" put Israel in the box); fixed in the lexicon with a
+  validate check, and the recompare shows only formal names ("kingdom of thailand") spreading now.
+- Fathom: 161 new questions written and judged, 8 dropped, 153 added (605 in all); the daily runs to Jan 12. The bank's check got 15x faster.
+- Supabase is still paused (no notes, ratings or misses again). The morning check was skipped, as since Dec 12.
+
 ## 2026-12-13, weekly lineup (Dec 21-27), Sunday fallback
 
 - No answer from the owner by Sun Dec 13 18:00 HKT (no edits or comments on the doc): scheduled as proposed, n=63

@@ -10,6 +10,11 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
 
 ## Pending
 
+- [ ] **film-directors: rebuild before its first day** (coordinator, Dec 14). Avengers: Doomsday opens Dec 18 and
+      adds to the Russo brothers' total (and the page may move Favreau, #10, or Abrams, #11). Rebuild it alone once the
+      page has the film's gross, re-check #10 against #11 and the facts that quote totals, and re-run its list judge if
+      the top 10 moves. Not before the week of Jan 4 in any case (its verdict).
+
 - [ ] **Dec 14 list judges: what waits for later rebuilds** (data agent). The fixes on germany-cities, tech-companies,
       anime-films, switch-games, africa-area and spanish-countries are built (aliases.test.ts "list judges, Dec 14").
       - **Text rows ranked below the table (validate.ts `textRowsBelowTable`, a warning):** a famous name ranked from
