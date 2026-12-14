@@ -480,6 +480,20 @@ describe("coverage audit: matching rules", () => {
   ])("%s: %s, typed exactly, needs no confirming", (id, guess, name) => {
     expect(judge(id, guess)).toMatchObject({ corrected: false, entry: expect.objectContaining({ name }) });
   });
+  // A name with its initials spaced is that name: "washington d c" put Washington (#7) in the box on state-income,
+  // where "washington dc" says it isn't in the ranking (coverage audit, Dec 14).
+  it("state-income: washington d c is DC, not Washington", () => {
+    expect(judge("state-income", "washington d c")).toEqual({ kind: "unknown", junk: false, known: true });
+    expect(judge("state-income", "washington")).toMatchObject({ entry: expect.objectContaining({ name: "Washington" }) });
+  });
+  // A misspelling as close to two names is either, offered free: "nigera" put Niger (#6) in the box on africa-area
+  // when most players mean Nigeria (#14), "malwi" Mali (#8) rather than Malawi (coverage audit, Dec 14).
+  it.each([
+    ["africa-area", "nigera", ["Niger", "Nigeria"]],
+    ["africa-area", "malwi", ["Malawi", "Mali"]],
+  ])("%s: %s offers both names it is a slip of", (id, guess, names) => {
+    expect(judge(id, guess)).toEqual({ kind: "typo", suggestions: names });
+  });
   // Nor is it read as another title: "Space Invaders Part II" counted as Space Invaders II, and "Call of Duty 3" put
   // itself in the box to confirm rather than offering itself beside Black Ops III and Modern Warfare 3.
   it("video-games: an exact title is never another's instalment", () => {

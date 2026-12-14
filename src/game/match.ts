@@ -446,11 +446,20 @@ export function judgeGuess(
   // Nothing here. A real name says so, a category word in it or not ("Gilead Sciences" on a list of films); keyboard
   // mash doesn't look like an answer, unless the list itself is made of such strings or shares a word with it ("tk
   // maxx" beside "T.J. Maxx"), and a guess with a category word in it is never mash.
-  if (REGIONS.has(guess) || (lex && (isKnownName(raw, lex) || isKnownName(guess.replace(/ /g, ""), lex) || isPersonWord(raw, lex)))) {
+  if (REGIONS.has(guess) || (lex && (isKnownName(raw, lex) || isKnownName(guess.replace(/ /g, ""), lex) || knownJoined(guess, lex) || isPersonWord(raw, lex)))) {
     return { kind: "unknown", junk: false, known: true };
   }
   if (first.named) return { kind: "unknown", junk: false };
   return { kind: "unknown", junk: !literal && isJunk(raw, lex) && !sharesWord(guess, puzzle) };
+}
+
+/**
+ * Whether the guess with its spaced initials joined is a known name: "washington d c" is Washington, DC (which
+ * normalize() makes of "Washington, D.C."), not Washington with two letters after it (coverage audit, Dec 14).
+ */
+function knownJoined(guess: string, lex: Lexicon): boolean {
+  const joined = guess.replace(/(?<=(?:^| )[a-z0-9]) (?=[a-z0-9](?: |$))/g, "");
+  return joined !== guess && isKnownName(joined, lex);
 }
 
 /** Whether every one of the words is a word of the entry's name or aliases. */
@@ -577,7 +586,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
    * not Robinson Canó (#80; the owner: "none of them even jackie robinson"). Among the pool's people, those with a
    * figure (the likely ones) come first: "johnson" on NBA points offers Magic Johnson.
    */
-  const natural = (cs: Candidate[], max: number, typed = false): Reading => {
+  const natural = (cs: Candidate[], max: number, typed = false, mayStandOut = true): Reading => {
     const surname = asSurname(cs);
     const ranksHigh = (c: Candidate) => c.entry.rank > 0 && c.entry.rank <= FAMOUS_RANK;
     const later = (c: Candidate) => surname && !ranksHigh(c) && nameRole(c) === "first";
@@ -606,7 +615,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
       ((topRole === "surname" && top.entry.rank > FAMOUS_RANK) || (surname && topRole === "first"));
     const standsOut = (top.inTop10 && !next.inTop10) || (top.entry.rank > 0 && next.entry.rank === 0 && !namesake);
     const franchise = typed && titleHead(guess, top) && open.some((c) => c !== top && notableNearMiss(c) && titleHead(guess, c));
-    if (standsOut && !franchise && firsts < 2) return resolve(top, true);
+    if (standsOut && mayStandOut && !franchise && firsts < 2) return resolve(top, true);
     if (top.entry.rank === 0 && open.length > VAGUE_ABOVE) return { kind: "unknown", junk: false, vague: open.length };
     // Alphabetical, so the order never hints at which choice is in the top 10.
     const names = open.slice(0, max).map((c) => c.entry.name).sort((a, b) => a.localeCompare(b));
@@ -714,7 +723,7 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   }
 
   // A name of its own, however it's spaced ("golden doodle" is the Goldendoodle, not Golden Retriever).
-  const ownName = !!lex && (isKnownName(raw, lex) || (guess.includes(" ") && isKnownName(guess.replace(/ /g, ""), lex)));
+  const ownName = !!lex && (isKnownName(raw, lex) || (guess.includes(" ") && isKnownName(guess.replace(/ /g, ""), lex)) || knownJoined(guess, lex));
 
   // An answer's full name with more words after it, usually who made it ("perfect ed sheeran", "stay justin bieber"):
   // that answer, put in the box to confirm. The longest name that starts the guess wins. Not when the whole guess is a
@@ -781,7 +790,10 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
     const named = tied.filter((c) => !c.viaWord);
     const readings = named.length ? named : tied;
     if (readings.length === 1) return resolve(readings[0], true);
-    if (readings.length <= MAX_CHOICES) return natural(readings, MAX_TYPO_CHOICES);
+    // Whole names equally close are a choice, as the comment above says ("irak"), even when one is in the top 10: the
+    // list's order says nothing about which one a misspelling meant ("nigera" is Nigeria at #14 as much as Niger at
+    // #6 on africa-area: the coverage audit, Dec 14). One word of several names ("jordon") keeps the natural reading.
+    if (readings.length <= MAX_CHOICES) return natural(readings, MAX_TYPO_CHOICES, false, !named.length);
   }
 
   return { kind: "unknown", junk: false, ...(category ? { named: true as const } : { open: true as const }) };
