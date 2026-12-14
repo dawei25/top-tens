@@ -6485,7 +6485,10 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 busiest container ports in the world (containers handled in 2024; name the port's city)",
     page: "List of busiest container ports",
     // 2024 for all 51 ranked ports (Lloyd's List and the World Shipping Council). The page's 2025 table has figures for
-    // its top 18 only, with the same top 10.
+    // its top 18 only, with the same top 10. Jeddah's 5,586 thousand TEU (2023, the page's latest) is more than #34
+    // Yingkou's 5,560 in 2024, though both show as 5.6 million: the ranking stops at #33 (Lianyungang, 6.7 million, a
+    // fifth more), and the rows past it show their figure with no rank (`rankedTop`; coordinator, Dec 14).
+    rankedTop: 33,
     tables: [1],
     name: "Port",
     value: "2024",
