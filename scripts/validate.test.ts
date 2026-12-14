@@ -6,8 +6,10 @@ import { UNIVERSES, whereIs } from "./gazetteer";
 import { TOPICS, type Topic } from "./topics";
 import {
   checkPuzzle,
+  COUNTRY_JUNK_FROM,
   COUNTRY_TWICE_FROM,
   countryAliasOnState,
+  countryJunkAliases,
   countryFieldIssues,
   countryTwice,
   elsewhereErrors,
@@ -345,6 +347,52 @@ describe("validate: a state named like the country", () => {
       const built: Puzzle = JSON.parse(readFileSync(join(import.meta.dirname, "..", "public", "puzzles", `${t.id}.json`), "utf8"));
       expect(countryAliasOnState(built, t), t.id).toEqual([]);
     }
+  });
+});
+
+describe("validate: a country's alias that names something of the country's", () => {
+  // Coordinator, Dec 14: the new lists' redirects ("Immigration to Ecuador", "Eastern Burma", "Free Libya") spread to
+  // every list of countries as that country. The build drops them (aliases.ts `countryJunk`, COUNTRY_JUNK); a list
+  // built since fails on one, an older one warns until its next rebuild.
+  const countryList = (aliases: Record<string, string[]>): Puzzle => {
+    const p = puzzle({ unranked: 0 });
+    p.noun = "countries";
+    const names = Object.keys(aliases);
+    p.answers = p.answers.map((e, i) => (names[i] ? { ...e, name: names[i], aliases: aliases[names[i]] } : e));
+    return p;
+  };
+  it("finds migrants, languages, regions, regimes and listed junk on a list of countries", () => {
+    const p = countryList({
+      Ecuador: ["Republic of Ecuador", "Immigration to Ecuador"],
+      Myanmar: ["Burma", "Eastern Burma"],
+      Libya: ["State of Libya", "Free Libya"],
+      Egypt: ["Arab Republic of Egypt", "Sisi regime"],
+      "North Korea": ["DPRK", "North Corean languages"],
+      Germany: ["West Germany", "Deutschland"],
+    });
+    expect(countryJunkAliases(p, { universe: "countries" })).toEqual([
+      'Ecuador: "Immigration to Ecuador" (its migrants, not the country)',
+      'Myanmar: "Eastern Burma" (a region, not the country)',
+      'Libya: "Free Libya" (on COUNTRY_JUNK)',
+      'Egypt: "Sisi regime" (a regime, not the country)',
+      'North Korea: "North Corean languages" (its languages, not the country)',
+    ]);
+  });
+  it("leaves lists without the countries, and the topic's own aliases", () => {
+    const p = countryList({ Ecuador: ["Immigration to Ecuador"], Myanmar: ["Eastern Burma"] });
+    expect(countryJunkAliases(p, { universe: "cities" })).toEqual([]);
+    expect(countryJunkAliases(p, { universe: "countries", aliases: { Myanmar: ["Eastern Burma"] } })).toEqual([
+      'Ecuador: "Immigration to Ecuador" (its migrants, not the country)',
+    ]);
+  });
+  it("fails a list built since Dec 14 and warns on an older one", () => {
+    const p = countryList({ Ecuador: ["Immigration to Ecuador"] });
+    const topic: Partial<Topic> = { universe: "countries" };
+    p.source = { ...p.source, asOf: COUNTRY_JUNK_FROM };
+    expect(errors(p, topic).join("\n")).toContain("Immigration to Ecuador");
+    p.source = { ...p.source, asOf: "2026-12-01" };
+    expect(errors(p, topic).join("\n")).not.toContain("Immigration to Ecuador");
+    expect(warnings(p, topic).join("\n")).toContain("Immigration to Ecuador");
   });
 });
 

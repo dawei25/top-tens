@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { fnv, isSlipOf, type Lexicon } from "../src/game/junk";
 import { judgeGuess, normalize } from "../src/game/match";
 import type { Puzzle } from "../src/game/types";
-import { bareWord, blockedAlias, companySuffix, gluedAlias, isEnglishWord, junkRedirect, mangledText, otherNamespace } from "./aliases";
+import { armedForce, bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, isEnglishWord, junkRedirect, mangledText, otherNamespace } from "./aliases";
 import { COUNTRY_FORMS } from "./intent";
 import { countryAliases, misspellings } from "./lexicon";
 import { ELEMENT_SYMBOLS, TOPICS, WORD_SYMBOLS } from "./topics";
@@ -150,6 +150,70 @@ describe("companySuffix", () => {
   });
   it("leaves names with a suffix, and codes and symbols written otherwise", () => {
     for (const a of ["Apple Inc.", "Inc. magazine", "CO", "Ag", "Se", "KG", "NV", "Coca", "Incas", "LLCs"]) expect(companySuffix(a), a).toBe(false);
+  });
+});
+
+describe("armedForce and countryJunk", () => {
+  // Dec 14 (coordinator's old-vs-new compare): a country list's redirects spread to every list of countries as that
+  // country (lexicon.ts `countryAliases`): "israeli defense forces" offered Israel on ballon-dor-countries, "immigration
+  // to ecuador" Ecuador, "eastern burma" Myanmar.
+  it("finds a country's armed forces by name", () => {
+    for (const a of [
+      "Israel Defense Forces", "People's Liberation Army", "Korean People's Army", "Sudanese Armed Forces",
+      "Royal Bahamas Defence Force", "Uganda People's Defence Force", "Japan Self-Defense Forces", "Japanese military",
+      "US Armed Forces", "Vietnam People's Army", "Luxembourg Army", "Indian Navy", "Pakistan Air Force",
+    ]) {
+      expect(armedForce(a), a).toBe(true);
+    }
+  });
+  it("leaves the countries' own names alone", () => {
+    for (const a of ["Kingdom of Cambodia", "Republic of the Union of Myanmar", "Korea DPR", "Hermit Kingdom", "Armenia", "Navarre"]) {
+      expect(armedForce(a), a).toBe(false);
+    }
+  });
+  it("finds migrants, languages, regions, holidays, regimes, periods and bare classes of state", () => {
+    for (const [a, country] of [
+      ["Immigration to Ecuador", "Ecuador"],
+      ["Emigration from Ecuador", "Ecuador"],
+      ["North Corean languages", "North Korea"],
+      ["Languages of cornwall", "United Kingdom"],
+      ["Eastern Burma", "Myanmar"],
+      ["East Congo", "DR Congo"],
+      ["Eastern congo", "DR Congo"],
+      ["Lower Peru", "Peru"],
+      ["Western Mongolia", "Mongolia"],
+      ["Ecuadorian Independence Day", "Ecuador"],
+      ["Sisi regime", "Egypt"],
+      ["Ayatollah regime", "Iran"],
+      ["Fifth Republic of Venezuela", "Venezuela"],
+      ["Seventh Republic", "Niger"],
+      ["Democratic People's Republic", "North Korea"],
+    ]) {
+      expect(countryJunk(a, country), a).not.toBeNull();
+    }
+  });
+  it("keeps a name the country is or was, and a region named for another country", () => {
+    for (const [a, country] of [
+      ["West Germany", "Germany"],
+      ["North Sudan", "Sudan"],
+      ["Northern Azerbaijan", "Azerbaijan"],
+      ["South Korea", "South Korea"],
+      ["North Korea", "North Korea"],
+      ["Southern Sudanese", "South Sudan"],
+      ["Republic of the Union of Myanmar", "Myanmar"],
+      ["Kingdom of Cambodia", "Cambodia"],
+      ["Korea DPR", "North Korea"],
+      ["Free China", "Taiwan"],
+      ["Democratic Republic of the Congo", "DR Congo"],
+      ["United Kingdom", "United Kingdom"],
+      ["Islamic Republic of Iran", "Iran"],
+      ["Day of the Dead", "Mexico"],
+    ]) {
+      expect(countryJunk(a, country), a).toBeNull();
+    }
+  });
+  it("lists Free Libya by name: the pattern would take Free China", () => {
+    expect(COUNTRY_JUNK).toEqual(expect.arrayContaining(["Free Libya", "Free Democratic Libya", "Liechtenstein Air Force"]));
   });
 });
 
