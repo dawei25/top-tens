@@ -7271,8 +7271,10 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 directors whose films have made the most at the box office (worldwide, as director, not adjusted)",
     page: "List of highest-grossing film directors",
     // The Numbers' career totals as director, as of December 2026 (the page's one table; its link to The Numbers is
-    // marked dead, and the figures take in 2026's films). J. J. Abrams (#10, $4.64 billion) leads Robert Zemeckis
-    // (#11, $4.40 billion) by $241 million. The Russos share one row, as they share their films.
+    // marked dead, and the figures take in 2026's films). The Russos share one row, as they share their films. Jon
+    // Favreau's total leaves out The Mandalorian and Grogu (May 2026), while the page counts every other 2026 film
+    // (The Odyssey, Toy Story 5): with its $345.8 million he is #10 at $4.68 billion, and J. J. Abrams (#11, $4.64
+    // billion) is $44 million behind; Robert Zemeckis (#12, $4.40 billion) is next (list judge, Dec 14).
     tables: [0],
     name: "Name",
     value: "Worldwide box office",
@@ -7282,11 +7284,19 @@ export const TOPICS: Topic[] = [
     // The brothers' row names them both; the table's link is Anthony's.
     rename: { "Anthony Russo": "Anthony and Joe Russo" },
     articles: { "Anthony and Joe Russo": "Russo brothers" },
+    overrides: {
+      "Jon Favreau": {
+        value: "$4,681,818,074",
+        source: "the page's $4,336,018,074 plus The Mandalorian and Grogu's article: \"for a total of $345.8 million worldwide\"",
+      },
+    },
     aliases: {
       "Anthony and Joe Russo": ["Russo brothers", "The Russo brothers", "Russos", "Joe Russo", "Anthony Russo", "Joe and Anthony Russo"],
-      // Surnames the people rule leaves out ("Yates" and "Burton" are other people's too); they own them here.
-      "David Yates": ["Yates"],
+      // Surnames the people rule leaves out ("Yates" and "Burton" are other people's too); they own them here. "Yeats"
+      // is the poet's spelling: on a list of directors it means Yates, and "not an answer" would say he isn't on it.
+      "David Yates": ["Yates", "David Yeats", "Yeats"],
       "Tim Burton": ["Burton"],
+      "James Cameron": ["Jim Cameron"],
     },
     // Redirects that name a relative, a company, a film or book, or a song.
     junkAliases: [
@@ -7295,18 +7305,20 @@ export const TOPICS: Topic[] = [
       "Bay Films", "451 Media Group", "St. Nazaire", "Your Voice In My Head", "Wychwood Media", "Wychwood Pictures",
       "Ridley Scott Associates", "Wraiths of the Broken Land", "You Should Be Dancing", "The Tim Burton Collective",
       "Euthora timburtoni", "The Addams Family", "The Catch", "J. J. Binks", "The Heavy", "Anthony Russo, Joe Russo",
+      "Fairview Entertainment", "Golem Creations",
     ],
-    // Directors the table (top 50) leaves out, by the career total their article gives: all below #50's $2.68 billion.
-    // Free, as known names said plainly: the famous ones whose article gives no total (Scorsese, Kubrick, Hitchcock,
-    // Spike Lee, Gerwig; searched Dec 14). So the pool stays at 57 (scripts/validate.test.ts names it).
+    // Directors the table (top 50) leaves out, by the career total their article gives: all below #50's $2.68 billion,
+    // so shown without a rank (others may come between: "Tarantino #53" was made up, list judge, Dec 14). Free, as
+    // known names said plainly: the famous ones whose article gives no total (Scorsese, Kubrick, Hitchcock, Spike Lee,
+    // Gerwig; searched Dec 14). So the pool stays at 57 (scripts/validate.test.ts names it).
     textRows: [
-      { name: "Steven Soderbergh", page: "Steven Soderbergh", value: "US$2.2 billion", says: "His films have grossed over US$2.2 billion worldwide" },
-      { name: "David Fincher", page: "David Fincher", value: "$2.1 billion", says: "his films have collectively grossed over $2.1 billion worldwide" },
-      { name: "Quentin Tarantino", page: "Quentin Tarantino", value: "$1.9 billion", says: "His films have collectively grossed more than $1.9 billion worldwide." },
-      { name: "Denis Villeneuve", page: "Denis Villeneuve", value: "US$1.8 billion", says: "Villeneuve's films have grossed more than US$1.8 billion worldwide." },
-      { name: "Oliver Stone", page: "Oliver Stone", value: "$1.3 billion", says: "Collectively, his films have grossed $1.3 billion worldwide." },
-      { name: "Renny Harlin", page: "Renny Harlin", value: "$1.2 billion", says: "over $1.2 billion in the worldwide aggregate box office", year: "2022" },
-      { name: "Takashi Yamazaki", page: "Takashi Yamazaki", value: "$560 million", says: "His films have collectively grossed over $560 million worldwide." },
+      { name: "Steven Soderbergh", page: "Steven Soderbergh", value: "US$2.2 billion", says: "His films have grossed over US$2.2 billion worldwide", unranked: true },
+      { name: "David Fincher", page: "David Fincher", value: "$2.1 billion", says: "his films have collectively grossed over $2.1 billion worldwide", unranked: true },
+      { name: "Quentin Tarantino", page: "Quentin Tarantino", value: "$1.9 billion", says: "His films have collectively grossed more than $1.9 billion worldwide.", unranked: true },
+      { name: "Denis Villeneuve", page: "Denis Villeneuve", value: "US$1.8 billion", says: "Villeneuve's films have grossed more than US$1.8 billion worldwide.", unranked: true },
+      { name: "Oliver Stone", page: "Oliver Stone", value: "$1.3 billion", says: "Collectively, his films have grossed $1.3 billion worldwide.", unranked: true },
+      { name: "Renny Harlin", page: "Renny Harlin", value: "$1.2 billion", says: "over $1.2 billion in the worldwide aggregate box office", year: "2022", unranked: true },
+      { name: "Takashi Yamazaki", page: "Takashi Yamazaki", value: "$560 million", says: "His films have collectively grossed over $560 million worldwide.", unranked: true },
     ],
     knownNames: [
       "Martin Scorsese", "Scorsese", "Stanley Kubrick", "Kubrick", "Alfred Hitchcock", "Hitchcock", "Francis Ford Coppola",
