@@ -467,14 +467,26 @@ const STATE_JUNK = [
 ];
 
 /**
- * Redirects to capitals that are the category and a country: "capital city of bangladesh" scored Dhaka without
- * knowing it (validate.ts `nounPlaceAliases`, after the state-capitals judge, Dec 14). Dropped at the next rebuild.
+ * Redirects to capitals that are the category and a country: "capital of russia" scored Moscow (#3) and "capital of
+ * ecuador" Quito (#2 on high-capitals) without knowing them (validate.ts `nounPlaceAliases`, after the state-capitals
+ * judge, Dec 14). Dropped from capitals and high-capitals.
  */
-const CAPITAL_CITY_OF = [
-  "Capital city of bangladesh", "Capital city of peru", "Capital city of England", "Capital city of the United Kingdom",
-  "England capital city", "United Kingdom capital city", "Capital city of the UK", "UK capital city",
-  "Capital city of Ukraine", "Capital city of italy", "Capital city of azerbaijan", "Capital city of philippines",
-  "Capital city of canada", "Canada capital city", "Capital city of Ethiopia",
+const CAPITAL_OF = [
+  "Canada capital city", "Capital city of England", "Capital city of Ethiopia", "Capital city of Ukraine",
+  "Capital city of azerbaijan", "Capital city of bangladesh", "Capital city of canada", "Capital city of italy",
+  "Capital city of peru", "Capital city of philippines", "Capital city of the UK",
+  "Capital city of the United Kingdom", "Capital of Angola", "Capital of Australia", "Capital of Azerbaijan",
+  "Capital of Bangladesh", "Capital of Bhutan", "Capital of Canada", "Capital of Colombia", "Capital of Ecuador",
+  "Capital of England", "Capital of Eritrea", "Capital of Ethiopia", "Capital of Ghana", "Capital of Italy",
+  "Capital of Kenya", "Capital of Lazio", "Capital of Malaysia", "Capital of Peru", "Capital of Russia",
+  "Capital of South Korea", "Capital of Spain", "Capital of Sudan", "Capital of Thailand", "Capital of Ukraine",
+  "Capital of brazil", "Capital of philippines", "Capital of the UK", "Capital of the United Kingdom",
+  "Capitals of South Korea", "England capital", "England capital city", "England's capital", "England's capital city",
+  "Italian capital", "Philippine capital", "UK capital", "UK capital city", "United Kingdom capital",
+  "United Kingdom capital city", "United Kingdom's capital", "United Kingdom's capital city",
+  // The same, for places the gazetteer doesn't name (a former state) or with a word before the noun.
+  "Capital of the Soviet Union", "Capital of Soviet Union", "Capital of East Germany", "Administrative capital of Bolivia",
+  "Constitutional capital of Bolivia", "Provincial capital of East Bengal",
 ];
 
 /** People among the earlier years' richest who have died: naming one is free. */
@@ -1709,6 +1721,9 @@ export const TOPICS: Topic[] = [
       "Broncos Ring of Fame", "Denver Broncos retired numbers", "San Francisco 49ers Hall of Fame", "49ers Hall of Fame",
       "Let's Ride", "Just win, baby", "Stillers",
     ],
+    // The Cowboys' nickname since the 1970s, a real name though it reads like the category and a place (validate.ts
+    // `nounPlaceAliases`).
+    aliases: { "Dallas Cowboys": ["America's Team"] },
   },
   {
     id: "world-series-wins",
@@ -3088,7 +3103,7 @@ export const TOPICS: Topic[] = [
       "Tokyo in pop culture", "Kotly, Moscow", "Kotly, Moscow Oblast", "Western Moscow", "Abdeen", "Cairo in the middle ages",
       "Sangwon Middle School", "Five Grand Palaces of Joseon-Dynasty Seoul", "Five Grand Palaces", "Seoul castle",
       "South Seoul", "North Seoul", "Mexican Federal District Transit System", "Londonise", "Londonize", "Baku Oilfields",
-      ...CAPITAL_CITY_OF,
+      ...CAPITAL_OF,
     ],
     // Vietnam's biggest city is no capital, free: "ho chi minh" read as "not one of the capital cities" (coverage
     // audit, Nov 17), where Saigon already said it isn't in the ranking.
@@ -5055,7 +5070,7 @@ export const TOPICS: Topic[] = [
       "Liberation from the Alberoni Occupation", "Immigration to Madrid", "Brasília, Taguatinga", "Antrim, Ontario", "NCBL",
       "Technically Beautiful", "Roman Catholicism in Rome", "St. Joseph's Fountain", "Vatican citizenship", "Catholic City",
       "Cecchignola", "6-resurrection", "Baku Oilfields", "Baku Today",
-      ...CAPITAL_CITY_OF,
+      ...CAPITAL_OF,
     ],
   },
   {
