@@ -361,8 +361,8 @@
   },
   "mars-year": {
     "verdict": "drop",
-    "why": "pure recall (Nov 14 bar): a planetary constant; 'farther out, so longer' gives a direction, not a number",
-    "judgedAt": "2026-11-14"
+    "why": "Dropped again: the same question was cut on Nov 14 as pure recall (a planetary constant; 'farther out, so longer' gives a direction, not a number).",
+    "judgedAt": "2026-12-14"
   },
   "giant-pumpkin-record": {
     "verdict": "drop",
@@ -595,9 +595,9 @@
     "judgedAt": "2026-11-14"
   },
   "chess-first-moves": {
-    "verdict": "drop",
-    "why": "familiarity: chess is known, but counting 'positions after one move each' is a maths puzzle that needs the rules in your head; no label fixes that",
-    "judgedAt": "2026-11-08"
+    "verdict": "fix",
+    "why": "Re-written after the Nov 8 drop of 'positions after one move each': counting 16 pawn and 4 knight moves is check it yourself; 'to open a game' also read as named openings, so it now asks first moves (unit first moves); 20 in the page's table.",
+    "judgedAt": "2026-12-14"
   },
   "football-pitch-length": {
     "verdict": "fix",
@@ -2888,5 +2888,800 @@
     "verdict": "keep",
     "why": "Played: Kyrgyzstan (and Kyrgystan to confirm), Laos, Estonia, Colombia, Sweden, Venezuela, Belarus, Brazil, Chile, Peru and more lock; USA, America, US, U.S., United States read as the yardstick; Texas, Alaska say what they are. Target 37 matches the page.",
     "judgedAt": "2026-11-27"
+  },
+  "shakespeare-plays": {
+    "verdict": "keep",
+    "why": "Name the plays you know, about two a year over a 20-year career; 'some 39 plays', collaborations included, as the page states, and the First Folio's 36 checked.",
+    "judgedAt": "2026-12-14"
+  },
+  "most-oscars-one-film": {
+    "verdict": "keep",
+    "why": "A big winner sweeps maybe half its two dozen categories; 11, shared by Ben-Hur, Titanic and The Return of the King, stated: a fair surprise.",
+    "judgedAt": "2026-12-14"
+  },
+  "titanic-film-length": {
+    "verdict": "keep",
+    "why": "A film is about two hours and Titanic is famously long; 195 minutes, the hour Fox wanted cut and $1 million a minute all stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "uno-cards": {
+    "verdict": "keep",
+    "why": "Four colours of about 25 plus wilds; 112 for sets made since 2015 stated (108 before, 1.04x, so an old deck's count still scores); fact checked.",
+    "judgedAt": "2026-12-14"
+  },
+  "agatha-christie-novels": {
+    "verdict": "keep",
+    "why": "A book a year or more over a long career; '66 detective novels' is the page's own phrase ('detective' leaves out the six Westmacott romances); two billion copies stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "twelfth-day-gifts": {
+    "verdict": "fix",
+    "why": "'On the twelfth day alone' also reads as just that day's new gift (12 drummers): now the gifts sung in the last verse, counted one by one, 78 from the page's lyrics; fact now the song's 364 in all.",
+    "judgedAt": "2026-12-14"
+  },
+  "white-christmas-sales": {
+    "verdict": "fix",
+    "why": "A Christmas staple bought every year for 80 years; 50 million physical copies stated, but the fact had other singers' versions 'more than double that': all versions together pass 100 million.",
+    "judgedAt": "2026-12-14"
+  },
+  "sherlock-holmes-stories": {
+    "verdict": "fix",
+    "why": "A few famous novels plus collections of a dozen stories each; 56 + 4 stated; the fact's 'even though Doyle killed Holmes off' didn't follow: now he brought him back ten years after The Final Problem.",
+    "judgedAt": "2026-12-14"
+  },
+  "peanuts-strips": {
+    "verdict": "fix",
+    "why": "Fermi from the definition's two anchors (a strip a day, nearly 50 years); 17,897 stated; 'no assistants, even the lettering' isn't on the page: fact now nearly one a day and 'the longest story ever told by one human being'.",
+    "judgedAt": "2026-12-14"
+  },
+  "super-mario-levels": {
+    "verdict": "fix",
+    "why": "Check it yourself from World 1-1 to 8-4; eight worlds of four stated; the page says more than 58 million copies, not 40.",
+    "judgedAt": "2026-12-14"
+  },
+  "longest-dictionary-word": {
+    "verdict": "keep",
+    "why": "Reason up from antidisestablishmentarianism (28 letters); 45 stated, coined on purpose to be the longest: a good reveal.",
+    "judgedAt": "2026-12-14"
+  },
+  "longest-test-match": {
+    "verdict": "keep",
+    "why": "A Test lasts five days, so one with no time limit could run a week or two; 12 days, nine of play, and the boat home all stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "long-jump-record": {
+    "verdict": "keep",
+    "why": "Reason from your own jump; 8.95 m (Tokyo, 1991) and Beamon's 8.90, nearly 23 years earlier, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "hour-record": {
+    "verdict": "keep",
+    "why": "Reason from your own cycling and the Tour's 40 km/h; Ganna's 56.792 km (2022) is still the record on the page, Bussi's 50.455 (2025) checked.",
+    "judgedAt": "2026-12-14"
+  },
+  "fastest-world-cup-goal": {
+    "verdict": "fix",
+    "why": "From kick-off, a pass, a run and a shot; 11 seconds stated; source now the canonical FIFA World Cup records and statistics, and the fact's 'less time than reading this sentence' is the writer's: now the fastest in a final, 1:28.",
+    "judgedAt": "2026-12-14"
+  },
+  "fewest-darts-501": {
+    "verdict": "keep",
+    "why": "Check it yourself: 180 is the best three darts, so 501 needs three visits; nine stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "tour-de-france-fastest": {
+    "verdict": "drop",
+    "why": "Near-copy in measure of hour-record (an elite cyclist's speed, 43 against 57 km/h: either anchors the other), the bank's third Tour de France question, and a record that moves every July (2026 came within 0.12 km/h); the duller of the two.",
+    "judgedAt": "2026-12-14"
+  },
+  "serena-grand-slams": {
+    "verdict": "keep",
+    "why": "Four a year over a 20-year reign, one or two in a good year; 23, the most in the Open Era and second of all time, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "biggest-international-win": {
+    "verdict": "keep",
+    "why": "A big mismatch ends about 10-0; 31-0 (a world record two days after 22-0 against Tonga) and Thompson's 13 goals stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "nba-shot-clock": {
+    "verdict": "fix",
+    "why": "Many know 24, the rest can reason from a quick possession; the fact explained the clock, not the number: now Biasone's own sum, 48 minutes split among about 60 shots a team.",
+    "judgedAt": "2026-12-14"
+  },
+  "golf-balls-on-the-moon": {
+    "verdict": "drop",
+    "why": "No way in: a tiny count you know or guess (1 or 3 is luck, not reasoning); the six-iron fact is fun, the number isn't.",
+    "judgedAt": "2026-12-14"
+  },
+  "longest-boxing-match": {
+    "verdict": "keep",
+    "why": "A title fight today is under an hour and old fights had no round limit; 110 rounds over 7 h 19 min stated (7 h 20 in the record table, same answer).",
+    "judgedAt": "2026-12-14"
+  },
+  "cricket-pitch-length": {
+    "verdict": "keep",
+    "why": "Picture it on TV, a few car lengths between the stumps; 22 yards = 20.12 m stated, and Gunter's chain explains the odd length.",
+    "judgedAt": "2026-12-14"
+  },
+  "horse-sleep": {
+    "verdict": "keep",
+    "why": "Your 8 hours against a prey animal that dozes standing up; 'the average sleep time of a domestic horse is said to be 2.9 hours' stated: a real surprise.",
+    "judgedAt": "2026-12-14"
+  },
+  "wild-giant-pandas": {
+    "verdict": "keep",
+    "why": "Endangered and found only in a few Chinese mountain forests: hundreds to a few thousand; about 1,900 (Nov 2024) stated, 1,864 in the last survey; reclassified to vulnerable.",
+    "judgedAt": "2026-12-14"
+  },
+  "t-rex-length": {
+    "verdict": "fix",
+    "why": "As long as a bus; the most complete skeleton's 12.3 to 12.4 m stated; the fact gave 4 m and 8.8 t as this skeleton's, but the page gives them as what the biggest could have exceeded: reworded.",
+    "judgedAt": "2026-12-14"
+  },
+  "kangaroos-australia": {
+    "verdict": "fix",
+    "why": "Australia's 27 million people for scale; writer's doubt: the 42.8 million counts only the commercial harvest areas, the standard published figure, and the definition now says so plainly.",
+    "judgedAt": "2026-12-14"
+  },
+  "emperor-penguin-height": {
+    "verdict": "keep",
+    "why": "Waist-high beside the researchers in documentaries; 1.1 m average, 35 kg and the 30 cm little blue stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "flea-jump": {
+    "verdict": "keep",
+    "why": "About 100 times a 3 mm body; 33 cm along, 18 cm up and 110 body lengths stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "sperm-whale-brain": {
+    "verdict": "keep",
+    "why": "Start from a human brain's 1.4 kg; average 7.8 to 8.03 kg (the top within 3%), the largest of any animal and more than five times ours, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "orangutan-arm-span": {
+    "verdict": "keep",
+    "why": "Reason from yourself: your span equals your height, theirs far exceeds it; 2 m span and 137 cm height stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "hippo-underwater": {
+    "verdict": "keep",
+    "why": "Your minute of breath-holding, times a few; writer's doubt: the page says an adult must surface at least every six minutes, so 'how long can' is that limit, as the definition says; calves and sleep fact stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "grizzly-bear-speed": {
+    "verdict": "fix",
+    "why": "Faster than you, about Bolt's pace; 48 km/h reliably recorded at Yellowstone stated; 'faster than any human sprinter' isn't on this page: fact now the unproven 56 km/h.",
+    "judgedAt": "2026-12-14"
+  },
+  "pisa-lean": {
+    "verdict": "fix",
+    "why": "A 50 m tower leaning a few degrees; 'how far off vertical' reads as an angle (the page gives 3.97 degrees too): now how far sideways the top leans, 3.9 m stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "trevi-coins": {
+    "verdict": "keep",
+    "why": "Fermi: thousands of tourists a day, a coin each; writer's doubt: 2016's EUR 1.4 million is stated, and the page's 3,000 a day (1.1 million a year) is within 1.3x.",
+    "judgedAt": "2026-12-14"
+  },
+  "london-eye-capsules": {
+    "verdict": "keep",
+    "why": "Picture the pods around the rim; 32, one per borough, numbered to 33 without 13, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "christ-the-redeemer-height": {
+    "verdict": "keep",
+    "why": "People at its feet for scale, about 10 storeys; 30 m without its 8 m pedestal, 28 m arms and 635 t stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "sagrada-familia-tower": {
+    "verdict": "keep",
+    "why": "The tallest church, so above the big cathedral spires; 172.5 m reached in Feb 2026, a metre under Montjuic, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "paris-bridges": {
+    "verdict": "keep",
+    "why": "Fermi from the Seine's length through the city; 37 (5 footbridges, 2 rail) and Pont Neuf the oldest stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "grand-central-platforms": {
+    "verdict": "fix",
+    "why": "Big termini have 10 to 30 platforms, so a fair guess lands; 44, more than any station, stated; but they serve 56 tracks (the 67 include yards): fact reworded.",
+    "judgedAt": "2026-12-14"
+  },
+  "spanish-steps": {
+    "verdict": "fix",
+    "why": "A step count you know or don't; the page's 29 m slope in the definition makes it arithmetic from your own stairs (about 20 cm a step); 135 and the EUR 250 fine stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "apollo-10-speed": {
+    "verdict": "fix",
+    "why": "Way in from the ISS's 28,000 km/h; 39,897 km/h stated; Artemis II's 39,693 is on its own page, not this one: fact now from the source, no one faster since.",
+    "judgedAt": "2026-12-14"
+  },
+  "new-horizons-trip": {
+    "verdict": "keep",
+    "why": "Mars takes months and Pluto is far further; Jan 2006 to Jul 2015 is 9.5 years, the nine hours past the Moon and the Jupiter shortcut stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "naked-eye-stars": {
+    "verdict": "fix",
+    "why": "A dark sky shows thousands; writer's doubt: 5,600 (stars brighter than magnitude 6) is the whole sky, but 'on a dark night' read as one night's half of it: now the whole sky, north and south.",
+    "judgedAt": "2026-12-14"
+  },
+  "opportunity-distance": {
+    "verdict": "fix",
+    "why": "No way in without its lifetime: 'over its 14 years there' makes it Fermi from a slow rover; 45.16 km stated; fact now the 90-day plan and the 5 cm/s top speed.",
+    "judgedAt": "2026-12-14"
+  },
+  "big-dipper-stars": {
+    "verdict": "keep",
+    "why": "Check it yourself: picture the saucepan's bowl and handle; seven and the Plough stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "astronaut-height-gain": {
+    "verdict": "keep",
+    "why": "You're a little taller each morning; 2.5 cm within a month stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "constellations": {
+    "verdict": "keep",
+    "why": "The zodiac's 12 cover only the Sun's path, the whole sky needs several times that; 88 IAU constellations and Ptolemy's 48 stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "body-surface-area": {
+    "verdict": "fix",
+    "why": "Reason from yourself (height x width x 2 sides); 'how much skin' also reads as weight: now asks the area; 2.06 m2 is the US survey average for men 20 to 79 (UK cancer patients 1.91: 1.08x).",
+    "judgedAt": "2026-12-14"
+  },
+  "reaction-time": {
+    "verdict": "fix",
+    "why": "Online tests and sprint starts; 'how fast can a person' reads as the best one, not the average: now how long, young adults on average (190 ms stated); the false-start rule isn't on the page, fact reworded.",
+    "judgedAt": "2026-12-14"
+  },
+  "sleep-cycle": {
+    "verdict": "keep",
+    "why": "Several cycles in a night; 90 minutes the standard figure, 70 to 110 and five a night stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "vertebrae": {
+    "verdict": "fix",
+    "why": "Feel your spine; 33 normally, 24 moving, 5 + 4 fused stated; source now the canonical Spinal column.",
+    "judgedAt": "2026-12-14"
+  },
+  "habit-formation": {
+    "verdict": "keep",
+    "why": "Against the popular 21 days; Lally's 66, range 18 to 254, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "oil-barrel": {
+    "verdict": "fix",
+    "why": "A drum or a bath for scale; exactly 42 US gallons, about 159 L, stated; 'rarely shipped in actual barrels' isn't on the page: fact now the bigger 55-gallon drums really used.",
+    "judgedAt": "2026-12-14"
+  },
+  "london-knowledge-streets": {
+    "verdict": "fix",
+    "why": "Fermi over a 6-mile circle of dense streets; The Knowledge redirects to Taxis of London, where the 25,000 streets, 3 to 4 years and the hippocampus are stated: source fixed.",
+    "judgedAt": "2026-12-14"
+  },
+  "pin-combinations": {
+    "verdict": "fix",
+    "why": "Check it yourself (0000 to 9999); 10,000 and four guesses cracking 20% stated; 'how many codes can a PIN be' reworded plainly.",
+    "judgedAt": "2026-12-14"
+  },
+  "plastic-bottles-2017": {
+    "verdict": "fix",
+    "why": "Fermi from 8 billion people; the page's 480 billion are drinking bottles, so the definition says so; and 'fewer than half were recycled', not collected for it.",
+    "judgedAt": "2026-12-14"
+  },
+  "phoebus-bulb-life": {
+    "verdict": "keep",
+    "why": "A bulb lasting a year of evenings; the 1,000-hour standard, the 2,500 before it and the fines stated: a reveal worth it.",
+    "judgedAt": "2026-12-14"
+  },
+  "rubber-duck-spill": {
+    "verdict": "keep",
+    "why": "The definition's three containers are the anchor; 28,800 and where they washed up stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "popcorn-temperature": {
+    "verdict": "keep",
+    "why": "Above boiling, about oven heat; 180 °C at about 930 kPa (nine times the air's) stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "wimbledon-strawberries": {
+    "verdict": "fix",
+    "why": "Fermi from the crowds; 191,930 portions (2019) stated; source now the canonical Wimbledon Championships, and the fact names its year (2017) instead of 'an earlier year'.",
+    "judgedAt": "2026-12-14"
+  },
+  "uk-christmas-turkeys": {
+    "verdict": "fix",
+    "why": "Fermi from households; nine million (2021) stated; the Scrooge line isn't on the page: fact now the halving in 25 years, as younger adults choose other dishes.",
+    "judgedAt": "2026-12-14"
+  },
+  "pressure-cooker-temperature": {
+    "verdict": "fix",
+    "why": "Reason up from boiling at 100 °C; the page gives 121 °C at full pressure (1 bar, '100 to 121'), not 120: answer set to 121; source now the canonical Pressure cooker.",
+    "judgedAt": "2026-12-14"
+  },
+  "instant-noodles": {
+    "verdict": "keep",
+    "why": "Fermi from 8 billion people; 103 billion (2018), China's 39% and Korea's 75 a head stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "new-year-grapes": {
+    "verdict": "keep",
+    "why": "One for each chime of midnight or month of the year; twelve and the Alicante growers' surplus stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "hottest-temperature": {
+    "verdict": "fix",
+    "why": "Heatwaves reach 50 °C; writer's doubt: 56.7 is the WMO's official air record (54.0 if decertified: 1.05x), and ground readings run 30 to 50 °C hotter, so the definition now says air.",
+    "judgedAt": "2026-12-14"
+  },
+  "tide-interval": {
+    "verdict": "keep",
+    "why": "Two high tides a day, so about 12 hours; 12 h 25 min stated, and the Moon's 24 h 50 min explains it.",
+    "judgedAt": "2026-12-14"
+  },
+  "snowflake-arms": {
+    "verdict": "keep",
+    "why": "Picture one; six arms from a hexagon's corners stated: an easy opener that corrects the eight-armed clip art.",
+    "judgedAt": "2026-12-14"
+  },
+  "roy-sullivan-lightning": {
+    "verdict": "fix",
+    "why": "A named obscure person; asked as the record instead (how many strikes has one person survived), the superlative needs no name: seven, recognised by Guinness, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "eight-thousanders": {
+    "verdict": "keep",
+    "why": "Start from Everest and K2; 14, all in the Himalaya and Karakoram, Messner first, stated (20 with satellite peaks: 1.4x).",
+    "judgedAt": "2026-12-14"
+  },
+  "paris-arrondissements": {
+    "verdict": "keep",
+    "why": "You've heard of the 16th or Montmartre's 18th; 20, in a snail's spiral, replacing 12 older ones, stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "bangkok-name-letters": {
+    "verdict": "drop",
+    "why": "No way in: a letter count in a script the player can't read; the page's 168 (Guinness) doesn't say which script it counts, so 'in Thai' may be wrong too.",
+    "judgedAt": "2026-12-14"
+  },
+  "pacific-states": {
+    "verdict": "fix",
+    "why": "Check it yourself on the map; 'border the Pacific' is odd for Hawaii, so now 'have a Pacific Ocean coast'; source now the canonical West Coast of the United States, whose census definition has all five.",
+    "judgedAt": "2026-12-14"
+  },
+  "benz-motorwagen-speed": {
+    "verdict": "keep",
+    "why": "A horse's trot or a bike; writer's doubt: 16 km/h is the page's table and Benz's own 10 mph caption, 20 km/h a bigger engine (1.25x); Pforzheim's 60 miles is 97 km.",
+    "judgedAt": "2026-12-14"
+  },
+  "four-colour-theorem": {
+    "verdict": "keep",
+    "why": "Check it yourself on a sketch: three countries touching each other and one in the middle need four; first major computer proof stated.",
+    "judgedAt": "2026-12-14"
+  },
+  "riffle-shuffles": {
+    "verdict": "fix",
+    "why": "A small count with a known reveal; 'riffle' gets a label (halves interleaved), and Bayer and Diaconis aren't on the page: fact now the maths model's seven, six by a looser test.",
+    "judgedAt": "2026-12-14"
+  },
+  "sr-71-speed": {
+    "verdict": "fix",
+    "why": "Reason from the speed of sound and Mach 3; the page's 3,529.560 km/h (1976, still standing as of 2026): answer 3529.56, not rounded.",
+    "judgedAt": "2026-12-14"
+  },
+  "primes-below-100": {
+    "verdict": "keep",
+    "why": "Check it yourself by tens; the page lists the 25, from 2 to 97.",
+    "judgedAt": "2026-12-14"
+  },
+  "north-island-share": {
+    "verdict": "keep",
+    "why": "Familiar (NZ, Auckland), a way in (Auckland and Wellington are North Island cities, Christchurch the South's), a reveal (the smaller island has three quarters); 76% and 4,095,100 (June 2026) checked on the page. Readings: share of NZ's residents / none other plausible.",
+    "judgedAt": "2026-12-14"
+  },
+  "india-china-population-share": {
+    "verdict": "fix",
+    "why": "Fermi from two anchors (8 billion people, 1.4 billion each); the page's own sentence says about 36%, but its table gives 17.2% and 17.0%, so the old fact ('each about 17%') added to 34 under a 36 answer: fact now the page's Africa 17% and Europe 10% beside it. Readings: live in either country / none other.",
+    "judgedAt": "2026-12-14"
+  },
+  "china-tea-share": {
+    "verdict": "keep",
+    "why": "A way in (tea comes from China; India is the other giant); 49% and India's 20% (2022, 29.8 million tonnes) checked on Tea. Not a near-copy of china-steel-share: another subject and kind. Readings: share of tonnes grown / none other.",
+    "judgedAt": "2026-12-14"
+  },
+  "farmed-seafood-share": {
+    "verdict": "keep",
+    "why": "A way in (salmon and prawns are farmed, tuna and cod caught); 53% of aquatic animal output, an all-time record, in 2024 checked on Aquaculture (25.7% in 2000). Readings: farmed vs caught by weight / with seaweed (the definition rules it out).",
+    "judgedAt": "2026-12-14"
+  },
+  "premier-league-home-wins": {
+    "verdict": "fix",
+    "why": "Three outcomes and home advantage are a way in; 181 of 380 (47%), 34%, 19% checked on Home advantage, which calls the season an aberration (home advantage has been shrinking for a century): the fact now says so. Readings: home wins of all matches / of matches with a winner (the fact's 34% and 19% settle it).",
+    "judgedAt": "2026-12-14"
+  },
+  "chess-white-wins": {
+    "verdict": "fix",
+    "why": "Two readings: 'White wins' as games White won (37.5%) or as White's winning percentage, draws as half (the same page's 54.95%, the famous 55%). Reworded to 'end in a win for White'; fact now explains the 55% and the draws. Figures (Jan 2015, 739,769 games) checked.",
+    "judgedAt": "2026-12-14"
+  },
+  "the-word-share": {
+    "verdict": "keep",
+    "why": "Check it yourself (count the 'the's in a paragraph); nearly 7% (69,971 of just over a million) and 'of' just over 3.5% checked on Zipf's law. Readings: share of words / of letters (the definition says words).",
+    "judgedAt": "2026-12-14"
+  },
+  "english-words-from-french": {
+    "verdict": "keep",
+    "why": "A way in (1066, beef and pork, court and justice); ~29% French or Anglo-Norman, Latin ~29% and the Old English core checked on the page. Readings: words that came through French / ultimately Latin via French (the page counts French or Anglo-Norman, as asked).",
+    "judgedAt": "2026-12-14"
+  },
+  "kim-surname-share": {
+    "verdict": "keep",
+    "why": "A way in (Kim, Lee and Park are the big three); 21.5% and 10,689,959 (2015 census) and the Gimhae clan as the biggest checked. Readings: share of South Koreans / of Koreans everywhere (the question says South Koreans).",
+    "judgedAt": "2026-12-14"
+  },
+  "anime-share-of-cartoons": {
+    "verdict": "drop",
+    "why": "One clear answer: 'accounted for 60% of the world's animated television shows' counts shows by an unstated measure (titles? hours?), undated on the page, and nothing on the page explains it (the old fact was the market's size); no way in past 'anime is big'.",
+    "judgedAt": "2026-12-14"
+  },
+  "freshwater-fish-share": {
+    "verdict": "keep",
+    "why": "A surprise with a reason (fresh water is a sliver, yet lakes and rivers act like islands); 41.24% and the speciation reason checked on Freshwater fish. Readings: species / numbers of fish (the definition says species).",
+    "judgedAt": "2026-12-14"
+  },
+  "migratory-birds-share": {
+    "verdict": "fix",
+    "why": "A way in (swallows and geese go, most tropical birds stay); 'Approximately 1,800 of the world's 10,000 bird species are long-distance migrants' checked. The old fact (food, the tern) didn't touch the number: now the page's 1,800 species and the tern. Not a near-copy of perching-birds-share (a group, not a habit). Readings: long-distance migrants / any migrants (the question says long-distance).",
+    "judgedAt": "2026-12-14"
+  },
+  "coral-reef-species-share": {
+    "verdict": "fix",
+    "why": "A way in (the rainforests of the sea, a tiny part of the ocean) and a great reveal (under 0.1% of the ocean); but the page says 'at least 25%' (and 'over one-quarter'), a floor passed off as a point: definition 'at least', as elephant-daily-food's 'at most'. Readings: species that live on reefs / that depend on them at some stage.",
+    "judgedAt": "2026-12-14"
+  },
+  "venomous-snakes-share": {
+    "verdict": "keep",
+    "why": "A way in (cobras and vipers are famous, but pythons and garden snakes have no venom); 'around a quarter of all snake species' and venom as modified saliva checked. Readings: species with venom / dangerous to people (the question says venomous).",
+    "judgedAt": "2026-12-14"
+  },
+  "primates-threatened-share": {
+    "verdict": "keep",
+    "why": "A way in (the great apes are all endangered, most primates live in shrinking forests); 'About 60% of primate species are threatened', forest clearing for farming the main threat, checked on Primate. Readings: species / individuals (the question says species).",
+    "judgedAt": "2026-12-14"
+  },
+  "earth-reflected-sunlight": {
+    "verdict": "keep",
+    "why": "Not a bare constant: reason from white clouds over two thirds of the sky and dark oceans; Earth's average albedo about 0.3, fresh snow up to 0.9, open ocean 0.06 checked on Albedo. Readings: reflected back to space / reflected by the surface alone (the question says back into space).",
+    "judgedAt": "2026-12-14"
+  },
+  "milky-way-hidden-share": {
+    "verdict": "fix",
+    "why": "Two readings: can't see it from where they live (the source) / have never seen it at all. Definition now 'from where they live, 2016'; 'one third of the world's population could no longer see the Milky Way' (June 2016) and 83%/99% checked on Light pollution.",
+    "judgedAt": "2026-12-14"
+  },
+  "ceres-asteroid-belt-share": {
+    "verdict": "drop",
+    "why": "No way in: nothing a player knows sizes Ceres against the rest of the belt (39% checked on Asteroid belt), and Ceres itself isn't familiar to most; know it or don't.",
+    "judgedAt": "2026-12-14"
+  },
+  "earth-iron-share": {
+    "verdict": "keep",
+    "why": "A way in (an iron core about half the planet's width, and iron is dense); 32.1% iron, oxygen 30.1%, core 88.8% iron checked on Earth. Readings: by mass of the whole planet / of the crust (the definition says the whole planet).",
+    "judgedAt": "2026-12-14"
+  },
+  "hydropower-share": {
+    "verdict": "fix",
+    "why": "A way in (fossil fuels most, nuclear about a tenth, hydro the old renewable); 15% and 4,210 TWh (2023) checked, but the page says hydro is more than all other renewables combined, not 'about half': fact now the page's. Readings: share of electricity / of all energy (the question says electricity).",
+    "judgedAt": "2026-12-14"
+  },
+  "aluminium-still-in-use": {
+    "verdict": "keep",
+    "why": "A way in (it doesn't rust, cans are recycled again and again); 'about 75 percent of all aluminium produced in history ... is still in use' and the 5% energy fact checked. Readings: of all ever made / of each year's output (the question says ever made).",
+    "judgedAt": "2026-12-14"
+  },
+  "plants-share-of-life": {
+    "verdict": "keep",
+    "why": "A way in (a forest's wood against its animals); 'about 80% of the world biomass at about 450 gigatonnes of carbon' checked on Plant. Readings: by weight / by number of species (question and definition say weight, by carbon).",
+    "judgedAt": "2026-12-14"
+  },
+  "lightning-ground-share": {
+    "verdict": "keep",
+    "why": "A way in (most of a storm's flashing stays in the clouds); 25% worldwide, 10% in the tropics, 50% at Norway's latitude checked on Lightning. Readings: flashes that reach the ground / strikes on people or buildings (the question says flashes).",
+    "judgedAt": "2026-12-14"
+  },
+  "lost-bitcoin-share": {
+    "verdict": "keep",
+    "why": "A way in (early coins were worth nothing and lived on old laptops); 'around 20% of all bitcoins are lost' and the 7,500-bitcoin hard drive checked on Bitcoin. Readings: of coins mined so far / of the 21 million cap (the source means mined).",
+    "judgedAt": "2026-12-14"
+  },
+  "fingerprint-loops-share": {
+    "verdict": "fix",
+    "why": "Check it yourself (look at your fingertips); the page gives a range, 60-65% (whorls 30-35%, arches 5%): 62.5 is its middle, each end 2.5 points off, so the fact now states the range rather than leave 62.5 looking exact. Readings: share of prints / of people with a loop (the question says fingerprints).",
+    "judgedAt": "2026-12-14"
+  },
+  "rem-sleep-share": {
+    "verdict": "fix",
+    "why": "A way in (four or five 90-minute cycles a night, dreaming a slice of each); the page gives 20-25% (90-120 minutes): 22.5 is the middle, so the fact now states the range. Readings: share of sleep time / of the night in bed (the question says sleep).",
+    "judgedAt": "2026-12-14"
+  },
+  "pompeii-excavated-share": {
+    "verdict": "fix",
+    "why": "A way in (tourists walk whole streets, yet new finds still make the news); 'Two-thirds of the city has been excavated' checked. The thin fact now says why a third waits, from the page: the last digs on a grand scale ended in the Maiuri era, some 70 years ago. Readings: share of the city's area / of its buildings.",
+    "judgedAt": "2026-12-14"
+  },
+  "burj-khalifa-spire-share": {
+    "verdict": "keep",
+    "why": "A way in (picture the needle on top); Vanity height: 828 m, highest usable floor 585 m, 244 m or 29% (the Burj Khalifa page's 585.4 m gives the same 29%). Readings: share above the top usable floor / the spire as built (the definition settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "mississippi-basin-share": {
+    "verdict": "fix",
+    "why": "A way in (on a map it drains everything between the Rockies and the Appalachians); 'nearly 40% of the landmass of the continental United States' checked. Two readings of 'continental US': the lower 48 (the source's sense, 3.22 of 8.1 million km2) / all of mainland North America's US, Alaska included (about a third): definition now 'without Alaska and Hawaii'.",
+    "judgedAt": "2026-12-14"
+  },
+  "cow-milk-share": {
+    "verdict": "keep",
+    "why": "A way in (shops sell cow's milk; India milks buffalo); FAO's 85% (2011) and buffalo 11%, goats 2% checked on Milk. Not a near-copy of dairy-cow-milk (litres a day) or parmesan-milk-share. Readings: share of milk produced / of milk drunk (both read as produced).",
+    "judgedAt": "2026-12-14"
+  },
+  "food-wasted-share": {
+    "verdict": "fix",
+    "why": "A way in (your fridge, shops' and restaurants' bins); the page's 'about one-third' is FAO's 2011 estimate, but the fact mixed in newer figures (14% lost, then 17% wasted: about 29% together), 4 points apart. Definition now 'UN estimate, 2011' and the fact that estimate's own figures. Readings: lost or wasted anywhere from farm to plate / thrown away at home (the question says lost or thrown away).",
+    "judgedAt": "2026-12-14"
+  },
+  "china-steel-share": {
+    "verdict": "keep",
+    "why": "A way in (China builds more cities and railways than anyone); 'China ... produced 54% of the world's steel in 2023' and about a third in 2005 checked on Steel. Readings: steel made / steel used (the question says make).",
+    "judgedAt": "2026-12-14"
+  },
+  "salt-food-share": {
+    "verdict": "keep",
+    "why": "A surprise with a way in (winter roads and the chemical industry use salt by the shipload); 'worldwide, food uses account for 17.5% of total production' and the chemicals fact checked on Salt. Readings: food uses / table salt alone (food uses, as asked).",
+    "judgedAt": "2026-12-14"
+  },
+  "nineteen-eighty-four-published": {
+    "verdict": "keep",
+    "why": "A way in (written after the Second World War, about a future dictatorship); 8 June 1949 and Barnhill on Jura with no electricity, tuberculosis checked. Readings: first published / set (1984, the title; 'published' rules it out).",
+    "judgedAt": "2026-12-14"
+  },
+  "frankenstein-published": {
+    "verdict": "keep",
+    "why": "A way in (Byron and the Romantics, before Dracula); 1 January 1818, begun at 18 at Byron's ghost-story challenge by Lake Geneva checked. Readings: first published / the 1831 revised text ('first' settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "jazz-singer-premiere": {
+    "verdict": "fix",
+    "why": "A way in (Chaplin's silent films, then talkies, Mickey Mouse with sound); 6 October 1927, barely two minutes of synchronised talking, 'you ain't heard nothin' yet' checked. 'The first feature film with talking' was clumsy: now 'the first talking feature film'. Readings: release / premiere (both 1927).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-lp-record": {
+    "verdict": "fix",
+    "why": "One clear answer: the page says RCA Victor 'launched the first commercially available vinyl long-playing record' in 1931 (a flop), and Columbia's LP came in 1948. 'The first long-playing vinyl record' read both ways: now asks for Columbia's LP. 25 minutes a side against under five for 78s checked.",
+    "judgedAt": "2026-12-14"
+  },
+  "safety-pin-patented": {
+    "verdict": "keep",
+    "why": "A way in (a simple factory-made object of the patent age); 10 April 1849, sold for $400, fibulae from the 14th-13th centuries BC checked. Readings: Hunt's US patent / Rowley's English one (both 1849).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-air-conditioner": {
+    "verdict": "keep",
+    "why": "A way in (electric power around 1900, cinemas cooled by the 1920s); 'In 1902, Willis Carrier designed what is widely regarded as the first modern electrical air-conditioning system' for a Brooklyn printer checked. 'Designed' pins 1902 against the 1906 mill installation and the term (1906 scores 94 anyway). Readings: designed / patented (the question says designed).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-digital-camera": {
+    "verdict": "keep",
+    "why": "A way in (digital cameras reached shops in the 1990s; a lab prototype came well before); 1975, 3.6 kg, 0.01 megapixels, 23 seconds a picture checked on Steven Sasson. Readings: first self-contained one / any digital imaging (the definition says self-contained).",
+    "judgedAt": "2026-12-14"
+  },
+  "gif-introduced": {
+    "verdict": "keep",
+    "why": "A way in (GIFs were around before the web went public); 15 June 1987 by CompuServe, slow modems, one of the web's first two image formats checked. Readings: format released / first animated GIF (the question says the format).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-self-service-store": {
+    "verdict": "keep",
+    "why": "A way in (supermarkets grew with the car, early 1900s); Piggly Wiggly, Memphis, 1916, the first true self-service grocery store, and the clerk-fetched lists checked. Readings: opened / founded (both 1916).",
+    "judgedAt": "2026-12-14"
+  },
+  "pasteurisation-invented": {
+    "verdict": "fix",
+    "why": "A way in (Pasteur, the 19th-century germ scientist); 'an 1864 summer holiday in Arbois' checked (the Milk page says 1863, a year off). The fact's beer isn't on the page: now wine, and milk only suggested by Soxhlet over 20 years later (1886). Readings: invented / named (the question says invented).",
+    "judgedAt": "2026-12-14"
+  },
+  "nescafe-launched": {
+    "verdict": "keep",
+    "why": "A way in (instant coffee went to war with soldiers); 1 April 1938 in Switzerland, Brazil's surplus, an American staple in the war checked. Readings: launched / developed (1932; 'launch' settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "m-and-ms-first-made": {
+    "verdict": "keep",
+    "why": "A way in (sweets that don't melt, for soldiers); 1941, Smarties in the Spanish Civil War, the US Army first big customer checked. Readings: made / patented (both 1941).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-contact-lens": {
+    "verdict": "fix",
+    "why": "Familiar, a surprising reveal, a loose way in (glasses are centuries old, glass blowing was Victorian). One clear answer: 'Louis J. Girard invented a scleral contact lens in 1887' but Fick made 'the first successful' one in 1888: question now says 'first successful'. Fick's blown glass and couple of hours checked.",
+    "judgedAt": "2026-12-14"
+  },
+  "blood-circulation-published": {
+    "verdict": "keep",
+    "why": "A way in (medicine followed the ancient Greeks until the scientific revolution of Galileo); De Motu Cordis, Frankfurt, 1628, Galen's liver, twenty years to be accepted checked on William Harvey. Readings: published / first worked out ('in print' settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "band-aid-invented": {
+    "verdict": "keep",
+    "why": "A way in (a mass-produced Johnson & Johnson product, early 1900s); invented 1920 by Earle Dickson for his wife Josephine checked. Readings: invented / first sold (1921 made $3,000; 'invented' settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "celsius-scale-created": {
+    "verdict": "keep",
+    "why": "A way in (thermometers came with the scientific age, after Newton); 1742, boiling 0 and freezing 100, inverted by Christin in 1743 checked. The upside-down fact is the reveal. Readings: created / adopted as the modern scale (the question says created).",
+    "judgedAt": "2026-12-14"
+  },
+  "franklin-kite-experiment": {
+    "verdict": "keep",
+    "why": "A way in (a Founding Father, before the Revolution); June 1752 per Priestley, the letter of October 1752, never struck checked on Kite experiment. Readings: the flight / the letter describing it (both 1752).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-steam-engine": {
+    "verdict": "fix",
+    "why": "A way in (James Watt's engine in the late 1700s; the first practical one came before); 1712 at the Conygree Coalworks checked. The fact repeated the question: now Watt's engine as its improved version, from the page. Readings: Newcomen's / Savery's pump or Watt's (the definition names Newcomen's).",
+    "judgedAt": "2026-12-14"
+  },
+  "transatlantic-telegraph-cable": {
+    "verdict": "keep",
+    "why": "A way in (telegraph on land in the 1840s, telephone in the 1870s); 16 August 1858, Queen Victoria's 98 words in 16 hours, failed within weeks checked. Readings: first message / lasting service (the question says first message).",
+    "judgedAt": "2026-12-14"
+  },
+  "galileo-jupiter-moons": {
+    "verdict": "keep",
+    "why": "A way in (Galileo's telescope, about 1600, Shakespeare's time); January 1610 (perhaps December 1609, a year that scores the same) and the blow to the Earth-centred system checked. Readings: discovered / named (the question says discovered).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-jupiter-flyby": {
+    "verdict": "keep",
+    "why": "A way in (the space age from 1957, Apollo in 1969, Voyager later); Pioneer 10's closest approach on 3 December 1973 and the first crossing of the asteroid belt checked. Readings: flyby / launch (1972; the question says fly past).",
+    "judgedAt": "2026-12-14"
+  },
+  "vesuvius-last-eruption": {
+    "verdict": "keep",
+    "why": "A way in and a surprise (Pompeii was AD 79, but the volcano is still active); last eruption 17-23 March 1944, villages destroyed, 3,000,000 people near enough checked. Readings: most recent eruption / most recent big one (the same, 1944).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-weather-forecast": {
+    "verdict": "keep",
+    "why": "A way in (forecasts need fast reports: the telegraph, 1840s on); 'The first daily weather forecasts were published in The Times in 1861' and FitzRoy coining the term after the Royal Charter checked. Readings: printed daily forecasts / storm warnings (the question says forecasts in a newspaper).",
+    "judgedAt": "2026-12-14"
+  },
+  "gorilla-first-described": {
+    "verdict": "keep",
+    "why": "A way in (Europeans explored inner Africa in the 1800s); Savage and Wyman, 1847, Liberian specimens, Greek gorillai a tribe of hairy women checked. Readings: described as a species / first seen by Europeans (the question says described by scientists).",
+    "judgedAt": "2026-12-14"
+  },
+  "hollywood-sign-erected": {
+    "verdict": "keep",
+    "why": "A way in (Hollywood's silent-film boom of the 1910s and 20s); erected 1923 as a temporary HOLLYWOODLAND advertisement checked. Readings: first put up / rebuilt (1978; 'first' settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "christ-the-redeemer-completed": {
+    "verdict": "keep",
+    "why": "A way in (a huge Art Deco statue in concrete, early 1900s); built 1922-1931, dedicated 12 October 1931, reinforced concrete and soapstone checked. Not a near-copy of christ-the-redeemer-height (another measure). Readings: completed / begun ('completed' settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "louvre-opens-as-museum": {
+    "verdict": "keep",
+    "why": "A way in (a royal palace thrown open: the French Revolution); 10 August 1793 with 537 paintings checked. Readings: opened as a museum / built (the question says opened as a museum).",
+    "judgedAt": "2026-12-14"
+  },
+  "first-channel-swim": {
+    "verdict": "keep",
+    "why": "A way in (Victorian feats of endurance); Matthew Webb, 1875, nearly 22 hours, a zig-zag of about 63 km, porpoise oil checked. Readings: unaided swim / Boyton's 1875 crossing in a suit (the definition says no aids).",
+    "judgedAt": "2026-12-14"
+  },
+  "matterhorn-first-climbed": {
+    "verdict": "keep",
+    "why": "A way in (Alpine climbing as a Victorian sport, Everest in the 1950s); 14 July 1865 by Whymper, one of the last main peaks, held back by fear, checked. Readings: summit reached / first attempted (the definition says summit).",
+    "judgedAt": "2026-12-14"
+  },
+  "womens-olympic-marathon": {
+    "verdict": "keep",
+    "why": "A way in (women's distance running came late, the London Marathon in the 1980s); 1984 Los Angeles, Joan Benoit in 2:24:52 checked on Marathon. Not a near-copy of women-first-at-olympics (women at the Games at all). Readings: added to the Games / first run by a woman at the Games (the same, 1984).",
+    "judgedAt": "2026-12-14"
+  },
+  "greenwich-meridian-chosen": {
+    "verdict": "keep",
+    "why": "A way in (railways and telegraphs needed shared time, Britain ruled the waves); 1884 in Washington, 41 delegates from 25 nations, France abstained and kept Paris for decades checked. Readings: chosen worldwide / first drawn (Airy's 1851; 'chosen as the world's' settles it).",
+    "judgedAt": "2026-12-14"
+  },
+  "antarctica-first-seen": {
+    "verdict": "keep",
+    "why": "A way in (Cook sailed round it in the 1770s without seeing land; the Pole in 1911); 27 January 1820, Bellingshausen and Lazarev, Bransfield three days later, first confirmed landing 1895 checked. Readings: sighted / landed on (the question says sighted).",
+    "judgedAt": "2026-12-14"
+  },
+  "name-city-as-many-people-as-arizona": {
+    "verdict": "drop",
+    "why": "Near-copy: the same comparison as name-us-state-as-many-people-as-hong-kong (Dec 19) asked backwards, whose reveal leads with Arizona 7,623,818 against Hong Kong's 7.5 million; Hong Kong scores 99 here. Every answer registered (Philly, Washington lock; Arizona, Brooklyn say what they are).",
+    "judgedAt": "2026-12-14"
+  },
+  "name-city-as-many-people-as-belgium": {
+    "verdict": "keep",
+    "why": "Played: Paris, Lima, Bogota/Bogotá, Chicago, London, Chennai/Madras, Rio, LA, Bangalore, Saigon, Tianjin, Hyderabad lock; Belgium says country, Flanders part of Belgium. Target is Belgium's 11,944,011 on the list (page now 11,956,868, 0.1% off); 1.19x from name-city-10m-people but none of its best four; the fact's Paris checked (11.6 million).",
+    "judgedAt": "2026-12-14"
+  },
+  "name-city-as-many-people-as-zimbabwe": {
+    "verdict": "keep",
+    "why": "Played: Istanbul/Constantinople, London, Buenos Aires, Los Angeles/LA, Tehran, Osaka, Saigon, Kolkata/Calcutta, Joburg, Kinshasa lock; Harare 37; Zimbabwe says country, Africa continent. Target is Zimbabwe's 16,175,966 on the list page; 1.24x from name-city-20m-people, none of its best four.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-us-state-as-many-people-as-copenhagen": {
+    "verdict": "keep",
+    "why": "Played: West Virginia/WV, Nebraska, Idaho, New Mexico/NM, Hawaii, New Hampshire, Maine lock (7 Close); Copenhagen says city, Denmark country, Puerto Rico territory, DC city. Target is Copenhagen's 1,830,000 on citypopulation.de; 1.83x from the 1m round.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-us-state-as-many-people-as-rio": {
+    "verdict": "keep",
+    "why": "Played: Pennsylvania/PA/Pensylvania, Illinois, Ohio, Georgia (the state), North Carolina/NC, Michigan, New Jersey/NJ lock; Rio, Chicago, Philadelphia say city, Brazil country. Target is Rio's 13,600,000 on citypopulation.de. 1.34x from the Netherlands round, sharing two of its best four (Pennsylvania, Illinois): kept, another yardstick and another order.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-us-state-as-big-as-cuba": {
+    "verdict": "keep",
+    "why": "Played: Tennessee/TN, Virginia, Kentucky, Ohio, Pennsylvania, Mississippi, Indiana, Louisiana, Alabama lock; Cuba and Jamaica say country, Havana city, Puerto Rico territory. Target is Cuba's 109,884 km2 on the area page. 1.19x from Portugal (Kentucky the one shared best answer) and 1.21x from England (none): kept, a new yardstick and reveal.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-many-people-as-new-york-state": {
+    "verdict": "drop",
+    "why": "Near-copy: the same comparison as name-us-state-as-many-people-as-netherlands (Dec 16) asked backwards, whose reveal leads with New York 20,002,427; Netherlands/Holland score 92 here. Every answer registered (Ceylon, Holland lock; NYC says city, Florida US state).",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-many-people-as-madrid": {
+    "verdict": "keep",
+    "why": "Played: Serbia, Bulgaria, Denmark, Paraguay, Laos, Libya, Switzerland, Austria, Finland, Norway, Ireland, Singapore, Kyrgyzstan lock; Spain 34; Madrid and Hong Kong say city, Scotland part of the UK, Catalonia not one of our countries. Target is Madrid's 7,000,000 on citypopulation.de; 1.40x and 1.43x from the 5m and 10m rounds, none of their best four; the fact's Serbia (6.53m) and Bulgaria (6.42m) checked.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-many-people-as-hawaii": {
+    "verdict": "keep",
+    "why": "Played: Estonia, Trinidad/Trinidad and Tobago, East Timor/Timor-Leste, Kosovo, Bahrain, Mauritius, Swaziland/Eswatini, Macedonia/North Macedonia, Latvia, Cyprus, Djibouti lock; Hawaii says US state, Honolulu city, Wales and Northern Ireland part of the UK. Target is Hawaii's 1,432,820 on the state population page (July 2025); 1.43x from the 1m round, none of its best four.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-big-as-florida": {
+    "verdict": "keep",
+    "why": "Played: Tunisia, Uruguay, Cambodia/Kampuchea, Syria, Bangladesh, Nepal, Greece, Suriname, Senegal, Tajikistan, Belarus, UK/Britain lock; England says part of the UK, Florida US state. Target is Florida's total 170,312 km2 on the state area page (land 138,887: the definition says water included); 1.43x from the UK round, none of its best four.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-big-as-south-africa": {
+    "verdict": "keep",
+    "why": "Played: Mali, Angola, Niger, Chad, Peru, Colombia, Ethiopia, Bolivia, Egypt, Iran/Persia, Mongolia, Tanzania, Mauritania lock; South Africa and RSA read as the yardstick, Texas and Alaska say US state. Target is South Africa's 1,219,090 km2 on the area page; 1.22x from Egypt, none of its best four.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-big-as-sweden": {
+    "verdict": "keep",
+    "why": "Played: Morocco, Iraq, Uzbekistan, Yemen, PNG/Papua New Guinea, Cameroon, Spain, Thailand/Siam, Germany, Norway, Japan, Turkmenistan, Paraguay lock; Sweden and Sverige read as the yardstick, California says US state, Scandinavia region. Target is Sweden's 450,295 km2 on the area page; 1.19x from Japan and 1.22x from France, none of their best four.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-dense-as-mexico": {
+    "verdict": "keep",
+    "why": "Played: Croatia, Ukraine, Ireland, Greece, Iran, Bulgaria, Panama, Ecuador, Afghanistan, Romania, South Africa, Serbia, USA, Turkey/Türkiye lock; Mexico reads as the yardstick, Texas says US state, Mexico City city. Target is 67 on the page's Mexico row; 1.49x from the 100-per-km2 round, none of its best four.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-dense-as-italy": {
+    "verdict": "keep",
+    "why": "Played: Switzerland, Germany, Nepal, Malawi, Guatemala, UK/Britain, North Korea, Pakistan, Nigeria, Denmark, China, Czechia/Czech Republic, Uganda, Luxembourg lock; Italy and Italia read as the yardstick, Sicily part of Italy, Rome city. Target is 201 on the page's Italy row; the best four are Nepal and three small states, so the fact's Switzerland (226) is the right call; 1.33x from China, none shared.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-dense-as-argentina": {
+    "verdict": "keep",
+    "why": "Played: Finland, Norway, New Zealand, Saudi Arabia, Uruguay, Algeria, Paraguay, Oman, Mali, Chad, Belize, Brazil, Chile lock; Argentina reads as the yardstick, Patagonia says region, Buenos Aires city. Target is 17 on the page's Argentina row; no other round within 1.5x.",
+    "judgedAt": "2026-12-14"
+  },
+  "name-country-as-dense-as-netherlands": {
+    "verdict": "keep",
+    "why": "Played: South Korea/Korea, Lebanon, Rwanda, Israel (Isreal to confirm), India, Taiwan, Belgium, Philippines, Sri Lanka, Burundi, Haiti lock; Holland and the Netherlands read as the yardstick, Hong Kong and Amsterdam say city. Target is 541 on the page's Netherlands row; 1.23x from India, none of its best four.",
+    "judgedAt": "2026-12-14"
   }
 }
