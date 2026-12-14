@@ -6623,7 +6623,8 @@
     "title": "William Shakespeare",
     "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "most-oscars-one-film",
@@ -6636,7 +6637,8 @@
     "title": "List of Academy Award–winning films",
     "url": "https://en.wikipedia.org/wiki/List_of_Academy_Award%E2%80%93winning_films"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "titanic-film-length",
@@ -6650,7 +6652,8 @@
     "title": "Titanic (1997 film)",
     "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "uno-cards",
@@ -6664,7 +6667,8 @@
     "title": "Uno (card game)",
     "url": "https://en.wikipedia.org/wiki/Uno_(card_game)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "agatha-christie-novels",
@@ -6677,21 +6681,23 @@
     "title": "Agatha Christie",
     "url": "https://en.wikipedia.org/wiki/Agatha_Christie"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "twelfth-day-gifts",
    "kind": "culture",
-   "question": "How many gifts does the true love send on the twelfth day alone?",
+   "question": "How many gifts are sung in the last verse of The Twelve Days of Christmas?",
    "unit": "gifts",
    "answer": 78,
-   "definition": "in The Twelve Days of Christmas",
-   "fact": "Each day repeats every gift that came before, so by the end of the song the total comes to 364.",
+   "definition": "counted one by one",
+   "fact": "Each verse adds one new gift and then repeats all the earlier ones, so the twelve verses sing 364 gifts in all.",
    "source": {
     "title": "The Twelve Days of Christmas (song)",
     "url": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "white-christmas-sales",
@@ -6700,12 +6706,13 @@
    "unit": "million copies",
    "answer": 50,
    "definition": "his recording alone",
-   "fact": "It is the best-selling single of all time, and other singers' versions of the song more than double that.",
+   "fact": "It is the best-selling single of all time, and with other singers' versions added, the song has sold over 100 million.",
    "source": {
     "title": "White Christmas (song)",
     "url": "https://en.wikipedia.org/wiki/White_Christmas_(song)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "sherlock-holmes-stories",
@@ -6714,12 +6721,13 @@
    "unit": "stories",
    "answer": 60,
    "definition": "novels and short stories",
-   "fact": "There are 56 short stories and 4 novels, even though Doyle killed Holmes off in The Final Problem.",
+   "fact": "There are 56 short stories and 4 novels: Doyle killed Holmes off in The Final Problem, then brought him back ten years later.",
    "source": {
     "title": "Canon of Sherlock Holmes",
     "url": "https://en.wikipedia.org/wiki/Canon_of_Sherlock_Holmes"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "peanuts-strips",
@@ -6728,12 +6736,13 @@
    "unit": "comic strips",
    "answer": 17897,
    "definition": "daily and Sunday, over nearly 50 years",
-   "fact": "He drew every one himself with no assistants, even the lettering.",
+   "fact": "That's nearly one for every day it ran, arguably the longest story ever told by one human being.",
    "source": {
     "title": "Peanuts",
     "url": "https://en.wikipedia.org/wiki/Peanuts"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "super-mario-levels",
@@ -6741,12 +6750,13 @@
    "question": "How many levels are in the original Super Mario Bros.?",
    "unit": "levels",
    "answer": 32,
-   "fact": "It has eight worlds of four levels each, and the NES game sold more than 40 million copies.",
+   "fact": "It has eight worlds of four levels each, and it has sold more than 58 million copies.",
    "source": {
     "title": "Super Mario Bros.",
     "url": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "longest-dictionary-word",
@@ -6759,20 +6769,22 @@
     "title": "Longest word in English",
     "url": "https://en.wikipedia.org/wiki/Longest_word_in_English"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "chess-first-moves",
    "kind": "culture",
-   "question": "How many moves can White choose from to open a game of chess?",
-   "unit": "moves",
+   "question": "How many first moves can White choose from in chess?",
+   "unit": "first moves",
    "answer": 20,
    "fact": "Each pawn can go one or two squares and each knight has two, and after two moves each side, 72,078 positions are possible.",
    "source": {
     "title": "Shannon number",
     "url": "https://en.wikipedia.org/wiki/Shannon_number"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "longest-test-match",
@@ -6786,7 +6798,8 @@
     "title": "Timeless Test",
     "url": "https://en.wikipedia.org/wiki/Timeless_Test"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "long-jump-record",
@@ -6799,7 +6812,8 @@
     "title": "Long jump",
     "url": "https://en.wikipedia.org/wiki/Long_jump"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "hour-record",
@@ -6813,7 +6827,8 @@
     "title": "Hour record",
     "url": "https://en.wikipedia.org/wiki/Hour_record"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "fastest-world-cup-goal",
@@ -6821,12 +6836,13 @@
    "question": "How soon after kick-off was the fastest goal in a World Cup match?",
    "unit": "seconds",
    "answer": 11,
-   "fact": "Hakan Şükür scored it for Turkey against South Korea, in less time than it takes to read this sentence.",
+   "fact": "Hakan Şükür scored it for Turkey against South Korea, while the fastest goal in a final took 88 seconds.",
    "source": {
-    "title": "List of FIFA World Cup records and statistics",
-    "url": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_records_and_statistics"
+    "title": "FIFA World Cup records and statistics",
+    "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "fewest-darts-501",
@@ -6839,21 +6855,8 @@
     "title": "Nine-dart finish",
     "url": "https://en.wikipedia.org/wiki/Nine-dart_finish"
    },
-   "easy": true
-  },
-  {
-   "id": "tour-de-france-fastest",
-   "kind": "sports",
-   "question": "How fast was the fastest Tour de France ever won, on average?",
-   "unit": "kilometres per hour",
-   "answer": 43.4,
-   "definition": "the winner's average speed, to 2026",
-   "fact": "Tadej Pogačar rode it, nearly twice as fast as the slowest winner, Firmin Lambot, at 24.1 km/h.",
-   "source": {
-    "title": "Tour de France records and statistics",
-    "url": "https://en.wikipedia.org/wiki/Tour_de_France_records_and_statistics"
-   },
-   "easy": false
+   "easy": true,
+   "verified": true
   },
   {
    "id": "serena-grand-slams",
@@ -6866,7 +6869,8 @@
     "title": "Serena Williams",
     "url": "https://en.wikipedia.org/wiki/Serena_Williams"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "biggest-international-win",
@@ -6879,7 +6883,8 @@
     "title": "Australia 31–0 American Samoa",
     "url": "https://en.wikipedia.org/wiki/Australia_31%E2%80%930_American_Samoa"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "nba-shot-clock",
@@ -6888,25 +6893,13 @@
    "unit": "seconds",
    "answer": 24,
    "definition": "the shot clock",
-   "fact": "Before the clock, teams in the lead could just hold the ball, and the Fort Wayne Pistons once beat the Minneapolis Lakers 19 to 18.",
+   "fact": "Its inventor counted about 60 shots a team in the games he enjoyed, and split the 48 minutes among them.",
    "source": {
     "title": "Shot clock",
     "url": "https://en.wikipedia.org/wiki/Shot_clock"
    },
-   "easy": true
-  },
-  {
-   "id": "golf-balls-on-the-moon",
-   "kind": "sports",
-   "question": "How many golf balls did Alan Shepard hit on the Moon?",
-   "unit": "golf balls",
-   "answer": 2,
-   "fact": "He used a six iron head fixed to a sample tool, and a study of the images found the second ball went about 40 yards.",
-   "source": {
-    "title": "Apollo 14",
-    "url": "https://en.wikipedia.org/wiki/Apollo_14"
-   },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "longest-boxing-match",
@@ -6919,7 +6912,8 @@
     "title": "Andy Bowen",
     "url": "https://en.wikipedia.org/wiki/Andy_Bowen"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "cricket-pitch-length",
@@ -6933,7 +6927,8 @@
     "title": "Cricket pitch",
     "url": "https://en.wikipedia.org/wiki/Cricket_pitch"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "horse-sleep",
@@ -6947,7 +6942,8 @@
     "title": "Horse",
     "url": "https://en.wikipedia.org/wiki/Horse"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "wild-giant-pandas",
@@ -6961,7 +6957,8 @@
     "title": "Giant panda",
     "url": "https://en.wikipedia.org/wiki/Giant_panda"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "t-rex-length",
@@ -6970,12 +6967,13 @@
    "unit": "metres",
    "answer": 12.3,
    "definition": "the most complete skeleton found",
-   "fact": "It stood about 4 m tall at the hips and weighed around 8.8 tonnes.",
+   "fact": "The biggest may have passed 13 m long and 8.8 tonnes, standing up to 4 m tall at the hips.",
    "source": {
     "title": "Tyrannosaurus",
     "url": "https://en.wikipedia.org/wiki/Tyrannosaurus"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "kangaroos-australia",
@@ -6983,13 +6981,14 @@
    "question": "How many kangaroos are there in Australia?",
    "unit": "million kangaroos",
    "answer": 42.8,
-   "definition": "2019, in the areas where they are counted",
+   "definition": "2019 government estimate, harvest areas only",
    "fact": "The count is made for the commercial harvest, and six years earlier it had been 53.2 million.",
    "source": {
     "title": "Kangaroo",
     "url": "https://en.wikipedia.org/wiki/Kangaroo"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "emperor-penguin-height",
@@ -7002,7 +7001,8 @@
     "title": "Penguin",
     "url": "https://en.wikipedia.org/wiki/Penguin"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "flea-jump",
@@ -7016,7 +7016,8 @@
     "title": "Flea",
     "url": "https://en.wikipedia.org/wiki/Flea"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "sperm-whale-brain",
@@ -7029,7 +7030,8 @@
     "title": "Sperm whale",
     "url": "https://en.wikipedia.org/wiki/Sperm_whale"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "orangutan-arm-span",
@@ -7043,7 +7045,8 @@
     "title": "Orangutan",
     "url": "https://en.wikipedia.org/wiki/Orangutan"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "hippo-underwater",
@@ -7057,7 +7060,8 @@
     "title": "Hippopotamus",
     "url": "https://en.wikipedia.org/wiki/Hippopotamus"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "grizzly-bear-speed",
@@ -7066,26 +7070,28 @@
    "unit": "kilometres per hour",
    "answer": 48,
    "definition": "highest reliably recorded speed",
-   "fact": "Faster speeds have been claimed but not reliably measured, and even this is faster than any human sprinter.",
+   "fact": "That was clocked in Yellowstone; the often-quoted 56 km/h has never been reliably measured.",
    "source": {
     "title": "Grizzly bear",
     "url": "https://en.wikipedia.org/wiki/Grizzly_bear"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "pisa-lean",
    "kind": "landmarks",
-   "question": "How far off vertical is the top of the Leaning Tower of Pisa?",
+   "question": "How far sideways does the top of the Leaning Tower of Pisa lean?",
    "unit": "metres",
    "answer": 3.9,
-   "definition": "measured sideways from above its base",
+   "definition": "from straight above its base",
    "fact": "Work to stop it falling pulled it back by 45 cm, after the tilt had reached 5.5 degrees.",
    "source": {
     "title": "Leaning Tower of Pisa",
     "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "trevi-coins",
@@ -7098,7 +7104,8 @@
     "title": "Trevi Fountain",
     "url": "https://en.wikipedia.org/wiki/Trevi_Fountain"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "london-eye-capsules",
@@ -7111,7 +7118,8 @@
     "title": "London Eye",
     "url": "https://en.wikipedia.org/wiki/London_Eye"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "christ-the-redeemer-height",
@@ -7125,7 +7133,8 @@
     "title": "Christ the Redeemer (statue)",
     "url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "sagrada-familia-tower",
@@ -7139,7 +7148,8 @@
     "title": "Sagrada Família",
     "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "paris-bridges",
@@ -7152,7 +7162,8 @@
     "title": "List of bridges in Paris",
     "url": "https://en.wikipedia.org/wiki/List_of_bridges_in_Paris"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "grand-central-platforms",
@@ -7160,12 +7171,13 @@
    "question": "How many platforms does Grand Central Terminal in New York have?",
    "unit": "platforms",
    "answer": 44,
-   "fact": "That is more than any other station in the world, serving 67 tracks on two levels.",
+   "fact": "That's more than any other station in the world, all of them underground on two levels.",
    "source": {
     "title": "Grand Central Terminal",
     "url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "spanish-steps",
@@ -7173,13 +7185,14 @@
    "question": "How many steps climb up from the Piazza di Spagna in Rome?",
    "unit": "steps",
    "answer": 135,
-   "definition": "the Spanish Steps",
+   "definition": "the Spanish Steps, up a 29 m slope",
    "fact": "They lead up to the Trinità dei Monti church, and sitting down on them can now get you a €250 fine.",
    "source": {
     "title": "Spanish Steps",
     "url": "https://en.wikipedia.org/wiki/Spanish_Steps"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "apollo-10-speed",
@@ -7188,12 +7201,13 @@
    "unit": "kilometres per hour",
    "answer": 39897,
    "definition": "relative to Earth",
-   "fact": "The Apollo 10 crew reached it heading home from the Moon, and Artemis II came close but fell just short.",
+   "fact": "The Apollo 10 crew reached it on a fast return from the Moon, and no one has gone faster since.",
    "source": {
     "title": "Apollo 10",
     "url": "https://en.wikipedia.org/wiki/Apollo_10"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "new-horizons-trip",
@@ -7206,21 +7220,23 @@
     "title": "New Horizons",
     "url": "https://en.wikipedia.org/wiki/New_Horizons"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "naked-eye-stars",
    "kind": "space",
-   "question": "How many stars can you see without a telescope?",
+   "question": "How many stars can the naked eye see?",
    "unit": "stars",
    "answer": 5600,
-   "definition": "across the whole sky, on a dark night",
+   "definition": "the whole sky, north and south, far from city lights",
    "fact": "In a brightly lit city centre, that can drop to as few as 50.",
    "source": {
     "title": "Naked eye",
     "url": "https://en.wikipedia.org/wiki/Naked_eye"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "opportunity-distance",
@@ -7228,12 +7244,14 @@
    "question": "How far did NASA's Opportunity rover drive on Mars?",
    "unit": "kilometres",
    "answer": 45.16,
-   "fact": "It was meant to last 90 Martian days but kept going for more than 14 years.",
+   "fact": "It was built to last just 90 Martian days, and its top speed was 5 cm a second.",
    "source": {
     "title": "Opportunity (rover)",
     "url": "https://en.wikipedia.org/wiki/Opportunity_(rover)"
    },
-   "easy": false
+   "easy": false,
+   "definition": "over its 14 years there",
+   "verified": true
   },
   {
    "id": "big-dipper-stars",
@@ -7246,7 +7264,8 @@
     "title": "Big Dipper",
     "url": "https://en.wikipedia.org/wiki/Big_Dipper"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "astronaut-height-gain",
@@ -7259,7 +7278,8 @@
     "title": "Effect of spaceflight on the human body",
     "url": "https://en.wikipedia.org/wiki/Effect_of_spaceflight_on_the_human_body"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "constellations",
@@ -7272,49 +7292,38 @@
     "title": "IAU designated constellations",
     "url": "https://en.wikipedia.org/wiki/IAU_designated_constellations"
    },
-   "easy": false
-  },
-  {
-   "id": "mars-year",
-   "kind": "space",
-   "question": "How long is a year on Mars?",
-   "unit": "days",
-   "answer": 687,
-   "definition": "in Earth days",
-   "fact": "That is 1.88 Earth years, while a day there, called a sol, is only a little longer than ours, at 24.6 hours.",
-   "source": {
-    "title": "Mars",
-    "url": "https://en.wikipedia.org/wiki/Mars"
-   },
-   "easy": true
+   "easy": false,
+   "verified": true
   },
   {
    "id": "body-surface-area",
    "kind": "body",
-   "question": "How much skin covers an adult man's body?",
+   "question": "What area of skin covers an adult man's body?",
    "unit": "square metres",
    "answer": 2.06,
-   "definition": "average body surface area",
+   "definition": "average for US men",
    "fact": "Doctors use this figure to work out doses for chemotherapy, and for women the average is 1.83.",
    "source": {
     "title": "Body surface area",
     "url": "https://en.wikipedia.org/wiki/Body_surface_area"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "reaction-time",
    "kind": "body",
-   "question": "How fast can a person react to something they see?",
+   "question": "How long does it take a person to react to something they see?",
    "unit": "milliseconds",
    "answer": 190,
-   "definition": "on average",
-   "fact": "A sound gets a faster response, at about 160, which is why a sprinter who moves within a tenth of a second of the gun is out.",
+   "definition": "on average, young adults",
+   "fact": "A sound is answered faster, in about 160, and much under 100 usually means a guess made before the signal.",
    "source": {
     "title": "Mental chronometry",
     "url": "https://en.wikipedia.org/wiki/Mental_chronometry"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "sleep-cycle",
@@ -7328,7 +7337,8 @@
     "title": "Sleep cycle",
     "url": "https://en.wikipedia.org/wiki/Sleep_cycle"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "vertebrae",
@@ -7339,10 +7349,11 @@
    "definition": "fused ones included",
    "fact": "Only 24 can move, while five fuse into the sacrum and four into the tailbone.",
    "source": {
-    "title": "Vertebral column",
-    "url": "https://en.wikipedia.org/wiki/Vertebral_column"
+    "title": "Spinal column",
+    "url": "https://en.wikipedia.org/wiki/Spinal_column"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "habit-formation",
@@ -7356,7 +7367,8 @@
     "title": "Habit",
     "url": "https://en.wikipedia.org/wiki/Habit"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "oil-barrel",
@@ -7364,12 +7376,13 @@
    "question": "How much oil is in a barrel, the unit used to price it?",
    "unit": "litres",
    "answer": 159,
-   "fact": "Oil is rarely shipped in actual barrels; the unit, exactly 42 US gallons, comes from Pennsylvania's first oil fields.",
+   "fact": "The unit, exactly 42 US gallons, comes from Pennsylvania's first oil fields; real steel oil drums hold more, 55 gallons.",
    "source": {
     "title": "Barrel (unit)",
     "url": "https://en.wikipedia.org/wiki/Barrel_(unit)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "london-knowledge-streets",
@@ -7380,15 +7393,16 @@
    "definition": "within six miles of Charing Cross",
    "fact": "Learning them takes three to four years, and brain scans show it changes the part of the brain linked to memory.",
    "source": {
-    "title": "The Knowledge",
-    "url": "https://en.wikipedia.org/wiki/The_Knowledge"
+    "title": "Taxis of London",
+    "url": "https://en.wikipedia.org/wiki/Taxis_of_London#Knowledge_of_London"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "pin-combinations",
    "kind": "everyday",
-   "question": "How many codes can a four-digit PIN be?",
+   "question": "How many codes are possible with a four-digit PIN?",
    "unit": "codes",
    "answer": 10000,
    "fact": "Yet people choose so predictably that trying just four guesses would open about a fifth of all cards.",
@@ -7396,7 +7410,8 @@
     "title": "Personal identification number",
     "url": "https://en.wikipedia.org/wiki/Personal_identification_number"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "plastic-bottles-2017",
@@ -7404,12 +7419,14 @@
    "question": "How many plastic bottles were sold worldwide in 2017?",
    "unit": "billion plastic bottles",
    "answer": 480,
-   "fact": "That is about a million a minute, and fewer than half were collected for recycling.",
+   "fact": "That is about a million a minute, and fewer than half were recycled.",
    "source": {
     "title": "Plastic bottle",
     "url": "https://en.wikipedia.org/wiki/Plastic_bottle"
    },
-   "easy": false
+   "easy": false,
+   "definition": "bottles for drinks",
+   "verified": true
   },
   {
    "id": "phoebus-bulb-life",
@@ -7423,7 +7440,8 @@
     "title": "Phoebus cartel",
     "url": "https://en.wikipedia.org/wiki/Phoebus_cartel"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "rubber-duck-spill",
@@ -7437,7 +7455,8 @@
     "title": "Rubber duck",
     "url": "https://en.wikipedia.org/wiki/Rubber_duck"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "popcorn-temperature",
@@ -7450,7 +7469,8 @@
     "title": "Popcorn",
     "url": "https://en.wikipedia.org/wiki/Popcorn"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "wimbledon-strawberries",
@@ -7459,12 +7479,13 @@
    "unit": "portions",
    "answer": 191930,
    "definition": "over the fortnight, 2019",
-   "fact": "In an earlier year the tournament got through 34,000 kg of the fruit, served with cream.",
+   "fact": "In 2017 fans got through 34,000 kg of British strawberries; the custom is said to go back to Henry VIII.",
    "source": {
-    "title": "The Championships, Wimbledon",
-    "url": "https://en.wikipedia.org/wiki/The_Championships,_Wimbledon"
+    "title": "Wimbledon Championships",
+    "url": "https://en.wikipedia.org/wiki/Wimbledon_Championships"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "uk-christmas-turkeys",
@@ -7473,26 +7494,28 @@
    "unit": "million turkeys",
    "answer": 9,
    "definition": "2021",
-   "fact": "Turkey has been on English Christmas tables since the 16th century, and Scrooge sends Bob Cratchit a prize one.",
+   "fact": "That's about half as many as 25 years earlier, as younger adults choose other dishes.",
    "source": {
     "title": "Christmas dinner",
     "url": "https://en.wikipedia.org/wiki/Christmas_dinner"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "pressure-cooker-temperature",
    "kind": "food",
    "question": "How hot does water get inside a pressure cooker?",
    "unit": "degrees Celsius",
-   "answer": 120,
+   "answer": 121,
    "definition": "at full pressure",
    "fact": "Water can't boil until it is that hot, so food cooks in a half to a quarter of the usual time.",
    "source": {
-    "title": "Pressure cooking",
-    "url": "https://en.wikipedia.org/wiki/Pressure_cooking"
+    "title": "Pressure cooker",
+    "url": "https://en.wikipedia.org/wiki/Pressure_cooker"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "instant-noodles",
@@ -7506,7 +7529,8 @@
     "title": "Instant noodles",
     "url": "https://en.wikipedia.org/wiki/Instant_noodles"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "new-year-grapes",
@@ -7519,7 +7543,8 @@
     "title": "Twelve Grapes",
     "url": "https://en.wikipedia.org/wiki/Twelve_Grapes"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "hottest-temperature",
@@ -7527,13 +7552,14 @@
    "question": "What is the hottest temperature ever recorded on Earth?",
    "unit": "degrees Celsius",
    "answer": 56.7,
-   "definition": "the official record",
-   "fact": "It was measured at Furnace Creek in Death Valley, though many experts doubt it, and 54.0 is the highest they trust.",
+   "definition": "air temperature, the official record",
+   "fact": "It was measured at Furnace Creek in Death Valley, though several experts doubt it; without it the record would be 54.0.",
    "source": {
     "title": "Highest temperature recorded on Earth",
     "url": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "tide-interval",
@@ -7547,7 +7573,8 @@
     "title": "Tide",
     "url": "https://en.wikipedia.org/wiki/Tide"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "snowflake-arms",
@@ -7561,20 +7588,23 @@
     "title": "Snowflake",
     "url": "https://en.wikipedia.org/wiki/Snowflake"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "roy-sullivan-lightning",
    "kind": "nature",
-   "question": "How many lightning strikes did park ranger Roy Sullivan survive?",
+   "question": "How many lightning strikes has one person survived?",
    "unit": "lightning strikes",
    "answer": 7,
-   "fact": "He was hit over 35 years while working in Shenandoah National Park, a world record.",
+   "fact": "Roy Sullivan, a ranger in Shenandoah National Park, was hit seven times over 35 years, a Guinness World Record.",
    "source": {
     "title": "Roy Sullivan",
     "url": "https://en.wikipedia.org/wiki/Roy_Sullivan"
    },
-   "easy": false
+   "easy": false,
+   "definition": "the world record",
+   "verified": true
   },
   {
    "id": "eight-thousanders",
@@ -7587,7 +7617,8 @@
     "title": "Eight-thousander",
     "url": "https://en.wikipedia.org/wiki/Eight-thousander"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "paris-arrondissements",
@@ -7600,34 +7631,22 @@
     "title": "Arrondissements of Paris",
     "url": "https://en.wikipedia.org/wiki/Arrondissements_of_Paris"
    },
-   "easy": true
-  },
-  {
-   "id": "bangkok-name-letters",
-   "kind": "places",
-   "question": "How many letters are in Bangkok's full ceremonial name?",
-   "unit": "letters",
-   "answer": 168,
-   "definition": "in Thai",
-   "fact": "Guinness lists it as the longest place name, and it starts with words meaning city of angels.",
-   "source": {
-    "title": "Bangkok",
-    "url": "https://en.wikipedia.org/wiki/Bangkok"
-   },
-   "easy": false
+   "easy": true,
+   "verified": true
   },
   {
    "id": "pacific-states",
    "kind": "places",
-   "question": "How many states of the US border the Pacific Ocean?",
+   "question": "How many states of the US have a Pacific Ocean coast?",
    "unit": "states",
    "answer": 5,
    "fact": "Alaska and Hawaii count too, though people usually mean California, Oregon and Washington.",
    "source": {
-    "title": "Pacific states",
-    "url": "https://en.wikipedia.org/wiki/Pacific_states"
+    "title": "West Coast of the United States",
+    "url": "https://en.wikipedia.org/wiki/West_Coast_of_the_United_States"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "benz-motorwagen-speed",
@@ -7641,7 +7660,8 @@
     "title": "Benz Patent-Motorwagen",
     "url": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "four-colour-theorem",
@@ -7654,7 +7674,8 @@
     "title": "Four color theorem",
     "url": "https://en.wikipedia.org/wiki/Four_color_theorem"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "riffle-shuffles",
@@ -7662,27 +7683,29 @@
    "question": "How many riffle shuffles does it take to mix a deck of cards well?",
    "unit": "riffle shuffles",
    "answer": 7,
-   "definition": "a standard 52-card deck",
-   "fact": "Mathematicians Dave Bayer and Persi Diaconis showed that fewer leave the order far from random.",
+   "definition": "halves interleaved each time",
+   "fact": "That's the advice from a maths model that fits real shuffling, though by a looser test of randomness six can do.",
    "source": {
     "title": "Shuffling",
     "url": "https://en.wikipedia.org/wiki/Shuffling"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "sr-71-speed",
    "kind": "science",
    "question": "How fast has a jet plane ever flown?",
    "unit": "kilometres per hour",
-   "answer": 3529.6,
+   "answer": 3529.56,
    "definition": "the record for a jet with a crew",
    "fact": "A Lockheed SR-71 Blackbird set it at about three times the speed of sound, and it still stands.",
    "source": {
     "title": "Lockheed SR-71 Blackbird",
     "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "primes-below-100",
@@ -7695,7 +7718,8 @@
     "title": "Prime number",
     "url": "https://en.wikipedia.org/wiki/Prime_number"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "north-island-share",
@@ -7710,7 +7734,8 @@
     "title": "North Island",
     "url": "https://en.wikipedia.org/wiki/North_Island"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "india-china-population-share",
@@ -7719,12 +7744,13 @@
    "question": "What share of the world's people live in India or China?",
    "unit": "percent",
    "answer": 36,
-   "fact": "Each has about 17% of the world's people, India now slightly ahead.",
+   "fact": "That's more than all of Africa, with 17%, and Europe, with 10%, put together.",
    "source": {
     "title": "World population",
     "url": "https://en.wikipedia.org/wiki/World_population"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "china-tea-share",
@@ -7739,7 +7765,8 @@
     "title": "Tea",
     "url": "https://en.wikipedia.org/wiki/Tea"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "farmed-seafood-share",
@@ -7754,7 +7781,8 @@
     "title": "Aquaculture",
     "url": "https://en.wikipedia.org/wiki/Aquaculture"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "premier-league-home-wins",
@@ -7764,27 +7792,29 @@
    "unit": "percent",
    "answer": 47,
    "definition": "2018-19 season",
-   "fact": "Away teams won 34%, and the other 19% were draws.",
+   "fact": "Away teams won 34% and 19% were draws, a high home share for its time: home advantage has been shrinking for over a century.",
    "source": {
     "title": "Home advantage",
     "url": "https://en.wikipedia.org/wiki/Home_advantage"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "chess-white-wins",
    "kind": "sports",
    "round": "percent",
-   "question": "What share of chess games does White win?",
+   "question": "What share of chess games end in a win for White?",
    "unit": "percent",
    "answer": 37.5,
    "definition": "739,769 games on chessgames.com, 2015",
-   "fact": "Black won 27.6%, and the other 34.9% were draws: moving first is a small but real edge.",
+   "fact": "Black won 27.6% and 34.9% were draws; count a draw as half a win and White scores 55%.",
    "source": {
     "title": "First-move advantage in chess",
     "url": "https://en.wikipedia.org/wiki/First-move_advantage_in_chess"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "the-word-share",
@@ -7799,7 +7829,8 @@
     "title": "Zipf's law",
     "url": "https://en.wikipedia.org/wiki/Zipf%27s_law"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "english-words-from-french",
@@ -7814,7 +7845,8 @@
     "title": "Foreign language influences in English",
     "url": "https://en.wikipedia.org/wiki/Foreign_language_influences_in_English"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "kim-surname-share",
@@ -7829,22 +7861,8 @@
     "title": "Kim (Korean surname)",
     "url": "https://en.wikipedia.org/wiki/Kim_(Korean_surname)"
    },
-   "easy": false
-  },
-  {
-   "id": "anime-share-of-cartoons",
-   "kind": "culture",
-   "round": "percent",
-   "question": "What share of the world's animated TV shows are Japanese anime?",
-   "unit": "percent",
-   "answer": 60,
-   "definition": "2016",
-   "fact": "By 2025 the global anime market was worth about 30 billion US dollars a year.",
-   "source": {
-    "title": "Anime",
-    "url": "https://en.wikipedia.org/wiki/Anime"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "freshwater-fish-share",
@@ -7859,7 +7877,8 @@
     "title": "Freshwater fish",
     "url": "https://en.wikipedia.org/wiki/Freshwater_fish"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "migratory-birds-share",
@@ -7868,12 +7887,13 @@
    "question": "What share of bird species are long-distance migrants?",
    "unit": "percent",
    "answer": 18,
-   "fact": "Food is the main reason they go, and the Arctic tern flies furthest, between the Arctic and the Antarctic.",
+   "fact": "That's about 1,800 species; the Arctic tern goes furthest, between the Arctic and the Antarctic each year.",
    "source": {
     "title": "Bird migration",
     "url": "https://en.wikipedia.org/wiki/Bird_migration"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "coral-reef-species-share",
@@ -7882,12 +7902,14 @@
    "question": "What share of all sea species do coral reefs support?",
    "unit": "percent",
    "answer": 25,
+   "definition": "at least",
    "fact": "Yet reefs cover less than 0.1% of the ocean, an area about half the size of France.",
    "source": {
     "title": "Coral reef",
     "url": "https://en.wikipedia.org/wiki/Coral_reef"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "venomous-snakes-share",
@@ -7901,7 +7923,8 @@
     "title": "Venomous snake",
     "url": "https://en.wikipedia.org/wiki/Venomous_snake"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "primates-threatened-share",
@@ -7915,7 +7938,8 @@
     "title": "Primate",
     "url": "https://en.wikipedia.org/wiki/Primate"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "earth-reflected-sunlight",
@@ -7930,7 +7954,8 @@
     "title": "Albedo",
     "url": "https://en.wikipedia.org/wiki/Albedo"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "milky-way-hidden-share",
@@ -7939,27 +7964,14 @@
    "question": "What share of the world's people can no longer see the Milky Way?",
    "unit": "percent",
    "answer": 33.33,
-   "definition": "2016",
+   "definition": "from where they live, 2016",
    "fact": "About 83% of people, including 99% of Europeans and Americans, live under light-polluted skies.",
    "source": {
     "title": "Light pollution",
     "url": "https://en.wikipedia.org/wiki/Light_pollution"
    },
-   "easy": false
-  },
-  {
-   "id": "ceres-asteroid-belt-share",
-   "kind": "space",
-   "round": "percent",
-   "question": "How much of the asteroid belt's mass is its biggest body, Ceres?",
-   "unit": "percent",
-   "answer": 39,
-   "fact": "All the belt's asteroids together have only about 3% of the Moon's mass.",
-   "source": {
-    "title": "Asteroid belt",
-    "url": "https://en.wikipedia.org/wiki/Asteroid_belt"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "earth-iron-share",
@@ -7974,7 +7986,8 @@
     "title": "Earth",
     "url": "https://en.wikipedia.org/wiki/Earth"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "hydropower-share",
@@ -7984,12 +7997,13 @@
    "unit": "percent",
    "answer": 15,
    "definition": "2023",
-   "fact": "That makes dams about half of all the electricity made from renewable sources.",
+   "fact": "That's more than all other renewable sources combined, and more than nuclear power.",
    "source": {
     "title": "Hydroelectricity",
     "url": "https://en.wikipedia.org/wiki/Hydroelectricity"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "aluminium-still-in-use",
@@ -8003,7 +8017,8 @@
     "title": "Aluminium recycling",
     "url": "https://en.wikipedia.org/wiki/Aluminium_recycling"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "plants-share-of-life",
@@ -8018,7 +8033,8 @@
     "title": "Plant",
     "url": "https://en.wikipedia.org/wiki/Plant"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "lightning-ground-share",
@@ -8033,7 +8049,8 @@
     "title": "Lightning",
     "url": "https://en.wikipedia.org/wiki/Lightning"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "lost-bitcoin-share",
@@ -8047,7 +8064,8 @@
     "title": "Bitcoin",
     "url": "https://en.wikipedia.org/wiki/Bitcoin"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "fingerprint-loops-share",
@@ -8057,12 +8075,13 @@
    "unit": "percent",
    "answer": 62.5,
    "definition": "the others are whorls and arches",
-   "fact": "Whorls make up 30 to 35%, and arches about 5%.",
+   "fact": "Loops make up 60 to 65% of prints, whorls 30 to 35% and arches about 5%.",
    "source": {
     "title": "Fingerprint",
     "url": "https://en.wikipedia.org/wiki/Fingerprint"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "rem-sleep-share",
@@ -8072,12 +8091,13 @@
    "unit": "percent",
    "answer": 22.5,
    "definition": "adults",
-   "fact": "A newborn baby spends more than 80% of its sleep in REM.",
+   "fact": "Adults spend 20 to 25% of their sleep in REM, an hour and a half to two hours a night; a newborn baby spends more than 80%.",
    "source": {
     "title": "Rapid eye movement sleep",
     "url": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "pompeii-excavated-share",
@@ -8086,12 +8106,13 @@
    "question": "How much of Pompeii has been excavated?",
    "unit": "percent",
    "answer": 66.67,
-   "fact": "The ruins already uncovered are deteriorating fast.",
+   "fact": "Large-scale digging ended some 70 years ago, and the ruins already uncovered are deteriorating fast.",
    "source": {
     "title": "Pompeii",
     "url": "https://en.wikipedia.org/wiki/Pompeii"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "burj-khalifa-spire-share",
@@ -8106,7 +8127,8 @@
     "title": "Vanity height",
     "url": "https://en.wikipedia.org/wiki/Vanity_height"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "mississippi-basin-share",
@@ -8115,12 +8137,14 @@
    "question": "How much of the continental US drains into the Mississippi River?",
    "unit": "percent",
    "answer": 40,
+   "definition": "without Alaska and Hawaii",
    "fact": "Its basin takes in all or part of 32 US states and two Canadian provinces.",
    "source": {
     "title": "Mississippi River",
     "url": "https://en.wikipedia.org/wiki/Mississippi_River"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "cow-milk-share",
@@ -8135,7 +8159,8 @@
     "title": "Milk",
     "url": "https://en.wikipedia.org/wiki/Milk"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "food-wasted-share",
@@ -8144,12 +8169,14 @@
    "question": "How much of the world's food is lost or thrown away?",
    "unit": "percent",
    "answer": 33.33,
-   "fact": "About 14% is lost between farm and shop, and 17% of what reaches shops ends up in the bins of shops, restaurants and homes.",
+   "definition": "UN estimate, 2011",
+   "fact": "That's about 1.3 billion tonnes a year: about 1,500 calories per person a day in rich countries, 400 to 500 in poor ones.",
    "source": {
     "title": "Food loss and waste",
     "url": "https://en.wikipedia.org/wiki/Food_loss_and_waste"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "china-steel-share",
@@ -8164,7 +8191,8 @@
     "title": "Steel",
     "url": "https://en.wikipedia.org/wiki/Steel"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "salt-food-share",
@@ -8178,7 +8206,8 @@
     "title": "Salt",
     "url": "https://en.wikipedia.org/wiki/Salt"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "nineteen-eighty-four-published",
@@ -8192,7 +8221,8 @@
     "title": "Nineteen Eighty-Four",
     "url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "frankenstein-published",
@@ -8206,13 +8236,14 @@
     "title": "Frankenstein",
     "url": "https://en.wikipedia.org/wiki/Frankenstein"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "jazz-singer-premiere",
    "kind": "culture",
    "round": "year",
-   "question": "When did The Jazz Singer, the first feature film with talking, come out?",
+   "question": "When did The Jazz Singer, the first talking feature film, come out?",
    "unit": "year",
    "answer": 1927,
    "fact": "It has barely two minutes of synchronised talking, including Al Jolson's famous line 'You ain't heard nothing yet'.",
@@ -8220,13 +8251,14 @@
     "title": "The Jazz Singer",
     "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-lp-record",
    "kind": "culture",
    "round": "year",
-   "question": "When did the first long-playing vinyl record, the LP, come out?",
+   "question": "When did Columbia Records introduce the LP, the long-playing vinyl record?",
    "unit": "year",
    "answer": 1948,
    "fact": "Each side played for about 25 minutes, against under five for the 78s it replaced.",
@@ -8234,7 +8266,8 @@
     "title": "LP record",
     "url": "https://en.wikipedia.org/wiki/LP_record"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "safety-pin-patented",
@@ -8248,7 +8281,8 @@
     "title": "Safety pin",
     "url": "https://en.wikipedia.org/wiki/Safety_pin"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-air-conditioner",
@@ -8262,7 +8296,8 @@
     "title": "Air conditioning",
     "url": "https://en.wikipedia.org/wiki/Air_conditioning"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-digital-camera",
@@ -8277,7 +8312,8 @@
     "title": "Steven Sasson",
     "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "gif-introduced",
@@ -8291,7 +8327,8 @@
     "title": "GIF",
     "url": "https://en.wikipedia.org/wiki/GIF"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "first-self-service-store",
@@ -8305,7 +8342,8 @@
     "title": "Piggly Wiggly",
     "url": "https://en.wikipedia.org/wiki/Piggly_Wiggly"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "pasteurisation-invented",
@@ -8314,12 +8352,13 @@
    "question": "When did Louis Pasteur invent pasteurisation?",
    "unit": "year",
    "answer": 1864,
-   "fact": "He first used it to stop wine and beer souring, and it was many years before milk was pasteurised.",
+   "fact": "He first used it on wine, to stop it souring; heating milk this way was only suggested over 20 years later.",
    "source": {
     "title": "Pasteurization",
     "url": "https://en.wikipedia.org/wiki/Pasteurization"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "nescafe-launched",
@@ -8333,7 +8372,8 @@
     "title": "Nescafé",
     "url": "https://en.wikipedia.org/wiki/Nescaf%C3%A9"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "m-and-ms-first-made",
@@ -8347,13 +8387,14 @@
     "title": "M&M's",
     "url": "https://en.wikipedia.org/wiki/M%26M%27s"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-contact-lens",
    "kind": "body",
    "round": "year",
-   "question": "When was the first contact lens made?",
+   "question": "When was the first successful contact lens made?",
    "unit": "year",
    "answer": 1888,
    "fact": "Adolf Fick's lens was a heavy shell of blown glass that could be worn for only a couple of hours at a time.",
@@ -8361,7 +8402,8 @@
     "title": "Contact lens",
     "url": "https://en.wikipedia.org/wiki/Contact_lens"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "blood-circulation-published",
@@ -8376,7 +8418,8 @@
     "title": "William Harvey",
     "url": "https://en.wikipedia.org/wiki/William_Harvey"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "band-aid-invented",
@@ -8390,7 +8433,8 @@
     "title": "Band-Aid",
     "url": "https://en.wikipedia.org/wiki/Band-Aid"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "celsius-scale-created",
@@ -8404,7 +8448,8 @@
     "title": "Celsius",
     "url": "https://en.wikipedia.org/wiki/Celsius"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "franklin-kite-experiment",
@@ -8418,7 +8463,8 @@
     "title": "Kite experiment",
     "url": "https://en.wikipedia.org/wiki/Kite_experiment"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-steam-engine",
@@ -8428,12 +8474,13 @@
    "unit": "year",
    "answer": 1712,
    "definition": "Thomas Newcomen's",
-   "fact": "It pumped water out of a coal mine, the first practical machine to turn steam into work.",
+   "fact": "It pumped water out of a coal mine; James Watt's famous engine came later, an improved version of Newcomen's.",
    "source": {
     "title": "Newcomen atmospheric engine",
     "url": "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "transatlantic-telegraph-cable",
@@ -8447,7 +8494,8 @@
     "title": "Transatlantic telegraph cable",
     "url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "galileo-jupiter-moons",
@@ -8461,7 +8509,8 @@
     "title": "Galilean moons",
     "url": "https://en.wikipedia.org/wiki/Galilean_moons"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-jupiter-flyby",
@@ -8475,7 +8524,8 @@
     "title": "Pioneer 10",
     "url": "https://en.wikipedia.org/wiki/Pioneer_10"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "vesuvius-last-eruption",
@@ -8489,7 +8539,8 @@
     "title": "Mount Vesuvius",
     "url": "https://en.wikipedia.org/wiki/Mount_Vesuvius"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-weather-forecast",
@@ -8503,7 +8554,8 @@
     "title": "Weather forecasting",
     "url": "https://en.wikipedia.org/wiki/Weather_forecasting"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "gorilla-first-described",
@@ -8517,7 +8569,8 @@
     "title": "Gorilla",
     "url": "https://en.wikipedia.org/wiki/Gorilla"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "hollywood-sign-erected",
@@ -8531,7 +8584,8 @@
     "title": "Hollywood Sign",
     "url": "https://en.wikipedia.org/wiki/Hollywood_Sign"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "christ-the-redeemer-completed",
@@ -8545,7 +8599,8 @@
     "title": "Christ the Redeemer (statue)",
     "url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "louvre-opens-as-museum",
@@ -8559,7 +8614,8 @@
     "title": "Louvre",
     "url": "https://en.wikipedia.org/wiki/Louvre"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-channel-swim",
@@ -8574,7 +8630,8 @@
     "title": "Matthew Webb",
     "url": "https://en.wikipedia.org/wiki/Matthew_Webb"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "matterhorn-first-climbed",
@@ -8589,7 +8646,8 @@
     "title": "Matterhorn",
     "url": "https://en.wikipedia.org/wiki/Matterhorn"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "womens-olympic-marathon",
@@ -8603,7 +8661,8 @@
     "title": "Marathon",
     "url": "https://en.wikipedia.org/wiki/Marathon"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "greenwich-meridian-chosen",
@@ -8618,7 +8677,8 @@
     "title": "Prime meridian (Greenwich)",
     "url": "https://en.wikipedia.org/wiki/Prime_meridian_(Greenwich)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "antarctica-first-seen",
@@ -8632,19 +8692,8 @@
     "title": "Antarctica",
     "url": "https://en.wikipedia.org/wiki/Antarctica"
    },
-   "easy": false
-  },
-  {
-   "id": "name-city-as-many-people-as-arizona",
-   "kind": "places",
-   "round": "name",
-   "list": "cities-population",
-   "target": 7623818,
-   "question": "Name a city with about as many people as Arizona",
-   "definition": "its whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "target is Arizona's 7,623,818 on the US state population page (July 2025); check Hong Kong, Houston, Philadelphia, Philly, Madrid, Toronto, Boston, Dallas register; Phoenix scores 67 (5.05 million); Arizona says US state"
+   "verified": true
   },
   {
    "id": "name-city-as-many-people-as-belgium",
@@ -8656,8 +8705,7 @@
    "definition": "its whole built-up area, 2026",
    "fact": "The built-up area of Paris holds about as many people as all of Belgium.",
    "easy": false,
-   "verified": false,
-   "note": "target is Belgium's 11,944,011 on the country list (the page now says 11,956,868); check Paris, Lima, Bogota, Chicago, London, Chennai/Madras, Rio register; 1.19x from name-city-10m-people (Nov 15) but none of its best four; Belgium says country"
+   "verified": true
   },
   {
    "id": "name-city-as-many-people-as-zimbabwe",
@@ -8668,8 +8716,7 @@
    "question": "Name a city with about as many people as Zimbabwe",
    "definition": "its whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "target is Zimbabwe's 16,175,966 on the country list; check Istanbul, London, Buenos Aires, Los Angeles/LA, Tehran, Osaka, Saigon register; 1.24x from name-city-20m-people (Nov 18), none of its best four; Harare scores 37; Zimbabwe says country"
+   "verified": true
   },
   {
    "id": "name-us-state-as-many-people-as-copenhagen",
@@ -8680,8 +8727,7 @@
    "question": "Name a US state with about as many people as Copenhagen",
    "definition": "Copenhagen's whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "target is Copenhagen's 1.83 million on the city list (citypopulation.de, 2026); check West Virginia, Nebraska, Idaho, New Mexico, Hawaii, New Hampshire, Maine register; Copenhagen says city, Denmark country"
+   "verified": true
   },
   {
    "id": "name-us-state-as-many-people-as-rio",
@@ -8692,8 +8738,7 @@
    "question": "Name a US state with about as many people as Rio de Janeiro",
    "definition": "Rio's whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "target is Rio's 13.6 million on the city list; check Pennsylvania, PA, Illinois, Ohio, Georgia, North Carolina, Michigan register; Pennsylvania and Illinois are also two of the four 70+ answers to name-us-state-as-many-people-as-netherlands (Dec 16), at 72 and 70 there; Rio says city"
+   "verified": true
   },
   {
    "id": "name-us-state-as-big-as-cuba",
@@ -8704,19 +8749,7 @@
    "question": "Name a US state with about the same area as Cuba",
    "definition": "total area, lakes and coastal water included",
    "easy": false,
-   "verified": false,
-   "note": "target is Cuba's 109,884 km2 on the country area page; check Tennessee, Virginia, Kentucky, Ohio, Pennsylvania, Mississippi register; it sits 1.19x from Portugal (Dec 17, Kentucky shared in the best four) and 1.21x from England (Nov 22): a near-copy call; Cuba says country"
-  },
-  {
-   "id": "name-country-as-many-people-as-new-york-state",
-   "kind": "places",
-   "round": "name",
-   "list": "countries-population",
-   "target": 20002427,
-   "question": "Name a country with about as many people as New York State",
-   "easy": false,
-   "verified": false,
-   "note": "target is New York's 20,002,427 on the US state population page (July 2025); check Chile, Romania, Kazakhstan, Netherlands/Holland, Sri Lanka, Senegal, Ecuador register; New York and NYC say city, Florida US state"
+   "verified": true
   },
   {
    "id": "name-country-as-many-people-as-madrid",
@@ -8728,8 +8761,7 @@
    "definition": "Madrid's whole built-up area, 2026",
    "fact": "Serbia and Bulgaria each have about as many people as the built-up area of Madrid.",
    "easy": false,
-   "verified": false,
-   "note": "target is Madrid's 7.0 million on the city list; check Serbia, Bulgaria, Denmark, Paraguay, Laos, Libya, Switzerland, Austria, Finland register; Spain scores 34; Madrid says city"
+   "verified": true
   },
   {
    "id": "name-country-as-many-people-as-hawaii",
@@ -8739,8 +8771,7 @@
    "target": 1432820,
    "question": "Name a country with about as many people as Hawaii",
    "easy": false,
-   "verified": false,
-   "note": "target is Hawaii's 1,432,820 on the US state population page (July 2025); check Estonia, Trinidad, East Timor, Kosovo, Bahrain, Mauritius, Swaziland, Macedonia register; 1.43x from name-country-1m-people, none of its best four; Hawaii says US state"
+   "verified": true
   },
   {
    "id": "name-country-as-big-as-florida",
@@ -8751,8 +8782,7 @@
    "question": "Name a country with about the same area as Florida",
    "definition": "Florida's total area, water included",
    "easy": false,
-   "verified": false,
-   "note": "target is Florida's 170,312 km2 total area on the US state area page (land alone 138,887); check Tunisia, Uruguay, Cambodia, Syria, Bangladesh, Nepal, Greece register; England says part of the UK, Florida US state"
+   "verified": true
   },
   {
    "id": "name-country-as-big-as-south-africa",
@@ -8765,8 +8795,7 @@
     "South Africa"
    ],
    "easy": false,
-   "verified": false,
-   "note": "target is South Africa's own 1,219,090 km2 on the list; check Mali, Angola, Niger, Chad, Peru, Colombia, Ethiopia, Bolivia register; 1.22x from Egypt (Nov 20), none of its best four; South Africa and RSA read as the yardstick"
+   "verified": true
   },
   {
    "id": "name-country-as-big-as-sweden",
@@ -8779,8 +8808,7 @@
     "Sweden"
    ],
    "easy": false,
-   "verified": false,
-   "note": "target is Sweden's own 450,295 km2 on the list; check Morocco, Iraq, Uzbekistan, Yemen, PNG, Cameroon, Spain, Thailand register; 1.19x from Japan (Dec 7) and 1.22x from France, none of their best four; Sweden and Sverige read as the yardstick"
+   "verified": true
   },
   {
    "id": "name-country-as-dense-as-mexico",
@@ -8794,8 +8822,7 @@
     "Mexico"
    ],
    "easy": false,
-   "verified": false,
-   "note": "target is Mexico's 67 per km2 on the list; check Croatia, Ukraine, Ireland, Greece, Iran, Bulgaria, Panama register; Mexico reads as the yardstick, Texas says US state"
+   "verified": true
   },
   {
    "id": "name-country-as-dense-as-italy",
@@ -8810,8 +8837,7 @@
    ],
    "fact": "Switzerland, mountains and all, is a little more densely populated than Italy.",
    "easy": false,
-   "verified": false,
-   "note": "target is Italy's 201 per km2 on the list; the reveal's best four are Nepal and three small states, so the fact names Switzerland (226); check Switzerland, Germany, Nepal, Malawi, Guatemala register; Italy and Italia read as the yardstick, Sicily says island"
+   "verified": true
   },
   {
    "id": "name-country-as-dense-as-argentina",
@@ -8825,8 +8851,7 @@
     "Argentina"
    ],
    "easy": false,
-   "verified": false,
-   "note": "target is Argentina's 17 per km2 on the list; check Finland, Norway, New Zealand, Saudi Arabia, Uruguay, Algeria, Paraguay register; Argentina reads as the yardstick, Patagonia says region"
+   "verified": true
   },
   {
    "id": "name-country-as-dense-as-netherlands",
@@ -8840,8 +8865,7 @@
     "Netherlands"
    ],
    "easy": false,
-   "verified": false,
-   "note": "target is the Netherlands' 541 per km2 on the list (its row's own figures give about 537); check South Korea/Korea, Lebanon, Rwanda, Israel, India, Taiwan, Belgium register; 1.23x from India (Dec 14), none of its best four; Holland reads as the yardstick"
+   "verified": true
   }
  ]
 }
