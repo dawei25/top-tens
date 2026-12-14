@@ -1,4 +1,4 @@
-import { UNIVERSES, type DivisionCountry, type Region, type Universe } from "./gazetteer";
+import { UNIVERSES, US_STATE_CODES, type DivisionCountry, type Region, type Universe } from "./gazetteer";
 import type { ValueKind } from "./values";
 
 export interface Topic {
@@ -87,6 +87,13 @@ export interface Topic {
   stripWords?: RegExp | RegExp[];
   /** Keep the table's order instead of sorting by value (descending). */
   keepOrder?: boolean;
+  /**
+   * Rank only this many rows; the rest keep their figure and show it with no rank. For a table whose rows past it may
+   * be passed by an unranked answer's figure: switch-games ranks the rows with a September 2026 figure, and Super Mario
+   * Bros. Wonder's 17.44 million in March 2026 beats every one past #10 (coordinator, Dec 14). validate.ts fails a rank
+   * past 10 below an unranked figure (`rankedBelowUnranked`). A tie at the cut fails the build.
+   */
+  rankedTop?: number;
   /** Skip rows whose first column is not a number (unranked rows like "World"). */
   rankedOnly?: boolean;
   /**
@@ -800,6 +807,36 @@ const MILITARY_ASIDE = [
   // IISS 2025 rows with no active force (Costa Rica, Iceland, Panama) or no figure (Syria).
   "Costa Rica", "Iceland", "Panama", "Syria",
 ];
+
+/** The 50 state capitals, as state-capitals names them, and their states. */
+const STATE_CAPITALS: Record<string, string> = {
+  Phoenix: "Arizona", Austin: "Texas", Columbus: "Ohio", Indianapolis: "Indiana", Denver: "Colorado",
+  Nashville: "Tennessee", "Oklahoma City": "Oklahoma", Boston: "Massachusetts", Sacramento: "California",
+  Atlanta: "Georgia", Raleigh: "North Carolina", Honolulu: "Hawaii", "Saint Paul": "Minnesota", Lincoln: "Nebraska",
+  Madison: "Wisconsin", Boise: "Idaho", "Baton Rouge": "Louisiana", Richmond: "Virginia", "Des Moines": "Iowa",
+  "Little Rock": "Arkansas", Montgomery: "Alabama", "Salt Lake City": "Utah", Tallahassee: "Florida",
+  Providence: "Rhode Island", Salem: "Oregon", Jackson: "Mississippi", Columbia: "South Carolina", Topeka: "Kansas",
+  Hartford: "Connecticut", Springfield: "Illinois", Lansing: "Michigan", Albany: "New York", Trenton: "New Jersey",
+  "Santa Fe": "New Mexico", Bismarck: "North Dakota", Cheyenne: "Wyoming", "Carson City": "Nevada",
+  Olympia: "Washington", Harrisburg: "Pennsylvania", Charleston: "West Virginia", Concord: "New Hampshire",
+  "Jefferson City": "Missouri", Annapolis: "Maryland", Dover: "Delaware", Juneau: "Alaska", Helena: "Montana",
+  Frankfort: "Kentucky", Augusta: "Maine", Pierre: "South Dakota", Montpelier: "Vermont",
+};
+
+/**
+ * A capital with its state, as addresses write it: "Honolulu, Hawaii", "Honolulu, HI" ("honolulu hi" too: the comma is
+ * no letter). The top 10 have these among their redirects; ranks 11+ get none (coverage audit, Dec 14: "raleigh, nc"
+ * and "honolulu, hawaii" were only offered). `short` adds a capital's other names: "ATX", "St. Paul".
+ */
+function capitalAliases(short: Record<string, string[]>): Record<string, string[]> {
+  const code = new Map(US_STATE_CODES);
+  return Object.fromEntries(
+    Object.entries(STATE_CAPITALS).map(([city, state]) => {
+      const names = [city, ...(city === "Saint Paul" ? ["St. Paul"] : [])];
+      return [city, [...(short[city] ?? []), ...names.flatMap((n) => [`${n}, ${state}`, `${n}, ${code.get(state)}`])]];
+    }),
+  );
+}
 
 export const TOPICS: Topic[] = [
   // Geography
@@ -7091,15 +7128,16 @@ export const TOPICS: Topic[] = [
       ).flatMap(([city, state, code]) => [`${city}, ${state}`, `${city}, ${code}`]),
       "Santa Fe Springs", "Jackson Hole",
     ],
-    // Short forms people use. Ranks 11+ get no redirects.
-    aliases: {
+    // Short forms people use, and each capital with its state (`capitalAliases`). Ranks 11+ get no redirects.
+    aliases: capitalAliases({
       Phoenix: ["PHX"],
+      Austin: ["ATX"],
       "Oklahoma City": ["OKC"],
       Indianapolis: ["Indy"],
       Atlanta: ["ATL"],
       "Saint Paul": ["St. Paul", "St Paul"],
       "Salt Lake City": ["SLC", "Salt Lake"],
-    },
+    }),
     // Redirects to the capitals that name a building, a person, a group or an event in the city, or its people. Then
     // the category and a state ("capital of georgia" scored Atlanta: list judge, Dec 14; validate.ts
     // `nounPlaceAliases`).
@@ -7141,12 +7179,13 @@ export const TOPICS: Topic[] = [
     // The table puts the Italian name in brackets, which the name loses; ranks 11+ get no redirects.
     aliases: {
       Rome: ["Roma"],
-      Milan: ["Milano"],
+      // Milan and Venice by their German names too (coverage audit, Dec 14).
+      Milan: ["Milano", "Mailand"],
       Naples: ["Napoli"],
       Turin: ["Torino"],
       Genoa: ["Genova"],
       Florence: ["Firenze"],
-      Venice: ["Venezia", "Mestre"],
+      Venice: ["Venezia", "Mestre", "Venedig"],
       Padua: ["Padova"],
       Syracuse: ["Siracusa"],
       Mantua: ["Mantova"],
@@ -7183,7 +7222,10 @@ export const TOPICS: Topic[] = [
     // Ember's figures for the end of 2025: China has more than all the others together. France (#10, 31.23 GW) leads
     // South Korea (#11, 30.35 GW) by 0.88 GW; Italy and Australia (#8 and #9) are 0.12 GW apart. Rows the page marks
     // with another year ("United Arab Emirates (2024)", "Algeria (2026)") are left out of the ranking and show that
-    // year's figure.
+    // year's figure. Those can only have grown since: the UAE's 6.50 GW (2024) beats #29 Romania's 6.24, and the
+    // Gulf states build fast, so the ranking stops at #17 (Taiwan, 15.47 GW: more than twice the UAE's and Saudi
+    // Arabia's 2024 figures). Past it, a row shows its figure with no rank (`rankedTop`; coordinator, Dec 14).
+    rankedTop: 17,
     tables: [0],
     name: "Country",
     value: "Cap. (GW)",
@@ -7216,9 +7258,12 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 countries with the most active-duty military personnel (not reserves or paramilitary; IISS 2025)",
     page: "List of countries by number of military and paramilitary personnel",
     // Active troops only, by the IISS's Military Balance 2025, which every row from #1 to #23 cites. South Korea (#10,
-    // 500,000) leads Vietnam (#11, 450,000) by 50,000; Ethiopia (#9) has 503,000. The 47 smaller forces the page takes
-    // from the 2024 edition (Israel, Morocco, Iraq) and the countries with no army (or no figure) are left out of the
-    // ranking: the first show their 2024 figure, the others say why they have none.
+    // 500,000) leads Vietnam (#11, 450,000) by 50,000; Ethiopia (#9) has 503,000. The 47 forces the page takes from the
+    // 2024 edition (Israel, Morocco, Iraq) and the countries with no army (or no figure) are left out of the ranking:
+    // the first show their 2024 figure, the others say why they have none. Morocco's 195,800 (2024) is more than #24
+    // Germany's 179,850, so the ranking stops at #23 (France, 202,000) and the rows past it show their figure with no
+    // rank (`rankedTop`; coordinator, Dec 14).
+    rankedTop: 23,
     tables: [0],
     name: "Country",
     value: "Active military",
@@ -7247,11 +7292,28 @@ export const TOPICS: Topic[] = [
     // The rest have no army (Andorra, Liechtenstein, Tuvalu) or are ones the page leaves out ("Not included in the list
     // are the militaries of ... Andorra, Bhutan, Comoros, Eswatini, Monaco ... and Tonga").
     unlistedValue: "not counted",
-    // Armed forces by name, as "indian army" and "us military" already read (list judge, Dec 14).
+    // Armed forces by name, as "indian army" and "us military" already read (list judge, Dec 14). The lexicon gives
+    // armed forces no country (aliases.ts `armedForce`), so the names military-spending's redirects give are here too:
+    // until Dec 14 they reached this list only through the lexicon.
     aliases: {
       China: ["PLA", "People's Liberation Army"],
       "North Korea": ["KPA", "Korean People's Army"],
       Israel: ["IDF", "Israel Defense Forces", "Israeli Defense Forces"],
+      Russia: [
+        "Russian Armed Forces", "Russian military", "Armed Forces of the Russian Federation", "Russian Federation Armed Forces",
+        "Russian Defence Forces", "Russia armed forces", "Russia military", "Russian Federation Army",
+      ],
+      Japan: [
+        "Japan Self-Defense Forces", "Japanese Self-Defense Forces", "Japan Self-Defence Forces", "Japanese Self-Defence Forces",
+        "Japanese armed forces", "Japanese military", "Japanese Defense Force", "Japanese Defence Force",
+      ],
+      Australia: ["Australian Defence Force"],
+      Netherlands: ["Netherlands Armed Forces"],
+      Algeria: ["Algerian People's National Army"],
+      Singapore: ["Singapore Armed Forces"],
+      Pakistan: ["Pakistan Armed Forces"],
+      Kuwait: ["Kuwait Armed Forces"],
+      Iraq: ["Iraqi Armed Forces"],
     },
     // Armed groups and alliances are no country: free, said plainly ("taliban" offered Taiwan).
     knownNames: ["Taliban", "Hamas", "Hezbollah", "Houthis", "Wagner Group", "ISIS", "Islamic State", "al-Qaeda", "NATO"],
@@ -7311,6 +7373,9 @@ export const TOPICS: Topic[] = [
     metric: "Worldwide box office as director (US$)",
     dataAsOf: "December 2026",
     people: true,
+    fullPool:
+      "the table's top 50 and every director outside it whose article gives a career total; the famous rest are known " +
+      "names, free",
     // The brothers' row names them both; the table's link is Anthony's.
     rename: { "Anthony Russo": "Anthony and Joe Russo" },
     articles: { "Anthony and Joe Russo": "Russo brothers" },
@@ -7327,6 +7392,8 @@ export const TOPICS: Topic[] = [
       "David Yates": ["Yates", "David Yeats", "Yeats"],
       "Tim Burton": ["Burton"],
       "James Cameron": ["Jim Cameron"],
+      // As it sounds (coverage audit, Dec 14).
+      "Jon Favreau": ["Favro", "Jon Favro"],
     },
     // Redirects that name a relative, a company, a film or book, or a song.
     junkAliases: [
@@ -7340,7 +7407,7 @@ export const TOPICS: Topic[] = [
     // Directors the table (top 50) leaves out, by the career total their article gives: all below #50's $2.68 billion,
     // so shown without a rank (others may come between: "Tarantino #53" was made up, list judge, Dec 14). Free, as
     // known names said plainly: the famous ones whose article gives no total (Scorsese, Kubrick, Hitchcock, Spike Lee,
-    // Gerwig; searched Dec 14). So the pool stays at 57 (scripts/validate.test.ts names it).
+    // Gerwig; searched Dec 14). So the pool stays at 57 (`fullPool`).
     textRows: [
       { name: "Steven Soderbergh", page: "Steven Soderbergh", value: "US$2.2 billion", says: "His films have grossed over US$2.2 billion worldwide", unranked: true },
       { name: "David Fincher", page: "David Fincher", value: "$2.1 billion", says: "his films have collectively grossed over $2.1 billion worldwide", unranked: true },
@@ -7449,15 +7516,16 @@ export const TOPICS: Topic[] = [
     unit: " billion",
     dataAsOf: "2026 (fiscal years ended by March 31, 2026)",
     aliases: {
-      Alphabet: ["Google", "Alphabet Inc."],
+      // Its ticker, TSMC's slip and short form, IBM's nickname (coverage audit, Dec 14).
+      Alphabet: ["Google", "Alphabet Inc.", "GOOG"],
       "Meta Platforms": ["Meta", "Facebook"],
       Foxconn: ["Hon Hai", "Hon Hai Precision Industry"],
       "Samsung Electronics": ["Samsung"],
-      TSMC: ["Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing Company"],
+      TSMC: ["Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing Company", "TMSC", "Taiwan Semi"],
       // Dell was Dell Computer until 2003; the others by their full names (judge, Dec 14).
       "Dell Technologies": ["Dell", "Dell Computer", "Dell Computers", "Dell Inc."],
       Cisco: ["Cisco Systems"],
-      IBM: ["International Business Machines"],
+      IBM: ["International Business Machines", "Big Blue"],
       Sony: ["Sony Group"],
       "LG Electronics": ["LG"],
       "SK Hynix": ["Hynix"],
@@ -7495,7 +7563,7 @@ export const TOPICS: Topic[] = [
       "Facebook’s stock", "Metas stock", "Hacker Way", "One Hacker Way", "1 Hacker Way", "Facebook Gameroom",
       "Huawei E172", "Huawei E160", "Spice Up", "HUAWEI G750-T00", "Emotion User Interface", "Huawei Routers",
       "HUAWEI TAG-L21", "Huawei v. United States", "MetaERP", "Huawei Video", "WaferTech", "TSMC Washington", "FX100",
-      "Dell EMC Services", "GOOG",
+      "Dell EMC Services",
     ],
   },
   {
@@ -7545,9 +7613,12 @@ export const TOPICS: Topic[] = [
     page: "List of best-selling Nintendo Switch video games",
     // The publishers' own figures for September 30, 2026: Nintendo's for its top 10 and its new games (Super Mario Party
     // Jamboree, Pokémon Legends: Z-A, Tomodachi Life), Capcom's for its three. New Super Mario Bros. U Deluxe (#10,
-    // 19.22 million) leads Super Mario Party Jamboree (#11, 10.73 million). Rows whose latest figure is from another
-    // day are left out of the ranking and show it with its month: Nintendo Switch Sports' 18.32 million is from March
-    // 2026, when it was #11 (Nintendo's September list of its top sellers stops at New Super Mario Bros. U Deluxe).
+    // 19.22 million) is the last of Nintendo's September list of its top sellers. Rows whose latest figure is from
+    // another day show it with its month: Nintendo Switch Sports' 18.32 million is from March 2026, when it was #11.
+    // Those older figures only grow, so past #10 no rank is sure: Super Mario Bros. Wonder's 17.44 million (March 2026)
+    // beats every September row past it (Jamboree's 10.73 million). Ranked to #10 only (`rankedTop`); the rest show
+    // their figure with no rank (coordinator, Dec 14: "outside the top 17" was false for a dozen bigger sellers).
+    rankedTop: 10,
     tables: [0],
     name: "Title",
     value: "Copies sold",
@@ -7583,7 +7654,7 @@ export const TOPICS: Topic[] = [
         "Smash Brothers",
       ],
       "The Legend of Zelda: Breath of the Wild": ["Breath of the Wild", "BOTW", "Zelda Breath of the Wild", "Zelda BOTW"],
-      "Super Mario Odyssey": ["Mario Odyssey"],
+      "Super Mario Odyssey": ["Mario Odyssey", "SMO"],
       "Pokémon Scarlet and Violet": ["Pokemon Scarlet", "Pokemon Violet", "Scarlet and Violet", "Pokemon SV"],
       "Pokémon Sword and Shield": ["Pokemon Sword", "Pokemon Shield", "Sword and Shield", "SwSh"],
       "Pokémon Legends: Z-A": ["Pokémon ZA"],
@@ -7592,6 +7663,8 @@ export const TOPICS: Topic[] = [
       "New Super Mario Bros. U Deluxe": ["New Super Mario Bros U", "New Super Mario Bros", "NSMBU", "NSMBU Deluxe"],
       "Nintendo Switch Sports": ["Switch Sports"],
       "Super Mario Bros. Wonder": ["Mario Wonder", "Mario Bros Wonder"],
+      // As fans shorten them (coverage audit, Dec 14).
+      "Pokémon Brilliant Diamond and Shining Pearl": ["BDSP", "Pokémon BDSP"],
     },
     // Redirects that name a song, a cereal, a kind of Pokémon, or a plain word ("ultimate").
     junkAliases: ["Ultimate", "Let's Do the Odyssey", "Jump Up, Super Star", "Jump Up Superstar", "Super Mario Cereal", "Paradox Pokémon"],
@@ -7634,13 +7707,12 @@ export const TOPICS: Topic[] = [
     universeCategories: ["Studio Ghibli animated films"],
     categorySkip:
       /^(Short films by Studio Ghibli|Boro the Caterpillar|Hoshi o Katta Hi|Iblard Jikan|Koro's Big Day Out|Kūsō no Sora Tobu Kikaitachi|Looking for a Home|Mizugumo Monmon|On Your Mark|Sora Iro no Tane|A Sumo Wrestler's Tail|The Whale Hunt|The Red Turtle)( \(.*\))?$/,
-    // Famous anime films no table lists: answers outside the ranking.
+    // Famous anime films no table lists: answers outside the ranking, with the gross their article gives.
     more: {
       Akira: [],
       "Ghost in the Shell": [],
       "Perfect Blue": [],
       Paprika: [],
-      "Millennium Actress": [],
       "Tokyo Godfathers": [],
       "A Silent Voice": [],
       "The Girl Who Leapt Through Time": [],
@@ -7649,12 +7721,8 @@ export const TOPICS: Topic[] = [
       "The Boy and the Beast": [],
       Mirai: [],
       Belle: [],
-      "5 Centimeters per Second": [],
-      "The Garden of Words": [],
       "Look Back": [],
-      "Josee, the Tiger and the Fish": [],
       Promare: [],
-      Redline: [],
       "Lupin III: The Castle of Cagliostro": ["The Castle of Cagliostro"],
       "Dragon Ball Z: Battle of Gods": ["Battle of Gods"],
       "My Hero Academia: Heroes Rising": ["Heroes Rising"],
@@ -7672,18 +7740,50 @@ export const TOPICS: Topic[] = [
       "The Girl Who Leapt Through Time": "The Girl Who Leapt Through Time (2006 film)",
       Mirai: "Mirai (2018 film)",
       Belle: "Belle (2021 film)",
-      "Look Back": "Look Back (film)",
-      Redline: "Redline (2009 film)",
-      "Josee, the Tiger and the Fish": "Josee, the Tiger and the Fish (2020 film)",
+      "Look Back": "Look Back (2024 film)",
     },
+    // Misses with no figure from the tables or an infobox in dollars read "outside the top 36" and nothing more
+    // (coverage audit, Dec 14): the gross their article states, checked at build. A figure in yen is the Japanese box
+    // office and says so ("Japan only", as switch-games writes it); it scores on Blitz in dollars at the year's average
+    // rate (Federal Reserve: ¥168.35 to the dollar in 1986, 128.17 in 1988, 134.59 in 1991, 102.18 in 1994, 121.06 in
+    // 1997, 116.31 in 2006), or at the rate the article gives. Earwig's "worldwide total of US$842,744" leaves out
+    // Japan, where it made ¥300 million.
+    textRows: [
+      { name: "Castle in the Sky", page: "Castle in the Sky", value: "¥1.16 billion", says: "earning an estimated ¥1.16 billion at the box office", year: "Japan only, 1986", n: 6_890_407, unranked: true },
+      { name: "Grave of the Fireflies", page: "Grave of the Fireflies", value: "¥1.7 billion", says: "was a modest success at the Japanese box office, grossing ¥1.7 billion", year: "Japan only", n: 13_263_634, unranked: true },
+      { name: "Only Yesterday", page: "Only Yesterday (1991 film)", value: "¥3.18 billion", says: "grossing ¥3.18 billion at the Japanese box office", year: "Japan only", n: 23_627_313, unranked: true },
+      { name: "Pom Poko", page: "Pom Poko", value: "¥4.47 billion", says: "grossing ¥4.47 billion in total box office revenue", year: "Japan only", n: 43_746_330, unranked: true },
+      { name: "Neon Genesis Evangelion: Death and Rebirth", page: "Neon Genesis Evangelion: Death and Rebirth", value: "¥1.87 billion", says: "The feature had a total gross of ¥1.87 billion", year: "Japan only", n: 15_446_886, unranked: true },
+      { name: "The Girl Who Leapt Through Time", page: "The Girl Who Leapt Through Time (2006 film)", value: "¥300 million", says: "¥300 million (Japan)", year: "Japan only", n: 2_579_314, unranked: true },
+      { name: "Earwig and the Witch", page: "Earwig and the Witch", value: "¥300 million", says: "the film grossed ¥300 million (approximately US$2.2 million) domestically", year: "Japan only", n: 2_200_000, unranked: true },
+      { name: "My Neighbors the Yamadas", page: "My Neighbors the Yamadas", value: "US$11.91 million", says: "¥1.56 billion(US$11.91 million)", unranked: true },
+      { name: "Whisper of the Heart", page: "Whisper of the Heart", value: "$34.9 million", says: "It grossed $34.9 million worldwide", unranked: true },
+      { name: "When Marnie Was There", page: "When Marnie Was There (film)", value: "$35,732,996", says: "for a worldwide total of approximately $35,732,996", unranked: true },
+      { name: "Sword Art Online the Movie: Ordinal Scale", page: "Sword Art Online the Movie: Ordinal Scale", value: "$38,256,354", says: "for a worldwide total of $38,256,354", unranked: true },
+      { name: "Look Back", page: "Look Back (2024 film)", value: "US$25.2 million", says: "for a worldwide total of US$25.2 million", unranked: true },
+      { name: "Lupin III: The Castle of Cagliostro", page: "Lupin III: The Castle of Cagliostro", value: "$3,753,200", says: "adding up to at least $3,753,200 grossed in Asia, Italy and the United States", unranked: true },
+      { name: "Tokyo Godfathers", page: "Tokyo Godfathers", value: "$847,106", says: "Box office$847,106", unranked: true },
+    ],
+    // Famous films whose article gives no gross (Redline "was unsuccessful at the box office", Ocean Waves was made for
+    // television), or only a part that reads as the whole (Millennium Actress's US run): real names, free and said
+    // plainly.
+    knownNames: [
+      "Millennium Actress", "5 Centimeters per Second", "The Garden of Words", "Josee, the Tiger and the Fish",
+      "Redline", "Ocean Waves",
+    ],
     values: { kind: "gross", below: "last" },
     knownOnly: [{ tables: [0], name: "Title", where: { col: "Format", match: /Live/ } }],
-    // A French and Japanese co-production, which the page's lists leave out.
-    skip: ["The Red Turtle"],
+    // A French and Japanese co-production, which the page's lists leave out. Ocean Waves is a known name (above).
+    skip: ["The Red Turtle", "Ocean Waves"],
     aliases: {
-      "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": ["Infinity Castle", "Demon Slayer Infinity Castle"],
+      // Both are "the movie": the bigger one first, the other once it is found (coverage audit, Dec 14).
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": [
+        "Infinity Castle", "Demon Slayer Infinity Castle", "Demon Slayer the Movie", "Demon Slayer Movie",
+        "Mugen-jō-hen", "Kimetsu no Yaiba Mugen-jō-hen",
+      ],
       "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train": [
-        "Mugen Train", "Demon Slayer Mugen Train", "Mugen Ressha-hen", "Mugen Ressha",
+        "Mugen Train", "Demon Slayer Mugen Train", "Mugen Ressha-hen", "Mugen Ressha", "Demon Slayer the Movie",
+        "Demon Slayer Movie", "Kimetsu no Yaiba Mugen Ressha-hen", "Gekijōban Kimetsu no Yaiba Mugen Ressha-hen",
       ],
       "Your Name": ["Kimi no Na wa"],
       // The Japanese titles fans write (judge, Dec 14).
@@ -7694,7 +7794,13 @@ export const TOPICS: Topic[] = [
       "Weathering with You": ["Tenki no Ko"],
       "The First Slam Dunk": ["Slam Dunk"],
       "One Piece Film: Red": ["One Piece Red"],
-      "My Neighbor Totoro": ["Totoro"],
+      "My Neighbor Totoro": ["Totoro", "Tonari no Totoro"],
+      // The English release titles and the Japanese ones (coverage audit, Dec 14).
+      Arrietty: ["The Secret World of Arrietty", "Kari-gurashi no Arrietty"],
+      "The Wind Rises": ["Kaze Tachinu"],
+      "A Silent Voice": ["Koe no Katachi"],
+      "Pokémon: The First Movie": ["Mewtwo Strikes Back"],
+      "Jujutsu Kaisen 0": ["JJK 0", "Gekijōban Jujutsu Kaisen 0"],
     },
     // Subtitles that are plain words: "superhero" cost a life at #32, "first movie" at #16 (judge, Dec 14).
     junkAliases: ["Super Hero", "The First Movie"],

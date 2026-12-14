@@ -18,7 +18,7 @@ import { CITY_FORMS, COUNTRY_FORMS, INTENT, NICKNAMES, STATE_FORMS, STATE_NICKNA
 const WORD_CODES = new Set(["IN", "OR", "ME", "HI", "OK", "OH"]);
 import { countryOf, UNIVERSES, US_STATE_CODES, whereIs, type Place, type Region, type Where } from "./gazetteer";
 import {
-  bareWord, baseTitle, blockedAlias, CELEBRITY_JUNK, CITY_JUNK, COMPANY_JUNK, companySuffix, COUNTRY_JUNK, isEnglishWord, junkRedirect,
+  bareWord, baseTitle, blockedAlias, CELEBRITY_JUNK, CITY_JUNK, COMPANY_JUNK, companySuffix, COUNTRY_JUNK, countryJunk, isEnglishWord, junkRedirect,
   mangledForms, otherNamespace, placeholderName,
 } from "./aliases";
 
@@ -1086,7 +1086,10 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
     const row = textRow(await bodyText(page), t, topic.unit, await bodyText(t.recordPage ?? page));
     if (!(row.value < limit)) throw new Error(`textRows "${t.name}": ${t.value} is not below the last ranked row's ${limit}; rank it`);
     const worded = /\b(million|billion|trillion)$/.test(row.valueText);
-    const shown = worded ? (row.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(parseValue(row.valueText)?.value ?? row.value).toLocaleString("en-US") : row.valueText;
+    // A figure in another currency (`n` gives it in the list's) is shown as the text writes it: "¥4.47 billion".
+    const sign = row.valueText.match(/^[$€£]/)?.[0] ?? "";
+    const spelled = sign + Math.round(parseValue(row.valueText)?.value ?? row.value).toLocaleString("en-US");
+    const shown = t.n !== undefined ? t.value : worded ? spelled : row.valueText;
     const entry: Entry = {
       rank: 0,
       name: t.name,
@@ -1486,6 +1489,10 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
   if (rows.length > 10 && sameValue(rows[9], rows[10])) {
     throw new Error(`tie at #10/#11: ${rows[9].name} / ${rows[10].name}`);
   }
+  // Ranked only as deep as the ranking is true (`rankedTop`): the rows past it keep their figure and show no rank.
+  const cut = topic.rankedTop ?? Infinity;
+  if (cut < 10) throw new Error(`rankedTop ${cut} is under 10`);
+  if (rows.length > cut && sameValue(rows[cut - 1], rows[cut])) throw new Error(`tie at the rankedTop cut: ${rows[cut - 1].name} / ${rows[cut].name}`);
 
   const facts = readFacts(topic.id);
   const entries: Entry[] = [];
@@ -1544,7 +1551,7 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
     // its own order has broken its ties already.
     const tied = i >= 10 && !topic.keepOrder && sameValue(row, rows[i - 1]);
     const entry: BuiltEntry = {
-      rank: tied ? entries[i - 1].rank : i + 1,
+      rank: i >= cut ? 0 : tied ? entries[i - 1].rank : i + 1,
       name: row.name,
       aliases: [...aliases],
       value: (row.shown ?? (topic.prefix ?? "") + row.valueText + (topic.unit ?? "")) + (row.note ? ` (${row.note})` : ""),
@@ -1720,6 +1727,18 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
     for (const e of entries) {
       for (const a of e.aliases) if (junk.has(normalize(a))) logDrop(topic.id, e.rank, e.name, a, "listed in junkAliases");
       e.aliases = e.aliases.filter((a) => !junk.has(normalize(a)));
+    }
+  }
+  // A country's migrants, languages, regions, holidays, regimes and periods ("Immigration to Ecuador", "Eastern Burma",
+  // "Sisi regime"): no name of it, and through the lexicon they reached every list of countries (coordinator, Dec 14).
+  // The topic's own aliases are meant.
+  if (hasCountries(topic)) {
+    const meant = new Set(Object.values(topic.aliases ?? {}).flat().map(normalize));
+    for (const e of entries) {
+      if (!countryOf(e.name)) continue;
+      const why = (a: string) => (meant.has(normalize(a)) ? null : countryJunk(a, e.name));
+      for (const a of e.aliases) if (why(a)) logDrop(topic.id, e.rank, e.name, a, why(a)!);
+      e.aliases = e.aliases.filter((a) => !why(a));
     }
   }
   const namesakes = new Map<string, Set<Entry>>();

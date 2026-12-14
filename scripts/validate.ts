@@ -24,8 +24,11 @@ const SHARED_FORMS = [
   "Congo",
   "Congolese",
 ];
-import { bareWord, blockedAlias, companySuffix, gluedAlias, junkRedirect, mangledForms, otherNamespace, placeholderName } from "./aliases";
+import {
+  bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, junkRedirect, mangledForms, otherNamespace, placeholderName,
+} from "./aliases";
 import { citysCountries, countryOf, DIVISIONS, isContinent, MAJOR_CITIES, UNIVERSES, whereIs, type Where } from "./gazetteer";
+import { parseValue } from "./build";
 import { KNOWN_DIR, NOT_PUZZLES } from "./lexicon";
 import { TOPICS, type Topic } from "./topics";
 
@@ -269,6 +272,78 @@ export function textRowsBelowTable(p: Pick<Puzzle, "answers" | "extras">, topic?
   const all = [...p.answers, ...p.extras];
   const last = Math.max(0, ...all.filter((e) => e.rank > 0 && !names.has(normalize(e.name))).map((e) => e.rank));
   return all.filter((e) => e.rank > last && names.has(normalize(e.name))).map((e) => `#${e.rank} ${e.name}`);
+}
+
+/** Lists built from this day fail a country alias that names something of the country's (`countryJunkAliases`). */
+export const COUNTRY_JUNK_FROM = "2026-12-14";
+
+const COUNTRY_JUNK_NAMES = new Set(COUNTRY_JUNK.map(normalize));
+/**
+ * Aliases of a country, on a list with the countries universe, that name its migrants, languages, a region, a holiday,
+ * a regime or a period, or that COUNTRY_JUNK lists: "Immigration to Ecuador", "Eastern Burma", "Free Libya" (coordinator,
+ * Dec 14: from five new lists they spread to every list of countries as that country). The build drops them
+ * (aliases.ts `countryJunk`); an older list keeps them until its next rebuild. The topic's own aliases count as meant.
+ */
+export function countryJunkAliases(p: Pick<Puzzle, "answers" | "extras">, topic?: Pick<Topic, "universe" | "aliases">): string[] {
+  if (![topic?.universe ?? []].flat().includes("countries")) return [];
+  const meant = new Set(Object.values(topic?.aliases ?? {}).flat().map(normalize));
+  const out: string[] = [];
+  for (const e of [...p.answers, ...p.extras]) {
+    if (!countryOf(e.name)) continue;
+    for (const a of e.aliases) {
+      if (meant.has(normalize(a))) continue;
+      const why = COUNTRY_JUNK_NAMES.has(normalize(a)) ? "on COUNTRY_JUNK" : countryJunk(a, e.name);
+      if (why) out.push(`${e.name}: "${a}" (${why})`);
+    }
+  }
+  return out;
+}
+
+/** Lists built from this day fail a rank past 10 that an unranked answer's figure beats (`rankedBelowUnranked`). */
+export const RANKED_BELOW_FROM = "2026-12-14";
+
+const MONTH = "January|February|March|April|May|June|July|August|September|October|November|December";
+/** A date and nothing else in brackets after a figure: "(March 2026)", "(2024)". */
+const DATE_ONLY = new RegExp(String.raw`\s*\((?:(?:${MONTH}) )?\d{4}\)$`);
+/**
+ * An entry's figure and its unit, when nothing but a date is written beside it: "17.44 million (March 2026)" is 17.44
+ * million, unit "# ×" (a scale word, any one: "$950 million" and "$1.2 billion" compare). A dated rank ("#3 in 2019")
+ * or a figure with another word in brackets ("Japan only") is none. A bare "123" on a table in millions is another
+ * unit than "43.98 million": its scale is the column's, unwritten.
+ */
+function plainFigure(value: string | undefined, signed = false): { n: number; unit: string } | undefined {
+  if (!value || value.startsWith("#")) return undefined;
+  const core = value.replace(DATE_ONLY, "");
+  if (/[()]/.test(core)) return undefined;
+  const v = parseValue(core, signed);
+  if (!v) return undefined;
+  return { n: v.value, unit: core.replace(/[−-]?[\d.,]+/g, "#").replace(/\b(million|billion|trillion)\b/gi, "×").trim() };
+}
+
+/**
+ * Ranks past 10 that an unranked answer's figure beats, in the same unit: a rank says nothing unranked comes between,
+ * and an unranked answer reads "outside the top N" (coordinator, Dec 14: switch-games ranked its September 2026 rows
+ * #11 to #17, while Super Mario Bros. Wonder's 17.44 million in March 2026, more than #11's 10.73 million, read
+ * "outside the top 17"). A topic ranks only as deep as its ranking is true (`rankedTop`). The top 10 is the list
+ * itself and is left alone.
+ */
+export function rankedBelowUnranked(p: Pick<Puzzle, "answers" | "extras">, topic?: Pick<Topic, "lowerIsBetter" | "signed">): string[] {
+  const all = [...p.answers, ...p.extras];
+  const better = (a: number, b: number) => (topic?.lowerIsBetter ? a < b : a > b);
+  const unranked = all
+    .filter((e) => e.rank === 0 && !e.elsewhere)
+    .map((e) => ({ e, f: plainFigure(e.value, topic?.signed) }))
+    .filter((x): x is { e: Entry; f: { n: number; unit: string } } => !!x.f);
+  const out: string[] = [];
+  for (const e of all.filter((x) => x.rank > 10).sort((a, b) => a.rank - b.rank)) {
+    const f = plainFigure(e.value, topic?.signed);
+    if (!f) continue;
+    const beats = unranked.filter((u) => u.f.unit === f.unit && better(u.f.n, f.n));
+    if (!beats.length) continue;
+    const best = beats.reduce((a, b) => (better(b.f.n, a.f.n) ? b : a));
+    out.push(`#${e.rank} ${e.name} (${e.value}) is below unranked ${best.e.name} (${best.e.value})`);
+  }
+  return out;
 }
 
 /** Lists built from this day fail an alias made of their noun and a place (`nounPlaceAliases`); older ones warn. */
@@ -640,6 +715,16 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   const below = textRowsBelowTable(p, topic);
   if (below.length) {
     warn(`${below.length} text row(s) from other articles rank below the table's last row (${below.join(", ")}): if the table stops at its top N, set \`unranked\``);
+  }
+  const countryJunked = countryJunkAliases(p, topic);
+  if ((p.source?.asOf ?? "") >= COUNTRY_JUNK_FROM) for (const m of countryJunked) err(`country alias that is no name of it: ${m}`);
+  else if (countryJunked.length) {
+    warn(`${countryJunked.length} country alias(es) that name something of the country's; dropped at its next rebuild: ${countryJunked.join("; ")}`);
+  }
+  const rankedBelow = rankedBelowUnranked(p, topic);
+  if ((p.source?.asOf ?? "") >= RANKED_BELOW_FROM) for (const m of rankedBelow) err(`a rank no figure backs: ${m}; set \`rankedTop\``);
+  else if (rankedBelow.length) {
+    warn(`${rankedBelow.length} rank(s) past 10 below an unranked figure; set \`rankedTop\` at its next rebuild: ${rankedBelow.slice(0, 3).join("; ")}`);
   }
   const nounPlace = nounPlaceAliases(p, topic);
   if ((p.source?.asOf ?? "") >= NOUN_PLACE_FROM) for (const m of nounPlace) err(m);

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { countryKey, countryNamed, fnv, isKnownName, isPersonWord, isPlainWord, isSlipOf, trainLexicon, type Lexicon } from "../src/game/junk";
 import { editDistance, judgeGuess, normalize } from "../src/game/match";
 import { capitals, countries, countryOf, DIVISIONS, isBreakaway, usStates } from "./gazetteer";
-import { COUNTRY_JUNK } from "./aliases";
+import { armedForce, COUNTRY_JUNK, countryJunk } from "./aliases";
 import { COUNTRY_FORMS } from "./intent";
 import { TOPICS } from "./topics";
 import type { Entry, Puzzle } from "../src/game/types";
@@ -191,7 +191,9 @@ const ofCountries = (p: Puzzle) => /^countries\b/.test(normalize(p.noun ?? ""));
  *
  * One list's name is enough (coordinator, Dec 6: peak-countries' "Qirghizistan" and "Nepalese Republic" must find
  * their country on every list of countries), but not a name on the country junk list (COUNTRY_JUNK: a built list keeps
- * one until its next rebuild). Left out: forms that name a language ("russian" stays free on languages-countries), the
+ * one until its next rebuild), nor one of that shape (`countryJunk`: "Immigration to Ecuador", "Eastern Burma"), nor an
+ * armed force (`armedForce`: "Israel Defense Forces" is military-personnel's alias, no name of Israel on
+ * ballon-dor-countries; coordinator, Dec 14). Left out: forms that name a language ("russian" stays free on languages-countries), the
  * UK's nations and other parts of countries (SUBDIVISIONS: "wales" is not the UK on golf-countries, where England and
  * Scotland rank), a form two countries share ("Congo"), another country's own name, and an entry named by a short
  * code ("ROC", the Russian athletes on winter-olympics-countries, is no Taiwan), and a name of a row of its own on a
@@ -204,7 +206,7 @@ export function countryAliases(dir: string): [string, string][] {
   const claims = new Map<string, Set<string>>();
   const claim = (form: string, country: string) => {
     const f = normalize(form);
-    if (!f) return;
+    if (!f || armedForce(form) || countryJunk(form, country)) return;
     let of = claims.get(f);
     if (!of) claims.set(f, (of = new Set()));
     of.add(normalize(country));
@@ -323,8 +325,9 @@ function entryCountry(e: Entry, p: Puzzle): string | undefined {
 
 /**
  * Each name country lists give a country (`entryCountry`), normalized, as first written, with every country it is
- * given to; but a name on the country junk list (COUNTRY_JUNK, `junk: false`), which a built list keeps until its next
- * rebuild and the lexicon gives no country (`countryAliases`).
+ * given to; but a name on the country junk list or of its shape, or an armed force (COUNTRY_JUNK, `countryJunk`,
+ * `armedForce`; `junk: false`), which a built list keeps until its next rebuild and the lexicon gives no country
+ * (`countryAliases`).
  */
 function countryListForms(puzzles: Puzzle[], junk = true): Map<string, { text: string; countries: Set<string> }> {
   const skip = new Set(junk ? [] : COUNTRY_JUNK.map(normalize));
@@ -335,7 +338,7 @@ function countryListForms(puzzles: Puzzle[], junk = true): Map<string, { text: s
       if (!c) continue;
       for (const a of [e.name, ...e.aliases]) {
         const s = normalize(a);
-        if (!s || skip.has(s)) continue;
+        if (!s || skip.has(s) || (!junk && (armedForce(a) || countryJunk(a, e.name)))) continue;
         if (!forms.has(s)) forms.set(s, { text: a, countries: new Set() });
         forms.get(s)!.countries.add(c);
       }

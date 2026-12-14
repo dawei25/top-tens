@@ -125,6 +125,40 @@ describe("a country's other names, with the lexicon retrained on the bank as it 
   ])("%s: %s -> %s (a list that takes every country)", (id, guess, want) => {
     expect(read(id, guess)).toBe(want);
   });
+
+  // Dec 14 (coordinator's old-vs-new compare): military-personnel's names for armed forces and the new lists' junk
+  // redirects became country aliases, so on every list of countries "israeli defense forces" offered Israel, "people's
+  // liberation army" China, "immigration to ecuador" Ecuador: a life if confirmed. An armed force is no name of its
+  // country (aliases.ts `armedForce`), nor are its migrants, languages, regions, a movement or a regime (`countryJunk`,
+  // COUNTRY_JUNK). They stay known names, free; military-personnel keeps its own.
+  it.each([
+    ["ballon-dor-countries", "israeli defense forces", "Israel"],
+    ["ballon-dor-countries", "people's liberation army", "China"],
+    ["countries-area", "korean people's army", "North Korea"],
+    ["countries-area", "sudanese armed forces", "Sudan"],
+    ["countries-area", "royal bahamas defence force", "Bahamas"],
+    ["countries-area", "ethiopian national defense force", "Ethiopia"],
+    ["beer-per-capita", "uganda people's defence force", "Uganda"],
+    ["countries-area", "japanese military", "Japan"],
+    ["countries-area", "immigration to ecuador", "Ecuador"],
+    ["countries-area", "north corean languages", "North Korea"],
+    ["countries-area", "eastern burma", "Myanmar"],
+    ["countries-area", "free libya", "Libya"],
+    ["countries-area", "free democratic libya", "Libya"],
+  ])("%s: %s is no name of %s", (id, guess, country) => {
+    expect(read(id, guess)).not.toContain(country);
+  });
+  it.each([
+    ["military-personnel", "people's liberation army", "correct China"],
+    ["military-personnel", "israel defense forces", "near Israel"],
+    // A country's formal names still reach it on every list of countries.
+    ["countries-area", "kingdom of cambodia", "near? Cambodia"],
+    ["countries-area", "korea dpr", "near? North Korea"],
+    ["countries-area", "republic of the union of myanmar", "near? Myanmar"],
+    ["countries-area", "republica bolivariana de venezuela", "near? Venezuela"],
+  ])("%s: %s -> %s", (id, guess, want) => {
+    expect(read(id, guess)).toBe(want);
+  });
   /** Losses a retrain may take while a matcher change is pending: none now. */
   const PENDING = new Set<string>();
 

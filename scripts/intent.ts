@@ -203,7 +203,11 @@ const BASE_COUNTRY_FORMS: string[][] = [
   ["Soviet Union", "USSR", "U.S.S.R.", "Soviet", "CCCP"],
   ["South Korea", "Korea", "Republic of Korea", "ROK", "S. Korea"],
   ["North Korea", "DPRK", "Democratic People's Republic of Korea", "N. Korea"],
-  ["DR Congo", "Democratic Republic of the Congo", "DRC", "Congo-Kinshasa", "Zaire", "Congo DR", "DR of Congo"],
+  // Its French initials and its colonial name, as players write them (coverage audit, Dec 14: africa-area).
+  [
+    "DR Congo", "Democratic Republic of the Congo", "DRC", "Congo-Kinshasa", "Zaire", "Congo DR", "DR of Congo", "RDC",
+    "Belgian Congo",
+  ],
   ["Republic of the Congo", "Congo-Brazzaville", "Congo Republic", "Republic of Congo"],
   ["Ivory Coast", "Côte d'Ivoire", "Cote d'Ivoire"],
   ["Czech Republic", "Czechia", "Czech"],
@@ -296,6 +300,8 @@ export const CITY_FORMS: string[][] = [
   ["Detroit", "Motor City", "Motown"],
   ["Houston", "H-Town"],
   ["Boston", "Beantown"],
+  // "eternal city" found nothing on italy-cities (coverage audit, Dec 14).
+  ["Rome", "Eternal City", "The Eternal City"],
   ["Atlanta", "ATL"],
   ["Oklahoma City", "OKC"],
   ["Salt Lake City", "SLC"],
@@ -592,7 +598,8 @@ export const NICKNAMES: Record<string, string[]> = {
 export const STATE_FORMS: Record<string, string[]> = {
   Massachusetts: ["Mass"],
   California: ["Cali"],
-  Washington: ["Washington State"],
+  // "wa state" and "wash." found nothing on state-income (coverage audit, Dec 14); "Wash." is the AP's abbreviation.
+  Washington: ["Washington State", "WA State", "Wash."],
   "New York": ["New York State", "NY State"],
   Virginia: ["Virgina"],
   // The direction shortened, as on forms: "n carolina", "w. virginia" (first-states judge, Dec 11), "so carolina" (the

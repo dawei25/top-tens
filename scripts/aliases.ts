@@ -5,6 +5,7 @@
 // guard: a word the entry's own names use is never evidence against an alias.
 import { createRequire } from "node:module";
 import { normalize } from "../src/game/match";
+import { countryOf } from "./gazetteer";
 
 const require = createRequire(import.meta.url);
 
@@ -432,7 +433,54 @@ export const COUNTRY_JUNK = [
   // ("aiyl" alone gave Kyrgyzstan); an old name for a region of Iran on Tajikistan.
   "Mongolian cyclone", "Mongolia national amateur boxing athletes", "Western Mongolia", "Mohron ync", "Aiyl okmotu",
   "Ayıl ökmötü", "Ayil ökmötü", "Okmotu", "Aiyl", "North Persia",
+  // The new lists of Dec 12-13 (coordinator, Dec 14): Libya's rebel government of 2011, which a pattern can't tell
+  // from "Free China" (Taiwan, a name it went by); a joke (Liechtenstein has no army).
+  "Free Libya", "Free Democratic Libya", "Liechtenstein Air Force",
 ];
+
+/**
+ * A country's armed forces by name: "Israel Defense Forces", "People's Liberation Army", "Sudanese Armed Forces",
+ * "Japanese military". An alias on a list of armies (military-personnel's "PLA"), never a name of the country on
+ * another list: the lexicon gives none of them a country (`countryAliases`; coordinator, Dec 14: "israeli defense
+ * forces" put Israel in the box on ballon-dor-countries).
+ */
+export function armedForce(alias: string): boolean {
+  return /\b(armed forces?|defen[cs]e forces?|army|armies|navy|naval forces?|air forces?|military|militia|marine corps|gendarmerie|security forces?)\b/i.test(
+    alias,
+  );
+}
+
+const DIRECTION = /^(east|eastern|west|western|north|northern|south|southern|central|upper|lower)\s+(.+)$/i;
+/** Countries' names with a direction that they go or went by: kept, though a direction and a country's name. */
+const DIRECTION_NAMES = new Set(["West Germany", "North Sudan", "Northern Sudan", "North Azerbaijan", "Northern Azerbaijan"].map(normalize));
+/** Words of a bare class of state, which names no one country: "Democratic People's Republic". */
+const STATE_CLASS = new Set("the of democratic peoples people republic socialist federal islamic arab union state states kingdom".split(" "));
+
+/**
+ * Why a redirect to a country's article is no name of the country, by its shape, or null: its migrants ("Immigration
+ * to Ecuador"), its languages ("North Corean languages"), a region of it ("Eastern Burma", "East Congo": a direction
+ * and a country's name that is no country's name itself), a holiday ("Ecuadorian Independence Day"), a regime ("Sisi
+ * regime"), a period ("Fifth Republic of Venezuela") or a bare class of state ("Democratic People's Republic").
+ * `country` is the entry's name. Dropped on every list with the countries universe, and the lexicon gives none of
+ * them a country (coordinator, Dec 14: from five new lists they spread to every list of countries through
+ * `countryAliases`). A country named with a direction ("South Sudan") keeps its region forms ("Southern Sudanese").
+ */
+export function countryJunk(alias: string, country: string): string | null {
+  const a = alias.trim();
+  if (/^(immigration|emigration|migration)\s+(to|from|in|into)\b/i.test(a)) return "its migrants, not the country";
+  if (/\blanguages?\b/i.test(a)) return "its languages, not the country";
+  if (/\sday$/i.test(a)) return "a holiday, not the country";
+  if (/\b(regime|junta|dictatorship)$/i.test(a)) return "a regime, not the country";
+  if (/^(the\s+)?(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+republic\b/i.test(a)) return "a period, not the country";
+  if (countryOf(a)) return null;
+  const words = normalize(a).split(" ").filter(Boolean);
+  if (words.length > 1 && words.every((w) => STATE_CLASS.has(w))) return "a class of state, not the country";
+  const region = a.match(DIRECTION);
+  if (region && countryOf(region[2]) && !DIRECTION.test(country) && !DIRECTION.test(countryOf(country)?.name ?? "")) {
+    if (!DIRECTION_NAMES.has(normalize(a))) return "a region, not the country";
+  }
+  return null;
+}
 
 let english: Set<string> | undefined;
 
