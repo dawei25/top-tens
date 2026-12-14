@@ -18,7 +18,7 @@ import { CITY_FORMS, COUNTRY_FORMS, INTENT, NICKNAMES, STATE_FORMS, STATE_NICKNA
 const WORD_CODES = new Set(["IN", "OR", "ME", "HI", "OK", "OH"]);
 import { countryOf, UNIVERSES, US_STATE_CODES, whereIs, type Place, type Region, type Where } from "./gazetteer";
 import {
-  bareWord, baseTitle, blockedAlias, CELEBRITY_JUNK, CITY_JUNK, COMPANY_JUNK, companySuffix, COUNTRY_JUNK, isEnglishWord, junkRedirect,
+  bareWord, baseTitle, blockedAlias, CELEBRITY_JUNK, CITY_JUNK, COMPANY_JUNK, companySuffix, COUNTRY_JUNK, countryJunk, isEnglishWord, junkRedirect,
   mangledForms, otherNamespace, placeholderName,
 } from "./aliases";
 
@@ -1720,6 +1720,18 @@ async function buildPuzzle(topic: Topic): Promise<BuiltPuzzle> {
     for (const e of entries) {
       for (const a of e.aliases) if (junk.has(normalize(a))) logDrop(topic.id, e.rank, e.name, a, "listed in junkAliases");
       e.aliases = e.aliases.filter((a) => !junk.has(normalize(a)));
+    }
+  }
+  // A country's migrants, languages, regions, holidays, regimes and periods ("Immigration to Ecuador", "Eastern Burma",
+  // "Sisi regime"): no name of it, and through the lexicon they reached every list of countries (coordinator, Dec 14).
+  // The topic's own aliases are meant.
+  if (hasCountries(topic)) {
+    const meant = new Set(Object.values(topic.aliases ?? {}).flat().map(normalize));
+    for (const e of entries) {
+      if (!countryOf(e.name)) continue;
+      const why = (a: string) => (meant.has(normalize(a)) ? null : countryJunk(a, e.name));
+      for (const a of e.aliases) if (why(a)) logDrop(topic.id, e.rank, e.name, a, why(a)!);
+      e.aliases = e.aliases.filter((a) => !why(a));
     }
   }
   const namesakes = new Map<string, Set<Entry>>();

@@ -24,7 +24,9 @@ const SHARED_FORMS = [
   "Congo",
   "Congolese",
 ];
-import { bareWord, blockedAlias, companySuffix, gluedAlias, junkRedirect, mangledForms, otherNamespace, placeholderName } from "./aliases";
+import {
+  bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, junkRedirect, mangledForms, otherNamespace, placeholderName,
+} from "./aliases";
 import { citysCountries, countryOf, DIVISIONS, isContinent, MAJOR_CITIES, UNIVERSES, whereIs, type Where } from "./gazetteer";
 import { KNOWN_DIR, NOT_PUZZLES } from "./lexicon";
 import { TOPICS, type Topic } from "./topics";
@@ -269,6 +271,31 @@ export function textRowsBelowTable(p: Pick<Puzzle, "answers" | "extras">, topic?
   const all = [...p.answers, ...p.extras];
   const last = Math.max(0, ...all.filter((e) => e.rank > 0 && !names.has(normalize(e.name))).map((e) => e.rank));
   return all.filter((e) => e.rank > last && names.has(normalize(e.name))).map((e) => `#${e.rank} ${e.name}`);
+}
+
+/** Lists built from this day fail a country alias that names something of the country's (`countryJunkAliases`). */
+export const COUNTRY_JUNK_FROM = "2026-12-14";
+
+const COUNTRY_JUNK_NAMES = new Set(COUNTRY_JUNK.map(normalize));
+/**
+ * Aliases of a country, on a list with the countries universe, that name its migrants, languages, a region, a holiday,
+ * a regime or a period, or that COUNTRY_JUNK lists: "Immigration to Ecuador", "Eastern Burma", "Free Libya" (coordinator,
+ * Dec 14: from five new lists they spread to every list of countries as that country). The build drops them
+ * (aliases.ts `countryJunk`); an older list keeps them until its next rebuild. The topic's own aliases count as meant.
+ */
+export function countryJunkAliases(p: Pick<Puzzle, "answers" | "extras">, topic?: Pick<Topic, "universe" | "aliases">): string[] {
+  if (![topic?.universe ?? []].flat().includes("countries")) return [];
+  const meant = new Set(Object.values(topic?.aliases ?? {}).flat().map(normalize));
+  const out: string[] = [];
+  for (const e of [...p.answers, ...p.extras]) {
+    if (!countryOf(e.name)) continue;
+    for (const a of e.aliases) {
+      if (meant.has(normalize(a))) continue;
+      const why = COUNTRY_JUNK_NAMES.has(normalize(a)) ? "on COUNTRY_JUNK" : countryJunk(a, e.name);
+      if (why) out.push(`${e.name}: "${a}" (${why})`);
+    }
+  }
+  return out;
 }
 
 /** Lists built from this day fail an alias made of their noun and a place (`nounPlaceAliases`); older ones warn. */
@@ -640,6 +667,11 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   const below = textRowsBelowTable(p, topic);
   if (below.length) {
     warn(`${below.length} text row(s) from other articles rank below the table's last row (${below.join(", ")}): if the table stops at its top N, set \`unranked\``);
+  }
+  const countryJunked = countryJunkAliases(p, topic);
+  if ((p.source?.asOf ?? "") >= COUNTRY_JUNK_FROM) for (const m of countryJunked) err(`country alias that is no name of it: ${m}`);
+  else if (countryJunked.length) {
+    warn(`${countryJunked.length} country alias(es) that name something of the country's; dropped at its next rebuild: ${countryJunked.join("; ")}`);
   }
   const nounPlace = nounPlaceAliases(p, topic);
   if ((p.source?.asOf ?? "") >= NOUN_PLACE_FROM) for (const m of nounPlace) err(m);
