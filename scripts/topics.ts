@@ -7383,9 +7383,10 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 largest countries in Africa by area",
     page: "List of African countries by area",
     // All 54 countries, by the UN Demographic Yearbook's 2021 figures (the page's source "unless otherwise specified";
-    // none of the top 12 is). Ethiopia (#10, 1,104,300 km²) leads Mauritania (#11, 1,030,700) by 73,600 km²; Egypt
-    // (#12) counts its African part only (1,002,450; 1,010,408 with Sinai, which is in Asia). Morocco's figure leaves out
-    // Western Sahara, Somalia's takes in Somaliland.
+    // none of the top 12 is). Ethiopia (#10, 1,104,300 km²) leads Mauritania (#11, 1,030,700) by 73,600 km². Egypt
+    // (#12, 1,002,450) is all of Egypt, Sinai (about 60,000 km², in Asia) included: its African part alone (about
+    // 940,000) would be #13, behind Tanzania (946,088), so only Egypt's own rank depends on it (judge, Dec 14).
+    // Morocco's figure leaves out Western Sahara, Somalia's takes in Somaliland.
     tables: [0],
     name: "Country",
     value: "Africa area",
@@ -7402,8 +7403,11 @@ export const TOPICS: Topic[] = [
     skip: DEPENDENCIES,
     universe: "countries",
     region: "Africa",
-    // Redirects that name clothing, a joke and a past regime, not the country.
-    junkAliases: ["Sudanese clothing", "Doctor Congo", "Seventh Republic"],
+    // Redirects that name clothing, a joke, a past regime, a government and a region, not the country (judge, Dec 14).
+    junkAliases: [
+      "Sudanese clothing", "Doctor Congo", "Seventh Republic", "Sisi regime", "Eastern Democratic Republic of Congo",
+      "East Congo", "Eastern congo",
+    ],
   },
   {
     id: "state-income",
