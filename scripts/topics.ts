@@ -7005,7 +7005,11 @@ export const TOPICS: Topic[] = [
   // estimates in one column), highest-grossing actors (the lead-roles table stops at #10; the all-roles one, 21 rows,
   // is led by Stan Lee's cameos and voice actors, with no other source for the rest), Muslims by country (mixed sources
   // and years, ranges) and islands by country (the page says its counts use different rules and "can't necessarily be
-  // compared").
+  // compared"). Second round: most translated authors (the Index Translationum table is a top 10 and no other page
+  // ranks authors by translations), bird species by country (no table counts them for every country; Megadiverse
+  // countries covers only 20), French speakers by country (the OIF table is tagged as not from the official 2022 OIF
+  // report) and oil companies by revenue (the 2023 column holds 2022's figures for Saudi Aramco, ExxonMobil, Shell,
+  // BP and Chevron: years mixed).
   {
     id: "state-capitals",
     debut: true,
@@ -7274,6 +7278,301 @@ export const TOPICS: Topic[] = [
       "Antoine Fuqua", "Brett Ratner", "Jay Roach", "Paul Feig", "Mike Newell", "Catherine Hardwicke", "Makoto Shinkai",
       "Mamoru Hosoda", "Zhang Yimou", "Stephen Chow", "Rajkumar Hirani", "Jiaozi",
     ],
+  },
+  // Dec 14, second round: more candidates for the week of Dec 28 and later (the dropped ones are in the comment above
+  // state-capitals).
+  {
+    id: "africa-area",
+    debut: true,
+    category: "Geography",
+    title: "Largest African countries by area",
+    noun: "countries",
+    prompt: "Name the 10 largest countries in Africa by area",
+    page: "List of African countries by area",
+    // All 54 countries, by the UN Demographic Yearbook's 2021 figures (the page's source "unless otherwise specified";
+    // none of the top 12 is). Ethiopia (#10, 1,104,300 km²) leads Mauritania (#11, 1,030,700) by 73,600 km²; Egypt
+    // (#12) counts its African part only (1,002,450; 1,010,408 with Sinai, which is in Asia). Morocco's figure leaves out
+    // Western Sahara, Somalia's takes in Somaliland.
+    tables: [0],
+    name: "Country",
+    value: "Africa area",
+    metric: "Area",
+    unit: " km²",
+    dataAsOf: "2021 (UN Demographic Yearbook)",
+    rankedOnly: true,
+    rename: {
+      "Democratic Republic of Congo": "Democratic Republic of the Congo",
+      "Republic of Congo": "Republic of the Congo",
+      "Guinea Bissau": "Guinea-Bissau",
+    },
+    // Dependencies (Réunion, Mayotte, Saint Helena) and Western Sahara, which the table leaves out, are free.
+    skip: DEPENDENCIES,
+    universe: "countries",
+    region: "Africa",
+    // Redirects that name clothing, a joke and a past regime, not the country.
+    junkAliases: ["Sudanese clothing", "Doctor Congo", "Seventh Republic"],
+  },
+  {
+    id: "state-income",
+    debut: true,
+    category: "Geography",
+    title: "US states with the highest household income",
+    noun: "US states",
+    prompt: "Name the 10 US states with the highest median household income (Census Bureau survey, 2023)",
+    page: "List of U.S. states and territories by income",
+    // The American Community Survey's one-year estimates for 2023 (Census table S1901, the column's source), the same
+    // survey for every state. Connecticut (#10, $91,665) leads Virginia (#11, $89,931) by $1,734; Colorado (#9) has
+    // $92,911. DC ($108,210) would top it but is no state: free, as on the other state lists ("not one of the 50 US
+    // states"), and so are the territories.
+    tables: [0],
+    name: "States and D.C.",
+    value: "2023",
+    metric: "Median household income (2023)",
+    dataAsOf: "2023",
+    universe: "us-states",
+    skip: ["United States", "Washington, D.C.", ...NOT_STATES],
+    junkAliases: STATE_JUNK,
+  },
+  {
+    id: "tech-companies",
+    debut: true,
+    category: "Business",
+    title: "Largest tech companies by revenue",
+    noun: "tech companies",
+    prompt: "Name the 10 tech companies with the most revenue (Fortune Global 500, 2026; Amazon counts as a retailer)",
+    page: "List of largest technology companies by revenue",
+    // Fortune's 2026 Global 500, its technology sector: revenue for fiscal years that ended by March 31, 2026, every row
+    // from the same list. Dell (#10, $113.5 billion) leads Tencent (#11, $104.6 billion) by $8.9 billion; Huawei and
+    // TSMC (#8 and #9) are $0.3 billion apart. The page's older lists (2018 to 2025) name no company the 2026 one lacks
+    // but Amazon and JD.com, which Fortune now files under retailing.
+    tables: [0],
+    name: "Company",
+    value: "Revenue",
+    metric: "Revenue (Fortune Global 500, 2026)",
+    unit: " billion",
+    dataAsOf: "2026 (fiscal years ended by March 31, 2026)",
+    aliases: {
+      Alphabet: ["Google", "Alphabet Inc."],
+      "Meta Platforms": ["Meta", "Facebook"],
+      Foxconn: ["Hon Hai", "Hon Hai Precision Industry"],
+      "Samsung Electronics": ["Samsung"],
+      TSMC: ["Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing Company"],
+      "Dell Technologies": ["Dell"],
+      "LG Electronics": ["LG"],
+      "SK Hynix": ["Hynix"],
+      HP: ["HP Inc.", "Hewlett-Packard"],
+    },
+    // Fortune files these outside its technology sector (retailing, motor vehicles, media), or they are under its $50
+    // billion cut: real tech names, free and said plainly, never corrected into an answer.
+    knownNames: [
+      "Amazon", "Amazon.com", "Alibaba", "Alibaba Group", "JD.com", "Tesla", "Netflix", "Adobe", "Salesforce", "AMD",
+      "Advanced Micro Devices", "Qualcomm", "Spotify", "ByteDance", "TikTok", "OpenAI", "Baidu", "SpaceX", "Palantir",
+      "ASML", "SAP", "Nokia", "Ericsson", "Siemens", "Toshiba", "Canon", "Fujitsu", "NEC", "Infosys",
+      "Tata Consultancy Services", "TCS", "Micron", "Micron Technology", "Texas Instruments", "Western Digital", "Pegatron",
+      "Compal", "Jabil", "Hewlett Packard Enterprise", "HPE", "Twitter", "X Corp", "Snap", "Pinterest", "eBay", "PayPal",
+      "Booking Holdings", "Airbnb", "Shopify", "Zoom", "Nintendo", "Activision Blizzard", "Electronic Arts", "Philips",
+      "Motorola", "BlackBerry", "Yahoo", "Uber Eats", "Lyft", "Arm", "Anthropic", "Xbox",
+    ],
+    // Redirects that are no name for the company: people, products, slogans, offices, programs and jokes (the brands
+    // list's, and the same kinds here).
+    junkAliases: [
+      "Katherine L. Adams", "Boycott Apple", "Directly Responsible Individual", "Wearables, Home and Accessories",
+      "Apple Wearables, Home and Accessories", "Spruce Technologies", "Raycer", "Apple Fellow", "Apple Energy",
+      "Apple Energy, LLC", "Apple Newsroom", "Apple Services", "Blibbet", "GIANT Company Software",
+      "GIANT Company Software, Inc", "Microsoft Way", "Lift London", "WebsiteSpark", "Extended Security Updates",
+      "Services Provider License Agreement", "Microsoft Services Provider License Agreement", "Microsoft SPLA",
+      "Microcomputer and Software", "Microsoft Logo", "Microsoft logos", "Microsoft Designer", "Microsoft 4Afrika",
+      "Microsoft Virtual Labs", "Microsoft Security Response Center", "Microsoft Tech Community", "Mickeysoft",
+      "Windows Corporation", "MSN Corporation", "Aka.ms", "IPod City", "Zhengzhou Technology Park", "Ennoconn Corporation",
+      "FIH Mobile", "Dramurai", "Samsung mobile phones", "SGH-A737", "Samsung R&D Institute Bangladesh Ltd.",
+      "Samsung Smart TVs", "Samsung Smart TV", "SBRC", "SRBD", "Samsung Smart Monitors", "Samsung Odyssey Neo G8",
+      "Odyssey Neo G8", "Odyssey Ark", "Samsung Odyssey Ark", "Neo G8", "Samsung Odyssey", "Samsung Neo G8",
+      "Han Jong-hee", "Samsung Care+", "Scamsung", "Forceware", "NVIDIA Shield", "Nvidia Surround",
+      "Nvidia Lightspeed Studios", "NVIDIA Maxine", "Nvidia product families", "Project GROOT",
+      "Generalist Robot 00 Technology", "Nvidia GROOT", "Project GR00T", "NVIDIA Project GR00T", "NVIDIA GR00T",
+      "Nvidia Mosaic", "Nvidia Grace", "Move fast and break things", "Facebook Ads", "Facebook stock",
+      "Facebook’s stock", "Metas stock", "Hacker Way", "One Hacker Way", "1 Hacker Way", "Facebook Gameroom",
+      "Huawei E172", "Huawei E160", "Spice Up", "HUAWEI G750-T00", "Emotion User Interface", "Huawei Routers",
+      "HUAWEI TAG-L21", "Huawei v. United States", "MetaERP", "Huawei Video", "WaferTech", "TSMC Washington", "FX100",
+      "Dell EMC Services", "GOOG",
+    ],
+  },
+  {
+    id: "spanish-countries",
+    debut: true,
+    category: "Culture",
+    title: "Countries with the most Spanish speakers",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most native Spanish speakers (Instituto Cervantes, 2025)",
+    page: "Hispanophone",
+    // The Instituto Cervantes' 2025 yearbook (in English, "Spanish: A Language to the World"), which the column cites
+    // whole: people with native command of Spanish in the 20 Spanish-speaking countries, Puerto Rico and the US.
+    // Guatemala (#10, 13,722,652) leads the Dominican Republic (#11, 10,323,570) by 3.4 million; the US (#5) is close
+    // behind Argentina. Every other country is an answer outside the ranking, with its native speakers from the
+    // "Spanish language" article's own table where it gives them (Brazil 1,350,000, France 557,001; mixed sources,
+    // so shown as other estimates and never scored).
+    tables: [0],
+    name: "Country/territory",
+    value: "Spanish-speaking population",
+    metric: "Native Spanish speakers (Instituto Cervantes, 2025)",
+    dataAsOf: "2025 (Instituto Cervantes)",
+    rankedOnly: true,
+    also: [
+      {
+        page: "Spanish language",
+        tables: [3],
+        name: "Country",
+        value: "native language",
+        dated: { label: "other estimates" },
+      },
+    ],
+    // A country neither table counts has no figure for its Spanish speakers.
+    unlistedValue: "not counted",
+    // Puerto Rico (#21 on the page) and Gibraltar are no country: free, as are the other dependencies.
+    skip: ["Total", "Curaçao, Sint Maarten, Bonaire, Sint Eustatius & Saba", "US Virgin Islands", ...DEPENDENCIES],
+    universe: "countries",
+    // "spanish" is the language here, not Spain: free.
+    notCountryForms: ["Spanish"],
+    junkAliases: ["Ecuadorian Independence Day", "Immigration to Ecuador"],
+  },
+  {
+    id: "switch-games",
+    debut: true,
+    category: "Entertainment",
+    title: "Best-selling Nintendo Switch games",
+    noun: "Switch games",
+    prompt: "Name the 10 best-selling Nintendo Switch games (copies sold by September 30, 2026)",
+    page: "List of best-selling Nintendo Switch video games",
+    // The publishers' own figures for September 30, 2026: Nintendo's for its top 10 and its new games (Super Mario Party
+    // Jamboree, Pokémon Legends: Z-A, Tomodachi Life), Capcom's for its three. New Super Mario Bros. U Deluxe (#10,
+    // 19.22 million) leads Super Mario Party Jamboree (#11, 10.73 million). Rows whose latest figure is from another
+    // day are left out of the ranking and show it with its month: Nintendo Switch Sports' 18.32 million is from March
+    // 2026, when it was #11 (Nintendo's September list of its top sellers stops at New Super Mario Bros. U Deluxe).
+    tables: [0],
+    name: "Title",
+    value: "Copies sold",
+    metric: "Copies sold (September 30, 2026)",
+    dataAsOf: "September 30, 2026",
+    works: true,
+    where: { col: "As of", match: /September 30, 2026/ },
+    also: [
+      {
+        tables: [0],
+        name: "Title",
+        value: "Copies sold",
+        where: { col: "As of", match: /^(?!September 30, 2026)/ },
+        dated: { perYear: { col: "As of", month: true } },
+      },
+    ],
+    aliases: {
+      "Mario Kart 8 Deluxe": ["Mario Kart 8", "MK8", "MK8D", "Mario Kart"],
+      "Animal Crossing: New Horizons": ["Animal Crossing", "ACNH"],
+      "Super Smash Bros. Ultimate": ["Smash Bros", "Smash Bros Ultimate", "Smash Ultimate", "Super Smash Bros", "Smash"],
+      "The Legend of Zelda: Breath of the Wild": ["Breath of the Wild", "BOTW", "Zelda Breath of the Wild", "Zelda BOTW"],
+      "Super Mario Odyssey": ["Mario Odyssey"],
+      "Pokémon Scarlet and Violet": ["Pokemon Scarlet", "Pokemon Violet", "Scarlet and Violet", "Pokemon SV"],
+      "Pokémon Sword and Shield": ["Pokemon Sword", "Pokemon Shield", "Sword and Shield"],
+      "The Legend of Zelda: Tears of the Kingdom": ["Tears of the Kingdom", "TOTK", "Zelda Tears of the Kingdom", "Zelda TOTK"],
+      "Super Mario Party": ["Mario Party"],
+      "New Super Mario Bros. U Deluxe": ["New Super Mario Bros U", "New Super Mario Bros", "NSMBU", "NSMBU Deluxe"],
+      "Nintendo Switch Sports": ["Switch Sports"],
+      "Super Mario Bros. Wonder": ["Mario Wonder", "Mario Bros Wonder"],
+    },
+    // Redirects that name a song, a cereal, a kind of Pokémon, or a plain word ("ultimate").
+    junkAliases: ["Ultimate", "Let's Do the Odyssey", "Jump Up, Super Star", "Jump Up Superstar", "Super Mario Cereal", "Paradox Pokémon"],
+    // Switch 2 games and famous Switch games the table leaves out: real names, free and said plainly.
+    knownNames: [
+      "Mario Kart World", "Donkey Kong Bananza", "Kirby Air Riders", "Hollow Knight", "Hollow Knight: Silksong",
+      "Hades", "Celeste", "Cuphead", "Undertale", "Fortnite", "Rocket League", "Fall Guys", "Overcooked", "Overcooked 2",
+      "The Witcher 3", "Skyrim", "The Elder Scrolls V: Skyrim", "Doom", "Metroid Prime 4", "Metroid Prime 4: Beyond",
+      "Xenoblade Chronicles X", "Pokémon Unite", "Apex Legends", "Genshin Impact", "Dead Cells", "Cult of the Lamb",
+      "Unpacking", "Super Mario Maker", "Mario Kart 8", "Splatoon", "Super Mario 64", "The Legend of Zelda",
+      "Ocarina of Time", "Tetris 99", "Puyo Puyo Tetris", "Sonic Mania", "Sonic Frontiers", "Lego Star Wars",
+      "FIFA", "EA Sports FC", "NBA 2K", "Just Dance", "Pokémon Go", "Animal Crossing: Pocket Camp",
+    ],
+  },
+  {
+    id: "anime-films",
+    debut: true,
+    category: "Entertainment",
+    title: "Highest-grossing anime films",
+    noun: "anime films",
+    prompt: "Name the 10 anime films that made the most at the box office worldwide (not adjusted for inflation)",
+    page: "List of highest-grossing Japanese films",
+    // The page's worldwide top 50 of Japanese films, anime rows only (its live-action ones, Godzilla Minus One and the
+    // Bayside Shakedown films, are known names, free). Princess Mononoke (#10, $231.3 million) leads Ponyo (#11, $204.8
+    // million) by $26.4 million. The page says its figures are incomplete for some films (worldwide data before 1997
+    // is scarce), so the ranking is only approximate below the top; the top 12 all have their own citations.
+    tables: [0],
+    name: "Title",
+    value: "Worldwide gross",
+    metric: "Worldwide box office (US$)",
+    works: true,
+    where: { col: "Format", match: /^Anime/ },
+    also: [
+      // The year-by-year table: Pokémon 3, The Cat Returns, Tales from Earthsea and others under the top 50, with
+      // their worldwide grosses.
+      { tables: [3], name: "Title", value: "Worldwide gross", where: { col: "Format", match: /^Anime/ } },
+    ],
+    // Every Studio Ghibli feature, for the famous ones no table lists (Totoro, Kiki's Delivery Service): answers. Its
+    // shorts (museum films, a music video) and the category's own overview page are not.
+    universeCategories: ["Studio Ghibli animated films"],
+    categorySkip:
+      /^(Short films by Studio Ghibli|Boro the Caterpillar|Hoshi o Katta Hi|Iblard Jikan|Koro's Big Day Out|Kūsō no Sora Tobu Kikaitachi|Looking for a Home|Mizugumo Monmon|On Your Mark|Sora Iro no Tane|A Sumo Wrestler's Tail|The Whale Hunt|The Red Turtle)( \(.*\))?$/,
+    // Famous anime films no table lists: answers outside the ranking.
+    more: {
+      Akira: [],
+      "Ghost in the Shell": [],
+      "Perfect Blue": [],
+      Paprika: [],
+      "Millennium Actress": [],
+      "Tokyo Godfathers": [],
+      "A Silent Voice": [],
+      "The Girl Who Leapt Through Time": [],
+      "Summer Wars": [],
+      "Wolf Children": [],
+      "The Boy and the Beast": [],
+      Mirai: [],
+      Belle: [],
+      "5 Centimeters per Second": [],
+      "The Garden of Words": [],
+      "Look Back": [],
+      "Josee, the Tiger and the Fish": [],
+      Promare: [],
+      Redline: [],
+      "Lupin III: The Castle of Cagliostro": ["The Castle of Cagliostro"],
+      "Dragon Ball Z: Battle of Gods": ["Battle of Gods"],
+      "My Hero Academia: Heroes Rising": ["Heroes Rising"],
+      "My Hero Academia: World Heroes' Mission": ["World Heroes' Mission"],
+      "Sword Art Online the Movie: Ordinal Scale": ["Ordinal Scale"],
+      "The End of Evangelion": [],
+      "Neon Genesis Evangelion: Death and Rebirth": [],
+    },
+    // The films' own articles, where the name alone is another page (a disambiguation, the manga).
+    articles: {
+      Akira: "Akira (1988 film)",
+      "Ghost in the Shell": "Ghost in the Shell (1995 film)",
+      Paprika: "Paprika (2006 film)",
+      "A Silent Voice": "A Silent Voice (film)",
+      "The Girl Who Leapt Through Time": "The Girl Who Leapt Through Time (2006 film)",
+      Mirai: "Mirai (2018 film)",
+      Belle: "Belle (2021 film)",
+      "Look Back": "Look Back (film)",
+      Redline: "Redline (2009 film)",
+      "Josee, the Tiger and the Fish": "Josee, the Tiger and the Fish (2020 film)",
+    },
+    values: { kind: "gross", below: "last" },
+    knownOnly: [{ tables: [0], name: "Title", where: { col: "Format", match: /Live/ } }],
+    // A French and Japanese co-production, which the page's lists leave out.
+    skip: ["The Red Turtle"],
+    aliases: {
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": ["Infinity Castle", "Demon Slayer Infinity Castle"],
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train": ["Mugen Train", "Demon Slayer Mugen Train"],
+      "Your Name": ["Kimi no Na wa"],
+      "The First Slam Dunk": ["Slam Dunk"],
+      "One Piece Film: Red": ["One Piece Red"],
+      "My Neighbor Totoro": ["Totoro"],
+    },
   },
 ];
 

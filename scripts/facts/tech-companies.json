@@ -1,0 +1,52 @@
+{
+  "Apple": {
+    "text": "In 2018 Apple became the first US public company worth over $1 trillion.",
+    "source": "https://en.wikipedia.org/wiki/Apple_Inc.",
+    "evidence": "Apple became the first publicly traded US company to be valued at over $1 trillion in 2018"
+  },
+  "Alphabet": {
+    "text": "Alphabet was made in 2015 by restructuring Google, which became one of its subsidiaries.",
+    "source": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+    "evidence": "It was created through a restructuring of Google on October 2, 2015, and became the parent holding company of Google and several former Google subsidiaries."
+  },
+  "Microsoft": {
+    "text": "Bill Gates and Paul Allen founded it in 1975 to sell a BASIC interpreter for the Altair 8800 computer.",
+    "source": "https://en.wikipedia.org/wiki/Microsoft",
+    "evidence": "Founded in 1975 by Bill Gates and Paul Allen to market BASIC interpreters for the Altair 8800"
+  },
+  "Foxconn": {
+    "text": "The world's largest electronics contract maker: iPhones, every Nintendo console since the GameCube, most PlayStations.",
+    "source": "https://en.wikipedia.org/wiki/Foxconn",
+    "evidence": "It is the world's largest contract manufacturer of electronics. ... Notable products manufactured by Foxconn include the BlackBerry, iPad, iPhone, ... all Nintendo gaming systems since the GameCube, ... Sony devices (including most all PlayStation gaming consoles)"
+  },
+  "Samsung Electronics": {
+    "text": "The world's largest maker of memory chips, and the top TV maker by revenue every year since 2006.",
+    "source": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+    "evidence": "It is the world's largest manufacturer of semiconductor memory, including DRAM and NAND flash, and has been the largest television manufacturer by revenue every year since 2006."
+  },
+  "Nvidia": {
+    "text": "Its three founders sketched out the company in 1992 at a Denny's diner in San Jose.",
+    "source": "https://en.wikipedia.org/wiki/Nvidia",
+    "evidence": "In late 1992, the three men agreed to start the company by sketching out their initial ideas in a meeting at a Denny's diner on Berryessa Road in East San Jose."
+  },
+  "Meta Platforms": {
+    "text": "Founded in 2004 as TheFacebook, it renamed itself Meta in 2021 to bet on the metaverse.",
+    "source": "https://en.wikipedia.org/wiki/Meta_Platforms",
+    "evidence": "The company was established in 2004 as TheFacebook, Inc. ... In 2021, it rebranded as Meta Platforms, Inc. to reflect a strategic shift toward developing the metaverse"
+  },
+  "Huawei": {
+    "text": "Its name comes from a slogan founder Ren Zhengfei saw on a wall: \"China has achievements\".",
+    "source": "https://en.wikipedia.org/wiki/Huawei",
+    "evidence": "According to the company founder Ren Zhengfei, the name Huawei comes from a slogan he saw on a wall, Zhonghua youwei meaning \"China has achievements\""
+  },
+  "TSMC": {
+    "text": "TSMC makes about 70% of the world's contract-made chips, for Nvidia, Apple, Broadcom and Qualcomm.",
+    "source": "https://en.wikipedia.org/wiki/TSMC",
+    "evidence": "It holds a commanding majority in the semiconductor foundry market, accounting for approximately 70% of the global market share. As the leading dedicated contract chipmaker, it serves as the main supplier for Nvidia, Apple, Broadcom, and Qualcomm."
+  },
+  "Dell Technologies": {
+    "text": "Michael Dell started it in 1984 as PC's Limited, from his dorm room at the University of Texas.",
+    "source": "https://en.wikipedia.org/wiki/Dell",
+    "evidence": "Michael Dell founded the company in 1984 as PC's Limited. At the time, Dell was a student at the University of Texas at Austin and operated the business from his off-campus dormitory room at the Dobie Center."
+  }
+}

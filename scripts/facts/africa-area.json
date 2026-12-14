@@ -1,0 +1,52 @@
+{
+  "Algeria": {
+    "text": "The Sahara covers most of Algeria; nearly everyone lives in the fertile, mountainous north.",
+    "source": "https://en.wikipedia.org/wiki/Algeria",
+    "evidence": "The Sahara covers most of Algeria except for the fertile and mountainous north, where the population is concentrated."
+  },
+  "Democratic Republic of the Congo": {
+    "text": "With about 118 million people, it is the most populous French-speaking country in the world.",
+    "source": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo",
+    "evidence": "With a population of about 118 million people, the Democratic Republic of the Congo is the fourth-most populous country in Africa and the most populous Francophone country in the world."
+  },
+  "Sudan": {
+    "text": "The Nubians of what is now Sudan built about 255 pyramids, more than twice as many as ancient Egypt.",
+    "source": "https://en.wikipedia.org/wiki/Nubian_pyramids",
+    "evidence": "Approximately 255 pyramids are known to have been constructed by the Nubians, more than double the number constructed in Ancient Egypt."
+  },
+  "Libya": {
+    "text": "Libya has the 10th-largest proven oil reserves in the world.",
+    "source": "https://en.wikipedia.org/wiki/Libya",
+    "evidence": "Libya is a developing country ranking 115th by HDI, and has the 10th-largest proven oil reserves in the world."
+  },
+  "Chad": {
+    "text": "Named after Lake Chad, the remains of a lake that covered 330,000 km² of the basin 7,000 years ago.",
+    "source": "https://en.wikipedia.org/wiki/Chad",
+    "evidence": "Lake Chad, after which the country is named ... is the remains of an immense lake that occupied 330,000 square kilometres (130,000 sq mi) of the Chad Basin 7,000 years ago."
+  },
+  "Niger": {
+    "text": "Named after the Niger River, which flows through the west of the country past the capital, Niamey.",
+    "source": "https://en.wikipedia.org/wiki/Niger",
+    "evidence": "The name comes from the Niger River which flows through the west of the country."
+  },
+  "Angola": {
+    "text": "Its province of Cabinda is an exclave on the Atlantic coast, cut off between the two Congos.",
+    "source": "https://en.wikipedia.org/wiki/Angola",
+    "evidence": "The Angolan province of Cabinda is an exclave on the Atlantic coast, bordering the Republic of the Congo and the Democratic Republic of the Congo."
+  },
+  "Mali": {
+    "text": "In 1300 the Mali Empire was Africa's wealthiest state; its emperor Mansa Musa was one of history's richest people.",
+    "source": "https://en.wikipedia.org/wiki/Mali",
+    "evidence": "At its peak in 1300, the Mali Empire was the wealthiest country in Africa with Emperor Mansa Musa believed to be one of the wealthiest individuals in history."
+  },
+  "South Africa": {
+    "text": "It has three capitals: Pretoria runs the government, Cape Town hosts Parliament, Bloemfontein the judiciary.",
+    "source": "https://en.wikipedia.org/wiki/South_Africa",
+    "evidence": "Pretoria is the administrative capital, while Cape Town, as the seat of Parliament, is the legislative capital, and Bloemfontein is regarded as the judicial capital."
+  },
+  "Ethiopia": {
+    "text": "Ethiopia beat Italy at Adwa in 1896. With Liberia, it is the only African country never fully colonised.",
+    "source": "https://en.wikipedia.org/wiki/Ethiopia",
+    "evidence": "This First Italo-Ethiopian War culminated in the Battle of Adwa on 1 March 1896, in which Italy's colonial forces were defeated by the Ethiopians. ... this made Ethiopia, along with Liberia, the only African country to never be fully colonised."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "Mexico": {
+    "text": "Mexico is home to more native Spanish speakers than any other country, Spain included.",
+    "source": "https://en.wikipedia.org/wiki/Mexico",
+    "evidence": "With a population around 131 million as of 2025, Mexico is the tenth-most populous country in the world and is home to the largest number of native Spanish speakers."
+  },
+  "Colombia": {
+    "text": "Named after Christopher Columbus. Spanish is official, and 64 other languages are recognised by region.",
+    "source": "https://en.wikipedia.org/wiki/Colombia",
+    "evidence": "Spanish is the official language, although Creole, English and 64 other languages are recognized regionally. ... The name \"Colombia\" is derived from the last name of the Italian navigator Christopher Columbus"
+  },
+  "Spain": {
+    "text": "Spanish, the world's second-most spoken native language, shares official status in Spain with regional languages.",
+    "source": "https://en.wikipedia.org/wiki/Spain",
+    "evidence": "The official language at the national level is Spanish, the world's second-most spoken native language, although other regional languages also have official status in their respective autonomous communities."
+  },
+  "Argentina": {
+    "text": "Its name comes from the Latin argentum, \"silver\".",
+    "source": "https://en.wikipedia.org/wiki/Argentina",
+    "evidence": "The name derives from the Latin word argentum, meaning \"silver\"."
+  },
+  "United States": {
+    "text": "About 45 million Americans speak Spanish at home: it is the second most spoken language in the US.",
+    "source": "https://en.wikipedia.org/wiki/Spanish_language_in_the_United_States",
+    "evidence": "Spanish is the second most spoken language in the United States, after English. Approximately 45 million people aged five or older speak Spanish at home, representing about 14% of the U.S. population."
+  },
+  "Peru": {
+    "text": "Peru was the heart of the Inca Empire, the largest known state in the Americas before Columbus.",
+    "source": "https://en.wikipedia.org/wiki/Peru",
+    "evidence": "Notable succeeding cultures and civilizations include the Nazca culture, the Moche, Wari and Tiwanaku empires, the Kingdom of Cusco, and the Inca Empire, the largest known state in the pre-Columbian Americas."
+  },
+  "Venezuela": {
+    "text": "Stilt houses on Lake Maracaibo reminded Amerigo Vespucci of Venice, so he named it \"Little Venice\".",
+    "source": "https://en.wikipedia.org/wiki/Venezuela",
+    "evidence": "The stilt houses in the area of Lake Maracaibo reminded the Italian navigator, Amerigo Vespucci, of the city of Venice, Italy, so he named the region Veneziola, or \"Little Venice\"."
+  },
+  "Chile": {
+    "text": "The southernmost country in the world and the closest to Antarctica, on a narrow strip between Andes and Pacific.",
+    "source": "https://en.wikipedia.org/wiki/Chile",
+    "evidence": "It is the southernmost country in the world and the closest to Antarctica, extending along a narrow strip of land between the Andes Mountains and the Pacific Ocean."
+  },
+  "Ecuador": {
+    "text": "Ecuador is Spanish for \"Equator\". Its 2008 constitution was the first to give nature enforceable rights.",
+    "source": "https://en.wikipedia.org/wiki/Ecuador",
+    "evidence": "The country's name means literally \"Equator\" in the Spanish language ... the new constitution of 2008 is the first in the world to recognize legally enforceable rights of nature."
+  },
+  "Guatemala": {
+    "text": "Guatemala was the core of the Maya civilization, and is now the most populous country in Central America.",
+    "source": "https://en.wikipedia.org/wiki/Guatemala",
+    "evidence": "The territory of modern Guatemala hosted the core of the Maya civilization ... With an estimated population of around 17.6 million, Guatemala is the most populous country in Central America"
+  }
+}

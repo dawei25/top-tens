@@ -1,0 +1,52 @@
+{
+  "Massachusetts": {
+    "text": "Harvard, in Cambridge, is the oldest university in the US and has the largest endowment of any in the world.",
+    "source": "https://en.wikipedia.org/wiki/Massachusetts",
+    "evidence": "Harvard University in Cambridge is the oldest institution of higher learning in the United States, with the largest financial endowment of any university in the world."
+  },
+  "New Jersey": {
+    "text": "Almost one household in ten here is a millionaire, the highest share of any state.",
+    "source": "https://en.wikipedia.org/wiki/New_Jersey",
+    "evidence": "Almost one-tenth of all households in the state, or over 323,000, are millionaires, the highest representation of millionaires among all states and the highest density per square mile."
+  },
+  "Maryland": {
+    "text": "Maryland topped this list in 2015, owing much to its neighbour, Washington, D.C.",
+    "source": "https://en.wikipedia.org/wiki/Maryland",
+    "evidence": "As of 2015, Maryland had the highest median household income of any state, owing in large part to its proximity to Washington, D.C."
+  },
+  "New Hampshire": {
+    "text": "New Hampshire has no income tax and no sales tax; property taxes pay for its schools.",
+    "source": "https://en.wikipedia.org/wiki/New_Hampshire",
+    "evidence": "It is one of nine states without an income tax and has no taxes on sales, capital gains, or inheritance while relying heavily on local property taxes to fund education"
+  },
+  "California": {
+    "text": "As a country, California would be the world's fourth-largest economy, behind Germany and ahead of Japan.",
+    "source": "https://en.wikipedia.org/wiki/California",
+    "evidence": "if it were an independent country, would be the fourth-largest economy in the world (behind Germany and ahead of Japan) by nominal GDP as of 2025."
+  },
+  "Hawaii": {
+    "text": "Living costs are among the highest in the US, but so is life expectancy: 80.7 years, the longest of any state.",
+    "source": "https://en.wikipedia.org/wiki/Hawaii",
+    "evidence": "Hawaii's isolation results in one of the highest costs of living in the U.S. However, Hawaii is the third-wealthiest state, and residents have the longest life expectancy of any U.S. state, at 80.7 years."
+  },
+  "Washington": {
+    "text": "Home to Amazon, Microsoft, Starbucks and Costco, all on Fortune's list of the 20 most admired US companies.",
+    "source": "https://en.wikipedia.org/wiki/Washington_(state)",
+    "evidence": "A Fortune magazine survey of the top 20 Most Admired Companies in the U.S. has four Washington-based companies: Amazon, Starbucks, Microsoft, and Costco."
+  },
+  "Utah": {
+    "text": "Utah has the highest birth rate and the youngest population of any US state.",
+    "source": "https://en.wikipedia.org/wiki/Utah",
+    "evidence": "Utah has the highest total birth rate and accordingly, the youngest population of any U.S. state."
+  },
+  "Colorado": {
+    "text": "Colorado's Rockies hold 53 peaks over 14,000 feet, known as fourteeners.",
+    "source": "https://en.wikipedia.org/wiki/Colorado",
+    "evidence": "The Rocky Mountains within Colorado contain 53 true peaks and 58 named peaks that are 14,000 feet (4,267 m) or higher in elevation above sea level, known as fourteeners."
+  },
+  "Connecticut": {
+    "text": "The Constitution State: some call its Fundamental Orders of 1639 the first written constitution in the West.",
+    "source": "https://en.wikipedia.org/wiki/Connecticut",
+    "evidence": "Connecticut's official nickname, the \"Constitution State\", refers to the Fundamental Orders adopted by the Connecticut Colony in 1639, which is considered by some to be the first written constitution in Western history."
+  }
+}
