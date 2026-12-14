@@ -2922,6 +2922,16 @@ describe("aliases as built: what players type", () => {
     ])("%s: %s is no miss", (id, guess) => {
       expect(read(id, guess)).not.toMatch(/^near /);
     });
+    it.each([
+      // The lexicon gives armed forces no country (aliases.ts `armedForce`), so military-personnel names them itself:
+      // these reached it through military-spending's redirects until Dec 14.
+      ["military-personnel", "russian military", "correct Russia"],
+      ["military-personnel", "japan self-defense forces", "near Japan"],
+      ["military-personnel", "japanese military", "near Japan"],
+      ["military-personnel", "pakistan armed forces", "correct Pakistan"],
+    ])("%s: %s -> %s (an armed force on a list of armies)", (id, guess, expected) => {
+      expect(read(id, guess)).toBe(expected);
+    });
     it("anime-films and africa-area: the plain-word and region aliases are gone", () => {
       expect(entry("anime-films", "Dragon Ball Super: Super Hero")?.aliases).not.toContain("Super Hero");
       expect(entry("anime-films", "Pokémon: The First Movie")?.aliases).not.toContain("The First Movie");
