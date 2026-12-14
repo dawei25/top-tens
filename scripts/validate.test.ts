@@ -17,6 +17,8 @@ import {
   figureShare,
   invertedName,
   missingNicknames,
+  NOUN_PLACE_FROM,
+  nounPlaceAliases,
   PLACES_NOUN,
   REGION_REQUIRED_FROM,
   regionGaps,
@@ -342,6 +344,56 @@ describe("validate: a state named like the country", () => {
       const built: Puzzle = JSON.parse(readFileSync(join(import.meta.dirname, "..", "public", "puzzles", `${t.id}.json`), "utf8"));
       expect(countryAliasOnState(built, t), t.id).toEqual([]);
     }
+  });
+});
+
+describe("validate: an alias that is the list's own noun and a place", () => {
+  // List judge, Dec 14: nine state capitals carried redirects like "Capital of Ohio", so "capital of georgia" scored
+  // Atlanta without knowing it: the category plus a place, not a name.
+  it("fails an alias made of the list's noun and a place that isn't the entry", () => {
+    const p = puzzle({ unranked: 0 });
+    p.noun = "state capitals";
+    p.answers[0] = { ...p.answers[0], name: "Columbus", aliases: ["Capital of Ohio", "Cbus", "Racing Capital of the World"] };
+    p.answers[1] = { ...p.answers[1], name: "Denver", aliases: ["Colorado state capital", "State capital of Colorado", "Mile High City"] };
+    p.extras.push({ rank: 11, name: "Raleigh", aliases: ["Capital of North Carolina", "City of Oaks"] });
+    expect(nounPlaceAliases(p)).toEqual([
+      'Columbus: alias "Capital of Ohio" is the list\'s noun and a place, not a name',
+      'Denver: alias "Colorado state capital" is the list\'s noun and a place, not a name',
+      'Denver: alias "State capital of Colorado" is the list\'s noun and a place, not a name',
+      'Raleigh: alias "Capital of North Carolina" is the list\'s noun and a place, not a name',
+    ]);
+    // "Capital city of Bangladesh" on world capitals is the same; "City of Toronto" names the city itself.
+    const world = puzzle({ unranked: 0 });
+    world.noun = "capital cities";
+    world.answers[0] = { ...world.answers[0], name: "Dhaka", aliases: ["Capital city of bangladesh", "Dacca"] };
+    world.answers[1] = { ...world.answers[1], name: "Toronto", aliases: ["City of Toronto"] };
+    expect(nounPlaceAliases(world)).toEqual(['Dhaka: alias "Capital city of bangladesh" is the list\'s noun and a place, not a name']);
+  });
+
+  it("keeps the entry's own place, a nickname, and a name written by hand", () => {
+    const p = puzzle({ unranked: 0 });
+    p.noun = "countries";
+    p.answers[0] = { ...p.answers[0], name: "India", aliases: ["Bharat country", "Bharat"] };
+    p.answers[1] = { ...p.answers[1], name: "Algeria", aliases: ["Algerian country"] };
+    expect(nounPlaceAliases(p)).toEqual([]);
+    const rivers = puzzle({ unranked: 0 });
+    rivers.noun = "rivers";
+    rivers.answers[0] = { ...rivers.answers[0], name: "Congo", aliases: ["Zaire River"] };
+    expect(nounPlaceAliases(rivers)).toEqual(['Congo: alias "Zaire River" is the list\'s noun and a place, not a name']);
+    expect(nounPlaceAliases(rivers, { aliases: { Congo: ["Zaire River"] } })).toEqual([]);
+  });
+
+  it("fails a list built from the day it was found, and warns on older ones until rebuilt", () => {
+    const list = (asOf: string) => {
+      const p = puzzle({ unranked: 0, asOf });
+      p.noun = "state capitals";
+      p.answers[0] = { ...p.answers[0], name: "Atlanta", aliases: ["Capital of Georgia"] };
+      return p;
+    };
+    const msg = 'Atlanta: alias "Capital of Georgia" is the list\'s noun and a place, not a name';
+    expect(errors(list(NOUN_PLACE_FROM))).toContain(msg);
+    expect(errors(list("2026-11-20"))).not.toContain(msg);
+    expect(warnings(list("2026-11-20")).some((w) => w.includes(msg))).toBe(true);
   });
 });
 

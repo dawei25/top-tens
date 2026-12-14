@@ -257,6 +257,49 @@ export function countryAliasOnState(p: Pick<Puzzle, "answers" | "extras">, topic
   );
 }
 
+/** Lists built from this day fail an alias made of their noun and a place (`nounPlaceAliases`); older ones warn. */
+export const NOUN_PLACE_FROM = "2026-12-14";
+
+const DIVISION_NAMES = new Set(Object.values(DIVISIONS).flat().map(normalize));
+/** "capitals" → "capital", "cities" → "city", "people" → "person". */
+const singularWord = (w: string) =>
+  w === "people" ? "person" : /(?:ss|us|is)$/.test(w) ? w : w.endsWith("ies") ? `${w.slice(0, -3)}y` : /(?:ch|sh|x)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, "");
+
+/**
+ * Aliases made of the list's own noun and a place that isn't the entry: "Capital of Ohio" on state capitals, "Capital
+ * city of Bangladesh" on world capitals. Typing the category and a place scores the answer without knowing it (list
+ * judge, Dec 14: "capital of georgia" scored Atlanta, and the phrases that worked showed which states were in the top
+ * 10). A place is a country, a state or province (gazetteer DIVISIONS) or a continent. The entry's own place is no
+ * clue ("Bharat country" on India), and nor is a name with the noun in it ("City of Toronto"). A real name of this
+ * shape ("Zaire River", the Congo's name from 1971 to 1997) goes in the topic's `aliases`, which count as meant.
+ */
+export function nounPlaceAliases(p: Pick<Puzzle, "answers" | "extras" | "noun">, topic?: Pick<Topic, "aliases">): string[] {
+  const nounWords = normalize(p.noun ?? "").split(" ").filter(Boolean);
+  const head = nounWords.at(-1);
+  if (!head) return [];
+  const heads = new Set([head, singularWord(head)]);
+  const filler = new Set([...nounWords, ...nounWords.map(singularWord), "of", "the", "s", "in"]);
+  const meant = new Set(Object.values(topic?.aliases ?? {}).flat().map(normalize));
+  const out: string[] = [];
+  for (const e of [...p.answers, ...p.extras]) {
+    const nameWords = normalize(e.name).split(" ");
+    if (nameWords.some((w) => heads.has(w))) continue;
+    const forms = new Set([e.name, ...e.aliases].map(normalize));
+    const own = countryOf(e.name)?.name;
+    for (const a of e.aliases) {
+      const words = normalize(a).split(" ");
+      if (meant.has(normalize(a)) || !words.some((w) => heads.has(w))) continue;
+      const rest = words.filter((w) => !filler.has(w)).join(" ");
+      if (!rest || forms.has(rest) || rest.split(" ").some((w) => nameWords.includes(w))) continue;
+      const country = countryOf(rest)?.name;
+      const continent = isContinent(rest.replace(/\b\w/g, (c) => c.toUpperCase()) as Parameters<typeof isContinent>[0]);
+      if (!(country || continent || DIVISION_NAMES.has(rest)) || (country && country === own)) continue;
+      out.push(`${e.name}: alias "${a}" is the list's noun and a place, not a name`);
+    }
+  }
+  return out;
+}
+
 /**
  * Teams of a team universe the list can't take by nickname: every member's other names ("Cubs", "Nats") must be
  * names of the entry that is that team, ranked or not (judge, cycle 6: the teams in the source table had none).
@@ -576,6 +619,9 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   for (const e of countryTwice(p)) ((p.source?.asOf ?? "") >= COUNTRY_TWICE_FROM ? err : warn)(e);
   for (const e of missingNicknames(p, topic)) err(`team nickname: ${e}`);
   for (const e of countryAliasOnState(p, topic)) err(e);
+  const nounPlace = nounPlaceAliases(p, topic);
+  if ((p.source?.asOf ?? "") >= NOUN_PLACE_FROM) for (const m of nounPlace) err(m);
+  else if (nounPlace.length) warn(`${nounPlace.length} alias(es) the list's noun and a place; junk them before a rebuild: ${nounPlace.join("; ")}`);
 
   // A regional list's places outside its region cost a life and say so: "Japan isn't in Europe." (owner, cycle 7).
   const named = undeclaredRegion(topic);

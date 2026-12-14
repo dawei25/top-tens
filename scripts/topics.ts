@@ -461,6 +461,17 @@ const STATE_JUNK = [
   "Utah law", "Salt Lake Seagulls", "Taxifornia", "Haweewee", "Montucky",
 ];
 
+/**
+ * Redirects to capitals that are the category and a country: "capital city of bangladesh" scored Dhaka without
+ * knowing it (validate.ts `nounPlaceAliases`, after the state-capitals judge, Dec 14). Dropped at the next rebuild.
+ */
+const CAPITAL_CITY_OF = [
+  "Capital city of bangladesh", "Capital city of peru", "Capital city of England", "Capital city of the United Kingdom",
+  "England capital city", "United Kingdom capital city", "Capital city of the UK", "UK capital city",
+  "Capital city of Ukraine", "Capital city of italy", "Capital city of azerbaijan", "Capital city of philippines",
+  "Capital city of canada", "Canada capital city", "Capital city of Ethiopia",
+];
+
 /** People among the earlier years' richest who have died: naming one is free. */
 const DECEASED_BILLIONAIRES = [
   "Taikichiro Mori", "Sam Walton", "Salim Ahmed Bin Mahfouz", "Hans Rausing", "Paul Reichmann", "Shin Kyuk-ho",
@@ -1017,6 +1028,9 @@ export const TOPICS: Topic[] = [
       "Chao Phraya River": ["Chao Phraya"],
       "Snake River": [],
     },
+    // Real names that read like the category and a place (validate.ts `nounPlaceAliases`): the Congo was the Zaire
+    // from 1971 to 1997, and Heilongjiang ("Black Dragon River") is the Amur's Chinese name.
+    aliases: { Congo: ["Zaire River", "River Zaire"], Amur: ["Heilongjiang River"] },
     junkAliases: ["Piaro"],
   },
   {
@@ -1469,8 +1483,9 @@ export const TOPICS: Topic[] = [
     categorySkip: /^(languages|classical languages|multilingualism|indian states)\b|\b(people|peoples|dialects|macaronic language)$/i,
     // "Maldivian language" in the categories is the ISO table's Dhivehi.
     skip: ["Hijra Farsi", "Punjabi dialects", "German-Russian macaronic language", "Maldivian language"],
-    // "Greek, Modern (1453–)" and "Interlingue, Occidental" in the ISO table: plain words, not names to type.
-    junkAliases: ["Frenches", "Modern", "Occidental"],
+    // "Greek, Modern (1453–)" and "Interlingue, Occidental" in the ISO table: plain words, not names to type. "Indian
+    // language" on Hindi is the category and a country (validate.ts `nounPlaceAliases`).
+    junkAliases: ["Frenches", "Modern", "Occidental", "Indian language"],
   },
   {
     id: "buildings",
@@ -2641,6 +2656,8 @@ export const TOPICS: Topic[] = [
       "EMC Mortgage Corporation", "ICBC.com.cn", "ICBC Leasing",
       ...["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"].map((n) => `BAC Capital Trust ${n}`),
     ],
+    // BNY's own name until 2007 (validate.ts `nounPlaceAliases` reads it as the category and a place).
+    aliases: { BNY: ["Bank of New York"] },
   },
   {
     id: "hedge-funds",
@@ -3066,6 +3083,7 @@ export const TOPICS: Topic[] = [
       "Tokyo in pop culture", "Kotly, Moscow", "Kotly, Moscow Oblast", "Western Moscow", "Abdeen", "Cairo in the middle ages",
       "Sangwon Middle School", "Five Grand Palaces of Joseon-Dynasty Seoul", "Five Grand Palaces", "Seoul castle",
       "South Seoul", "North Seoul", "Mexican Federal District Transit System", "Londonise", "Londonize", "Baku Oilfields",
+      ...CAPITAL_CITY_OF,
     ],
     // Vietnam's biggest city is no capital, free: "ho chi minh" read as "not one of the capital cities" (coverage
     // audit, Nov 17), where Saigon already said it isn't in the ranking.
@@ -5032,6 +5050,7 @@ export const TOPICS: Topic[] = [
       "Liberation from the Alberoni Occupation", "Immigration to Madrid", "Brasília, Taguatinga", "Antrim, Ontario", "NCBL",
       "Technically Beautiful", "Roman Catholicism in Rome", "St. Joseph's Fountain", "Vatican citizenship", "Catholic City",
       "Cecchignola", "6-resurrection", "Baku Oilfields", "Baku Today",
+      ...CAPITAL_CITY_OF,
     ],
   },
   {
