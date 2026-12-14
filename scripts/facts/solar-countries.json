@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "China's solar capacity passed 1,000 gigawatts, a full terawatt, in May 2025. In 2024 alone it added 277 GW.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_China",
+    "evidence": "Its PV capacity crossed 1,000 gigawatts (one terawatt, 1 TW) in May 2025. ... In 2024, China added 277 gigawatts (GW) of solar power"
+  },
+  "United States": {
+    "text": "By 2015 solar employed more Americans than oil and gas, and more than coal.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_the_United_States",
+    "evidence": "By 2015, solar employment had overtaken oil and gas as well as coal employment in the United States."
+  },
+  "India": {
+    "text": "India is building the world's largest hybrid solar and wind park in the Rann of Kutch desert: 726 square kilometres, due by 2029.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_India",
+    "evidence": "The Gujarat Hybrid Renewable Energy Park, being built near Khavda in the Rann of Kutch desert in Gujarat, will generate 30 GWAC power from both solar panels and wind turbines. It will become the world's largest hybrid renewable energy park spread over an area of 72,600 hectares (726 km2) of desert. ... the remaining will be fully completed by 2029."
+  },
+  "Germany": {
+    "text": "Solar made about 15% of Germany's electricity in 2024, up from less than 0.1% in 2000.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_Germany",
+    "evidence": "Solar power accounted for an estimated 15% of electricity production in Germany in 2024, up from 1.9% in 2010 and less than 0.1% in 2000."
+  },
+  "Japan": {
+    "text": "Japan made around half of the world's solar panels in the early 2000s. By 2019 its share was below 1%.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_Japan",
+    "evidence": "The country was a major manufacturer and exporter of photovoltaics (PV), with a global market share of around 50% in the early 2000s. However, by 2019, this had dropped to below 1% due to the rise of state-backed production in China."
+  },
+  "Brazil": {
+    "text": "Brazil gets some of the most sunshine in the world: 4.25 to 6.5 sun hours a day.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_Brazil",
+    "evidence": "Solar energy has great potential in Brazil, with the country having one of the highest levels of insolation in the world at 4.25 to 6.5 sun hours/day."
+  },
+  "Spain": {
+    "text": "Spain was one of the first countries to build solar on a large scale, and it leads the world in concentrated solar power.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_Spain",
+    "evidence": "Spain is one of the first countries to deploy large-scale solar photovoltaics, and is the world leader in concentrated solar power (CSP) production."
+  },
+  "Italy": {
+    "text": "Italy was the third country to have a solar boom, after Germany and Spain, in the 2000s.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_Italy",
+    "evidence": "During the 2000s, Italy was the third country after Germany and Spain to experience a boom in solar installations after actively promoting the energy source through government incentives."
+  },
+  "Australia": {
+    "text": "Australia has the most solar capacity per person in the world, over 1.4 kW each.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_Australia",
+    "evidence": "Australia has the highest per capita solar capacity, now over 1.4kW."
+  },
+  "France": {
+    "text": "France's solar capacity more than doubled in three years, from 11.2 GW in 2020 to 24.5 GW at the end of 2023.",
+    "source": "https://en.wikipedia.org/wiki/Solar_power_in_France",
+    "evidence": "Solar power in France including overseas territories reached an installed capacity figure of 24.5 gigawatts (GW) at the end of 2023, up from 17.1 GW at the end of 2022 and just 11.2 GW in 2020."
+  }
+}

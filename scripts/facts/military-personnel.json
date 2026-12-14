@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "China's People's Liberation Army answers to the Communist Party, not the state: it is the party's armed wing.",
+    "source": "https://en.wikipedia.org/wiki/People%27s_Liberation_Army",
+    "evidence": "The PLA is the armed wing of the CCP and controlled by the party, not by the state."
+  },
+  "India": {
+    "text": "Nobody is drafted into India's army: it is the world's largest volunteer army.",
+    "source": "https://en.wikipedia.org/wiki/Indian_Armed_Forces",
+    "evidence": "With a strength of over 1.4 million active personnel, it is the world's second-largest military force and has the world's largest volunteer army."
+  },
+  "United States": {
+    "text": "The US has six armed forces, the newest being the Space Force (2019). Nobody has been drafted since 1973.",
+    "source": "https://en.wikipedia.org/wiki/United_States_Armed_Forces",
+    "evidence": "United States federal law establishes six armed forces: the Army, Marine Corps, Navy, Air Force, Space Force, and Coast Guard ... The Space Force was established in 2019 as the newest branch. ... Since 1973, the United States has maintained an all-volunteer force"
+  },
+  "North Korea": {
+    "text": "Counting reserves and paramilitaries, 29.9% of North Koreans served in the military in 2021.",
+    "source": "https://en.wikipedia.org/wiki/Korean_People%27s_Army",
+    "evidence": "As of 2021 ... it is the second largest military organisation in the world, with 29.9% of the North Korean population actively serving, in reserve, or in a paramilitary capacity."
+  },
+  "Russia": {
+    "text": "Russia has the world's largest stockpile of nuclear weapons, and the only strategic bombers outside the US and China.",
+    "source": "https://en.wikipedia.org/wiki/Russian_Armed_Forces",
+    "evidence": "They maintain the world's largest stockpile of nuclear weapons, possess the world's second-largest fleet of ballistic missile submarines, and are the only armed forces outside the United States and China that operate strategic bombers."
+  },
+  "Ukraine": {
+    "text": "Ukraine's armed forces run one of the largest and most varied drone fleets in the world.",
+    "source": "https://en.wikipedia.org/wiki/Armed_Forces_of_Ukraine",
+    "evidence": "It operates one of the largest and most diverse drone fleets in the world."
+  },
+  "Pakistan": {
+    "text": "Pakistan's military has worked closely with China since 1963. Together they developed the JF-17, among other weapons.",
+    "source": "https://en.wikipedia.org/wiki/Pakistan_Armed_Forces",
+    "evidence": "Since the 1963 Sino-Pakistan Agreement, the Pakistani military has had close relations with China, jointly working to develop the JF-17, the K-8, and various other weapon systems."
+  },
+  "Iran": {
+    "text": "Iran has two militaries side by side: the regular army and the Revolutionary Guard, set up in 1979 with its own ground, naval and air units.",
+    "source": "https://en.wikipedia.org/wiki/Islamic_Republic_of_Iran_Armed_Forces",
+    "evidence": "It consists of the Islamic Republic of Iran Army (Artesh), the Islamic Revolutionary Guard Corps (IRGC) and the Police Command. ... The IRGC was established as a separated and parallel military force after the Iranian Revolution of 1979. ... It operates its own ground, naval, and air units"
+  },
+  "Ethiopia": {
+    "text": "Ethiopia's army beat Italy's at Adwa in 1896, which kept the country independent.",
+    "source": "https://en.wikipedia.org/wiki/Ethiopian_National_Defense_Force",
+    "evidence": "The Battle of Adwa is the best-known victory of Ethiopian forces over foreign invaders. It maintained Ethiopia's existence as an independent state. Fought on 1 March 1896 against the Kingdom of Italy near the town of Adwa"
+  },
+  "South Korea": {
+    "text": "South Korea commands its own forces in peacetime, but in wartime they come under United States command.",
+    "source": "https://en.wikipedia.org/wiki/Republic_of_Korea_Armed_Forces",
+    "evidence": "Although under South Korean control during peacetime, in wartime they are placed under the command of the United States through the CFC."
+  }
+}

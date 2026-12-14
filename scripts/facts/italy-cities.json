@@ -1,0 +1,52 @@
+{
+  "Rome": {
+    "text": "Italy's capital, and Lazio's, has a whole country inside its city limits: Vatican City, the only country within a city.",
+    "source": "https://en.wikipedia.org/wiki/Rome",
+    "evidence": "Rome is the capital and largest city of Italy. It is also the administrative centre of the Lazio region ... Vatican City ... is an independent country within Rome's municipal boundaries, the only existing example of a country within a city."
+  },
+  "Milan": {
+    "text": "Lombardy's capital was the capital of the western Roman Empire from AD 284 to 402.",
+    "source": "https://en.wikipedia.org/wiki/Milan",
+    "evidence": "Milan is the capital and largest city of the region of Lombardy ... From AD 284 to 402, it served as capital of the western part of the Roman Empire."
+  },
+  "Naples": {
+    "text": "Campania's capital is credited as the home of pizza. The Margherita is named after Queen Margherita of Savoy, after her visit.",
+    "source": "https://en.wikipedia.org/wiki/Naples",
+    "evidence": "Naples ... is the capital and largest city of the region of Campania ... Naples is traditionally credited as the home of pizza. ... The Margherita pizza was named after Queen Margherita of Savoy after her visit."
+  },
+  "Turin": {
+    "text": "Piedmont's capital was the first capital of the Kingdom of Italy, from 1861 to 1865.",
+    "source": "https://en.wikipedia.org/wiki/Turin",
+    "evidence": "It is the capital and largest city of Piedmont ... and then the first capital of the Kingdom of Italy from 1861 to 1865."
+  },
+  "Palermo": {
+    "text": "The Phoenicians founded Sicily's capital in 734 BC and called it Sis, \"flower\". Under Arab rule it was Balarm.",
+    "source": "https://en.wikipedia.org/wiki/Palermo",
+    "evidence": "Palermo ... is the capital and largest city of the autonomous island region of Sicily ... Founded in 734 BC by the Phoenicians as Sis (\"flower\") ... During this time the city was known as Balarm."
+  },
+  "Genoa": {
+    "text": "The Bank of Saint George, founded in Liguria's capital in 1407, is the oldest known state deposit bank in the world.",
+    "source": "https://en.wikipedia.org/wiki/Genoa",
+    "evidence": "the capital of the region of Liguria ... The Bank of Saint George, founded in 1407, is the oldest known state deposit bank in the world"
+  },
+  "Bologna": {
+    "text": "Emilia-Romagna's capital has the oldest university in continuous operation, founded in 1088.",
+    "source": "https://en.wikipedia.org/wiki/Bologna",
+    "evidence": "Bologna ... is the capital and largest city of the Emilia-Romagna region ... Bologna is most famous for being the home to the oldest university in continuous operation, the University of Bologna, established in AD 1088."
+  },
+  "Florence": {
+    "text": "Tuscany's capital was Italy's capital from 1865 to 1871, and its dialect is the base of standard Italian.",
+    "source": "https://en.wikipedia.org/wiki/Florence",
+    "evidence": "Florence ... is the capital and most populous city of the Italian region of Tuscany ... From 1865 to 1871 the city served as the capital of the Kingdom of Italy. The Florentine dialect forms the base of standard Italian"
+  },
+  "Bari": {
+    "text": "Apulia's capital is the city of Saint Nicholas: his relics were brought there in 1087 and lie in its basilica.",
+    "source": "https://en.wikipedia.org/wiki/Bari",
+    "evidence": "of the region of Apulia ... It is a port and university city as well as the city of Saint Nicholas. ... Relics of Saint Nicholas were brought to Bari in 1087 and installed in the basilica."
+  },
+  "Catania": {
+    "text": "Sicily's second city sits at the foot of Mount Etna, whose lava nearly swamped it in 1669.",
+    "source": "https://en.wikipedia.org/wiki/Catania",
+    "evidence": "Catania ... is the second-largest city in the autonomous island region of Sicily ... at the base of the active volcano Mount Etna. ... A major eruption and lava flow from nearby Mount Etna nearly swamped the city in 1669"
+  }
+}

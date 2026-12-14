@@ -1,0 +1,52 @@
+{
+  "Phoenix": {
+    "text": "Arizona's capital ran on the \"Five C's\": cotton, cattle, citrus, climate and copper, until air conditioning and tech moved in after World War II.",
+    "source": "https://en.wikipedia.org/wiki/Phoenix,_Arizona",
+    "evidence": "Phoenix ... is the capital and most populous city of the U.S. state of Arizona. ... Cotton, cattle, citrus, climate, and copper were known locally as the \"Five C's\" anchoring Phoenix's economy. These remained the driving forces of the city until after World War II, when high-tech companies began to move into the valley and air conditioning made Phoenix's hot summers more bearable."
+  },
+  "Austin": {
+    "text": "The southernmost state capital in the lower 48, Texas's capital calls itself \"The Live Music Capital of the World\".",
+    "source": "https://en.wikipedia.org/wiki/Austin,_Texas",
+    "evidence": "Austin is the southernmost state capital in the contiguous United States ... The city's official slogan promotes Austin as \"The Live Music Capital of the World\""
+  },
+  "Columbus": {
+    "text": "Ohio's capital was planned for the job: founded in 1812 for its central spot, it became the capital in 1816.",
+    "source": "https://en.wikipedia.org/wiki/Columbus,_Ohio",
+    "evidence": "Columbus was founded in 1812 at the confluence of the Scioto and Olentangy rivers. It was planned as the state capital due to its central location and officially became the capital in 1816."
+  },
+  "Indianapolis": {
+    "text": "Built from scratch in 1821 as Indiana's new seat of government, on a grid one mile square around a traffic circle. Hence \"Circle City\".",
+    "source": "https://en.wikipedia.org/wiki/Indianapolis",
+    "evidence": "In 1821, Indianapolis was established as a planned city for the new seat of Indiana's state government. ... The grid plan called for a town of 1 square mile (2.6 km2) centered on a traffic circle (from which Indianapolis's \"Circle City\" nickname originates)."
+  },
+  "Denver": {
+    "text": "Colorado's capital is the \"Mile High City\" because its official elevation is exactly one mile above sea level.",
+    "source": "https://en.wikipedia.org/wiki/Denver",
+    "evidence": "Denver ... is the capital and most populous city of the U.S. state of Colorado. ... Nicknamed the \"Mile High City\" because its official elevation is exactly one mile (5280 feet or 1609.344 meters) above sea level"
+  },
+  "Nashville": {
+    "text": "In 1862 Tennessee's capital became the first Confederate state capital taken by Union forces.",
+    "source": "https://en.wikipedia.org/wiki/Nashville,_Tennessee",
+    "evidence": "Nashville as part of Tennessee seceded during the American Civil War; in 1862 it was the first state capital in the Confederacy to be taken by Union forces."
+  },
+  "Oklahoma City": {
+    "text": "Founded in the Land Run of 1889, Oklahoma's capital had over 10,000 people within hours. Oil derricks still dot the capitol grounds.",
+    "source": "https://en.wikipedia.org/wiki/Oklahoma_City",
+    "evidence": "The city was founded during the Land Run of 1889 and grew to a population of over 10,000 within hours of its founding. ... The city is in the middle of an active oil field, and oil derricks dot the capitol grounds."
+  },
+  "Boston": {
+    "text": "Massachusetts's capital had the country's first public park (1634), first public school (1635) and first subway (1897).",
+    "source": "https://en.wikipedia.org/wiki/Boston",
+    "evidence": "Boston ... is the capital and most populous city of the U.S. state of Massachusetts. ... Boston's many firsts include the nation's first public park (Boston Common, 1634), the first public school (Boston Latin School, 1635), and the first subway system (Tremont Street subway, 1897)."
+  },
+  "Sacramento": {
+    "text": "California's legislature met in San Jose, Vallejo and Benicia before settling in Sacramento in 1854.",
+    "source": "https://en.wikipedia.org/wiki/Sacramento,_California",
+    "evidence": "From California's statehood beginning September 9, 1850, through 1851, the legislature met in San Jose. It moved to Vallejo in 1852 and Benicia in 1853, before ending up in Sacramento in 1854."
+  },
+  "Atlanta": {
+    "text": "Georgia's capital is named after a railroad, the Western and Atlantic. Its airport has been the world's busiest almost every year since 1998.",
+    "source": "https://en.wikipedia.org/wiki/Atlanta",
+    "evidence": "The largest of these was the Western and Atlantic Railroad, from which the name \"Atlanta\" is derived ... with Hartsfield-Jackson International Airport becoming the world's busiest airport by passenger traffic in 1998. It has maintained this position every year since, except in 2020"
+  }
+}

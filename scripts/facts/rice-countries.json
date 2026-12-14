@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "Rice is believed to have first been farmed around China's Yangtze and Yellow rivers, some 11,000 years ago.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_China",
+    "evidence": "Rice is believed to have been first cultivated around the Yangtze River Valley and Yellow River 11,000 years ago"
+  },
+  "India": {
+    "text": "India has more land under rice than any other country, and it exports more rice than anyone.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_India",
+    "evidence": "the largest exporter of rice in the world ... this country has the largest area under rice cultivation"
+  },
+  "Bangladesh": {
+    "text": "Rice has been farmed in Bengal for about 4,000 years. In the 1940s it grew around 15,000 local varieties.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_Bangladesh",
+    "evidence": "Domesticated rice cultivation in the Bengal region traces back approximately 4,000 years. ... it's estimated that around 15,000 folk landraces thrived in Bengal during the 1940s."
+  },
+  "Indonesia": {
+    "text": "Indonesia eats nearly all the rice it grows. A typical meal is side dishes around a pile of steamed rice.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_Indonesia",
+    "evidence": "A typical Indonesian meal consists of richly flavored side dishes, meat or poultry and vegetables, surrounding a pile of steamed rice. ... because of Indonesia's large population, the rice it produces is consumed internally."
+  },
+  "Vietnam": {
+    "text": "The Mekong Delta, Vietnam's \"Rice Bowl\", grew about half of the country's rice in 2008.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_Vietnam",
+    "evidence": "A total of 12 provinces constitute the Mekong Delta, popularly known as the \"Rice Bowl\" of Vietnam ... The delta produced bountiful harvest of about 20 million tons in 2008, about a half of the country's total production."
+  },
+  "Thailand": {
+    "text": "Half of Thailand's farmland grows rice. Its jasmine rice yields less but usually sells for more than double the price.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_Thailand",
+    "evidence": "Fully half of Thailand's cultivated land is devoted to rice. ... Jasmine has a significantly lower crop yield than other types of rice, but normally fetches more than double the price of other cultivars on the global market."
+  },
+  "Myanmar": {
+    "text": "Rice is about 43% of everything Myanmar's farms produce.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_Myanmar",
+    "evidence": "Rice production in Myanmar accounts for approximately 43% of total agricultural production in the country"
+  },
+  "Philippines": {
+    "text": "Even so, the Philippines bought more rice from abroad than any other country in 2010, 2023 and 2024.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_the_Philippines",
+    "evidence": "The Philippines is the 8th-largest rice producer in the world ... The Philippines was also the world's largest rice importer in 2010, 2023, and 2024."
+  },
+  "Cambodia": {
+    "text": "Around Cambodia's Tonle Sap lake farmers grow floating rice, whose stems grow three or four metres to stay above the flood.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_Cambodia",
+    "evidence": "peasants plant floating rice in April and in May in the areas around the Tonle Sap (Great Lake) ... the floating rice is harvested nine months later, when the stems have grown to three or four meters in response to the peak of the flood (the floating rice has the property of adjusting its rate of growth to the rise of the floodwaters so that its grain heads remain above water)"
+  },
+  "Pakistan": {
+    "text": "Pakistan sells more than 8% of all the rice traded in the world, basmati among it.",
+    "source": "https://en.wikipedia.org/wiki/Rice_production_in_Pakistan",
+    "evidence": "its exports make up more than 8% of the world's total rice trade ... Among the most famous varieties grown in Pakistan include the Basmati"
+  }
+}

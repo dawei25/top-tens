@@ -1,0 +1,52 @@
+{
+  "Steven Spielberg": {
+    "text": "Spielberg is one of 22 people with an EGOT: an Emmy, a Grammy, an Oscar and a Tony.",
+    "source": "https://en.wikipedia.org/wiki/Steven_Spielberg",
+    "evidence": "he has received three Academy Awards, four Golden Globe Awards, four BAFTA Awards, twelve Emmy Awards, a Tony Award, and a Grammy Award ... He is one of 22 people to achieve EGOT status."
+  },
+  "James Cameron": {
+    "text": "Cameron directed the first film to make $1 billion, and he is the only director with three films over $2 billion each.",
+    "source": "https://en.wikipedia.org/wiki/James_Cameron",
+    "evidence": "He directed the first film to gross over $1 billion ... and is the only director to have had three films gross over $2 billion each"
+  },
+  "Christopher Nolan": {
+    "text": "Nolan sticks with film and IMAX cameras rather than digital. He was knighted in 2024.",
+    "source": "https://en.wikipedia.org/wiki/Christopher_Nolan",
+    "evidence": "was knighted in 2024 for his contributions to film. ... His enthusiasm for the use and preservation of analogue and IMAX film cameras in cinema production, as opposed to digital, has also garnered significant attention."
+  },
+  "Anthony and Joe Russo": {
+    "text": "Before Marvel, the Russo brothers directed TV comedy, and won an Emmy for Arrested Development.",
+    "source": "https://en.wikipedia.org/wiki/Russo_brothers",
+    "evidence": "Prior to their Marvel work, the brothers directed and produced the comedy series Arrested Development (2003–2005), Community (2009–2014), and Happy Endings (2011–2012), winning a Primetime Emmy Award for Arrested Development."
+  },
+  "Peter Jackson": {
+    "text": "Peter Jackson won three Oscars for The Return of the King: Best Picture, Best Director and Best Adapted Screenplay.",
+    "source": "https://en.wikipedia.org/wiki/Peter_Jackson",
+    "evidence": "For The Lord of the Rings: The Return of the King (2003), Jackson won three Academy Awards for Best Picture, Best Director, and Best Adapted Screenplay."
+  },
+  "Michael Bay": {
+    "text": "Michael Bay started out in commercials: he won a Grand Prix Clio for the 1993 \"Aaron Burr\" Got Milk? ad.",
+    "source": "https://en.wikipedia.org/wiki/Michael_Bay",
+    "evidence": "He began his career at Propaganda Films directing commercials and music videos, winning a Clio Award for a 1992 Red Cross spot and a Grand Prix Clio for the 1993 \"Aaron Burr\" Got Milk? commercial."
+  },
+  "David Yates": {
+    "text": "David Yates directed the last four Harry Potter films and all three Fantastic Beasts films.",
+    "source": "https://en.wikipedia.org/wiki/David_Yates",
+    "evidence": "He is best known for directing the final four films in the Harry Potter series and the three films of its prequel series, Fantastic Beasts."
+  },
+  "Ridley Scott": {
+    "text": "Three of Ridley Scott's films, Alien, Blade Runner and Thelma & Louise, are kept in the US National Film Registry.",
+    "source": "https://en.wikipedia.org/wiki/Ridley_Scott",
+    "evidence": "Three of his films—Alien, Blade Runner, and Thelma & Louise—have been selected for preservation in the United States National Film Registry by the Library of Congress"
+  },
+  "Tim Burton": {
+    "text": "Danny Elfman has scored all but three of Tim Burton's films.",
+    "source": "https://en.wikipedia.org/wiki/Tim_Burton",
+    "evidence": "He frequently collaborates with musician Danny Elfman, who has scored all but three of his films."
+  },
+  "J. J. Abrams": {
+    "text": "J. J. Abrams co-created Lost and won two Emmys for it. His The Force Awakens is the most expensive film ever made.",
+    "source": "https://en.wikipedia.org/wiki/J._J._Abrams",
+    "evidence": "Lost (co-creator, 2004–2010) ... He won two Emmy Awards for Lost: Outstanding Directing for a Drama Series and Outstanding Drama Series. ... The film is his highest grossing, the seventh-highest-grossing film of all time not adjusted for inflation, as well as the most expensive film ever made."
+  }
+}
