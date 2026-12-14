@@ -7572,9 +7572,12 @@ export const TOPICS: Topic[] = [
     page: "List of best-selling Nintendo Switch video games",
     // The publishers' own figures for September 30, 2026: Nintendo's for its top 10 and its new games (Super Mario Party
     // Jamboree, Pokémon Legends: Z-A, Tomodachi Life), Capcom's for its three. New Super Mario Bros. U Deluxe (#10,
-    // 19.22 million) leads Super Mario Party Jamboree (#11, 10.73 million). Rows whose latest figure is from another
-    // day are left out of the ranking and show it with its month: Nintendo Switch Sports' 18.32 million is from March
-    // 2026, when it was #11 (Nintendo's September list of its top sellers stops at New Super Mario Bros. U Deluxe).
+    // 19.22 million) is the last of Nintendo's September list of its top sellers. Rows whose latest figure is from
+    // another day show it with its month: Nintendo Switch Sports' 18.32 million is from March 2026, when it was #11.
+    // Those older figures only grow, so past #10 no rank is sure: Super Mario Bros. Wonder's 17.44 million (March 2026)
+    // beats every September row past it (Jamboree's 10.73 million). Ranked to #10 only (`rankedTop`); the rest show
+    // their figure with no rank (coordinator, Dec 14: "outside the top 17" was false for a dozen bigger sellers).
+    rankedTop: 10,
     tables: [0],
     name: "Title",
     value: "Copies sold",
@@ -7610,7 +7613,7 @@ export const TOPICS: Topic[] = [
         "Smash Brothers",
       ],
       "The Legend of Zelda: Breath of the Wild": ["Breath of the Wild", "BOTW", "Zelda Breath of the Wild", "Zelda BOTW"],
-      "Super Mario Odyssey": ["Mario Odyssey"],
+      "Super Mario Odyssey": ["Mario Odyssey", "SMO"],
       "Pokémon Scarlet and Violet": ["Pokemon Scarlet", "Pokemon Violet", "Scarlet and Violet", "Pokemon SV"],
       "Pokémon Sword and Shield": ["Pokemon Sword", "Pokemon Shield", "Sword and Shield", "SwSh"],
       "Pokémon Legends: Z-A": ["Pokémon ZA"],
@@ -7619,6 +7622,8 @@ export const TOPICS: Topic[] = [
       "New Super Mario Bros. U Deluxe": ["New Super Mario Bros U", "New Super Mario Bros", "NSMBU", "NSMBU Deluxe"],
       "Nintendo Switch Sports": ["Switch Sports"],
       "Super Mario Bros. Wonder": ["Mario Wonder", "Mario Bros Wonder"],
+      // As fans shorten them (coverage audit, Dec 14).
+      "Pokémon Brilliant Diamond and Shining Pearl": ["BDSP", "Pokémon BDSP"],
     },
     // Redirects that name a song, a cereal, a kind of Pokémon, or a plain word ("ultimate").
     junkAliases: ["Ultimate", "Let's Do the Odyssey", "Jump Up, Super Star", "Jump Up Superstar", "Super Mario Cereal", "Paradox Pokémon"],
