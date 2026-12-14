@@ -1,0 +1,25 @@
+{
+  "id": "italy-cities",
+  "judgedAt": "2026-12-14",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 0, "guesses": 10 },
+  "blitzCasual": { "scored": 15, "named": 20 },
+  "difficulty": 2,
+  "tags": ["geography", "cities", "europe", "italy"],
+  "audience": "anyone",
+  "summary": "A well-known top 10 with a good twist: Venice is only #12 and Verona #11. The tourist towns burn lives fast, but the casual player still finds 8. Keep it at least two weeks clear of germany-cities (Dec 24).",
+  "reasons": [
+    "Five gimmes (Rome, Milan, Naples, Turin, Florence), three you get with thought (Bologna, Genoa, Palermo), two fair stretches (Bari, Catania). A casual player finds 8, so the crowd averages about 5.9.",
+    "Every life the casual player lost went on a famous tourist city: Venice (#12), Verona (#11), Pisa (#55), Como (#62) and Siena (#122). Each miss shows its population, so it teaches something, but lives run out fast. The small famous towns (Amalfi, Capri, Positano, Sorrento, Cinque Terre, Pompeii) are free.",
+    "The data is clean: ISTAT figures for 1 January 2026 (preliminary), cited on the page. Catania leads Verona by 41,845. Italian names (roma, napoli, torino, genova, firenze, venezia, padova) and common typos all match, every fact names the city's region, and foreign cities, football clubs and most region names are free.",
+    "It works exactly like japan-cities (Dec 14) and germany-cities (Dec 24), though Italy's names are better known than either country's. Running it the week of Dec 28 would put three country-city dailies in about two weeks. Mid-January or later is better.",
+    "As a Blitz, a casual player scores 15 in 90 seconds, mostly from tourist cities that cost lives in the classic game."
+  ],
+  "fixes": [
+    "Some region names are still turned into cities, although Italy's regions are meant to be known names: \"campania\" becomes Giugliano in Campania (#32), \"calabria\" Reggio Calabria (#22), \"emilia\" Reggio Emilia (#21, and Emilia is already in knownNames), and \"venezia giulia\" Venice. In the classic game the box is pre-filled as a correction, which is free unless confirmed. In Blitz it scores immediately (\"Counted as Reggio Calabria\"). A known region name should be free, never corrected into a city whose name contains it. This is a matcher or knownNames precedence issue, so it's the coordinator's call. It does not block the list."
+  ]
+}

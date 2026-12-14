@@ -1,0 +1,28 @@
+{
+  "id": "military-personnel",
+  "judgedAt": "2026-12-14",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 4,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 3, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "blitzCasual": { "scored": 22, "named": 25 },
+  "difficulty": 2,
+  "tags": ["geography", "military", "politics"],
+  "audience": "anyone who follows the news",
+  "summary": "Clean data and familiar countries, but too easy for Today's list: a casual player found 9 and only Ethiopia (#9) is hard. Fine for free play and Blitz.",
+  "reasons": [
+    "The casual player found 9 out of 10 and lost lives on the UK (#30), Israel (2024 figure), France, Turkey and Germany. Only Ethiopia got away. A casual player who starts with the Western powers (UK, France, Israel, Germany, Japan) finds 6, so it is close, but the honest run lands above the 6 to 8 window.",
+    "The curve is flat: five gimmes, then Ukraine, Pakistan, Iran and South Korea with a little thought, and Ethiopia, which even the fan missed. Most good players will end on 8 or 9.",
+    "The data is clean. Every ranked row is IISS 2025. #10 South Korea (500,000) and #11 Vietnam (450,000) are sourced (pp. 270, 308), and no 2024-edition row is above 196,000. Every miss shows a figure, and the facts match their evidence.",
+    "It plays a lot like military-spending: same countries, same theme, and 5 of the 10 answers are shared (US, China, Russia, India, Ukraine). The traps are reversed, though: UK, France, Germany and Japan score there and cost a life here. Keep it weeks away from the Dec 25 military-spending Blitz.",
+    "Blitz is deep: 22 of 25 scored. Israel, Iraq and Australia don't score because their figures are from 2024."
+  ],
+  "fixes": [
+    "Judged free-play: drop `debut: true` from military-personnel in scripts/topics.ts so it joins random play.",
+    "Army names say 'not an answer' while 'indian army', 'us military' and 'chinese army' work: add People's Liberation Army and PLA (China), Korean People's Army and KPA (North Korea), and IDF (Israel) as aliases.",
+    "Matcher (src/game, coordinator): 'taliban' is corrected to 'Taiwan?'. It should be free and unrecognized (or read as Afghanistan), never offered as Taiwan.",
+    "Low-priority alias cleanup (harmless, but these are not names of the country): 'Continental Armed Forces', 'Continental Military', 'USAF' and 'Team USA' on United States; 'Ethiopian Revolutionary Army' and 'Coalition of Ethiopian security forces' on Ethiopia."
+  ]
+}
