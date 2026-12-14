@@ -165,8 +165,15 @@ function spellings(n: number): string[] {
  * Whether the text states the number on its own: not inside a longer one, before or after ("3,330", "300.12" and
  * "400,000" don't state 330, 300 or 400). A full stop or comma after it counts only when no digit follows ("It is 300.").
  */
-const mentions = (text: string, n: number) =>
-  spellings(n).some((s) => new RegExp(`(^|[^\\d.,])${escape(s)}($|[^\\d.,]|[.,](?!\\d))`).test(text));
+const mentions = (text: string, n: number) => statedBy(n).some((r) => r.test(text));
+// The patterns are made once a number: the bank checks every pair of questions, and building them for each pair took
+// the real-bank tests past vitest's 5 s under the full suite's load at 605 questions (Dec 14).
+const stated = new Map<number, RegExp[]>();
+function statedBy(n: number): RegExp[] {
+  let res = stated.get(n);
+  if (!res) stated.set(n, (res = spellings(n).map((s) => new RegExp(`(^|[^\\d.,])${escape(s)}($|[^\\d.,]|[.,](?!\\d))`))));
+  return res;
+}
 
 /** The checks on a definition and a fact that every round shares. */
 function checkWords(o: Record<string, unknown>, bad: (msg: string) => void, factRequired: boolean): void {
