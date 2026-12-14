@@ -480,6 +480,15 @@ describe("coverage audit: matching rules", () => {
   ])("%s: %s, typed exactly, needs no confirming", (id, guess, name) => {
     expect(judge(id, guess)).toMatchObject({ corrected: false, entry: expect.objectContaining({ name }) });
   });
+  // Nor is it read as another title: "Space Invaders Part II" counted as Space Invaders II, and "Call of Duty 3" put
+  // itself in the box to confirm rather than offering itself beside Black Ops III and Modern Warfare 3.
+  it("video-games: an exact title is never another's instalment", () => {
+    expect(judge("video-games", "Space Invaders Part II")).toMatchObject({ corrected: false, entry: expect.objectContaining({ name: "Space Invaders Part II" }) });
+    expect(judge("video-games", "Call of Duty 3")).toEqual({
+      kind: "typo",
+      suggestions: expect.arrayContaining(["Call of Duty 3", "Call of Duty: Black Ops III"]),
+    });
+  });
 
   // On a list of series, a title that starts with a series' whole name is likely one of its films, though it is a
   // name of its own: "batman returns" said it wasn't in the ranking on film-series once christmas-films made it a known
