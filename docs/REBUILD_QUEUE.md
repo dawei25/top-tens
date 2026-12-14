@@ -35,6 +35,27 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
         Minecraft free (its figure is three countries' physical copies). Nothing checks this class elsewhere: a row
         whose footnote limits its figure to some countries reads as a worldwide total.
 
+- [ ] **Dec 14 coverage audit (batch 3): what waits for later rebuilds** (data agent). Built: switch-games,
+      military-personnel, solar-countries, anime-films, tech-companies, africa-area, italy-cities, film-directors,
+      state-income, state-capitals (aliases.test.ts "coverage audit, Dec 14").
+      - **Ranks past 10 below an unranked figure (validate.ts `rankedBelowUnranked`, a warning before Dec 14):**
+        car-countries (from #30: Taiwan's 2024 figure), container-ports (#35: Jeddah, 2023), islands (#24: Visayas),
+        lakes (#16: Lake Maracaibo), pharma-companies (#19: Boehringer Ingelheim, 2024), rivers (#76: Snake River). At
+        each list's next rebuild, either set `rankedTop` where the ranking stops being true (an older figure of a
+        growing count is a floor: leave a margin, as solar-countries does), or, where the unranked row measures
+        something else (Visayas is an island group, not an island), make that row free or give it a note. It errors
+        once the list is rebuilt.
+      - **military-spending lost its armed-force readings:** the lexicon no longer gives an armed force a country
+        (aliases.ts `armedForce`), so "people's liberation army" and "korean people's army" are free there ("isn't in
+        this ranking") until its next rebuild; its own redirects keep "idf" and "israel defense forces". Give it military-personnel's armed-force aliases then (topics.ts, the Russia, Japan,
+        Pakistan... lines). It had them only since military-personnel existed (Dec 14); military-spending is the Dec
+        25 Blitz.
+      - **Country junk on older lists (validate.ts `countryJunkAliases`, a warning):** about 27 lists still carry a
+        regime, a region or a language as a country's alias ("Sisi regime"); the build drops them at each rebuild.
+      - **Shared forms that reach other lists at their rebuild:** "Eternal City" (Rome, CITY_FORMS) on the other city
+        lists, "WA State" and "Wash." (STATE_FORMS) on the other state lists. Free there meanwhile ("wash" is a known
+        name). "RDC" and "Belgian Congo" already work everywhere through the lexicon's country aliases.
+
 - [ ] **Dec 21 week audit (Dec 11): bank-wide follow-ups.** Fixed on the eight lists that run next; the rest wait
       for a full rebuild.
       - "united state" finds nothing on any country list (both words generic, and one slip in a 5-letter word is
