@@ -154,7 +154,7 @@ export function figurePhrase(value: string, metric?: string): string {
   const head = cut > 0 ? words.slice(0, cut) : words;
   const counted = head.findLastIndex(plural);
   const tail = aside ? ` (${aside})` : "";
-  if (/^[$€£]/.test(figure)) return ` with ${figure}${tail}`;
+  if (/^[$€£¥]/.test(figure)) return ` with ${figure}${tail}`;
   if (counted >= 0 && SCALED.test(figure)) {
     // One of a thing is singular: "1 Ballon d'Or win".
     const said = main === "1" ? [...words.slice(0, counted), singular(words[counted]), ...words.slice(counted + 1)].join(" ") : name;

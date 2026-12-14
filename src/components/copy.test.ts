@@ -131,6 +131,10 @@ describe("a miss that costs a life", () => {
     expect(miss("athletes-earnings", "Tyson Fury")).toBe("Tyson Fury was #3 in 2025 ($146 million). Lost a life.");
     expect(miss("car-makers", "Renault")).toBe("Renault was #9 in 2020 (2,949,871 vehicles sold). Lost a life.");
     expect(miss("city-visitors", "New York City")).toBe("New York City was #8 in 2023 (11.7 million arrivals). Lost a life.");
+    // Yen is money too: not "(worldwide box office: ¥1.7 billion, Japan only)" (anime-films, Dec 14).
+    expect(miss("anime-films", "Grave of the Fireflies")).toBe(
+      "Grave of the Fireflies is outside the top 36, with ¥1.7 billion (Japan only). Lost a life.",
+    );
   });
   it("a place outside a regional list's region says so, and that it cost a life", () => {
     const p = read("europe-cities");
