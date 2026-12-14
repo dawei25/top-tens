@@ -7492,7 +7492,6 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "spanish-countries",
-    debut: true,
     category: "Culture",
     title: "Countries with the most Spanish speakers",
     noun: "countries",

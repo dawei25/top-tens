@@ -1015,8 +1015,7 @@
   "id": "spanish-countries",
   "title": "Countries with the most Spanish speakers",
   "category": "Culture",
-  "blitz": false,
-  "debut": true
+  "blitz": false
  },
  {
   "id": "switch-games",
