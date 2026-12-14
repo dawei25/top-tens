@@ -283,31 +283,35 @@ const singularWord = (w: string) =>
  * Aliases made of the list's own noun and a place that isn't the entry: "Capital of Ohio" on state capitals, "Capital
  * city of Bangladesh" on world capitals. Typing the category and a place scores the answer without knowing it (list
  * judge, Dec 14: "capital of georgia" scored Atlanta, and the phrases that worked showed which states were in the top
- * 10). A place is a country, a state or province (gazetteer DIVISIONS) or a continent. The entry's own place is no
+ * 10). Any word of the noun counts ("capital" in "capital cities"). A place is a country (or its adjective:
+ * "Italian capital"), a state or province (gazetteer DIVISIONS) or a continent. The entry's own place is no
  * clue ("Bharat country" on India), and nor is a name with the noun in it ("City of Toronto"). A real name of this
  * shape ("Zaire River", the Congo's name from 1971 to 1997) goes in the topic's `aliases`, which count as meant.
  */
 export function nounPlaceAliases(p: Pick<Puzzle, "answers" | "extras" | "noun">, topic?: Pick<Topic, "aliases">): string[] {
   const nounWords = normalize(p.noun ?? "").split(" ").filter(Boolean);
-  const head = nounWords.at(-1);
-  if (!head) return [];
-  const heads = new Set([head, singularWord(head)]);
-  const filler = new Set([...nounWords, ...nounWords.map(singularWord), "of", "the", "s", "in"]);
+  if (!nounWords.length) return [];
+  // Any word of the noun, either number: "Capital of Russia" and "Capitals of South Korea" on "capital cities".
+  const kinds = new Set(nounWords.flatMap((w) => [w, singularWord(w), `${singularWord(w)}s`]));
+  const filler = new Set([...kinds, "of", "the", "s", "in"]);
   const meant = new Set(Object.values(topic?.aliases ?? {}).flat().map(normalize));
   const out: string[] = [];
   for (const e of [...p.answers, ...p.extras]) {
     const nameWords = normalize(e.name).split(" ");
-    if (nameWords.some((w) => heads.has(w))) continue;
+    if (nameWords.some((w) => kinds.has(w))) continue;
     const forms = new Set([e.name, ...e.aliases].map(normalize));
     const own = countryOf(e.name)?.name;
     for (const a of e.aliases) {
       const words = normalize(a).split(" ");
-      if (meant.has(normalize(a)) || !words.some((w) => heads.has(w))) continue;
+      if (meant.has(normalize(a)) || !words.some((w) => kinds.has(w))) continue;
       const rest = words.filter((w) => !filler.has(w)).join(" ");
       if (!rest || forms.has(rest) || rest.split(" ").some((w) => nameWords.includes(w))) continue;
-      const country = countryOf(rest)?.name;
-      const continent = isContinent(rest.replace(/\b\w/g, (c) => c.toUpperCase()) as Parameters<typeof isContinent>[0]);
-      if (!(country || continent || DIVISION_NAMES.has(rest)) || (country && country === own)) continue;
+      // The place as written, or in the possessive with its apostrophe gone ("England's capital": "englands").
+      const place = [rest, rest.replace(/s$/, "")].find((r) => {
+        const continent = isContinent(r.replace(/\b\w/g, (c) => c.toUpperCase()) as Parameters<typeof isContinent>[0]);
+        return !!countryOf(r) || continent || DIVISION_NAMES.has(r);
+      });
+      if (!place || forms.has(place) || (own && countryOf(place)?.name === own)) continue;
       out.push(`${e.name}: alias "${a}" is the list's noun and a place, not a name`);
     }
   }

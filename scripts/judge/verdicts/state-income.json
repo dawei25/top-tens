@@ -1,0 +1,23 @@
+{
+  "id": "state-income",
+  "judgedAt": "2026-12-14",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 4, "guesses": 15 },
+  "blitzCasual": { "scored": 24, "named": 25 },
+  "difficulty": 2,
+  "tags": ["geography", "united states", "economics"],
+  "audience": "anyone",
+  "summary": "A good geography daily. Everyone knows every answer by name, but this top 10 isn't the big states: New York at #16 and Virginia at #11 are what players learn, and Utah and New Hampshire are fair surprises.",
+  "reasons": [
+    "Casual: 8/10 (California, Connecticut, Massachusetts, New Jersey, Maryland, Washington, Hawaii, Colorado), lives lost on New York #16, Virginia #11, Texas #23, Florida #30 and Illinois #18. A weaker casual who doesn't think of Maryland or Colorado finds 6. Fan: 10/10, lives lost on Virginia, Alaska, Minnesota and New York.",
+    "Close ranking is fair. Order inside the top 10 isn't scored, so Massachusetts and New Jersey being $77 apart only changes which slot lights up. Connecticut leads Virginia by $1,734 (1.9%), which is about the size of the survey's own sampling error. But the prompt names the release (Census survey, 2023), and Virginia at #11 with its figure is a near miss players learn from.",
+    "Stable enough to rank on. The page's 2022 column has the same ten states, and 9 of them were also top 10 in 2019 and 2021 (Virginia was where Utah is now). Figures match the page's 2023 column, cited to Census table S1901, with no citation-needed tags. The data is from 2023, three years old, but the prompt says so.",
+    "Matcher is clean: short forms work (mass, nj, md, ca, cali, wa, co, ct, ut, conn, washington state), \"washington\" means the state, DC and the territories are free, \"income\", \"state\" and \"rich\" give nothing away, \"carolina\" and \"dakota\" offer both states. All 10 facts are sourced and every miss shows its rank and figure.",
+    "Different from us-states-gdp (only California and Washington are on both). But it shares five answers with first-states (Mon Dec 21: New Jersey, Connecticut, Massachusetts, Maryland, New Hampshire), so schedule it at least a week away from that one."
+  ],
+  "fixes": []
+}

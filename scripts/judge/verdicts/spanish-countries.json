@@ -1,0 +1,29 @@
+{
+  "id": "spanish-countries",
+  "judgedAt": "2026-12-14",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 4,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 0 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 11 },
+  "blitzCasual": null,
+  "difficulty": 1,
+  "tags": ["geography", "language", "latin america"],
+  "audience": "anyone",
+  "summary": "Clean, well-sourced list of the big Spanish-speaking countries plus the US, but too easy for Today's list: the casual player found 9, and 8 even after forgetting the US.",
+  "reasons": [
+    "Casual found 9 of 10 (a weaker casual who forgets the US and tries Brazil still finds 8): the crowd average lands above the 5 to 6 target.",
+    "Flat curve: Mexico, Spain, Argentina, Colombia, Peru, Chile and Venezuela are near-gimmes for anyone who can list Spanish-speaking countries. The only real play is the US twist and Ecuador or Guatemala over Cuba and the Dominican Republic.",
+    "Data checks out. The column is Cervantes' native-command group: it sums to 504.7 million of the 519.1 million native speakers worldwide (total speakers are 635.7 million), and Peru, Guatemala and Bolivia sit at their native share, not near 100%. So 'native' in the prompt is right. Guatemala 13.7M vs Dominican Republic 10.3M is cited to Cervantes, and the top 10 is the same set by strict mother tongue or by total speakers.",
+    "Misses are fair and teach something: Cuba #12 and Dominican Republic #11 show figures, Brazil and Portugal cost a life but show an estimate, and Puerto Rico is free."
+  ],
+  "fixes": [
+    "Judged free-play, so remove `debut: true` from spanish-countries in scripts/topics.ts. Otherwise it waits out of random play for good."
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "debut removed: free play (cc237a5)."
+  }
+}

@@ -371,6 +371,26 @@ describe("validate: an alias that is the list's own noun and a place", () => {
     expect(nounPlaceAliases(world)).toEqual(['Dhaka: alias "Capital city of bangladesh" is the list\'s noun and a place, not a name']);
   });
 
+  // List judge follow-up, Dec 14: on "capital cities" the guard read only "cities", so "Capital of Russia" (Moscow,
+  // #3), "Capital of Ecuador" (Quito, #2 on high-capitals) and the like passed it. Any word of the noun counts, in
+  // either number, and a place in the possessive ("England's capital") or as an adjective ("Italian capital").
+  it("reads any word of the noun, plural or singular, and a place as a possessive or adjective", () => {
+    const p = puzzle({ unranked: 0 });
+    p.noun = "capital cities";
+    p.answers[0] = { ...p.answers[0], name: "Moscow", aliases: ["Capital of Russia", "Moskva"] };
+    p.answers[1] = { ...p.answers[1], name: "Seoul", aliases: ["Capitals of South Korea"] };
+    p.answers[2] = { ...p.answers[2], name: "London", aliases: ["England's capital", "Londres"] };
+    p.answers[3] = { ...p.answers[3], name: "Rome", aliases: ["Italian capital", "Città Eterna"] };
+    p.answers[4] = { ...p.answers[4], name: "Nairobi", aliases: ["Safari Capital of the World"] };
+    const msg = (n: string, a: string) => `${n}: alias "${a}" is the list's noun and a place, not a name`;
+    expect(nounPlaceAliases(p)).toEqual([
+      msg("Moscow", "Capital of Russia"),
+      msg("Seoul", "Capitals of South Korea"),
+      msg("London", "England's capital"),
+      msg("Rome", "Italian capital"),
+    ]);
+  });
+
   it("keeps the entry's own place, a nickname, and a name written by hand", () => {
     const p = puzzle({ unranked: 0 });
     p.noun = "countries";

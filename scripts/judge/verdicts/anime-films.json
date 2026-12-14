@@ -1,0 +1,37 @@
+{
+  "id": "anime-films",
+  "judgedAt": "2026-12-14",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 6, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": { "scored": 18, "named": 22 },
+  "difficulty": 3,
+  "tags": ["movies", "animation", "anime"],
+  "audience": "anime and Ghibli fans, most under-35s",
+  "summary": "A fresh, clean list that lands on target: Spirited Away, Your Name and both Demon Slayer films come fast, The First Slam Dunk is the surprise, and Totoro, Akira and Ponyo use up lives with their small grosses. Run it in mid-January, a week clear of the other film lists.",
+  "reasons": [
+    "Casual (15 written, 14 played including 3 menu taps) found 6: Spirited Away, Your Name, Infinity Castle (tapped from the free \"demon slayer\" menu), Mugen Train (\"demon slayer\" again), Howl's Moving Castle and Princess Mononoke. Lives went on Totoro ($41M), Akira ($49M), Pokémon: The First Movie (#16, tapped from the \"pokemon\" menu), Ponyo (#11) and Dragon Ball Super: Broly (#24, tapped). Skipping the Dragon Ball menu finds 8 (One Piece Film: Red and Suzume follow). That puts the crowd average between 5 and 5.5.",
+    "Fan found 10/10 in 13 guesses and lost 3 lives on the cluster just under #10: Weathering with You (#12), Chainsaw Man (#13) and Jujutsu Kaisen 0 (#14), all $190M to $198M. The lesson that Ghibli's classics made little at the box office (Totoro $41M, Kiki $41.8M) is the fun part.",
+    "The measure is consistent: every top-50 figure is lifetime worldwide gross in nominal dollars, re-releases included, from Box Office Mojo or The Numbers. The year column is the release year, not a dollar year. #10 Princess Mononoke ($231.3M, cited to The Numbers, the same as its own infobox; the page's year table shows only its 1997 run, $169.8M) leads Ponyo ($204.8M, cited) by $26.4M. All ten facts match their evidence and none quotes a figure.",
+    "Clean edges: the subject words (\"anime\", \"ghibli\", \"miyazaki\", \"shinkai\", \"japan\") hand over nothing. Ne Zha 2, the Mario movie, K-Pop Demon Hunters, Godzilla Minus One, Naruto and Attack on Titan are free. \"one piece\" and \"slam dunk\" go straight to the top-10 films. \"kimi no na wa\", \"mononoke hime\", \"suzume no tojimari\" and \"kimetsu no yaiba\" work, but \"sen to chihiro\" does not (see fixes). Every casual miss shows a figure; only fan picks like Grave of the Fireflies and Castle in the Sky show none, because their pages give no worldwide dollar figure.",
+    "Variety: film-series ran Dec 13, and pixar-films (Dec 18), films-gross (Dec 23), christmas-films (Dec 25) and the expensive-films Blitz (Dec 26) follow. film-directors is also aiming at January. This list shares no top-10 answer with animated-films (ran Nov 23) or Pixar, and it draws a different crowd (Ghibli, Shinkai, shonen hits), so it adds variety, not a weaker copy. Schedule it no earlier than mid-January and at least a week from film-directors.",
+    "Blitz: a casual names about 22 titles in 90 seconds and 18 score. Ghibli classics with infobox figures count, Castle in the Sky and Grave of the Fireflies don't, and Naruto and Attack on Titan aren't films."
+  ],
+  "fixes": [
+    "Spirited Away (#4): add aliases \"Sen to Chihiro no Kamikakushi\" and \"Sen to Chihiro\". Both say \"isn't an answer\" today, and so does \"sen and chihiro\" (only the literal \"Sen and Chihiro's Spiriting Away\" works).",
+    "Howl's Moving Castle (#9): add \"Hauru no Ugoku Shiro\", the standard romanization. Only \"Howl no Ugoku Shiro\" works.",
+    "The Boy and the Heron (#6): add \"How Do You Live?\" and \"Kimitachi wa Dō Ikiru ka\". Its Japanese title is widely reported in English, and both are unrecognized.",
+    "Mugen Train (#2): add \"Mugen Ressha-hen\" and \"Mugen Ressha\". Ranks 11+, if the redirects are cached: \"Gake no Ue no Ponyo\" (Ponyo) and \"Tenki no Ko\" (Weathering with You). Both are unrecognized today.",
+    "Drop two generic aliases that cost lives: \"Super Hero\" on Dragon Ball Super: Super Hero (\"superhero\" costs a life at #32) and \"The First Movie\" on Pokémon: The First Movie (\"first movie\" costs a life at #16).",
+    "Your Name fact: \"Makoto Shinkai's film was Japan's top earner until 2020\" reads as the Japanese box office, which Spirited Away led until 2020. Reword it to match its evidence: \"the highest-grossing Japanese film worldwide until Mugen Train in 2020\".",
+    "Matcher note for the coordinator (src/game): typing the exact name \"Pokémon: The First Movie\" (with or without the accent) asks \"did you mean Pokémon: The First Movie?\" instead of judging it, while \"pokemon first movie\" is judged directly. Recheck after the generic alias is dropped."
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "Japanese-title aliases on Spirited Away, Howl's Moving Castle, The Boy and the Heron, Mugen Train, Ponyo and Weathering with You; 'Super Hero' and 'The First Movie' dropped; Your Name's fact reworded to its evidence (e7c36fd). The exact-title matcher note is the coordinator's."
+  }
+}

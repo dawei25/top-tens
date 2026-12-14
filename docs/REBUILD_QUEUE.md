@@ -10,6 +10,31 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
 
 ## Pending
 
+- [ ] **Dec 14 list judges: what waits for later rebuilds** (data agent). The fixes on germany-cities, tech-companies,
+      anime-films, switch-games, africa-area and spanish-countries are built (aliases.test.ts "list judges, Dec 14").
+      - **Text rows ranked below the table (validate.ts `textRowsBelowTable`, a warning):** a famous name ranked from
+        another article's text takes a rank below the table's last row, as if the ranking ran that far, when the table
+        stops at its own top N. youtube-videos (13 rows), painters (17), fiction-authors (2: Harper Lee, Colleen
+        Hoover), monuments (2: Tower Bridge #52, Buckingham Palace #53). Fix at each list's next rebuild with
+        `unranked: true` on those text rows (as film-directors has). Set it together with the rebuild, not before: in
+        topics.ts alone it silences the warning while the built file still shows the ranks.
+        **monuments (Dec 23 daily) is safe to leave until then:** both rows are misses either way (the same life, the
+        same dated figure); only the "#52"/"#53" overstates how far the ranking goes. Its Blitz day is not Dec 23
+        (films-gross is), and in Blitz the figure scores the same, ranked or not. Rebuild it after Dec 23.
+      - **solar-countries, "congo": fine as is.** With DR Congo free there (`skip`, no figure), "congo" asks "did you
+        mean Republic of the Congo?" instead of offering both. Nothing is lost without confirming the full name, DR
+        Congo by its own names ("dr congo", "drc", "congo kinshasa") is free and said plainly, and the list is free
+        play. A guess that confirms Republic of the Congo meant it.
+      - **capitals, high-capitals and languages were patched, not rebuilt** (Dec 14): the noun-and-place junk aliases
+        ("Capital of Russia", "Indian language") were removed from the built files by hand, and topics.ts lists them in
+        `junkAliases`. A rebuild from today's cache loses ranks-11+ redirect aliases (the redirect pages are no longer
+        in `.cache/wiki`: capitals 524 to 127, high-capitals 603 to 299) and moves languages' category extras (a
+        separate "Punjabi" beside Western Punjabi, 4 out, 2 in). A real rebuild needs those redirect pages back, or
+        the loss accepted; compare with the patched files first. languages is the Dec 24 Blitz.
+      - **Partial figures in a page's notes:** switch-games now shows "Japan only" where the notes say so and leaves
+        Minecraft free (its figure is three countries' physical copies). Nothing checks this class elsewhere: a row
+        whose footnote limits its figure to some countries reads as a worldwide total.
+
 - [ ] **Dec 21 week audit (Dec 11): bank-wide follow-ups.** Fixed on the eight lists that run next; the rest wait
       for a full rebuild.
       - "united state" finds nothing on any country list (both words generic, and one slip in a 5-letter word is

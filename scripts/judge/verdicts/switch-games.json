@@ -1,0 +1,34 @@
+{
+  "id": "switch-games",
+  "judgedAt": "2026-12-14",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 8,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 4, "guesses": 14 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["gaming", "video games", "nintendo"],
+  "audience": "anyone who has played a Switch",
+  "summary": "A fresh, friendly daily: Mario Kart, Animal Crossing, Smash, Zelda and Pokémon are gimmes, New Super Mario Bros. U Deluxe is the fair stretch, and Switch Sports (18.3M) and Mario Wonder (17.4M) are the near misses that hurt. Add the \"super smash brothers\" alias before it runs.",
+  "reasons": [
+    "The top 10 is Nintendo's own Switch top 10 for September 30, 2026. I checked it against Nintendo's IR page today: the same ten titles and figures, and that page stops at #10, so Switch Sports is below it. #10 is cited, and all ten facts match their articles.",
+    "The casual player found 8 (15 typed guesses plus 4 taps on offered choices) and ran out of lives on Minecraft, Splatoon 3, Luigi's Mansion 3, Kirby and Mario Wonder. A non-owner found 6. Casual 8 puts the crowd average near 5.9.",
+    "The fan found all 10 but spent 4 lives on Wonder, Switch Sports, Ring Fit and Let's Go before getting NSMBU Deluxe: a tense finish. The famous misses all show a figure and a month.",
+    "Paired and short titles read the way players mean them. \"scarlet\", \"violet\", \"sword\" and \"shield\" ask about the pair; \"pokemon sword\", \"pokemon violet\", \"smash\" and \"animal crossing\" score; \"odyssey\" asks first. \"pokemon\", \"mario\", \"super mario\", \"nintendo\" and \"switch\" say be more specific. \"zelda\" offers its four Switch games. Switch 2 games and Wii-era games (Wii Sports, Mario Kart Wii, New Leaf) are free.",
+    "Overlap with video-games: only Mario Kart 8 is in both top 10s (#6 there). The other nine are misses in its pool (ACNH #13, Smash #25, BotW #27, Odyssey #31), shown with nearly the same figures. Its top 10 is Tetris, Minecraft and GTA, so this isn't a weaker copy. video-games ran as a daily on Oct 21."
+  ],
+  "fixes": [
+    "Before it runs: Super Smash Bros. Ultimate (#3) needs the aliases \"Super Smash Brothers\" and \"Smash Brothers\". Today both get \"isn't an answer for this list\", while \"smash bros\" and \"smash brothers ultimate\" work. A player told that gives up on a top-3 answer (the non-owner casual did).",
+    "Minecraft's miss shows \"6.77 million (May 2026)\". The page's note says that counts only physical copies in Japan (4.20M), France (1.92M) and Spain (0.65M), not worldwide Switch sales. Either label the figure (\"6.77 million, physical copies in Japan, France and Spain\") or make Minecraft free and say plainly that there is no worldwide Switch figure. It is one of the first misses a casual types.",
+    "Matcher (src/game/match.ts, coordinator): \"super mario bros\" and \"mario bros\" ask \"did you mean\" with only #10 New Super Mario Bros. U Deluxe. But Super Mario Bros. Wonder is the title that starts with those words, and \"Super Mario Bros.\" is in the lexicon as a known name (the 1985 game). Offer both as choices, the way \"bros\" does. Today the series name gives away the stretch answer (the non-owner casual got #10 this way).",
+    "Matcher: \"pokemon go\" is corrected to Pokémon: Let's Go (a life if confirmed), although \"Pokémon Go\" is in this topic's knownNames and the lexicon. A known name should stay free and never be corrected (same class as \"this christmas\" on christmas-songs). Likewise \"sonic\" is corrected to Mario & Sonic at the Olympic Games Tokyo 2020; it should be free.",
+    "Minor: add \"Pokémon ZA\" to #12 Pokémon Legends: Z-A (\"pokemon za\" isn't recognized, \"pokemon z-a\" is) and \"SwSh\" to #7."
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "Aliases Super Smash Brothers, Smash Brothers, SwSh, Pokémon ZA; Minecraft free as a known name (no worldwide Switch figure); Human: Fall Flat and Dragon Quest III HD-2D Remake show 'Japan only' as the page's notes say (180120b). The matcher items are the coordinator's."
+  }
+}

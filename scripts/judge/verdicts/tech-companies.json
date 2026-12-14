@@ -1,0 +1,33 @@
+{
+  "id": "tech-companies",
+  "judgedAt": "2026-12-14",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 5,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 7, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 13 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["business", "companies", "tech"],
+  "audience": "anyone who follows tech news",
+  "summary": "Big tech hands everyone six fast answers. Then Dell, Huawei, Foxconn and TSMC decide the score while Intel, IBM, Sony and HP use up lives. Clean and on target (casual 7), but it repeats six answers from market-cap-peak, so run it mid-January or later.",
+  "reasons": [
+    "Casual: apple, google, microsoft, samsung, meta, nvidia, tesla (free), intel (#28), ibm (#19), netflix (free), sony (#12), dell, hp (#26), uber (#29). 7/10 with 5 lives lost; huawei was next and never played. Two other casual orders found 7 and 6, so the crowd average lands about 5.5, on target",
+    "Fan: 10/10 in 13 guesses, losing lives only on Tencent (#11) and Sony (#12). Nobody casual types Foxconn or TSMC, and their facts (iPhones and PlayStations; chips for Nvidia and Apple) make them fair stretch answers",
+    "Excluding Amazon reads fair. The prompt says it before the first guess, the source page's lead says Fortune files Amazon, JD.com and Alibaba under retailing, and typing any of them (or Tesla, Netflix, OpenAI, TikTok, Twitter) is free and says it isn't in this ranking. Some players will argue AWS alone would rank, which is debate, not a lost life",
+    "Data: all 29 rows match the page's 2026 table, whose revenue column is cited to Fortune. Dell $113.5B vs Tencent $104.6B is a clear #10/#11. All ten facts match their quoted evidence. google, facebook, fb, meta, hon hai, taiwan semiconductor, aapl, msft, nvidea and huwei all resolve; china, taiwan, tech and semiconductor give nothing away",
+    "Fairness 3: every older tech name costs a life (Intel, IBM, HP, Oracle, Cisco, LG, Xiaomi, Uber) while Tesla and Netflix are free. Each miss shows its rank and revenue, Sony and Tencent are true near misses, and Intel at #28 is a good learn-something moment",
+    "Overlap: 6 answers shared with market-cap-peak (ran Dec 4: Apple, Alphabet, Microsoft, Nvidia, Meta, TSMC), 4 with brands (ran Dec 12: Apple, Microsoft, Google, Samsung), 2 with companies-revenue (Apple, Alphabet). It is not a weaker market-cap-peak: revenue is the measure players expect, and Foxconn, Samsung, Huawei and Dell are its own. But the six gimmes are the same roll call, and pharma-companies (Dec 22) is another Business daily. Hence priority 5: mid-January or later"
+  ],
+  "fixes": [
+    "Not blocking, matcher (coordinator, src/game/match.ts): company-type words typed alone hand over answers through 'did you mean'. 'electronics' and 'electronic' offer Samsung Electronics (#5), 'platforms' offers Meta Platforms (#7), and 'computer' and 'computers' offer Quanta Computer (#18, costs a life if confirmed). Like the monuments SITE_KINDS fix, words like electronics, platforms, computer and technologies could be category words on company lists. 'samsung c&t' (a different company) is also corrected to Samsung Electronics",
+    "Aliases (topics.ts): add 'Dell Computer', 'Dell Computers' and 'Dell Inc.' to Dell Technologies, which was called Dell Computer until 2003. 'dell computers' is now NOT RECOGNIZED, and 'dell inc' only works through a 'did you mean'. Add 'Cisco Systems' to Cisco, 'International Business Machines' to IBM and 'Sony Group' to Sony: these now read as free known names, while 'cisco', 'ibm' and 'sony' cost a life",
+    "Optional wording: the TSMC fact says it 'makes about 70% of the world's contract-made chips', but its evidence gives about 70% of the foundry market (a market share, not a chip count). 'holds about 70% of the contract chipmaking market' says what the source says"
+  ],
+  "fixed": {
+    "at": "2026-12-14",
+    "by": "data agent",
+    "checked": "Aliases Dell Computer, Dell Computers, Dell Inc., Cisco Systems, International Business Machines and Sony Group; TSMC's fact says 'about 70% of the contract chipmaking market' (fe35e17). The company-word matcher items are the coordinator's."
+  }
+}
