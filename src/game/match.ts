@@ -440,7 +440,7 @@ export function judgeGuess(
   // Nothing here. A real name says so, a category word in it or not ("Gilead Sciences" on a list of films); keyboard
   // mash doesn't look like an answer, unless the list itself is made of such strings or shares a word with it ("tk
   // maxx" beside "T.J. Maxx"), and a guess with a category word in it is never mash.
-  if (lex && (isKnownName(raw, lex) || isKnownName(guess.replace(/ /g, ""), lex) || isPersonWord(raw, lex))) {
+  if (REGIONS.has(guess) || (lex && (isKnownName(raw, lex) || isKnownName(guess.replace(/ /g, ""), lex) || isPersonWord(raw, lex)))) {
     return { kind: "unknown", junk: false, known: true };
   }
   if (first.named) return { kind: "unknown", junk: false };
@@ -471,11 +471,16 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const plain = isPlainWord(raw, lex) && !notableWords(puzzle).has(guess);
   // On a list of places, a word of where a place is ("Orange County, California") is not a word of its name.
   const places = placeList(puzzle);
+  // A part of the world is no answer inside it, by a word or a slip; a place's name alone is no city named after it.
+  const region = regionGuess(guess, puzzle);
+  const otherPlace = cityList(puzzle) && !!lex && isKnownName(raw, lex);
   const candidates = [
     ...closestPerEntry(guess, puzzle.answers, true, !plain, puzzle),
     ...closestPerEntry(guess, puzzle.extras, false, !plain, puzzle),
   ]
     .filter((c) => !(places && c.viaWord && onlyWhere(c.entry.name, c.pair[1])))
+    .filter((c) => !(region && (c.viaWord || c.dist > 0)))
+    .filter((c) => !(otherPlace && c.viaWord && c.dist === 0 && laterWord(c.entry.name, c.pair[1])))
     .sort((a, b) => a.dist - b.dist);
 
   const best = candidates[0];
@@ -845,6 +850,41 @@ const PLACE_NOUNS = new Set(
 );
 function placeList(puzzle: Puzzle): boolean {
   return PLACE_NOUNS.has(normalize(puzzle.noun ?? "").split(" ").pop() ?? "");
+}
+/**
+ * Parts of the world bigger than any one answer on a list of countries, cities or states: "africa" is no reading of
+ * South Africa (judge, Dec 14: rice-countries), "south america" no slip of it, "new england" no state. Each is a name,
+ * so it says it isn't in the ranking, as "europe" does.
+ */
+const REGIONS = new Set(
+  [
+    "africa", "europe", "asia", "oceania", "north america", "south america", "central america", "latin america",
+    "the americas", "americas", "middle east", "the middle east", "far east", "caribbean", "the caribbean", "scandinavia",
+    "balkans", "the balkans", "southeast asia", "south asia", "east asia", "central asia", "western asia",
+    "eastern europe", "western europe", "northern europe", "southern europe", "central europe", "north africa",
+    "west africa", "east africa", "southern africa", "central africa", "sub saharan africa", "subsaharan africa",
+    "polynesia", "melanesia", "australasia", "eurasia", "new england", "midwest", "the midwest", "west coast",
+    "east coast", "pacific northwest", "deep south",
+  ].map(normalize),
+);
+const WORLD_NOUNS = new Set("countries nations states cities capitals".split(" "));
+function regionGuess(guess: string, puzzle: Puzzle): boolean {
+  return REGIONS.has(guess) && WORLD_NOUNS.has(normalize(puzzle.noun ?? "").split(" ").pop() ?? "");
+}
+/**
+ * On a list of cities, a place's name typed alone that is only a later word of a city's name is that other place:
+ * "calabria" is the region, not Reggio Calabria; "campania" not Giugliano in Campania (judge, Dec 14: italy-cities). A
+ * first word still is ("mexico" offers Mexico City to confirm), so is an alias ("vegas"), and so is the place a "New"
+ * city is named for ("york" offers New York).
+ */
+function cityList(puzzle: Puzzle): boolean {
+  return /\b(cities|capitals)$/.test(normalize(puzzle.noun ?? ""));
+}
+function laterWord(name: string, word: string): boolean {
+  const head = name.includes(",") ? name.slice(0, name.lastIndexOf(",")) : name;
+  const words = normalize(head).split(" ");
+  const at = words.indexOf(word);
+  return at > 0 && !(at === 1 && words[0] === "new");
 }
 /** Whether a word of a place's name is only in where it is, after the comma: "california" in Orange County, California. */
 function onlyWhere(name: string, word: string): boolean {

@@ -630,8 +630,10 @@ describe("coverage audit readings", () => {
     expect(j("spain", empires)).toMatchObject({ kind: "near", corrected: true, entry: { name: "Empire of Spain" } });
     expect(j("jordan", empires)).toMatchObject({ kind: "near", corrected: true, entry: { name: "Lake Jordan" } });
     expect(j("france", empires)).toEqual({ kind: "unknown", junk: false, known: true });
-    // Without the lexicon's countries the old reading stands.
-    expect(judgeGuess("france", cities, new Set(), lexOf({ names: ["france"] }))).toMatchObject({ kind: "near", entry: { name: "Fort-de-France" } });
+    // Without the lexicon's countries the old reading stands, except on a list of cities, where a known name is never
+    // a later word of a city's name (Dec 14: "calabria" was Reggio Calabria).
+    expect(judgeGuess("france", empires, new Set(), lexOf({ names: ["france"] }))).toMatchObject({ kind: "near", entry: { name: "Fort France" } });
+    expect(judgeGuess("france", cities, new Set(), lexOf({ names: ["france"] }))).toEqual({ kind: "unknown", junk: false, known: true });
   });
 
   // The coverage audit (Nov 13, coastline-countries): "coast" put Ivory Coast (#94) in the box.

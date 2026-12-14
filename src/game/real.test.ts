@@ -426,6 +426,38 @@ describe("coverage audit: matching rules", () => {
   ])("%s: %s is still %s", (id, guess, name) => {
     expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
   });
+  // A part of the world is no answer inside it: "africa" and "south america" offered South Africa on rice-countries
+  // (list judge, Dec 14; first flagged on coffee-countries, Nov 5), and a region's name offered the city named after it
+  // on italy-cities ("calabria" was Reggio Calabria, which Blitz counts at once). Each says it isn't in the ranking.
+  it.each([
+    ["rice-countries", "africa"],
+    ["rice-countries", "south america"],
+    ["rice-countries", "southeast asia"],
+    ["countries-population", "eurasia"],
+    ["italy-cities", "calabria"],
+    ["italy-cities", "campania"],
+    ["italy-cities", "emilia"],
+    ["state-capitals", "paul"],
+  ])("%s: %s, a bigger or other place, is no answer", (id, guess) => {
+    expect(judge(id, guess)).toEqual({ kind: "unknown", junk: false, known: true });
+  });
+  it.each([
+    ["rice-countries", "south africa", "South Africa"],
+    ["rice-countries", "korea", "South Korea"],
+    ["us-cities", "york", "New York"],
+    ["state-capitals", "oklahoma", "Oklahoma City"],
+    ["italy-cities", "reggio calabria", "Reggio Calabria"],
+  ])("%s: %s is still %s", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name }) });
+  });
+  it("italy-cities: reggio offers both Reggios", () => {
+    expect(judge("italy-cities", "reggio")).toEqual({ kind: "typo", suggestions: ["Reggio Calabria", "Reggio Emilia"] });
+  });
+  // A name the list doesn't have is never slipped into one it does: "taliban" offered Taiwan on military-personnel
+  // (list judge, Dec 14). The list knows it as a name.
+  it("military-personnel: taliban is no Taiwan", () => {
+    expect(judge("military-personnel", "taliban")).not.toHaveProperty("entry");
+  });
 
   // On a list of series, a title that starts with a series' whole name is likely one of its films, though it is a
   // name of its own: "batman returns" said it wasn't in the ranking on film-series once christmas-films made it a known
@@ -618,7 +650,7 @@ describe("every built list", () => {
   // The surname rules (match.ts, `peopleList`) find the lists of people from the lexicon: a list of people the lexicon
   // misses would quietly lose them ("robinson" on MLB hits).
   it("reads a lone word as a surname on every list of people, and on no other", () => {
-    const people = /\b(players|people|artists|athletes|authors|painters|quarterbacks|accounts|presidents)$/i;
+    const people = /\b(players|people|artists|athletes|authors|painters|quarterbacks|accounts|presidents|directors)$/i;
     const wrong = index
       .map(({ id }) => read<Puzzle>(`${id}.json`))
       .filter((p) => peopleList(p, lex) !== people.test(p.noun ?? ""))
