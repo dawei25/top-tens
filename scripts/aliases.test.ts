@@ -8,6 +8,7 @@ import type { Puzzle } from "../src/game/types";
 import { armedForce, bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, isEnglishWord, junkRedirect, mangledText, otherNamespace } from "./aliases";
 import { COUNTRY_FORMS } from "./intent";
 import { countryAliases, misspellings } from "./lexicon";
+import { rankedBelowUnranked } from "./validate";
 import { ELEMENT_SYMBOLS, TOPICS, WORD_SYMBOLS } from "./topics";
 
 const junk = (raw: string, names: string[], forms: string[] = [], works = false) => junkRedirect(raw, { names, forms, works });
@@ -2944,6 +2945,119 @@ describe("aliases as built: what players type", () => {
       expect(entry("switch-games", "Minecraft")).toBeUndefined();
       expect(entry("switch-games", "Human: Fall Flat")?.value).toBe("2 million (Japan only, May 2024)");
       expect(entry("switch-games", "Dragon Quest III HD-2D Remake")?.value).toBe("1 million (Japan only, March 2025)");
+    });
+  });
+
+  describe("coverage audit, Dec 14", () => {
+    // The coordinator's audit of the Dec 14 lists: names fans type, figures for misses, and ranks that were false.
+    const read = (id: string, guess: string, found: number[] = []) => {
+      const r = judgeGuess(guess, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Puzzle, new Set(found), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    const INFINITY = "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle";
+    const MUGEN = "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train";
+
+    it("switch-games, military-personnel, solar-countries: no rank past 10 that an unranked figure beats", () => {
+      // Ranks 11 to 17 went to the rows with a September 2026 figure, while bigger sellers with an older one read
+      // "outside the top 17": Super Mario Bros. Wonder's 17.44 million (March 2026) beat #11's 10.73 million. Ranked
+      // only as deep as the ranking is true (`rankedTop`); the end screen's "11 to 20" goes with it.
+      for (const id of ["switch-games", "military-personnel", "solar-countries"]) expect(rankedBelowUnranked(built(id)), id).toEqual([]);
+      const deepest = (id: string) => Math.max(...[...built(id).answers, ...built(id).extras].map((e) => e.rank));
+      expect(deepest("switch-games")).toBe(10);
+      expect(entry("switch-games", "Super Mario Party Jamboree")).toMatchObject({ rank: 0, value: "10.73 million" });
+      expect(entry("switch-games", "Super Mario Bros. Wonder")).toMatchObject({ rank: 0, value: "17.44 million (March 2026)" });
+      expect(deepest("military-personnel")).toBe(23);
+      // Solar capacity only grows: the UAE's and Saudi Arabia's 2024 figures stay under #17 unless they more than doubled.
+      expect(deepest("solar-countries")).toBe(17);
+    });
+
+    it.each([
+      // Both Demon Slayer films are "the movie" (it was Mugen Train's alone, scoring #2 for a player who meant #1). Both
+      // in the top 10, neither stands out: both are offered, free, as "demon slayer" is; once one is found, the other
+      // goes in the box to confirm.
+      ["demon slayer the movie", [], `choose ${INFINITY} | ${MUGEN}`],
+      ["demon slayer the movie", [1], `correct? ${MUGEN}`],
+      ["demon slayer the movie", [2], `correct? ${INFINITY}`],
+      ["demon slayer movie", [], `choose ${INFINITY} | ${MUGEN}`],
+      ["demon slayer movie", [1], `correct? ${MUGEN}`],
+      // By their Japanese titles.
+      ["kimetsu no yaiba mugen ressha-hen", [], `correct ${MUGEN}`],
+      ["gekijoban kimetsu no yaiba mugen ressha-hen", [], `correct ${MUGEN}`],
+      ["mugen-jo-hen", [], `correct ${INFINITY}`],
+      ["kimetsu no yaiba mugen-jo-hen", [], `correct ${INFINITY}`],
+    ])("anime-films: %s (found %j) -> %s", (guess, found, expected) => {
+      expect(read("anime-films", guess, found)).toBe(expected);
+    });
+
+    it.each([
+      // Outside the top 10, by their English release titles and Japanese ones.
+      ["anime-films", "the secret world of arrietty", "near Arrietty"],
+      ["anime-films", "kari-gurashi no arrietty", "near Arrietty"],
+      ["anime-films", "tonari no totoro", "near My Neighbor Totoro"],
+      ["anime-films", "kaze tachinu", "near The Wind Rises"],
+      ["anime-films", "koe no katachi", "near A Silent Voice"],
+      ["anime-films", "mewtwo strikes back", "near Pokémon: The First Movie"],
+      ["anime-films", "jjk 0", "near Jujutsu Kaisen 0"],
+      ["anime-films", "gekijoban jujutsu kaisen 0", "near Jujutsu Kaisen 0"],
+      ["switch-games", "bdsp", "near Pokémon Brilliant Diamond and Shining Pearl"],
+      ["switch-games", "pokemon bdsp", "near Pokémon Brilliant Diamond and Shining Pearl"],
+      ["switch-games", "smo", "correct Super Mario Odyssey"],
+      ["tech-companies", "goog", "correct Alphabet"],
+      ["tech-companies", "tmsc", "correct TSMC"],
+      ["tech-companies", "taiwan semi", "correct TSMC"],
+      ["tech-companies", "big blue", "near IBM"],
+      ["africa-area", "rdc", "correct Democratic Republic of the Congo"],
+      ["africa-area", "belgian congo", "correct Democratic Republic of the Congo"],
+      ["italy-cities", "eternal city", "correct Rome"],
+      ["italy-cities", "the eternal city", "correct Rome"],
+      ["italy-cities", "mailand", "correct Milan"],
+      ["italy-cities", "venedig", "near Venice"],
+      ["film-directors", "favro", "correct Jon Favreau"],
+      ["film-directors", "jon favro", "correct Jon Favreau"],
+      ["state-income", "wa state", "correct Washington"],
+      ["state-income", "wash.", "correct Washington"],
+      ["state-capitals", "atx", "correct Austin"],
+      // A capital with its state or postal code, as addresses write it: ranks 11+ have no redirects for it.
+      ["state-capitals", "honolulu, hawaii", "near Honolulu"],
+      ["state-capitals", "honolulu hi", "near Honolulu"],
+      ["state-capitals", "raleigh, nc", "near Raleigh"],
+      ["state-capitals", "raleigh north carolina", "near Raleigh"],
+      ["state-capitals", "montpelier, vt", "near Montpelier"],
+      ["state-capitals", "saint paul, minnesota", "near Saint Paul"],
+      ["state-capitals", "st. paul, mn", "near Saint Paul"],
+      ["state-capitals", "austin, tx", "correct Austin"],
+    ])("%s: %s -> %s", (id, guess, expected) => {
+      expect(read(id, guess)).toBe(expected);
+    });
+
+    it("italy-cities: Rom is no name of Rome", () => {
+      expect(read("italy-cities", "rom")).not.toMatch(/Rome$/);
+    });
+
+    it("anime-films: every miss shows a figure the page states, or is free and said so", () => {
+      // "castle in the sky", "grave of the fireflies" and 18 more cost a life with only "outside the top 36".
+      const bare = [...built("anime-films").answers, ...built("anime-films").extras].filter((e) => !e.rank && !e.value && !e.elsewhere);
+      expect(bare.map((e) => e.name)).toEqual([]);
+      expect(entry("anime-films", "Pom Poko")?.value).toBe("¥4.47 billion (Japan only)");
+      expect(entry("anime-films", "Castle in the Sky")?.value).toBe("¥1.16 billion (Japan only, 1986)");
+      expect(entry("anime-films", "Grave of the Fireflies")?.value).toBe("¥1.7 billion (Japan only)");
+      expect(entry("anime-films", "Whisper of the Heart")?.value).toBe("$34,900,000");
+      expect(entry("anime-films", "When Marnie Was There")?.value).toBe("$35,732,996");
+      expect(entry("anime-films", "Sword Art Online the Movie: Ordinal Scale")?.value).toBe("$38,256,354");
+      expect(entry("anime-films", "Look Back")?.value).toBe("$25,200,000");
+      // A figure in yen scores in dollars on Blitz, at the year's rate, below the last ranked row.
+      const pom = entry("anime-films", "Pom Poko")!;
+      expect(pom.n).toBeGreaterThan(40e6);
+      expect(pom.n).toBeLessThan(entry("anime-films", "One Piece Film: Z")!.n!);
+      // No figure on the page: free, and said plainly.
+      for (const guess of ["redline", "5 centimeters per second", "the garden of words", "josee, the tiger and the fish", "ocean waves", "millennium actress"]) {
+        expect(read("anime-films", guess), guess).toBe("known");
+      }
     });
   });
 });

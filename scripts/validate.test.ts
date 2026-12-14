@@ -22,6 +22,8 @@ import {
   NOUN_PLACE_FROM,
   nounPlaceAliases,
   PLACES_NOUN,
+  RANKED_BELOW_FROM,
+  rankedBelowUnranked,
   REGION_REQUIRED_FROM,
   regionGaps,
   shortPool,
@@ -132,8 +134,8 @@ describe("validate: people and works lists with a short pool", () => {
     }).map((t) => t.id);
     // Reported (Nov 18), not yet fixed: athletes-earnings keeps past stars free on purpose (judge, cycle 4); Netflix's
     // views exist only for its top 10; tiktok-accounts was Nov 20's Blitz, too close to rebuild. film-directors (Dec 14,
-    // 57): Wikipedia gives a career total for only 7 directors outside the table's 50; the famous rest are free.
-    expect(short.sort()).toEqual(["athletes-earnings", "film-directors", "netflix-seasons", "tiktok-accounts"]);
+    // 57) says why it is short in `fullPool` (coordinator, Dec 14).
+    expect(short.sort()).toEqual(["athletes-earnings", "netflix-seasons", "tiktok-accounts"]);
   });
 });
 
@@ -347,6 +349,48 @@ describe("validate: a state named like the country", () => {
       const built: Puzzle = JSON.parse(readFileSync(join(import.meta.dirname, "..", "public", "puzzles", `${t.id}.json`), "utf8"));
       expect(countryAliasOnState(built, t), t.id).toEqual([]);
     }
+  });
+});
+
+describe("validate: a rank past 10 that an unranked figure beats", () => {
+  // Coordinator, Dec 14: switch-games ranked its rows with a September 2026 figure #11 to #17, while bigger sellers with
+  // an older figure read "outside the top 17": Super Mario Bros. Wonder's 17.44 million (March 2026) is more than
+  // #11's 10.73 million. A rank past 10 says nothing unranked comes between, so it must beat every unranked figure in
+  // its unit; a figure with a word beside it other than its date ("Japan only") counts something else.
+  const list = (ranked: string[], unranked: Record<string, string>): Puzzle => {
+    const p = puzzle({ ranked: 10 + ranked.length, unranked: 0 });
+    p.extras = p.extras.map((e, i) => ({ ...e, value: ranked[i] }));
+    for (const [name, value] of Object.entries(unranked)) p.extras.push({ rank: 0, name, aliases: [], value });
+    return p;
+  };
+  it("finds a rank past 10 below an unranked figure, its date aside", () => {
+    const p = list(["10.73 million", "9.27 million"], { Wonder: "17.44 million (March 2026)", Splatoon: "9.5 million (2024)" });
+    expect(rankedBelowUnranked(p)).toEqual([
+      "#11 Answer 11 (10.73 million) is below unranked Wonder (17.44 million (March 2026))",
+      "#12 Answer 12 (9.27 million) is below unranked Wonder (17.44 million (March 2026))",
+    ]);
+  });
+  it("leaves the top 10, other units, figures that say more than a date, and dated ranks", () => {
+    const p = list(["10.73 million"], {
+      Fall: "20 million (Japan only, May 2024)",
+      Road: "900 km",
+      Old: "#3 in 2019 (20 million)",
+      Small: "2 million (2020)",
+    });
+    p.answers[9] = { ...p.answers[9], value: "1 million" };
+    expect(rankedBelowUnranked(p)).toEqual([]);
+  });
+  it("reads a list ranked low to high the other way round", () => {
+    const p = list(["10 s", "12 s"], { Quick: "11 s (2024)" });
+    expect(rankedBelowUnranked(p, { lowerIsBetter: true })).toEqual(["#12 Answer 12 (12 s) is below unranked Quick (11 s (2024))"]);
+  });
+  it("fails a list built since Dec 14 and warns on an older one", () => {
+    const p = list(["10.73 million"], { Wonder: "17.44 million (March 2026)" });
+    p.source = { ...p.source, asOf: RANKED_BELOW_FROM };
+    expect(errors(p).join("\n")).toContain("Wonder");
+    p.source = { ...p.source, asOf: "2026-12-01" };
+    expect(errors(p).join("\n")).not.toContain("Wonder");
+    expect(warnings(p).join("\n")).toContain("Wonder");
   });
 });
 
