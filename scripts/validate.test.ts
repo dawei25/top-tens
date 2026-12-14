@@ -23,6 +23,7 @@ import {
   REGION_REQUIRED_FROM,
   regionGaps,
   shortPool,
+  textRowsBelowTable,
   undeclaredRegion,
 } from "./validate";
 
@@ -394,6 +395,28 @@ describe("validate: an alias that is the list's own noun and a place", () => {
     expect(errors(list(NOUN_PLACE_FROM))).toContain(msg);
     expect(errors(list("2026-11-20"))).not.toContain(msg);
     expect(warnings(list("2026-11-20")).some((w) => w.includes(msg))).toBe(true);
+  });
+});
+
+describe("validate: a figure from another article ranked below a top-N table", () => {
+  // List judge, Dec 14: the directors' table stops at #50, and "Quentin Tarantino is #53 with $1,900,000,000" was made
+  // up: directors between $2.68 billion and $1.9 billion are on no list.
+  const directors = (tarantinoRank: number) => {
+    const p = puzzle({ ranked: 50, unranked: 0 });
+    p.extras.push({ rank: tarantinoRank, name: "Quentin Tarantino", aliases: ["Tarantino"], value: "$1,900,000,000", n: 1.9e9 });
+    return p;
+  };
+  const row = { name: "Quentin Tarantino", page: "Quentin Tarantino", value: "$1.9 billion", says: "more than $1.9 billion worldwide" };
+  it("warns on a ranked text row from another article below the table's last row", () => {
+    expect(textRowsBelowTable(directors(51), { page: "List of highest-grossing film directors", textRows: [row] })).toEqual([
+      "#51 Quentin Tarantino",
+    ]);
+  });
+  it("keeps one shown without a rank, one inside the table, and one from the list's own page", () => {
+    const topic = { page: "List of highest-grossing film directors" };
+    expect(textRowsBelowTable(directors(0), { ...topic, textRows: [{ ...row, unranked: true }] })).toEqual([]);
+    expect(textRowsBelowTable(directors(30), { ...topic, textRows: [row] })).toEqual([]);
+    expect(textRowsBelowTable(directors(51), { ...topic, textRows: [{ ...row, page: undefined }] })).toEqual([]);
   });
 });
 

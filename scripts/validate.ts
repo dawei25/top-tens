@@ -257,6 +257,20 @@ export function countryAliasOnState(p: Pick<Puzzle, "answers" | "extras">, topic
   );
 }
 
+/**
+ * Ranked `textRows` from another article that land below every row of the table: "#53 Quentin Tarantino" under a
+ * table that stops at #50 (list judge, Dec 14). If the table is a top-N cut, others may come between and the rank is
+ * made up; such a row takes `unranked`. Rows from the list's own page (the UN's note on Monaco) are the table's own.
+ */
+export function textRowsBelowTable(p: Pick<Puzzle, "answers" | "extras">, topic?: Pick<Topic, "textRows" | "page">): string[] {
+  const rows = (topic?.textRows ?? []).filter((t) => !t.unranked && t.page && t.page !== topic?.page);
+  if (!rows.length) return [];
+  const names = new Set(rows.map((t) => normalize(t.name)));
+  const all = [...p.answers, ...p.extras];
+  const last = Math.max(0, ...all.filter((e) => e.rank > 0 && !names.has(normalize(e.name))).map((e) => e.rank));
+  return all.filter((e) => e.rank > last && names.has(normalize(e.name))).map((e) => `#${e.rank} ${e.name}`);
+}
+
 /** Lists built from this day fail an alias made of their noun and a place (`nounPlaceAliases`); older ones warn. */
 export const NOUN_PLACE_FROM = "2026-12-14";
 
@@ -619,6 +633,10 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   for (const e of countryTwice(p)) ((p.source?.asOf ?? "") >= COUNTRY_TWICE_FROM ? err : warn)(e);
   for (const e of missingNicknames(p, topic)) err(`team nickname: ${e}`);
   for (const e of countryAliasOnState(p, topic)) err(e);
+  const below = textRowsBelowTable(p, topic);
+  if (below.length) {
+    warn(`${below.length} text row(s) from other articles rank below the table's last row (${below.join(", ")}): if the table stops at its top N, set \`unranked\``);
+  }
   const nounPlace = nounPlaceAliases(p, topic);
   if ((p.source?.asOf ?? "") >= NOUN_PLACE_FROM) for (const m of nounPlace) err(m);
   else if (nounPlace.length) warn(`${nounPlace.length} alias(es) the list's noun and a place; junk them before a rebuild: ${nounPlace.join("; ")}`);

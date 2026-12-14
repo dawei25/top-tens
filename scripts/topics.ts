@@ -436,6 +436,11 @@ export interface TextRow {
    */
   record?: string;
   recordPage?: string;
+  /**
+   * Below a table that stops at its top N (the directors' top 50): an answer with the figure and no rank, since others
+   * may come between ("Quentin Tarantino is #53" was made up). validate.ts warns on a ranked text row below the table.
+   */
+  unranked?: boolean;
 }
 
 /** Redirects to US states that are jokes, documents, agencies or teams, found by the list judges. */

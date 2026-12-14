@@ -554,6 +554,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
     return texts.get(page)!;
   };
   for (const t of topic.textRows ?? []) {
+    if (t.unranked) continue; // read by readAlso, as an answer without a rank
     const page = t.page ?? topic.page;
     const row = textRow(await textOf(page), t, topic.unit, await textOf(t.recordPage ?? page));
     // A title that is also a word ("Hello", "Baby") names its own article in `articles`: its redirects, not the word's.
@@ -1078,7 +1079,37 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
     console.log(`     ${topic.id}: ${name} ${c.value} (${c.source})`);
     out.push({ rank: 0, name, aliases: [...c.aliases], value: c.value, n: statNumber(c.n) });
   }
+  // A figure an article gives below a table that stops at its top N: shown, checked like any `textRows`, but with no
+  // rank, as no one knows how many others come between (Tarantino's $1.9 billion was "#53" below a top 50).
+  for (const t of (topic.textRows ?? []).filter((t) => t.unranked)) {
+    const page = t.page ?? topic.page;
+    const row = textRow(await bodyText(page), t, topic.unit, await bodyText(t.recordPage ?? page));
+    if (!(row.value < limit)) throw new Error(`textRows "${t.name}": ${t.value} is not below the last ranked row's ${limit}; rank it`);
+    const worded = /\b(million|billion|trillion)$/.test(row.valueText);
+    const shown = worded ? (row.valueText.match(/^[$€£]/)?.[0] ?? "") + Math.round(parseValue(row.valueText)?.value ?? row.value).toLocaleString("en-US") : row.valueText;
+    const entry: Entry = {
+      rank: 0,
+      name: t.name,
+      aliases: [],
+      value: (topic.prefix ?? "") + shown + (topic.unit ?? "") + (t.year ? ` (${t.year})` : ""),
+      n: statNumber(row.value),
+    };
+    ARTICLE.set(entry, topic.articles?.[t.name] ?? page);
+    console.log(`     ${topic.id}: ${t.name} ${t.value}${t.year ? ` (${t.year})` : ""}, unranked, from "${page}" ("${t.says}")`);
+    out.push(entry);
+  }
   return out;
+}
+
+/** A page's text for `textRows`, read once. */
+const BODY_TEXT = new Map<string, string>();
+async function bodyText(page: string): Promise<string> {
+  if (!BODY_TEXT.has(page)) {
+    const $ = await fetchPage(page);
+    $("style, script").remove();
+    BODY_TEXT.set(page, $("body").text());
+  }
+  return BODY_TEXT.get(page)!;
 }
 
 /**
@@ -1086,7 +1117,10 @@ async function readAlso(topic: Topic, limit: number): Promise<Entry[]> {
  * aren't answers. Written to scripts/known/<id>.json.
  */
 async function writeKnown(topic: Topic, entries: Entry[]): Promise<void> {
-  const free = await readAlso({ ...topic, also: topic.knownOnly, more: undefined, cited: undefined, universeCategories: undefined }, Infinity);
+  const free = await readAlso(
+    { ...topic, also: topic.knownOnly, more: undefined, cited: undefined, textRows: undefined, universeCategories: undefined },
+    Infinity,
+  );
   const answers = new Set(entries.flatMap((e) => [e.name, ...e.aliases]).map(normalize));
   // A renamed cell's own text ("Cavoodle or Cavapoo") is no name to know.
   const renamed = new Set((topic.knownOnly ?? []).flatMap((s) => Object.keys(s.rename ?? {})));
