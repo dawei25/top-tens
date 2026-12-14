@@ -6485,7 +6485,10 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 busiest container ports in the world (containers handled in 2024; name the port's city)",
     page: "List of busiest container ports",
     // 2024 for all 51 ranked ports (Lloyd's List and the World Shipping Council). The page's 2025 table has figures for
-    // its top 18 only, with the same top 10.
+    // its top 18 only, with the same top 10. Jeddah's 5,586 thousand TEU (2023, the page's latest) is more than #34
+    // Yingkou's 5,560 in 2024, though both show as 5.6 million: the ranking stops at #33 (Lianyungang, 6.7 million, a
+    // fifth more), and the rows past it show their figure with no rank (`rankedTop`; coordinator, Dec 14).
+    rankedTop: 33,
     tables: [1],
     name: "Port",
     value: "2024",
@@ -6636,7 +6639,11 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 pharmaceutical companies with the most revenue in 2025",
     page: "List of largest pharmaceutical companies by revenue",
     // Johnson & Johnson first, China's Sinopharm second; Sanofi (#11) is the trap below Bayer. Companies with no 2025
-    // figure yet (Boehringer Ingelheim, Takeda) show their 2024 one.
+    // figure yet (Boehringer Ingelheim, Takeda) show their 2024 one. Boehringer's $29.37 billion (2024) is $0.07
+    // billion under #18 Gilead's 2025 figure, so its own 2025 could pass it: the ranking stops at #17 (Amgen, $36.75
+    // billion, a quarter more), and the rows past it show their figure with no rank (`rankedTop`; coordinator, Dec 14:
+    // "Teva is #20" was false).
+    rankedTop: 17,
     tables: [0],
     name: "Company",
     value: "2025",
