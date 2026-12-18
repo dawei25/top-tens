@@ -8012,9 +8012,9 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "science-countries",
-    debut: true,
     category: "Science",
-    title: "Countries with the most top science research",
+    // Never broader ("publish the most scientific papers"): counting all papers, India and Russia rank far higher.
+    title: "Countries with the most papers in top science journals",
     noun: "countries",
     prompt:
       "Name the 10 countries with the biggest share of papers in leading science journals in 2025 (Nature Index, each paper split among its authors' countries)",
@@ -8032,8 +8032,13 @@ export const TOPICS: Topic[] = [
     dataAsOf: "2025 (Nature Index 2026)",
     universe: "countries",
     // The table is the top 50: Italy #10 (1,971), Australia #11 (1,921). Every other country has less than Croatia's
-    // 49.
+    // 49. The list page's copy runs on to #193, but its order breaks past #50 too (Ecuador #63 at 13.95, above #60
+    // Peru's 13.23), so misses show no figure from it.
     unlistedValue: "below the top 50",
+    // Counted inside China and the US: the list page's copy of the table, which names places as small as Greenland,
+    // the Faroe Islands and Palau, has neither Hong Kong nor Macao, nor Puerto Rico or the other US territories. Not
+    // answers, so free, not "below the top 50" for a life (list judge, Dec 18).
+    skip: ["Hong Kong", "Macao", "Puerto Rico", "Guam", "U.S. Virgin Islands", "Northern Mariana Islands", "American Samoa"],
     junkAliases: ["Swedish sin"],
   },
   {

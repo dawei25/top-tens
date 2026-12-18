@@ -1046,10 +1046,9 @@
  },
  {
   "id": "science-countries",
-  "title": "Countries with the most top science research",
+  "title": "Countries with the most papers in top science journals",
   "category": "Science",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "f1-host-countries",
