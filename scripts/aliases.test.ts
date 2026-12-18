@@ -189,6 +189,11 @@ describe("armedForce and countryJunk", () => {
       ["Fifth Republic of Venezuela", "Venezuela"],
       ["Seventh Republic", "Niger"],
       ["Democratic People's Republic", "North Korea"],
+      // f1-host-countries' race titles (Dec 18): the host there, no name of the country on other lists of countries.
+      ["Monaco Grand Prix", "Monaco"],
+      ["British GP", "United Kingdom"],
+      ["United States Grand Prix West", "United States"],
+      ["Indianapolis 500", "United States"],
     ]) {
       expect(countryJunk(a, country), a).not.toBeNull();
     }
@@ -3081,6 +3086,66 @@ describe("aliases as built: what players type", () => {
       for (const guess of ["redline", "5 centimeters per second", "the garden of words", "josee, the tiger and the fish", "ocean waves", "millennium actress"]) {
         expect(read("anime-films", guess), guess).toBe("known");
       }
+    });
+  });
+
+  describe("list judges and audit, Dec 18", () => {
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+
+    it.each([
+      // Singapore and Malaysia players found 7 of 30: a spelling whose usual meaning is a top-10 surname was unknown
+      // or charged as a rare namesake ("chang" was Cháng #88, "heng" Héng, "yong" Yōng). Each of these, from the page's
+      // romanization table, reaches its top-10 surname: found, or offered beside the others it spells.
+      ["chang", "Zhāng"], ["cheung", "Zhāng"], ["chong", "Zhāng"], ["teo", "Zhāng"], ["jhang", "Zhāng"],
+      ["wong", "Wáng"], ["heng", "Wáng"], ["ong", "Wáng"], ["lee", "Lǐ"], ["lau", "Liú"], ["liew", "Liú"], ["lew", "Liú"],
+      ["chan", "Chén"], ["chin", "Chén"], ["tchen", "Chén"], ["yeung", "Yáng"], ["yong", "Yáng"], ["yeo", "Yáng"],
+      ["yeoh", "Yáng"], ["wong", "Huáng"], ["ng", "Huáng"], ["wee", "Huáng"], ["ooi", "Huáng"], ["uy", "Huáng"],
+      ["ng", "Wú"], ["goh", "Wú"], ["eng", "Wú"], ["ngo", "Wú"], ["chao", "Zhào"], ["chiu", "Zhào"], ["teo", "Zhào"],
+      ["chow", "Zhōu"], ["chou", "Zhōu"], ["chew", "Zhōu"], ["jhou", "Zhōu"],
+    ])("chinese-surnames: %s reaches %s", (guess, name) => {
+      const r = judgeGuess(guess, built("chinese-surnames"), new Set(), lex);
+      const reached = "entry" in r ? r.entry.name === name : r.kind === "typo" && r.suggestions.includes(name);
+      expect(reached, JSON.stringify(r)).toBe(true);
+    });
+
+    it.each([
+      // Symbol forms read without their symbol handed over top-10 currencies ("us" was the dollar, "can" the Canadian
+      // dollar); the nicknames traders use, and "won" and "leu", English words the matcher won't read as a name's word.
+      ["traded-currencies", "us", "known"],
+      ["traded-currencies", "can", "known"],
+      ["traded-currencies", "won", "near South Korean won"],
+      ["traded-currencies", "leu", "near Romanian leu"],
+      ["traded-currencies", "quid", "correct Pound sterling"],
+      ["traded-currencies", "aussie", "correct Australian dollar"],
+      ["traded-currencies", "cnh", "correct Renminbi"],
+      // Elsewhere "won" stays free: a name now (the currency's), no film.
+      ["films-gross", "won", "known"],
+      // f1-host-countries: the races by title, Austria's Styria (it was corrected to Syria), a common slip.
+      ["f1-host-countries", "monaco gp", "correct Monaco"],
+      ["f1-host-countries", "us gp", "correct United States"],
+      ["f1-host-countries", "styria", "near Austria"],
+      ["f1-host-countries", "brittain", "correct United Kingdom"],
+      ["f1-host-countries", "abu dhabi", "near United Arab Emirates"],
+      // The European Grand Prix was run in four of them, three in the top 10: free, "be more specific".
+      ["f1-host-countries", "european grand prix", "vague"],
+      // Elsewhere a race and a part of a country name no country.
+      ["countries-population", "monaco grand prix", "known"],
+      ["countries-population", "styria", "known"],
+      // deadliest-animals: a kind of snake is the snakes' row, malaria's mosquito the mosquitoes'.
+      ["deadliest-animals", "cobra", "correct Snakes"],
+      ["deadliest-animals", "anopheles", "correct Mosquitoes"],
+      // science-countries: Hong Kong and the US territories are counted in China and the US, so free.
+      ["science-countries", "hong kong", "known"],
+      ["science-countries", "puerto rico", "known"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
     });
   });
 });
