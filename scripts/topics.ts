@@ -1207,6 +1207,8 @@ export const TOPICS: Topic[] = [
       "Inside Out 3", "The Lion King 4", "Frozen IIII", "Jikŋon 2", "Frozen fandom", "Frozen Reo Māori", "Titanic DVD releases",
       "Titanic DVD Release", "Titanic DVD", "Titanic VHS", "Titanic 5 Disc", "Titanic Blu-ray", "Titanic 3D",
       "The Super Mario Bros. Movie 3", "Pratt Mario",
+      // Infinity War's redirect reads as "war" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "∞ War",
     ],
     // The cost table's short title for #50, Rogue One: A Star Wars Story (whose cell links a redirect).
     skip: ["Harry Potter and the Sorcerer's Stone", "Rogue One"],
@@ -3191,6 +3193,8 @@ export const TOPICS: Topic[] = [
       "Deadpool & Friend", "Titanic DVD releases", "Titanic DVD Release", "Titanic DVD", "Titanic VHS", "Titanic 5 Disc",
       "Titanic Blu-ray", "Spider-Man 3", "Titanic 4 Disc", "Titanic 5-disc Deluxe Limited Edition",
       "Titanic Special Edition DVD", "Titanic Five Disc Deluxe Limited Edition",
+      // Infinity War's redirect reads as "war" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "∞ War",
     ],
     // The US and UK titles of one film.
     skip: ["Harry Potter and the Philosopher's Stone"],
@@ -3277,6 +3281,8 @@ export const TOPICS: Topic[] = [
     ],
     junkAliases: [
       "Star Wars 10", "Avatar IV", "Untitled eleventh Fast & Furious film", "The Lion King 4", "Mission", "Impossible",
+      // Infinity War's redirect reads as "war" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "∞ War",
     ],
     skip: ["Harry Potter and the Sorcerer's Stone"],
   },
@@ -5412,6 +5418,8 @@ export const TOPICS: Topic[] = [
       "Oxygen partial pressure", "ATC code V03AN01", "ATCvet code QV03AN01", "Hydrogen position in periodic table",
       "Potassium in nutrition and human health", "Applications of titanium and titanium alloys", "Titanium bolts",
       "Titanium jewelry", "Calcium cyclopentadienylide", "Calcium cyclopentadienyl",
+      // Oxygen's double bond reads as "o o" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "O=O",
     ],
     // Elements made only in laboratories: real names, free (none is in the crust).
     knownNames: [
@@ -7811,6 +7819,468 @@ export const TOPICS: Topic[] = [
     },
     // Subtitles that are plain words: "superhero" cost a life at #32, "first movie" at #16 (judge, Dec 14).
     junkAliases: ["Super Hero", "The First Movie"],
+  },
+  // Dec 18: candidates for the week of Dec 28 and later. Dropped before building: the most translated books (Dao De
+  // Jing's ">250" counts translations into Western languages, its article says 94 languages; #10 Don Quixote's ">140"
+  // cites a dead link beside "65 according to Spain's national library"; with both fixed, the Book of Mormon and Asterix
+  // tie at #10 on 115), writing systems by users (#10 Thai, 80 million, and #11 Hangul, 79.3 million, are uncited and
+  // come from three kinds of source), marathons by finishers (no table counts them; the World Marathon Majors are seven),
+  // sports by fans (no page), causes of death (no WHO table: the page's 2017 one is IHME's, causes nested in categories)
+  // and countries by airports (the CIA list is no longer on Wikipedia).
+  {
+    id: "deadliest-animals",
+    category: "Science",
+    title: "Animals that kill the most people",
+    noun: "animals",
+    prompt: "Name the 10 animals that kill the most people a year, counting the diseases they spread (humans count too; CNET, 2016)",
+    page: "List of deadliest animals to humans",
+    // The page sets four sources side by side (CNET, Business Insider, BBC News, Discover Wildlife). One column ranks
+    // every row: CNET's (October 2016), the only one with a figure for each of the 16 animals, and the order the table
+    // already sorts them in. Freshwater snails, assassin bugs and tsetse flies tie on 10,000 at #5 to #7 (table order).
+    // Tapeworms (#10, 2,000) lead crocodiles (#11, 1,000) by 1,000; elephants and hippos share #12 (500). Humans
+    // count: the table ranks them (#2, 475,000 homicides) and the prompt says so. The page's notes say mosquitoes,
+    // dogs, snails, assassin bugs and tsetse flies kill by the diseases they spread: the prompt says that too, and
+    // each figure names its disease. Every other animal (sharks, bears, jellyfish) is in no column: free.
+    tables: [0],
+    name: "Animal",
+    value: "CNET",
+    metric: "People killed a year (CNET, 2016)",
+    dataAsOf: "2016 (CNET)",
+    rename: { "Human beings": "Humans", Ascaris: "Ascaris roundworms" },
+    // The redirected titles the table links: the articles themselves, for their redirects and facts.
+    articles: { Mosquitoes: "Mosquito", "Assassin bugs": "Reduviidae", Tapeworms: "Eucestoda" },
+    aliases: {
+      // The kinds that spread malaria and dengue are mosquitoes, as the row counts them.
+      Mosquitoes: [
+        "Mosquito", "Mosquitos", "Mozzie", "Mozzies", "Anopheles", "Malaria mosquito", "Malaria mosquitoes", "Aedes",
+        "Tiger mosquito", "Tiger mosquitoes",
+      ],
+      // Not "people" or "man": plain words.
+      Humans: ["Human", "Human being", "Human beings", "Homo sapiens", "Mankind", "Humankind"],
+      // Snake kinds are the row (snakebites): "cobra" said "isn't in this ranking" though Snakes is #3 (list judge, Dec
+      // 18).
+      Snakes: [
+        "Snake", "Serpent", "Serpents", "Cobra", "Cobras", "King cobra", "Black mamba", "Mamba", "Mambas", "Rattlesnake",
+        "Rattlesnakes", "Viper", "Vipers", "Python", "Pythons", "Anaconda", "Anacondas", "Taipan", "Inland taipan", "Krait",
+        "Venomous snake", "Venomous snakes", "Poisonous snake", "Poisonous snakes",
+      ],
+      Dogs: ["Dog", "Domestic dog", "Canis familiaris"],
+      "Freshwater snails": ["Freshwater snail", "Snail", "Snails", "Water snail", "Water snails"],
+      // Kissing bugs are the assassin bugs that spread Chagas disease (Reduviidae, "known as kissing bugs").
+      "Assassin bugs": ["Assassin bug", "Kissing bug", "Kissing bugs", "Triatomine", "Triatomine bugs"],
+      "Tsetse flies": ["Tsetse fly", "Tsetse", "Tsetses", "Tse tse fly"],
+      Scorpions: ["Scorpion"],
+      // CNET's name for the row; Ascaris is "the large intestinal roundworm".
+      "Ascaris roundworms": ["Ascaris", "Roundworm", "Roundworms", "Giant roundworm", "Ascaris lumbricoides"],
+      Tapeworms: ["Tapeworm"],
+      Crocodiles: ["Crocodile", "Croc", "Nile crocodile", "Saltwater crocodile"],
+      Elephants: ["Elephant"],
+      Hippopotamuses: ["Hippopotamus", "Hippo", "Hippos", "Hippopotami"],
+      Lions: ["Lion"],
+      "African buffalo": ["Buffalo", "Cape buffalo", "Buffaloes", "African buffaloes"],
+    },
+    // How each kills, as the page's notes say (the table names homicide for humans).
+    notes: {
+      Mosquitoes: "malaria and other diseases",
+      Humans: "homicide",
+      Dogs: "mostly rabies",
+      "Freshwater snails": "tropical diseases",
+      "Assassin bugs": "Chagas disease",
+      "Tsetse flies": "sleeping sickness",
+    },
+    // Redirects that name a bite, an infection, a larva, a word in Hindi or a plain word, not the animal.
+    junkAliases: [
+      "Mosquito bites", "Mosquito bite", "Mosquito larva", "Nipper", "Dusk biter", "Macchar", "Reduviid bite",
+      "Tapeworm infection", "Hexacanthe", "Hexacanth",
+    ],
+    // Famous dangerous animals no column counts: real names, free and said plainly, never corrected into an answer.
+    knownNames: [
+      "Shark", "Sharks", "Great white shark", "Bull shark", "Tiger shark", "Bear", "Bears", "Grizzly bear", "Polar bear",
+      "Brown bear", "Black bear", "Wolf", "Wolves", "Jellyfish", "Box jellyfish", "Spider", "Spiders", "Black widow",
+      "Brown recluse", "Funnel-web spider", "Bee", "Bees", "Honey bee", "Africanized bee", "Killer bees", "Wasp", "Wasps",
+      "Hornet", "Hornets", "Ant", "Ants", "Fire ant", "Horse", "Horses", "Cow", "Cows", "Cattle", "Bull", "Tiger", "Tigers",
+      "Leopard", "Leopards", "Jaguar", "Cougar", "Mountain lion", "Hyena", "Hyenas", "Rat", "Rats", "Flea", "Fleas",
+      "Tick", "Ticks", "Sandfly", "Sand fly", "Blackfly", "Housefly", "Alligator", "Alligators", "Komodo dragon",
+      "Pufferfish", "Cone snail", "Stonefish",
+      "Poison dart frog", "Blue-ringed octopus", "Octopus", "Stingray", "Electric eel", "Piranha", "Orca", "Killer whale",
+      "Gorilla", "Chimpanzee", "Monkey", "Baboon", "Rhinoceros", "Rhino", "Moose", "Bison", "Kangaroo", "Camel",
+      "Cassowary", "Ostrich", "Bat", "Bats", "Fox", "Cat", "Cats", "Pig", "Pigs", "Wild boar", "Swan", "Goose", "Eagle",
+      "Lice", "Louse", "Cockroach", "Leech", "Leeches", "Guinea worm", "Hookworm", "Fluke", "Platypus", "Walrus", "Seal",
+    ],
+  },
+  {
+    id: "traded-currencies",
+    debut: true,
+    category: "Business",
+    title: "Most traded currencies",
+    noun: "currencies",
+    prompt: "Name the 10 most traded currencies (share of daily foreign exchange trading, BIS survey, April 2025)",
+    page: "Foreign exchange market",
+    // The Bank for International Settlements' Triennial Survey, April 2025: each currency's share of daily turnover.
+    // Every trade has two currencies, so the shares add up to 200% (the dollar is on one side of 89.2% of trades).
+    // The table names 35 currencies and lumps the rest as "other currencies" (3.4%); its named shares and that add
+    // up to 200%. Singapore dollar (#10, 2.4%) leads the Indian rupee (#11, 1.9%) by 0.5 points.
+    tables: [1],
+    name: "Currency",
+    value: "April 2025",
+    metric: "Share of daily currency trading (April 2025)",
+    unit: "%",
+    dataAsOf: "April 2025 (BIS Triennial Survey)",
+    skip: ["Other currencies"],
+    // Every other currency with an ISO code is an answer too, outside the survey's 35: the ruble, the naira.
+    also: [{ page: "List of circulating currencies", tables: [0], name: "Currency", where: { col: "ISO code", match: /^[A-Z]{3}$/ } }],
+    // The survey names 35 and lumps the rest as "other currencies" (3.4% together), so the others have no share of
+    // their own.
+    unlistedValue: "not named in the survey",
+    // ISO codes, except those that are English words (CAD, TRY, COP, PEN, SAR, RUB) or a first name (RON), and the
+    // names people use, traders' nicknames among them (quid, Swissie, Aussie, loonie). The short names that are words
+    // of other meanings ("real", "rand") are left to the matcher, which reads a word of a name as that name. "Dollar"
+    // alone is left to the matcher too (coordinator, Dec 18). Not "buck": a word of names on other lists (Buck Ewing,
+    // Chris Buck), which an alias would make a name. Not the symbol forms (US$, UK£, HK$, CAN$; see junkAliases):
+    // without their symbols they read as "us", "uk", "hk" and "can", and handed over top-10 answers unasked (audit,
+    // Dec 18; validate.ts checks it).
+    aliases: {
+      "United States dollar": ["US dollar", "U.S. dollar", "USD", "American dollar", "Greenback"],
+      Euro: ["EUR", "Euros"],
+      "Japanese yen": ["Yen", "JPY"],
+      "Pound sterling": ["British pound", "GBP", "UK pound", "Pounds sterling", "Quid"],
+      // CNH is the renminbi traded offshore (Hong Kong): the same currency.
+      Renminbi: [
+        "Yuan", "Chinese yuan", "China yuan", "RMB", "CNY", "Chinese renminbi", "CNH", "Offshore yuan", "Offshore renminbi",
+      ],
+      "Swiss franc": ["Franc", "CHF", "Swiss francs", "Swissie"],
+      "Australian dollar": ["AUD", "Aussie dollar", "Aussie"],
+      // Canadians and currency traders call it the loonie, after the bird on its dollar coin.
+      "Canadian dollar": ["Loonie"],
+      "Hong Kong dollar": ["HKD", "HK dollar"],
+      "Singapore dollar": ["SGD"],
+      "Indian rupee": ["Rupee", "INR", "Rupees"],
+      // The one exception: "won" alone found nothing ("Not one of the 153 currencies here"), though the won is #12 and
+      // "real" and "rand" ask for theirs (list judge, Dec 18). On a list of currencies it is the currency's own name.
+      // Elsewhere "won" is only a word of unranked names (How the West Was Won, Cho Won-hee), which stay as they were.
+      "South Korean won": ["Korean won", "KRW", "Won"],
+      "Swedish krona": ["Krona", "SEK", "Swedish kronor"],
+      "Mexican peso": ["MXN"],
+      "New Zealand dollar": ["NZD", "NZ dollar"],
+      "Norwegian krone": ["NOK"],
+      "New Taiwan dollar": ["Taiwan dollar", "Taiwanese dollar", "NT dollar", "TWD"],
+      "Brazilian real": ["BRL", "Reais"],
+      "South African rand": ["ZAR"],
+      "Polish złoty": ["Zloty", "PLN"],
+      "Danish krone": ["DKK"],
+      "Indonesian rupiah": ["Rupiah", "IDR"],
+      "Turkish lira": ["Lira"],
+      "Thai baht": ["Baht", "THB"],
+      "Israeli new shekel": ["Shekel", "Israeli shekel", "ILS"],
+      "Hungarian forint": ["Forint", "HUF"],
+      "Czech koruna": ["Koruna", "CZK"],
+      "Chilean peso": ["CLP"],
+      "Philippine peso": ["PHP"],
+      "Malaysian ringgit": ["Ringgit", "MYR"],
+      "UAE dirham": ["United Arab Emirates dirham", "Emirati dirham", "AED"],
+      "Saudi riyal": ["Saudi Arabian riyal"],
+      // Outside the survey's 35, as "ruble" means it (an English word, so not read as part of the name).
+      "Russian ruble": ["Ruble", "Rouble", "Russian rouble"],
+      // "leu" is an English word (a coin), so the matcher doesn't read it as a word of the name: as "won".
+      "Romanian leu": ["Leu"],
+    },
+    // Redirects that describe a currency ("Currency of France", "Japanese money") rather than name it, and coins,
+    // notes, subunits, galleries, events, jokes and other currencies; "Dollar" on the Hong Kong dollar. Then the symbol
+    // forms whose letters alone are a country's code or a word ("JP¥" is "jp", "CAN$" "can").
+    junkAliases: [
+      "United States currency", "U.S. currency", "One american dollar", "Yankee Dollar", "US money", "U.S. coin",
+      "Currency of the United States", "US Dorra", "Currencies pegged to the USD", "Cent", "US cents",
+      "United States Money", "Currency of United States", "Benjamin Franklins", "American currency", "American money",
+      "Smackaroo", "Smackaroos", "EuroCurrency", "Euro currency", "BAFFLING PIGS", "Teuro", "Currency of Finland",
+      "Currency of Austria", "Currency of Belgium", "Currency of France", "Currency of Ireland", "Currency of Italy",
+      "Currency of Latvia", "Currency of Luxembourg", "Currency of Malta", "Currency of the Netherlands",
+      "Currency of Portugal", "Currency of Slovakia", "Currency of Monaco", "Currency of the European Union",
+      "Currencies pegged to the euro", "Single European currency", "European single currency", "Japanese money",
+      "Gallery of Japanese banknotes", "Japan currency", "Gallery of Japanese paper money", "Coins of Japan",
+      "Japanese rin", "Fractional yen banknotes", "Japanese coin", "Japanese coins", "Anglo-Saxon pound", "Saxon Pound",
+      "British currency", "British money", "UK currency", "Currency of the United Kingdom", "Currency of England",
+      "GBPS 2", "Imperial currency", "PS1 coin", "Pound Area", "Currency in the United Kingdom", "English currency",
+      "GBP 826", "United Kingdom currency", "Sterling currency", "Sterling money", "UK money", "Penny sterling",
+      "Libra esterlina", "Zimbabwean yuan", "100 RMB note", "RMBY=", "Chinese Modern Coins",
+      "Currency in China", "Currency of China", "China currency", "China Money", "Chinese curency", "Francogeddon",
+      "Currency of Switzerland", "Australian currency", "Australian money", "Wombies", "Australian Royal",
+      "Currency of Australia", "Aussie money", "Canadian currency", "Canadian money", "Canada currency",
+      "Currency of Canada", "Dollar", "Singaporean five-dollar bill", "Singapore Orchid Series currency notes",
+      "Singapore Bird Series currency notes", "Singapore Ship Series currency notes", "Singapore coin",
+      "Singapore coins", "Singapore currency", "US$", "U$S", "U$D", "€uro", "€UR", "JP¥", "UK£", "GB£", "£stg", "CN$",
+      "CH₣", "AU$", "A$", "CA$", "CAD$", "CAN$", "CDN$", "C$", "HK$", "SG$", "S$",
+    ],
+    // Currencies no longer issued, cryptocurrencies and gold: real names, free and said plainly.
+    knownNames: [
+      "Bitcoin", "Ethereum", "Ether", "Dogecoin", "Tether", "Solana", "Litecoin", "Ripple", "XRP", "Gold", "Silver",
+      "Deutsche Mark", "Deutschmark", "French franc", "Italian lira", "Spanish peseta", "Peseta", "Greek drachma",
+      "Drachma", "Dutch guilder", "Guilder", "Austrian schilling", "Irish pound", "Escudo", "Soviet ruble",
+      "Special drawing rights",
+    ],
+  },
+  {
+    id: "science-countries",
+    category: "Science",
+    // Never broader ("publish the most scientific papers"): counting all papers, India and Russia rank far higher.
+    title: "Countries with the most papers in top science journals",
+    noun: "countries",
+    prompt:
+      "Name the 10 countries with the biggest share of papers in leading science journals in 2025 (Nature Index, each paper split among its authors' countries)",
+    page: "Nature Index",
+    // The Nature Index 2026 table (calendar year 2025): Share, its fractional count, is what it ranks by. The main
+    // article ("List of countries by number of scientific and technical journal articles") copies it with typos: Italy's
+    // 1917.22 there would put it below Australia's 1921.36, though its own rank says #10. This page's 1971.22 agrees
+    // with its rank and its per-person column (Share / population), as every one of its 50 rows does.
+    tables: [1],
+    name: "Country or territory",
+    value: "Share",
+    // Shown rounded: 52,735, not 52735.17.
+    scale: 1,
+    metric: "Nature Index share, 2025 (papers split among co-authors' countries)",
+    dataAsOf: "2025 (Nature Index 2026)",
+    universe: "countries",
+    // The table is the top 50: Italy #10 (1,971), Australia #11 (1,921). Every other country has less than Croatia's
+    // 49. The list page's copy runs on to #193, but its order breaks past #50 too (Ecuador #63 at 13.95, above #60
+    // Peru's 13.23), so misses show no figure from it.
+    unlistedValue: "below the top 50",
+    // Counted inside China and the US: the list page's copy of the table, which names places as small as Greenland,
+    // the Faroe Islands and Palau, has neither Hong Kong nor Macao, nor Puerto Rico or the other US territories. Not
+    // answers, so free, not "below the top 50" for a life (list judge, Dec 18).
+    skip: ["Hong Kong", "Macao", "Puerto Rico", "Guam", "U.S. Virgin Islands", "Northern Mariana Islands", "American Samoa"],
+    junkAliases: ["Swedish sin"],
+  },
+  {
+    id: "f1-host-countries",
+    debut: true,
+    category: "Sports",
+    title: "Countries that have hosted the most F1 races",
+    noun: "countries",
+    prompt:
+      "Name the 10 countries that have hosted the most Formula One World Championship races (1950 to the end of 2026)",
+    page: "List of Formula One Grands Prix",
+    // "By host nation", through the 2026 Abu Dhabi Grand Prix. A race counts where it was run, whatever its title: the
+    // San Marino Grand Prix (Imola) is Italy's, the Luxembourg and most European Grands Prix Germany's, the 1982 Swiss
+    // Grand Prix (Dijon) France's, and 2026's Bahrain Grand Prix Malaysia's. Every row's titles add up to its total.
+    // Brazil #10 (53), Japan #11 (42). Not f1-wins-by-country: that one counts the winners' nationalities.
+    tables: [2],
+    name: "Country",
+    value: "Total",
+    metric: "World Championship races hosted (1950–2026)",
+    dataAsOf: "end of the 2026 season",
+    universe: "countries",
+    // The table lists every country that has hosted one (34): every other country has none.
+    unlistedValue: "none",
+    notes: {
+      Italy: "with 26 San Marino Grands Prix at Imola",
+      // The Indianapolis 500 was a round of the championship from 1950 to 1960, and the page counts it.
+      "United States": "with 11 Indianapolis 500s",
+      // Their Grands Prix were run next door, and the page counts them there.
+      "San Marino": "its Grand Prix was run at Imola, in Italy",
+      Luxembourg: "its Grand Prix was run in Germany",
+      // Fans know 19 Malaysian Grands Prix (1999-2017): the page counts 2026's Bahrain Grand Prix here, "held at the
+      // Sepang International Circuit in Malaysia, as a result of the 2026 Iran war".
+      Malaysia: "with the 2026 Bahrain Grand Prix, run at Sepang",
+    },
+    // Each host's races by title, as the page's "by race title" table counts them, and in "GP" form: "Monaco GP",
+    // "Luxembourg Grand Prix" (run in Germany), "Indianapolis 500". The European Grand Prix was run in four of them, so
+    // it offers those; the Bahrain and Swiss Grands Prix, each run once elsewhere (Sepang, Dijon), are their own
+    // country's. Then the UAE's race by its name ("Abu Dhabi"; not "Dubai", which never had one), Austria's Styria
+    // (the Styrian Grand Prix; "styria" was corrected to Syria), Monaco's district, West Germany and a common slip
+    // (audit, Dec 18). Circuits (Silverstone, Monza) stay free: no name of a country. None of these is a name of the
+    // country on other lists (aliases.ts `countryJunk`, lexicon.ts SUBDIVISIONS).
+    aliases: {
+      Argentina: ["Argentine Grand Prix", "Argentine GP"],
+      Australia: ["Australian Grand Prix", "Australian GP"],
+      Austria: ["Austrian Grand Prix", "Austrian GP", "Styrian Grand Prix", "Styrian GP", "Styria"],
+      Azerbaijan: ["Azerbaijan Grand Prix", "Azerbaijan GP", "European Grand Prix", "European GP"],
+      Bahrain: ["Bahrain Grand Prix", "Bahrain GP", "Sakhir Grand Prix", "Sakhir GP"],
+      Belgium: ["Belgian Grand Prix", "Belgian GP"],
+      Brazil: ["Brazilian Grand Prix", "Brazilian GP", "São Paulo Grand Prix", "São Paulo GP"],
+      Canada: ["Canadian Grand Prix", "Canadian GP"],
+      China: ["Chinese Grand Prix", "Chinese GP"],
+      France: ["French Grand Prix", "French GP"],
+      Germany: ["Eifel Grand Prix", "Eifel GP", "European Grand Prix", "European GP", "German Grand Prix", "German GP",
+        "Luxembourg Grand Prix", "Luxembourg GP", "West Germany"],
+      Hungary: ["Hungarian Grand Prix", "Hungarian GP"],
+      India: ["Indian Grand Prix", "Indian GP"],
+      Italy: ["Emilia Romagna Grand Prix", "Emilia Romagna GP", "Italian Grand Prix", "Italian GP",
+        "Pescara Grand Prix", "Pescara GP", "San Marino Grand Prix", "San Marino GP", "Tuscan Grand Prix", "Tuscan GP"],
+      Japan: ["Japanese Grand Prix", "Japanese GP", "Pacific Grand Prix", "Pacific GP"],
+      Malaysia: ["Malaysian Grand Prix", "Malaysian GP"],
+      Mexico: ["Mexican Grand Prix", "Mexican GP", "Mexico City Grand Prix", "Mexico City GP"],
+      Monaco: ["Monaco Grand Prix", "Monaco GP", "Monte Carlo", "Montecarlo"],
+      Morocco: ["Moroccan Grand Prix", "Moroccan GP"],
+      Netherlands: ["Dutch Grand Prix", "Dutch GP"],
+      Portugal: ["Portuguese Grand Prix", "Portuguese GP"],
+      Qatar: ["Qatar Grand Prix", "Qatar GP"],
+      Russia: ["Russian Grand Prix", "Russian GP"],
+      "Saudi Arabia": ["Saudi Arabian Grand Prix", "Saudi Arabian GP"],
+      Singapore: ["Singapore Grand Prix", "Singapore GP"],
+      "South Africa": ["South African Grand Prix", "South African GP"],
+      "South Korea": ["Korean Grand Prix", "Korean GP"],
+      Spain: ["Barcelona-Catalunya Grand Prix", "Barcelona-Catalunya GP", "European Grand Prix", "European GP",
+        "Spanish Grand Prix", "Spanish GP"],
+      Sweden: ["Swedish Grand Prix", "Swedish GP"],
+      Switzerland: ["Swiss Grand Prix", "Swiss GP"],
+      Turkey: ["Turkish Grand Prix", "Turkish GP"],
+      "United Arab Emirates": ["Abu Dhabi Grand Prix", "Abu Dhabi GP", "Abu Dhabi"],
+      "United Kingdom": ["70th Anniversary Grand Prix", "70th Anniversary GP", "British Grand Prix", "British GP",
+        "European Grand Prix", "European GP", "UK GP", "Brittain", "Great Brittain"],
+      "United States": ["Caesars Palace Grand Prix", "Caesars Palace GP", "Dallas Grand Prix", "Dallas GP",
+        "Detroit Grand Prix", "Detroit GP", "Las Vegas Grand Prix", "Las Vegas GP", "Miami Grand Prix", "Miami GP",
+        "United States Grand Prix", "United States GP", "United States Grand Prix West", "US Grand Prix West",
+        "US Grand Prix", "US GP", "USA GP", "Indianapolis 500", "Indy 500"],
+    },
+    // A redirect, not a name.
+    junkAliases: ["Swedish sin", "Belgium facts"],
+  },
+  {
+    id: "chinese-surnames",
+    debut: true,
+    category: "Oddball",
+    title: "Most common surnames in China",
+    noun: "surnames",
+    prompt: "Name the 10 most common surnames in mainland China (Fuxi Institution, 2013)",
+    page: "List of common Chinese surnames",
+    // The Fuxi Institution's 400, from the names of 1.33 billion citizens: Zhou #10 (25.2 million), Xu #11 (19.3
+    // million). Wu (26.8) and Zhao (26.7) both show 2.00%; the counts split them. The page's 2019 ranking has the same
+    // ten (Zhao and Wu swapped) but no figures. A second surnames list, after us-surnames.
+    tables: [1],
+    name: "Pinyin",
+    value: "No. (1,000s)",
+    scale: 1000,
+    unit: " million",
+    metric: "People with the surname (millions, 2013)",
+    dataAsOf: "2013 (Fuxi Institution)",
+    // Without tones the 400 are 223 spellings (wang is 王 #1 and 汪 #60): each spelling is its most common surname, and
+    // the rarer namesakes are left out (a player can't type them apart). These are their characters, then eight rare
+    // surnames whose spelling usually means a common one, left out too, as an alias can't beat an exact name: 常 Cháng
+    // (Chang is Zhāng in Taiwan), 晁 Cháo (Chao, Zhào), 褚 Chǔ (Chu, Zhū), 滕 Téng (Teng, Dèng), 衡 Héng (Heng, Wáng in
+    // Teochew), 雍 Yōng (Yong, Yáng in Hakka), 惠 Huì (Hui, Hong Kong's 许, itself left out above, so free) and 劳 Láo
+    // (Lao, Liú in Macau). "cheng" was Chéng #44 for players meaning Zhèng (list judge and audit, Dec 18). Tán (谭,
+    // #53) keeps "tan", though Tan is Chén in Hokkien, and Chéng (程, #44) "cheng", Zhèng's Wade-Giles: big surnames
+    // in their own right, spelled so in pinyin.
+    where: {
+      col: "Name",
+      match:
+        /^[^许余卢姜汪陆韦江黎史贺严覃武汤施文樊伍颜章鲁殷申俞柳祝符季成谷骆蓝路靳管蒙鲍喻祁房屈解尤阳时穆古吉缪项芦戚宫晏卫柏瞿佟邬卞姬师和仇商巫仲虞巩麻苑迟官封谈匡荆乐冀郁胥储原栗燕楚鄢谌奚粟蔺楼盘闻位厉伊仝区郜花权屠豆盖练廉禹井漆丰国计晋相初容敬来扈都普浦戈伏鹿邸辜羊乌母裘亓赫况宿鲜印逯隆诸战慕危玉银亢嵇公湛戎勾茅利於呼居干尉冶斯元束檀衣信展阴智幸奉植富尧闭由常晁褚滕衡雍惠劳]/,
+    },
+    // The cells link Chinese Wikipedia's articles; the spellings people know come from the page's romanization table:
+    // Wade-Giles (Taiwan), Hong Kong's, the other Cantonese, Hokkien-Teochew and Hakka spellings of Southeast Asia,
+    // and its Korean, Vietnamese, Philippine and Indonesian forms (Singapore and Malaysia players found 7 of 30, audit
+    // Dec 18), with Tongyong (Taiwan, 2002-2008: Jhang, Jhou, Syu) and the page's Tchen. Not its tone-marked systems
+    // (Pe̍h-ōe-jī, Pha̍k-fa-sṳ, Gan, Shanghainese), Japanese readings, or derived names (Gokongwei, Sutiono); not
+    // English words ("Low", "Young", "Go", "Woo", "Man", "Sim", "Tay", "Law", "Joe"), but for those that are mainly
+    // surnames or harm no reading elsewhere (Lee, Chang, Chin, Chew, Chow, Lam, Wee, Hung, Soh, Shaw). A spelling of
+    // several surnames is on each, 2 to 4 as the build keeps, so the game offers them: "teo" is Zhāng or Zhào. Of more,
+    // the four most common keep it ("chang": Zhāng, Zhèng, Zēng, Tián; not Chéng). Spellings only of surnames left
+    // out above (Hui, Keung, Luk) are nobody's.
+    noRedirects: true,
+    aliases: {
+      Wáng: ["Heng", "Ong", "Vuong", "Wong", "Wung"],
+      Lǐ: ["Dy", "Lee", "Ly", "Rhee", "Ri"],
+      Zhāng: ["Chang", "Cheong", "Cheung", "Chong", "Jang", "Jhang", "Teo", "Teoh", "Tio", "Tiu", "Tjong", "Truong"],
+      Liú: ["Lao", "Lau", "Lew", "Liew", "Luu", "Yoo"],
+      Chén: ["Chan", "Chean", "Chin", "Chun", "Tchen", "Ting", "Tran"],
+      Yáng: ["Duong", "Ieong", "Nyo", "Yeo", "Yeoh", "Yeong", "Yeung", "Yong", "Yung"],
+      Huáng: ["Hoang", "Huynh", "Hwang", "Ng", "Ooi", "Ung", "Uy", "Vong", "Wee", "Wong", "Wung"],
+      Wú: ["Eng", "Goh", "Ng", "Ngo", "Ung"],
+      Zhào: ["Chao", "Chau", "Chio", "Chiu", "Chu", "Jhao", "Jiu", "Teo", "Teoh", "Tio", "Trieu"],
+      Zhōu: ["Chao", "Chau", "Chew", "Chiew", "Chiu", "Chou", "Chow", "Chu", "Jao", "Jhou"],
+      Xú: ["Chee", "Cheu", "Choi", "Chui", "Hsu", "Seo", "Syu", "Tsua", "Tsui"],
+      Sūn: ["Sng", "Suan", "Suen"],
+      Mǎ: ["Baey", "Beh", "Mah"],
+      Zhū: ["Chau", "Choo", "Chu", "Chue", "Jhu"],
+      Hú: ["Foo", "Ho", "Vu"],
+      Lín: ["Im", "Lam", "Lim"],
+      Guō: ["Gwak", "Koay", "Kok", "Kuo", "Kuok", "Kwek", "Kwik", "Kwok", "Quach", "Quek"],
+      Hé: ["Ho", "Hor"],
+      Gāo: ["Co", "Kao", "Ko", "Koo"],
+      Luó: ["Lo", "Loh", "Ra"],
+      Zhèng: ["Chang", "Cheang", "Chiang", "Jeong", "Jheng", "Teh", "Tey", "Trinh", "Ty"],
+      Liáng: ["Leong", "Leung", "Liong", "Luong", "Neo", "Ryang"],
+      Xiè: ["Cheah", "Chia", "Hsieh", "Sa", "Saa", "Seah", "Shie", "Sia", "Tse", "Tsia"],
+      Sòng: ["Soong", "Sung"],
+      Táng: ["Duong", "Teng", "Tng"],
+      Dèng: ["Deung", "Teng", "Theng", "Thien"],
+      Féng: ["Fong", "Foong", "Fung", "Phung"],
+      Hán: ["Hon"],
+      Cáo: ["Cho", "Chow", "Tsao", "Tso"],
+      Zēng: ["Chan", "Chang", "Jeung", "Tjan", "Tsang", "Tseng", "Tzeng"],
+      Péng: ["Banh", "Paeng", "Phe"],
+      Xiāo: ["Hsiao", "Seow", "Shau", "Shaw", "Shiu", "Siao", "Siau", "Siaw", "Siew", "Sio", "Siow", "Siu", "Syaw",
+        "Tieu"],
+      Cài: ["Chae", "Choa", "Choi", "Choy", "Chua", "Thai", "Tsai", "Tsay", "Tsoi"],
+      Pān: ["Phan", "Phua", "Poon", "Pua"],
+      Tián: ["Chan", "Chang", "Dien", "Thien", "Tien", "Tin"],
+      Yuán: ["Vien", "Yuen"],
+      Yú: ["Vu", "Yee"],
+      Yè: ["Diep", "Ip", "Seop", "Yap", "Yeap", "Yee", "Yeh", "Yeop", "Yip"],
+      Jiǎng: ["Cheoh", "Cheong", "Cheung", "Chiang", "Chio", "Chioh", "Chiu", "Chung", "Jang", "Tseung", "Tuong"],
+      Dù: ["Toh", "Tou"],
+      Sū: ["Soh", "Soo"],
+      Wèi: ["Ngui", "Nguy", "Wee", "Wi"],
+      Chéng: ["Chin", "Ching", "Jeong", "Thia", "Trinh"],
+      Lǚ: ["Lee", "Ler", "Loi", "Lui", "Luy", "Ryeo", "Yeo"],
+      Dīng: ["Dinh", "Jeong", "Teng", "Tin", "Ting"],
+      Shěn: ["Shum", "Tham"],
+      Rén: ["Iam", "Im", "Jen", "Jim", "Ngim", "Nham", "Nhiem", "Yim"],
+      Yáo: ["Dieu", "Iu", "Yeo", "Yeow", "Yiu"],
+      Fù: ["Foo"],
+      Zhōng: ["Chiong", "Chong", "Choong", "Chung", "Jhong"],
+      Cuī: ["Choi", "Chooi", "Chui", "Chwee", "Thoi", "Tseui", "Tsui"],
+      Tán: ["Tham"],
+      Liào: ["Leow", "Lew", "Liau", "Liew", "Lio", "Liow", "Ryo"],
+      Fàn: ["Beom", "Fam", "Hoan", "Pham"],
+      Jīn: ["Chin", "Kim"],
+      Shí: ["Cheoh", "Chioh", "Seac", "Seak", "Sek", "Seok", "Shak", "Shek", "Shih", "Thach"],
+      Dài: ["Doi"],
+      Jiǎ: ["Chia", "Ga", "Gia", "Kia"],
+      Xià: ["Hsia"],
+      Qiū: ["Chiew", "Chiou", "Chiu", "Hiew", "Iao", "Iau", "Khau", "Khew", "Kho", "Khoo", "Yau"],
+      Fāng: ["Fong", "Phuong"],
+      Hóu: ["Hau", "Ho"],
+      Zōu: ["Chau", "Chew", "Chiew", "Choh", "Chou", "Chow", "Chu", "Jao", "Trau", "Tsou"],
+      Xióng: ["Hsiung", "Hung", "Ung", "Yoong"],
+      Mèng: ["Maeng", "Manh"],
+      Qín: ["Chin", "Ching", "Chun", "Tseon", "Tseun"],
+      Bái: ["Baek", "Bahk", "Pai", "Pak", "Phak"],
+      Yán: ["Diem", "Im", "Ngiam", "Yeom", "Yim"],
+      Xuē: ["Hsueh", "Seol", "Tiet"],
+      Yǐn: ["Doan", "Eun", "Eung", "Yoon"],
+      Duàn: ["Doan", "Teung", "Tng", "Tuen"],
+      Léi: ["Loi", "Looi", "Lui", "Luy", "Noe"],
+      Lóng: ["Leong", "Liong", "Loong", "Ryong", "Wee", "Yong"],
+      Táo: ["Dao"],
+      Gù: ["Co", "Khoo", "Koh", "Koo", "Ku"],
+      Hǎo: ["Hac", "Hak", "Kok"],
+      Gōng: ["Cung", "Kung", "Kwong"],
+      Shào: ["Seow", "Shau", "Shaw", "Shiu", "Siao", "Sio", "Sioh", "Siu", "Syaw", "Thieu"],
+      Wàn: ["Buang"],
+      Qián: ["Ch'ien", "Chee", "Tien"],
+      Lài: ["Nai", "Noe"],
+      Hóng: ["Ang", "Fung", "Huhng", "Hung"],
+      Mò: ["Mok"],
+      Kǒng: ["Hung", "Khong", "Khoong", "Koong", "Kung"],
+      Xiàng: ["Heung", "Hiang", "Hsiang", "Huong", "Hyang"],
+      Kāng: ["Khang", "Khong"],
+      Yì: ["Ek", "Yee", "Yik"],
+      Qiáo: ["Keow", "Khiew", "Kiao", "Kieu", "Kiew", "Kiu", "Kyo"],
+      Zhuāng: ["Ching", "Chong", "Chuang", "Chung", "Jang", "Jhuang", "Trang", "Tsong"],
+      Ōu: ["Au", "Eu"],
+      // Hong Kong spellings of two surnames the table leaves out: "all rendered in Cantonese as Kwan, or also in English
+      // as Kuan" (Guan), "commonly transliterated as Mak in Hong Kong" (Mai).
+      Guān: ["Kwan", "Kuan"],
+      Mài: ["Mak"],
+      Kē: ["Co", "Cua", "Ga", "Kha", "Kho", "Ko", "Kua", "Ngo"],
+      Xīn: ["Hsin"],
+    },
+    // Common surnames of Korea, Japan and Vietnam: real names, free and said plainly. Those that are a Chinese
+    // surname's Korean or Vietnamese form are its aliases above (Kim is Jīn, Tran Chén).
+    knownNames: [
+      "Park", "Jung", "Nguyen", "Sato", "Suzuki", "Takahashi", "Tanaka", "Watanabe", "Ito", "Yamamoto", "Nakamura",
+      "Kobayashi",
+    ],
   },
 ];
 

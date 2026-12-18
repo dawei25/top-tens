@@ -1,0 +1,52 @@
+{
+  "Mosquitoes": {
+    "text": "Its name is Spanish and Portuguese for \"little fly\". All mosquitoes drink nectar; only the females of some species drink blood.",
+    "source": "https://en.wikipedia.org/wiki/Mosquito",
+    "evidence": "The word mosquito (formed by mosca and diminutive -ito) is Spanish and Portuguese for little fly. ... All mosquitoes drink nectar from flowers; females of many species have adapted to also drink blood. ... By transmitting diseases, mosquitoes cause the deaths of over one million people each year."
+  },
+  "Humans": {
+    "text": "Homo sapiens means \"wise man\". The species emerged in Africa at least 300,000 years ago and passed 8 billion people in 2022.",
+    "source": "https://en.wikipedia.org/wiki/Human",
+    "evidence": "The name Homo sapiens means 'wise man' or 'knowledgeable man'. ... Homo sapiens emerged in Africa at least 300,000 years ago ... It passed seven billion in 2011 and passed eight billion in 2022."
+  },
+  "Snakes": {
+    "text": "Most of the 3,900 or so snake species have no venom. There are no snakes in Ireland, Iceland, Greenland or New Zealand.",
+    "source": "https://en.wikipedia.org/wiki/Snake",
+    "evidence": "Most species of snake are non-venomous ... There are about 3,900 species of snakes ... extant species are found on every continent except Antarctica, and on most islands — exceptions include Ireland, Iceland, Greenland and the islands of New Zealand"
+  },
+  "Dogs": {
+    "text": "Dogs cause 99% of rabies cases worldwide. They were the first animal people domesticated, over 14,000 years ago.",
+    "source": "https://en.wikipedia.org/wiki/Dog",
+    "evidence": "They are responsible for 99% of rabies cases worldwide ... Dogs were the first species to be domesticated over 14,000 years ago, before the development of agriculture"
+  },
+  "Freshwater snails": {
+    "text": "They carry the parasitic worms that cause schistosomiasis, a disease estimated to kill 10,000 to 200,000 people a year.",
+    "source": "https://en.wikipedia.org/wiki/Freshwater_snail",
+    "evidence": "Freshwater snails are indirectly among the deadliest animals to humans, as they carry parasitic worms that cause schistosomiasis, a disease estimated to kill between 10,000 and 200,000 people annually."
+  },
+  "Assassin bugs": {
+    "text": "The ones called kissing bugs bite sleeping people around the lips and eyes, and some spread the potentially fatal Chagas disease.",
+    "source": "https://en.wikipedia.org/wiki/Reduviidae",
+    "evidence": "Triatoma species and other members of the subfamily Triatominae ... are known as kissing bugs, because they tend to bite sleeping humans in the soft tissue around the lips and eyes. A more serious problem than their bites is the fact that several of these haematophagous Central and South American species transmit the potentially fatal trypanosomal Chagas disease"
+  },
+  "Tsetse flies": {
+    "text": "They live in tropical Africa and feed only on blood. The disease they give people is sleeping sickness.",
+    "source": "https://en.wikipedia.org/wiki/Tsetse_fly",
+    "evidence": "Tsetse flies ... are large biting flies that inhabit much of tropical Africa. ... The tsetse is an obligate parasite that lives by feeding on the blood of vertebrate animals. ... In humans, tsetse transmitted trypanosomiasis is called sleeping sickness."
+  },
+  "Scorpions": {
+    "text": "Their shells glow under ultraviolet light. Only about 25 of the 2,500-plus species have venom that can kill a person.",
+    "source": "https://en.wikipedia.org/wiki/Scorpion",
+    "evidence": "The exoskeleton contains fluorescent chemicals and glows under ultraviolet light. ... There are over 2,500 described species ... About 25 species (fewer than one percent) have venom capable of killing a human"
+  },
+  "Ascaris roundworms": {
+    "text": "The giant roundworm is the most common worm infection in people worldwide. Its eggs have been found in mummies.",
+    "source": "https://en.wikipedia.org/wiki/Ascaris",
+    "evidence": "A. lumbricoides is the largest intestinal roundworm and is the most common helminth infection of humans worldwide. Ascaris has been present in humans for at least several thousand years, as evidenced by Ascaris eggs found in paleofeces and in the intestines of mummified humans."
+  },
+  "Tapeworms": {
+    "text": "Tapeworms have no mouth or gut: they absorb food through their skin. The longest grow to 25 metres.",
+    "source": "https://en.wikipedia.org/wiki/Eucestoda",
+    "evidence": "Members of the Eucestoda have no mouth or digestive tract, and instead absorb nutrients through a layer of microtriches over the tegument at the shared body wall surface. ... ranging in length from a few millimeters (about 1⁄4\") to 25 meters (80')."
+  }
+}

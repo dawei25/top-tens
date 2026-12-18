@@ -1,0 +1,28 @@
+{
+  "id": "f1-host-countries",
+  "judgedAt": "2026-12-18",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 11 },
+  "blitzCasual": { "scored": 22, "named": 25 },
+  "difficulty": 2,
+  "tags": ["sports", "motorsport", "formula one"],
+  "audience": "anyone, F1 fans most",
+  "summary": "A sports list a non-fan can reason out. Monaco and the big Western countries give most of it, Brazil and Canada take some thought, Belgium is the stretch, and Japan at #11 is the miss nearly everyone hits. The figures run to the 2026 finale. It is on the easy side, and it shares six answers with immigrant-countries (Dec 27), so don't run it on Mon Dec 28.",
+  "reasons": [
+    "Casual player, thinking of today's races: monaco, uk, italy, usa, dubai, japan, germany, china, australia, spain, france, singapore, brazil, saudi arabia. Found 8/10 before running out of lives. Japan #11 (42), China #21 (19), Australia #14 (40), Singapore #24 (17) and Saudi Arabia #29 (5) each showed its figure, and dubai was free. A player who thinks of the old European races instead found 10/10 with one life left. That puts it at the easy end of the window (par about 6). Fan: 10/10 in 11 guesses, losing only Japan",
+    "'1950 to the end of 2026' is right. The page was fetched Dec 18, after the Dec 6 Abu Dhabi finale. It counts every 2026 round: the Italian GP at 77 for 1950 to 2026, Las Vegas 4, Qatar 5. It leaves out the cancelled Saudi round and counts 2026's Bahrain GP at Sepang, Malaysia, as a cited footnote says. No F1 race falls in the week, so the prompt stays true",
+    "The three data checks pass. In every top-10 row the races listed under each race name add up to the total. Brazil 53 against Japan 42 is sourced, has no 'citation needed' tag, and the gap is wide. Italy's 26 San Marino GPs and the United States' 11 Indy 500s are labelled, and the same ten would make the list without either. All ten facts are about each country's races and match their quotes",
+    "The matcher holds up. These all land: monte carlo (after a 'did you mean'), england, britain, gb, america, holland, uae, korea, west germany, british grand prix. f1, formula one, grand prix, ferrari and europe are free. Circuits (silverstone, monza, spa, imola, suzuka) and race cities (abu dhabi, las vegas, miami) are free too. san marino and luxembourg cost a life and explain that their races were run in Italy and Germany, which is a good lesson",
+    "Closest list: f1-wins-by-country, the same sport, shares 5 answers (UK, Germany, Brazil, France, Italy). It asks a different question, though: whose drivers won, not where the races were. A non-fan can work this one out from famous races without knowing any drivers, so it is not a weaker copy. Keep the two weeks apart. It is the week's only sports list and shares no answers with state-income, switch-games, africa-area or oldest-presidents. Run it from Wed Dec 30 on, not the day after immigrant-countries"
+  ],
+  "fixes": [
+    "Optional, topics.ts aliases for this list: 'Abu Dhabi' -> United Arab Emirates. It is the name of the UAE's only race, and today it says 'isn't an answer' and doesn't score in Blitz. Also 'Monte Carlo' (and 'Montecarlo') -> Monaco: today only 'monte carlo' works, after a 'did you mean' step. Not 'Dubai', which has never hosted a race",
+    "Optional: famous circuits as aliases for their country: Silverstone, Monza, Suzuka, Interlagos, Hockenheim, Nürburgring, Spa-Francorchamps. Not bare 'spa', which is an English word. They are free today, so this is a nicety",
+    "Junk alias: 'Belgium facts' on Belgium is a redirect, not a name. Add it to junkAliases",
+    "Optional notes: Malaysia shows 20, but fans know the Malaysian GP ran 19 times (1999 to 2017). Add 'with the 2026 Bahrain Grand Prix, run at Sepang', the way Italy's note explains its San Marino races"
+  ]
+}

@@ -27,6 +27,8 @@ import {
   REGION_REQUIRED_FROM,
   regionGaps,
   shortPool,
+  SYMBOL_ALIAS_FROM,
+  symbolAliases,
   textRowsBelowTable,
   undeclaredRegion,
 } from "./validate";
@@ -741,5 +743,40 @@ describe("an entry's country", () => {
     expect(country("Greenland")).toBe("Denmark");
     const japan = [...p.answers, ...p.extras].filter((e) => (e as { country?: unknown }).country === "Japan").map((e) => e.name);
     expect(japan).toEqual(expect.arrayContaining(["Honshu", "Hokkaido", "Kyushu", "Shikoku", "Okinawa Island"]));
+  });
+});
+
+describe("validate: an alias whose symbol leaves a code or a word", () => {
+  // Audit, Dec 18: traded-currencies' "US$", "UK£", "JP¥" and "CAN$" normalize to "us", "uk", "jp" and "can", and gave
+  // the dollar, sterling, the yen and the Canadian dollar to a country's code (or a word) without a confirm.
+  const list = (aliases: Record<string, string[]>, asOf = SYMBOL_ALIAS_FROM): Puzzle => {
+    const p = puzzle({ unranked: 0, asOf });
+    const names = Object.keys(aliases);
+    p.answers = p.answers.map((e, i) => (names[i] ? { ...e, name: names[i], aliases: aliases[names[i]] } : e));
+    return p;
+  };
+  it("finds a symbol form that reads as two letters or an English word", () => {
+    const p = list({
+      "United States dollar": ["USD", "US$"],
+      "Japanese yen": ["JPY", "JP¥"],
+      "Canadian dollar": ["Loonie", "CAN$"],
+      "Avengers: Infinity War": ["∞ War"],
+    });
+    expect(symbolAliases(p)).toEqual([
+      'United States dollar: "US$" reads as "us"',
+      'Japanese yen: "JP¥" reads as "jp"',
+      'Canadian dollar: "CAN$" reads as "can"',
+      'Avengers: Infinity War: "∞ War" reads as "war"',
+    ]);
+  });
+  it("keeps a symbol form that reads as the entry's own name, alias or element symbol, and letters without a symbol", () => {
+    const p = list({ "Hong Kong dollar": ["HKD", "HKD$"], Calcium: ["Ca++"], Euro: ["EUR", "€"], "United Kingdom": ["UK"] });
+    expect(symbolAliases(p)).toEqual([]);
+  });
+  it("fails a list built since Dec 18 and warns on an older one", () => {
+    expect(errors(list({ "United States dollar": ["US$"] })).join("\n")).toContain("US$");
+    const old = list({ "United States dollar": ["US$"] }, "2026-12-01");
+    expect(errors(old).join("\n")).not.toContain("US$");
+    expect(warnings(old).join("\n")).toContain("US$");
   });
 });

@@ -1,0 +1,52 @@
+{
+  "Italy": {
+    "text": "Every World Championship Italian Grand Prix has been at Monza, except 1980's at Imola.",
+    "source": "https://en.wikipedia.org/wiki/Italian_Grand_Prix",
+    "evidence": "Every Formula One Italian Grand Prix in the World Championship era has been held at Monza except in 1980, when it was held at Imola."
+  },
+  "United States": {
+    "text": "In 1982 it held three Grands Prix in one season, the first country to host more than two.",
+    "source": "https://en.wikipedia.org/wiki/United_States_Grand_Prix",
+    "evidence": "The 1982 Formula One season thus featured three Grands Prix in the United States—the first time in World Championship history that a country hosted more than two Grands Prix."
+  },
+  "United Kingdom": {
+    "text": "Its 1950 race at Silverstone was round one of the very first World Championship.",
+    "source": "https://en.wikipedia.org/wiki/British_Grand_Prix",
+    "evidence": "The British race is the oldest in the Formula One World Championship calendar as the 1950 race at Silverstone was round one of the first championship season in 1950."
+  },
+  "Germany": {
+    "text": "The German Grand Prix only ever used three venues: the Nürburgring, Hockenheim and AVUS in Berlin.",
+    "source": "https://en.wikipedia.org/wiki/German_Grand_Prix",
+    "evidence": "The race has been held at only three venues throughout its history: the Nürburgring in Rhineland-Palatinate, Hockenheimring in Baden-Württemberg and occasionally AVUS in Berlin."
+  },
+  "Monaco": {
+    "text": "Only two Monégasque drivers have won their home race: Louis Chiron in 1931 and Charles Leclerc in 2024.",
+    "source": "https://en.wikipedia.org/wiki/Monaco_Grand_Prix",
+    "evidence": "In the 83 editions of the Monaco Grand Prix, only two Monégasque drivers have won the race, Louis Chiron in 1931 and Charles Leclerc in 2024."
+  },
+  "Belgium": {
+    "text": "Spa-Francorchamps was built in 1921 but held only motorcycle races until 1924.",
+    "source": "https://en.wikipedia.org/wiki/Belgian_Grand_Prix",
+    "evidence": "To accommodate Grand Prix motor racing, the Circuit de Spa-Francorchamps race course was built in 1921 but until 1924 it was used only for motorcycle racing."
+  },
+  "Spain": {
+    "text": "In 2026 its Grand Prix moved to the Madring, a new street circuit in Madrid.",
+    "source": "https://en.wikipedia.org/wiki/Spanish_Grand_Prix",
+    "evidence": "In 2026 the Spanish Grand Prix moved to September and for the first time was hosted at the Madring, a newly built street circuit in Madrid."
+  },
+  "France": {
+    "text": "Its Grand Prix de l'ACF was the first race ever called a Grand Prix.",
+    "source": "https://en.wikipedia.org/wiki/French_Grand_Prix",
+    "evidence": "The French Grand Prix (French: Grand Prix de France), formerly known as the Grand Prix de l'ACF (Automobile Club de France) ... It was one of the oldest motor races in the world as well as the first \"Grand Prix\"."
+  },
+  "Canada": {
+    "text": "In 1999 Damon Hill, Michael Schumacher and Jacques Villeneuve all crashed into the same wall in Montreal, since called the Wall of Champions.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_Grand_Prix",
+    "evidence": "In 1999, Damon Hill on lap 14, Michael Schumacher on lap 29 and Jacques Villeneuve on lap 34, all crashed into the same wall at the final chicane, which was then nicknamed the \"Wall of Champions\"."
+  },
+  "Brazil": {
+    "text": "Interlagos, its circuit since 1990, was the country's first permanent racetrack, finished in 1940.",
+    "source": "https://en.wikipedia.org/wiki/Brazilian_Grand_Prix",
+    "evidence": "Previously, the race was held at Jacarepaguá from 1978 to 1989, before returning to Interlagos in 1990, where it has since been held. ... In 1936 construction began on Brazil's first permanent autodrome in the São Paulo neighborhood of Interlagos and was finished in 1940."
+  }
+}

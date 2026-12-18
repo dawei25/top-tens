@@ -1,0 +1,52 @@
+{
+  "United States dollar": {
+    "text": "It is on one side of 89.2% of currency trades: every trade has two currencies, so the shares add up to 200%.",
+    "source": "https://en.wikipedia.org/wiki/Foreign_exchange_market",
+    "evidence": "The U.S. currency was involved in 89.2% of transactions, followed by the euro (28.9%), the yen (16.8%), and sterling (10.2%) (see table). Volume percentages for all individual currencies should add up to 200%, as each transaction involves two currencies."
+  },
+  "Euro": {
+    "text": "Its name was adopted in Madrid in 1995, and its coins and notes came out on 1 January 2002. It is the official currency of 44 countries and territories.",
+    "source": "https://en.wikipedia.org/wiki/Euro",
+    "evidence": "The name euro was officially adopted on 16 December 1995 in Madrid. ... Physical euro coins and banknotes entered into circulation on 1 January 2002 ... The euro is the official currency of 44 countries and territories"
+  },
+  "Japanese yen": {
+    "text": "Yen comes from the Japanese word for \"round\", borrowed from the Chinese yuan, as the Korean won is.",
+    "source": "https://en.wikipedia.org/wiki/Japanese_yen",
+    "evidence": "The name yen derives from the Japanese word 圓 (en; [eɴ]; lit. 'round'), which borrows its phonetic reading from Chinese yuan, similar to North Korean won and South Korean won."
+  },
+  "Pound sterling": {
+    "text": "Sterling is the world's oldest currency still in use. Since 1971 a pound has been 100 pence.",
+    "source": "https://en.wikipedia.org/wiki/Pound_sterling",
+    "evidence": "Sterling is the world's oldest currency in continuous use since its inception. ... Since 1971, each pound has been divided into 100 pence"
+  },
+  "Renminbi": {
+    "text": "Renminbi is the currency's name and the yuan its unit. It came out in December 1948, about a year before the People's Republic of China.",
+    "source": "https://en.wikipedia.org/wiki/Renminbi",
+    "evidence": "Renminbi is the name of the currency while yuan is the name of the primary unit of the renminbi. ... The renminbi was introduced by the People's Bank of China in December 1948, about a year before the establishment of the People's Republic of China."
+  },
+  "Swiss franc": {
+    "text": "It is the currency of Switzerland and Liechtenstein, and the only franc still issued in Europe.",
+    "source": "https://en.wikipedia.org/wiki/Swiss_franc",
+    "evidence": "The Swiss franc is the currency and legal tender of Switzerland and Liechtenstein ... The Swiss franc is the only version of the franc still issued in Europe."
+  },
+  "Australian dollar": {
+    "text": "Kiribati, Nauru and Tuvalu use it too. It replaced the Australian pound in 1966, at two dollars to the pound.",
+    "source": "https://en.wikipedia.org/wiki/Australian_dollar",
+    "evidence": "The Australian dollar ... is the official currency and legal tender of Australia, including all of its external territories, and three independent sovereign Pacific Island states: Kiribati, Nauru, and Tuvalu. The Australian dollar was introduced as a decimal currency on 14 February 1966 to replace the non-decimal Australian pound, with the conversion rate of two dollars to the pound"
+  },
+  "Canadian dollar": {
+    "text": "Its dollar coin shows a common loon, so Canadians and currency traders call the coin, and the dollar, the loonie.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_dollar",
+    "evidence": "Owing to the image of a common loon on its reverse, the country's dollar coin, and sometimes the dollar itself, may be referred to as the loonie by English-speaking Canadians and foreign exchange traders and analysts."
+  },
+  "Hong Kong dollar": {
+    "text": "Three commercial banks (HSBC, Bank of China and Standard Chartered) issue most of its banknotes. Macau uses it too.",
+    "source": "https://en.wikipedia.org/wiki/Hong_Kong_dollar",
+    "evidence": "Three commercial banks are licensed by the Hong Kong Monetary Authority to issue their own banknotes for general circulation in Hong Kong. These banks — HSBC, Bank of China, and Standard Chartered — issue their own designs of banknotes in denominations of HK$20, HK$50, HK$100, HK$150, HK$500, and HK$1000 ... Apart from its use in Hong Kong, the Hong Kong dollar is also used in neighbouring Macau."
+  },
+  "Singapore dollar": {
+    "text": "Brunei accepts it, and Singapore the Brunei dollar, under an agreement between the two. Singapore issued its first notes and coins in 1967.",
+    "source": "https://en.wikipedia.org/wiki/Singapore_dollar",
+    "evidence": "Apart from its use in Singapore, the Singapore dollar is also accepted as customary tender in Brunei according to the Currency Interchangeability Agreement ... Likewise, the Brunei dollar is also customarily accepted in Singapore. ... Singapore established the Board of Commissioners of Currency, Singapore (BCCS), on 7 April 1967 and issued its first coins and notes."
+  }
+}

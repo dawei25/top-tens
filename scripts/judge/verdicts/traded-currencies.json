@@ -1,0 +1,35 @@
+{
+  "id": "traded-currencies",
+  "judgedAt": "2026-12-18",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": {
+    "recognizability": 5,
+    "curve": 4,
+    "fairness": 4,
+    "data": 4,
+    "fun": 3,
+    "blitzDepth": 5
+  },
+  "casual": { "found": 8, "livesLost": 3, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 17, "named": 20 },
+  "difficulty": 2,
+  "tags": ["business", "money", "currencies"],
+  "audience": "news followers and travellers",
+  "summary": "The dollar, euro, yen, pound and yuan come at once, then the Swiss franc and the Australian and Canadian dollars. Hong Kong and Singapore are the fair stretch, and the rupee at #11 is the near miss almost everyone makes.",
+  "reasons": [
+    "Casual: 8/10 in 15 guesses (US dollar, euro, pound, yen, yuan, Canadian dollar, Swiss franc, Australian dollar). Lost 3 lives: rupee (#11, 1.9%), ruble (not named in the survey) and \"real\" (Brazilian real, #18, once confirmed). \"dollar\", \"bitcoin\" and \"won\" were free. A weaker casual who misses the franc and the Australian dollar finds 6 and runs out on rupee, ruble, Mexican peso, real and lira. Fan: 10/10 in 12, losing lives only on the NZ dollar (#15) and the Swedish krona (#13), both top 10 in older surveys. Casual 8 puts the crowd average near 6.",
+    "The many dollars are a fair test, not the theme-parks problem. Each one is named by its country, so the question is whose dollar: the US, Canada and Australia come easily, Hong Kong and Singapore are the financial-hub stretch, and NZ (#15) and Taiwan (#17) cost a life but show a figure. \"dollar\" alone asks for more and is free.",
+    "\"Traded\" is spelled out in the prompt (share of daily foreign exchange trading, BIS survey, April 2025). Read loosely as \"the world's big currencies\", it leads to the right answers. Read as \"used by the most people\", it leads to the rupee, the best near miss on the list. \"real\" and \"rand\" asking to confirm the Brazilian real and the South African rand is fair: that is what the player means, and they show 0.9% and 0.8%.",
+    "Data matches the page's BIS table exactly, cited to the BIS report (30 Sep 2025), with no citation-needed tags. #10 Singapore (2.4%) leads #11 India (1.9%). It is the latest survey (the next is April 2028). The shares add up to 200% because each trade has two currencies, which the page explains: a figure the game shows is never narrower than it reads. Facts are sourced and match. Bitcoin, the Deutsche Mark and the French franc are free. validate.ts is clean.",
+    "Scheduling: this is the bank's only currency list. It runs 6+ days after pharma-companies (Business). In the same week, keep it a few days away from state-income, since both are about money."
+  ],
+  "fixes": [
+    "\"won\" alone is not recognized: the game says \"Not one of the 153 currencies here.\" although the South Korean won is #12. The topics.ts comment expects the matcher to read it like \"real\" and \"rand\", and \"korean\" does ask \"South Korean won?\". It is free in a classic game, but in Blitz it loses a scoring answer. It should ask to confirm the South Korean won, or offer both wons (two owners, the shared-alias rule). Not blocking.",
+    "Optional: by the natural reading, \"dollar\" alone should be the US dollar until it is found, then ask for more, the way \"pound\" already gives sterling and \"franc\" the Swiss franc. The plurals \"dollars\" and \"pesos\" get the plain miss line instead of \"be more specific\" or the peso choices.",
+    "Optional: \"gold\" asks to confirm Zimbabwe Gold, \"mark\" the Bosnia and Herzegovina convertible mark and \"guilder\" the Caribbean guilder. A player who means the metal, the Deutsche Mark or the Dutch guilder is offered an obscure currency, which costs a life if confirmed. At least \"gold\", a generic word, should be a plain free miss.",
+    "Optional: let the US dollar's fact explain its figure, from the source page: \"The U.S. currency was involved in 89.2% of transactions ... Volume percentages for all individual currencies should add up to 200%, as each transaction involves two currencies.\" Players will see 89.2 + 28.9 + 16.8 and wonder why it passes 100%."
+  ]
+}

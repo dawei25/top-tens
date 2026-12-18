@@ -1,0 +1,35 @@
+{
+  "id": "chinese-surnames",
+  "judgedAt": "2026-12-18",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": {
+    "recognizability": 4,
+    "curve": 4,
+    "fairness": 3,
+    "data": 4,
+    "fun": 3,
+    "blitzDepth": 5
+  },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 24, "named": 28 },
+  "difficulty": 2,
+  "tags": ["names", "surnames", "china"],
+  "audience": "anyone",
+  "summary": "Wang, Li, Chen and Zhang come fast, and Hong Kong spellings like Wong, Chan, Lee and Chow count. Lin, Ma, Xi and Mao burn lives as fair near misses. A good, different daily once \"chang\" finds Zhang.",
+  "reasons": [
+    "Casual (Western) finds 8 and runs out on Lin #16, Chang (Cháng #88, though he meant Zhang), Xi #158, Ma #13 and Mao #77. A more naive casual (Lee, Chang, Chan, Lin, Chow, Ho, Tang) finds 6. The fan gets 10 with Xu #11 and Sun #12 as misses.",
+    "Good curve: Wang, Li, Chen and Zhang are gimmes, Liu, Wu, Yang and Huang (or Wong) take thought, and Zhao and Zhou are the fair stretch.",
+    "Clean source: Fuxi 2013 counts, cited, with Zhou #10 at 25.2 million against Xu #11 at 19.3 million. The page's 2019 ranking has the same ten.",
+    "Other spellings mostly work: Wong offers Huáng or Wáng, Ng offers Wú or Huáng, and Cheung, Lau, Chow, Yeung and Chiu all count. A Hong Kong player finds 8, a Singapore player 6 (Tan costs a life as Tán #53, a fair reading for mainland China).",
+    "The one trap is Wade-Giles: \"chang\" and \"chao\", the usual Western and Taiwanese spellings of Zhang and Zhao, cost a life as rare namesakes and show the wrong surname's figure.",
+    "No answers shared with us-surnames, and it is the only Oddball list in a week of state-income, switch-games, africa-area and oldest-presidents."
+  ],
+  "fixes": [
+    "Before it runs (scripts/topics.ts, chinese-surnames, then rebuild this topic only): \"chang\" costs a life as Cháng 常 (#88, shows \"2.2 million\") and \"chao\" as Cháo 晁 (#207, \"0.15 million\"). These are the standard Wade-Giles spellings of two top-10 answers. Zhang (surname): \"In the Wade–Giles system of romanization, it is romanized as Chang, which is commonly used in Taiwan.\" Zhao (surname): \"romanized in Taiwan and Hong Kong as 'Chao' in the Wade–Giles system\". Apply the topic's own rule (each spelling keeps its most common surname) and count Wade-Giles: add 常 and 晁 to the `where` exclusion regex, and add \"Chang\" to Zhāng's aliases and \"Chao\" to Zhào's. Adding the aliases alone does nothing: in match.ts an exact name (Cháng) beats another entry's alias and still costs a life. Checked with the real matcher on a scratch copy: \"chang\" then finds Zhāng #3 and is \"already found\", free, once Zhang is in. \"chao\" finds Zhào #9. The naive casual goes from 6 to 7 found.",
+    "Not blocking, same rule: \"chu\" (Wade-Giles for 朱 Zhū, #14) shows Chǔ 褚 (#149, 0.54 million), and \"teng\" (Wade-Giles for 鄧 Dèng, #26, as in Teresa Teng) shows Téng 滕 (#138). Both cost a life either way, but the reveal gives the wrong surname's figure. Drop 褚 and 滕, and alias Chu to Zhū and Teng to Dèng.",
+    "Not blocking, scripts/facts/chinese-surnames.json: the reveal should name the spelling a player typed when it isn't the pinyin. \"wong\" typed after Wang is found puts \"Huáng?\" in the box, and nothing explains why. Huáng: \"It is the most common surname in Guangxi, and it is spelled Wong in Hong Kong and Hwang in Korean.\" (Huang (surname): \"it may also be romanized as Hwang, Wong, ...\"). Chén: \"Spelled Chan in Hong Kong, it is the most common surname there and in Macau and Taiwan, and in Vietnam it is Trần.\" (Chen (surname) romanization: \"Chan (Cantonese)\"). Zhōu: add \"spelled Chou in Taiwan and Chow in Hong Kong\" (Zhou (surname): \"In places which use the Wade–Giles romanization such as Taiwan, Zhou is usually spelled as Chou, and it may also be spelled as ... Chow\"). Zhāng: add \"spelled Chang in Taiwan and Cheung in Hong Kong\" (the Zhang quote above)."
+  ]
+}

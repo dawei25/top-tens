@@ -1030,5 +1030,38 @@
   "category": "Entertainment",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "deadliest-animals",
+  "title": "Animals that kill the most people",
+  "category": "Science",
+  "blitz": false
+ },
+ {
+  "id": "traded-currencies",
+  "title": "Most traded currencies",
+  "category": "Business",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "science-countries",
+  "title": "Countries with the most papers in top science journals",
+  "category": "Science",
+  "blitz": true
+ },
+ {
+  "id": "f1-host-countries",
+  "title": "Countries that have hosted the most F1 races",
+  "category": "Sports",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "chinese-surnames",
+  "title": "Most common surnames in China",
+  "category": "Oddball",
+  "blitz": true,
+  "debut": true
  }
 ]
