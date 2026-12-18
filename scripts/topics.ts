@@ -8037,6 +8037,72 @@ export const TOPICS: Topic[] = [
     },
     junkAliases: ["Swedish sin"],
   },
+  {
+    id: "chinese-surnames",
+    debut: true,
+    category: "Oddball",
+    title: "Most common surnames in China",
+    noun: "surnames",
+    prompt: "Name the 10 most common surnames in mainland China (Fuxi Institution, 2013)",
+    page: "List of common Chinese surnames",
+    // The Fuxi Institution's 400, from the names of 1.33 billion citizens: Zhou #10 (25.2 million), Xu #11 (19.3
+    // million). Wu (26.8) and Zhao (26.7) both show 2.00%; the counts split them. The page's 2019 ranking has the same
+    // ten (Zhao and Wu swapped) but no figures. A second surnames list, after us-surnames.
+    tables: [1],
+    name: "Pinyin",
+    value: "No. (1,000s)",
+    scale: 1000,
+    unit: " million",
+    metric: "People with the surname (millions, 2013)",
+    dataAsOf: "2013 (Fuxi Institution)",
+    // Without tones the 400 are 223 spellings (wang is 王 #1 and 汪 #60): each spelling is its most common surname, and
+    // the rarer namesakes are left out (a player can't type them apart). These are their characters.
+    where: {
+      col: "Name",
+      match:
+        /^[^许余卢姜汪陆韦江黎史贺严覃武汤施文樊伍颜章鲁殷申俞柳祝符季成谷骆蓝路靳管蒙鲍喻祁房屈解尤阳时穆古吉缪项芦戚宫晏卫柏瞿佟邬卞姬师和仇商巫仲虞巩麻苑迟官封谈匡荆乐冀郁胥储原栗燕楚鄢谌奚粟蔺楼盘闻位厉伊仝区郜花权屠豆盖练廉禹井漆丰国计晋相初容敬来扈都普浦戈伏鹿邸辜羊乌母裘亓赫况宿鲜印逯隆诸战慕危玉银亢嵇公湛戎勾茅利於呼居干尉冶斯元束檀衣信展阴智幸奉植富尧闭由]/,
+    },
+    // The cells link Chinese Wikipedia's articles; the spellings people know come from the page's romanization table
+    // (Wade-Giles, Hong Kong Cantonese, Hokkien), where no other surname here is spelled that way. Not "Chang" for
+    // Zhang (常 is Cháng, #88), "Chao" (晁), "Teng" (滕), "Tan" (谭), "Chu" (褚), or "Lam" and "Law" (English words).
+    noRedirects: true,
+    aliases: {
+      Wáng: ["Wong", "Ong"],
+      Lǐ: ["Lee"],
+      Zhāng: ["Cheung"],
+      Liú: ["Lau"],
+      Chén: ["Chan"],
+      Yáng: ["Yeung"],
+      Huáng: ["Wong", "Hwang", "Ng"],
+      Wú: ["Ng", "Goh"],
+      Zhào: ["Chiu"],
+      Zhōu: ["Chou", "Chow", "Chau"],
+      Xú: ["Hsu", "Tsui"],
+      Sūn: ["Suen"],
+      Lín: ["Lim"],
+      Guō: ["Kuo", "Kwok"],
+      Hé: ["Ho"],
+      Gāo: ["Kao"],
+      Liáng: ["Leung", "Leong"],
+      Xiè: ["Hsieh", "Tse"],
+      Sòng: ["Sung"],
+      Hán: ["Hon"],
+      Féng: ["Fung"],
+      Cáo: ["Tsao"],
+      Zēng: ["Tseng", "Tsang"],
+      Xiāo: ["Hsiao"],
+      Jiǎng: ["Chiang"],
+      Yè: ["Yeh", "Yip"],
+      Cài: ["Tsai"],
+      Pān: ["Poon"],
+      Yuán: ["Yuen"],
+    },
+    // Common surnames of Korea, Japan and Vietnam: real names, free and said plainly.
+    knownNames: [
+      "Kim", "Park", "Choi", "Jung", "Cho", "Yoon", "Jang", "Nguyen", "Tran", "Pham", "Hoang", "Sato",
+      "Suzuki", "Takahashi", "Tanaka", "Watanabe", "Ito", "Yamamoto", "Nakamura", "Kobayashi",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

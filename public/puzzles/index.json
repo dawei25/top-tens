@@ -1058,5 +1058,12 @@
   "category": "Sports",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "chinese-surnames",
+  "title": "Most common surnames in China",
+  "category": "Oddball",
+  "blitz": true,
+  "debut": true
  }
 ]
