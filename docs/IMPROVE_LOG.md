@@ -20,8 +20,12 @@ Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 - Matcher: kinds of creature on lists of animals ("bugs" is not Assassin bugs), and a full name on a list of
   surnames is its family name to confirm ("jackie chan" is Chan). Left: "tan" is Tán (#53) though Singapore's Tan is
   Chén; the build keeps no alias equal to another entry's exact name, and no other list needs it.
-- Old vs new matching on every list: currency and Grand Prix names typed on country lists now say they aren't in the
-  ranking instead of offering the country ("south african rand"), and formal names spread ("kingdom of belgium").
+- Old vs new matching on every list (283,000 guesses, 20,236 changed): no top-10 answer newly given away. Currency
+  and Grand Prix names typed on country lists now say they aren't in the ranking instead of offering the country
+  ("south african rand"); formal names spread ("kingdom of belgium"). The cost of a bigger lexicon: surnames made
+  "chia" and "cong" known names, so they no longer offer China or Congo (free either way), and some words that were
+  plain ("song", "snake") now offer an unranked title to confirm. Worth watching as the bank grows: each new list's
+  names stop more slips from being corrected.
 - Proposed: state-income, switch-games, f1-host-countries (not before Dec 30: six answers shared with Dec 27),
   chinese-surnames, traded-currencies (New Year's Day), oldest-presidents, africa-area. Spares: us-counties,
   state-capitals. Doc sent with a push; Sunday Dec 20 18:00 HKT fallback set. Asked whether he still wants to approve
