@@ -1207,6 +1207,8 @@ export const TOPICS: Topic[] = [
       "Inside Out 3", "The Lion King 4", "Frozen IIII", "Jikŋon 2", "Frozen fandom", "Frozen Reo Māori", "Titanic DVD releases",
       "Titanic DVD Release", "Titanic DVD", "Titanic VHS", "Titanic 5 Disc", "Titanic Blu-ray", "Titanic 3D",
       "The Super Mario Bros. Movie 3", "Pratt Mario",
+      // Infinity War's redirect reads as "war" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "∞ War",
     ],
     // The cost table's short title for #50, Rogue One: A Star Wars Story (whose cell links a redirect).
     skip: ["Harry Potter and the Sorcerer's Stone", "Rogue One"],
@@ -3191,6 +3193,8 @@ export const TOPICS: Topic[] = [
       "Deadpool & Friend", "Titanic DVD releases", "Titanic DVD Release", "Titanic DVD", "Titanic VHS", "Titanic 5 Disc",
       "Titanic Blu-ray", "Spider-Man 3", "Titanic 4 Disc", "Titanic 5-disc Deluxe Limited Edition",
       "Titanic Special Edition DVD", "Titanic Five Disc Deluxe Limited Edition",
+      // Infinity War's redirect reads as "war" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "∞ War",
     ],
     // The US and UK titles of one film.
     skip: ["Harry Potter and the Philosopher's Stone"],
@@ -3277,6 +3281,8 @@ export const TOPICS: Topic[] = [
     ],
     junkAliases: [
       "Star Wars 10", "Avatar IV", "Untitled eleventh Fast & Furious film", "The Lion King 4", "Mission", "Impossible",
+      // Infinity War's redirect reads as "war" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "∞ War",
     ],
     skip: ["Harry Potter and the Sorcerer's Stone"],
   },
@@ -5412,6 +5418,8 @@ export const TOPICS: Topic[] = [
       "Oxygen partial pressure", "ATC code V03AN01", "ATCvet code QV03AN01", "Hydrogen position in periodic table",
       "Potassium in nutrition and human health", "Applications of titanium and titanium alloys", "Titanium bolts",
       "Titanium jewelry", "Calcium cyclopentadienylide", "Calcium cyclopentadienyl",
+      // Oxygen's double bond reads as "o o" without its symbol (validate.ts `symbolAliases`; from the next rebuild).
+      "O=O",
     ],
     // Elements made only in laboratories: real names, free (none is in the crust).
     knownNames: [
