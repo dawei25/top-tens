@@ -7812,7 +7812,13 @@ export const TOPICS: Topic[] = [
     // Subtitles that are plain words: "superhero" cost a life at #32, "first movie" at #16 (judge, Dec 14).
     junkAliases: ["Super Hero", "The First Movie"],
   },
-  // Dec 18: candidates for the week of Dec 28 and later.
+  // Dec 18: candidates for the week of Dec 28 and later. Dropped before building: the most translated books (Dao De
+  // Jing's ">250" counts translations into Western languages, its article says 94 languages; #10 Don Quixote's ">140"
+  // cites a dead link beside "65 according to Spain's national library"; with both fixed, the Book of Mormon and Asterix
+  // tie at #10 on 115), writing systems by users (#10 Thai, 80 million, and #11 Hangul, 79.3 million, are uncited and
+  // come from three kinds of source), marathons by finishers (no table counts them; the World Marathon Majors are seven),
+  // sports by fans (no page), causes of death (no WHO table: the page's 2017 one is IHME's, causes nested in categories)
+  // and countries by airports (the CIA list is no longer on Wikipedia).
   {
     id: "deadliest-animals",
     debut: true,
@@ -8003,7 +8009,8 @@ export const TOPICS: Topic[] = [
     metric: "Nature Index share, 2025 (papers split among co-authors' countries)",
     dataAsOf: "2025 (Nature Index 2026)",
     universe: "countries",
-    // The table is the top 50: Italy #10 (1,971), Australia #11 (1,921). Every other country has less than Croatia's 49.
+    // The table is the top 50: Italy #10 (1,971), Australia #11 (1,921). Every other country has less than Croatia's
+    // 49.
     unlistedValue: "below the top 50",
     junkAliases: ["Swedish sin"],
   },
@@ -8013,7 +8020,8 @@ export const TOPICS: Topic[] = [
     category: "Sports",
     title: "Countries that have hosted the most F1 races",
     noun: "countries",
-    prompt: "Name the 10 countries that have hosted the most Formula One World Championship races (1950 to the end of 2026)",
+    prompt:
+      "Name the 10 countries that have hosted the most Formula One World Championship races (1950 to the end of 2026)",
     page: "List of Formula One Grands Prix",
     // "By host nation", through the 2026 Abu Dhabi Grand Prix. A race counts where it was run, whatever its title: the
     // San Marino Grand Prix (Imola) is Italy's, the Luxembourg and most European Grands Prix Germany's, the 1982 Swiss
