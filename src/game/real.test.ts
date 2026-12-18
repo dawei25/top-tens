@@ -369,8 +369,20 @@ describe("coverage audit: matching rules", () => {
     ["tech-companies", "platforms"],
     ["tech-companies", "computer"],
     ["tech-companies", "computers"],
+    // A kind of creature names no one row on a list of animals (list judge, Dec 18: "bugs" put Assassin bugs, #6, in the
+    // box, "flies" Tsetse flies, #7)
+    ["deadliest-animals", "bugs"],
+    ["deadliest-animals", "flies"],
   ])("%s: the category word %s asks for more", (id, guess) => {
     expect(judge(id, guess)).toMatchObject({ kind: "unknown", vague: expect.any(Number) });
+  });
+  // Elsewhere a kind of creature is a word of a name: "bugs" is A Bug's Life (old vs new matching, Dec 18).
+  it("pixar-films: bugs is A Bug's Life to confirm", () => {
+    expect(judge("pixar-films", "bugs")).toMatchObject({ entry: expect.objectContaining({ name: "A Bug's Life" }), corrected: true });
+  });
+  it("deadliest-animals: a row's own name still counts", () => {
+    expect(judge("deadliest-animals", "tsetse fly")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Tsetse flies" }) });
+    expect(judge("deadliest-animals", "assassin bug")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Assassin bugs" }) });
   });
   // A real name with a category word in it still says it isn't in the ranking, not that it's no answer at all
   // (old vs new matching, Dec 11: "Gilead Sciences" on christmas-films lost its line once "science" was a category).

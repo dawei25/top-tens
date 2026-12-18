@@ -652,7 +652,11 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const words = guess.split(" ");
   const smallNumber = (w: string) => /^\d{1,2}$/.test(w);
   const sites = siteList(puzzle);
-  const kind = (w: string) => isCategory(w) || (sites && (SITE_KINDS.has(w) || SITE_KINDS.has(singularOf(w)) || SITE_KINDS.has(w.replace(/es$/, ""))));
+  const creatures = creatureList(puzzle);
+  const kind = (w: string) =>
+    isCategory(w) ||
+    (sites && (SITE_KINDS.has(w) || SITE_KINDS.has(singularOf(w)) || SITE_KINDS.has(w.replace(/es$/, "")))) ||
+    (creatures && (CREATURE_KINDS.has(w) || CREATURE_KINDS.has(singularOf(w))));
   const category = words.some(kind);
   const aboutList = (w: string) => GENERIC.has(w) || subject.has(w) || smallNumber(w) || kind(w);
   // A category fits its singular too: "burgers" fits Burger King.
@@ -855,6 +859,15 @@ const SITE_KINDS = new Set(
 const SITE_NOUNS = new Set("monuments landmarks attractions sites palaces castles buildings".split(" "));
 function siteList(puzzle: Puzzle): boolean {
   return SITE_NOUNS.has(normalize(puzzle.noun ?? ""));
+}
+/**
+ * Kinds of creature, which name no one row on a list of animals: "bugs" put Assassin bugs in the box on
+ * deadliest-animals, "flies" Tsetse flies (list judge, Dec 18). Elsewhere they are words of names: "bugs" is A Bug's
+ * Life on pixar-films.
+ */
+const CREATURE_KINDS = new Set("bug fly worm insect".split(" "));
+function creatureList(puzzle: Puzzle): boolean {
+  return /\b(animals|creatures|species)$/.test(normalize(puzzle.noun ?? ""));
 }
 /**
  * Lists of one office's holders (`officeList`). They are all famous for the office and ranked by something else (age,
