@@ -395,6 +395,16 @@ describe("coverage audit: matching rules", () => {
     expect(judge("us-surnames", "taylor swift")).toMatchObject({ kind: "unknown" });
     expect(judge("chinese-surnames", "yao ming")).toMatchObject({ kind: "typo", suggestions: ["Míng", "Yáo"] });
   });
+  // A symbol in an alias is dropped by normalize(), so "∞ War" was "war" and "O=O" was "o o": a plain word gave the
+  // top-10 answer away (data agent, Dec 18). validate.ts `symbolAliases` stops new ones.
+  it.each([
+    ["films-gross", "war"],
+    ["us-box-office", "war"],
+    ["expensive-films", "war"],
+    ["elements-crust", "o o"],
+  ])("%s: %s gives no answer away", (id, guess) => {
+    expect(judge(id, guess).kind).toBe("unknown");
+  });
   it("deadliest-animals: a row's own name still counts", () => {
     expect(judge("deadliest-animals", "tsetse fly")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Tsetse flies" }) });
     expect(judge("deadliest-animals", "assassin bug")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Assassin bugs" }) });
