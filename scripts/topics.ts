@@ -7821,7 +7821,6 @@ export const TOPICS: Topic[] = [
   // and countries by airports (the CIA list is no longer on Wikipedia).
   {
     id: "deadliest-animals",
-    debut: true,
     category: "Science",
     title: "Animals that kill the most people",
     noun: "animals",
@@ -7843,12 +7842,22 @@ export const TOPICS: Topic[] = [
     // The redirected titles the table links: the articles themselves, for their redirects and facts.
     articles: { Mosquitoes: "Mosquito", "Assassin bugs": "Reduviidae", Tapeworms: "Eucestoda" },
     aliases: {
-      Mosquitoes: ["Mosquito", "Mosquitos", "Mozzie", "Mozzies"],
+      // The kinds that spread malaria and dengue are mosquitoes, as the row counts them.
+      Mosquitoes: [
+        "Mosquito", "Mosquitos", "Mozzie", "Mozzies", "Anopheles", "Malaria mosquito", "Malaria mosquitoes", "Aedes",
+        "Tiger mosquito", "Tiger mosquitoes",
+      ],
       // Not "people" or "man": plain words.
       Humans: ["Human", "Human being", "Human beings", "Homo sapiens", "Mankind", "Humankind"],
-      Snakes: ["Snake", "Serpent", "Serpents"],
+      // Snake kinds are the row (snakebites): "cobra" said "isn't in this ranking" though Snakes is #3 (list judge, Dec
+      // 18).
+      Snakes: [
+        "Snake", "Serpent", "Serpents", "Cobra", "Cobras", "King cobra", "Black mamba", "Mamba", "Mambas", "Rattlesnake",
+        "Rattlesnakes", "Viper", "Vipers", "Python", "Pythons", "Anaconda", "Anacondas", "Taipan", "Inland taipan", "Krait",
+        "Venomous snake", "Venomous snakes", "Poisonous snake", "Poisonous snakes",
+      ],
       Dogs: ["Dog", "Domestic dog", "Canis familiaris"],
-      "Freshwater snails": ["Freshwater snail", "Snail", "Snails"],
+      "Freshwater snails": ["Freshwater snail", "Snail", "Snails", "Water snail", "Water snails"],
       // Kissing bugs are the assassin bugs that spread Chagas disease (Reduviidae, "known as kissing bugs").
       "Assassin bugs": ["Assassin bug", "Kissing bug", "Kissing bugs", "Triatomine", "Triatomine bugs"],
       "Tsetse flies": ["Tsetse fly", "Tsetse", "Tsetses", "Tse tse fly"],
@@ -7856,7 +7865,7 @@ export const TOPICS: Topic[] = [
       // CNET's name for the row; Ascaris is "the large intestinal roundworm".
       "Ascaris roundworms": ["Ascaris", "Roundworm", "Roundworms", "Giant roundworm", "Ascaris lumbricoides"],
       Tapeworms: ["Tapeworm"],
-      Crocodiles: ["Crocodile", "Croc"],
+      Crocodiles: ["Crocodile", "Croc", "Nile crocodile", "Saltwater crocodile"],
       Elephants: ["Elephant"],
       Hippopotamuses: ["Hippopotamus", "Hippo", "Hippos", "Hippopotami"],
       Lions: ["Lion"],
@@ -7883,8 +7892,8 @@ export const TOPICS: Topic[] = [
       "Brown recluse", "Funnel-web spider", "Bee", "Bees", "Honey bee", "Africanized bee", "Killer bees", "Wasp", "Wasps",
       "Hornet", "Hornets", "Ant", "Ants", "Fire ant", "Horse", "Horses", "Cow", "Cows", "Cattle", "Bull", "Tiger", "Tigers",
       "Leopard", "Leopards", "Jaguar", "Cougar", "Mountain lion", "Hyena", "Hyenas", "Rat", "Rats", "Flea", "Fleas",
-      "Tick", "Ticks", "Sandfly", "Sand fly", "Blackfly", "Housefly", "Cobra", "King cobra", "Black mamba", "Rattlesnake",
-      "Viper", "Python", "Anaconda", "Alligator", "Alligators", "Komodo dragon", "Pufferfish", "Cone snail", "Stonefish",
+      "Tick", "Ticks", "Sandfly", "Sand fly", "Blackfly", "Housefly", "Alligator", "Alligators", "Komodo dragon",
+      "Pufferfish", "Cone snail", "Stonefish",
       "Poison dart frog", "Blue-ringed octopus", "Octopus", "Stingray", "Electric eel", "Piranha", "Orca", "Killer whale",
       "Gorilla", "Chimpanzee", "Monkey", "Baboon", "Rhinoceros", "Rhino", "Moose", "Bison", "Kangaroo", "Camel",
       "Cassowary", "Ostrich", "Bat", "Bats", "Fox", "Cat", "Cats", "Pig", "Pigs", "Wild boar", "Swan", "Goose", "Eagle",
