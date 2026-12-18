@@ -7924,24 +7924,33 @@ export const TOPICS: Topic[] = [
     // The survey names 35 and lumps the rest as "other currencies" (3.4% together), so the others have no share of
     // their own.
     unlistedValue: "not named in the survey",
-    // ISO codes, except those that are English words (CAD, TRY, COP, PEN, SAR) or a first name (RON), and the names
-    // people use. The short names that are words of other meanings ("real", "won", "rand") are left to the matcher,
-    // which reads a word of a name as that name. "Dollar" alone is left to the matcher too: it fits 22 dollars, so it
-    // asks "be more specific" (free).
+    // ISO codes, except those that are English words (CAD, TRY, COP, PEN, SAR, RUB) or a first name (RON), and the
+    // names people use, traders' nicknames among them (quid, Swissie, Aussie, loonie). The short names that are words
+    // of other meanings ("real", "rand") are left to the matcher, which reads a word of a name as that name. "Dollar"
+    // alone is left to the matcher too (coordinator, Dec 18). Not "buck": a word of names on other lists (Buck Ewing,
+    // Chris Buck), which an alias would make a name. Not the symbol forms (US$, UK£, HK$, CAN$; see junkAliases):
+    // without their symbols they read as "us", "uk", "hk" and "can", and handed over top-10 answers unasked (audit,
+    // Dec 18; validate.ts checks it).
     aliases: {
-      "United States dollar": ["US dollar", "U.S. dollar", "USD", "American dollar", "Greenback", "US$"],
+      "United States dollar": ["US dollar", "U.S. dollar", "USD", "American dollar", "Greenback"],
       Euro: ["EUR", "Euros"],
       "Japanese yen": ["Yen", "JPY"],
-      "Pound sterling": ["British pound", "GBP", "UK pound", "Pounds sterling"],
-      Renminbi: ["Yuan", "Chinese yuan", "RMB", "CNY", "Chinese renminbi"],
-      "Swiss franc": ["Franc", "CHF", "Swiss francs"],
-      "Australian dollar": ["AUD", "Aussie dollar", "A$"],
+      "Pound sterling": ["British pound", "GBP", "UK pound", "Pounds sterling", "Quid"],
+      // CNH is the renminbi traded offshore (Hong Kong): the same currency.
+      Renminbi: [
+        "Yuan", "Chinese yuan", "China yuan", "RMB", "CNY", "Chinese renminbi", "CNH", "Offshore yuan", "Offshore renminbi",
+      ],
+      "Swiss franc": ["Franc", "CHF", "Swiss francs", "Swissie"],
+      "Australian dollar": ["AUD", "Aussie dollar", "Aussie"],
       // Canadians and currency traders call it the loonie, after the bird on its dollar coin.
-      "Canadian dollar": ["Loonie", "C$"],
-      "Hong Kong dollar": ["HKD", "HK dollar", "HK$"],
-      "Singapore dollar": ["SGD", "S$"],
+      "Canadian dollar": ["Loonie"],
+      "Hong Kong dollar": ["HKD", "HK dollar"],
+      "Singapore dollar": ["SGD"],
       "Indian rupee": ["Rupee", "INR", "Rupees"],
-      "South Korean won": ["Korean won", "KRW"],
+      // The one exception: "won" alone found nothing ("Not one of the 153 currencies here"), though the won is #12 and
+      // "real" and "rand" ask for theirs (list judge, Dec 18). On a list of currencies it is the currency's own name.
+      // Elsewhere "won" is only a word of unranked names (How the West Was Won, Cho Won-hee), which stay as they were.
+      "South Korean won": ["Korean won", "KRW", "Won"],
       "Swedish krona": ["Krona", "SEK", "Swedish kronor"],
       "Mexican peso": ["MXN"],
       "New Zealand dollar": ["NZD", "NZ dollar"],
@@ -7963,10 +7972,13 @@ export const TOPICS: Topic[] = [
       "UAE dirham": ["United Arab Emirates dirham", "Emirati dirham", "AED"],
       "Saudi riyal": ["Saudi Arabian riyal"],
       // Outside the survey's 35, as "ruble" means it (an English word, so not read as part of the name).
-      "Russian ruble": ["Ruble", "Rouble", "Russian rouble", "RUB"],
+      "Russian ruble": ["Ruble", "Rouble", "Russian rouble"],
+      // "leu" is an English word (a coin), so the matcher doesn't read it as a word of the name: as "won".
+      "Romanian leu": ["Leu"],
     },
     // Redirects that describe a currency ("Currency of France", "Japanese money") rather than name it, and coins,
-    // notes, subunits, galleries, events, jokes and other currencies; "Dollar" on the Hong Kong dollar.
+    // notes, subunits, galleries, events, jokes and other currencies; "Dollar" on the Hong Kong dollar. Then the symbol
+    // forms whose letters alone are a country's code or a word ("JP¥" is "jp", "CAN$" "can").
     junkAliases: [
       "United States currency", "U.S. currency", "One american dollar", "Yankee Dollar", "US money", "U.S. coin",
       "Currency of the United States", "US Dorra", "Currencies pegged to the USD", "Cent", "US cents",
@@ -7981,13 +7993,14 @@ export const TOPICS: Topic[] = [
       "British currency", "British money", "UK currency", "Currency of the United Kingdom", "Currency of England",
       "GBPS 2", "Imperial currency", "PS1 coin", "Pound Area", "Currency in the United Kingdom", "English currency",
       "GBP 826", "United Kingdom currency", "Sterling currency", "Sterling money", "UK money", "Penny sterling",
-      "Libra esterlina", "Zimbabwean yuan", "100 RMB note", "RMBY=", "Chinese Modern Coins", "Offshore renminbi",
+      "Libra esterlina", "Zimbabwean yuan", "100 RMB note", "RMBY=", "Chinese Modern Coins",
       "Currency in China", "Currency of China", "China currency", "China Money", "Chinese curency", "Francogeddon",
       "Currency of Switzerland", "Australian currency", "Australian money", "Wombies", "Australian Royal",
       "Currency of Australia", "Aussie money", "Canadian currency", "Canadian money", "Canada currency",
       "Currency of Canada", "Dollar", "Singaporean five-dollar bill", "Singapore Orchid Series currency notes",
       "Singapore Bird Series currency notes", "Singapore Ship Series currency notes", "Singapore coin",
-      "Singapore coins", "Singapore currency",
+      "Singapore coins", "Singapore currency", "US$", "U$S", "U$D", "€uro", "€UR", "JP¥", "UK£", "GB£", "£stg", "CN$",
+      "CH₣", "AU$", "A$", "CA$", "CAD$", "CAN$", "CDN$", "C$", "HK$", "SG$", "S$",
     ],
     // Currencies no longer issued, cryptocurrencies and gold: real names, free and said plainly.
     knownNames: [
