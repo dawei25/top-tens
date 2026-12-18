@@ -7885,6 +7885,103 @@ export const TOPICS: Topic[] = [
       "Lice", "Louse", "Cockroach", "Leech", "Leeches", "Guinea worm", "Hookworm", "Fluke", "Platypus", "Walrus", "Seal",
     ],
   },
+  {
+    id: "traded-currencies",
+    debut: true,
+    category: "Business",
+    title: "Most traded currencies",
+    noun: "currencies",
+    prompt: "Name the 10 most traded currencies (share of daily foreign exchange trading, BIS survey, April 2025)",
+    page: "Foreign exchange market",
+    // The Bank for International Settlements' Triennial Survey, April 2025: each currency's share of daily turnover.
+    // Every trade has two currencies, so the shares add up to 200% (the dollar is on one side of 89.2% of trades).
+    // The table names 35 currencies and lumps the rest as "other currencies" (3.4%); its named shares and that add
+    // up to 200%. Singapore dollar (#10, 2.4%) leads the Indian rupee (#11, 1.9%) by 0.5 points.
+    tables: [1],
+    name: "Currency",
+    value: "April 2025",
+    metric: "Share of daily currency trading (April 2025)",
+    unit: "%",
+    dataAsOf: "April 2025 (BIS Triennial Survey)",
+    skip: ["Other currencies"],
+    // Every other currency with an ISO code is an answer too, outside the survey's 35: the ruble, the naira.
+    also: [{ page: "List of circulating currencies", tables: [0], name: "Currency", where: { col: "ISO code", match: /^[A-Z]{3}$/ } }],
+    // The survey names 35 and lumps the rest as "other currencies" (3.4% together), so the others have no share of
+    // their own.
+    unlistedValue: "not named in the survey",
+    // ISO codes, except those that are English words (CAD, TRY, COP, PEN, SAR) or a first name (RON), and the names
+    // people use. The short names that are words of other meanings ("real", "won", "rand") are left to the matcher,
+    // which reads a word of a name as that name. "Dollar" alone is left to the matcher too: it fits 22 dollars, so it
+    // asks "be more specific" (free).
+    aliases: {
+      "United States dollar": ["US dollar", "U.S. dollar", "USD", "American dollar", "Greenback", "US$"],
+      Euro: ["EUR", "Euros"],
+      "Japanese yen": ["Yen", "JPY"],
+      "Pound sterling": ["British pound", "GBP", "UK pound", "Pounds sterling"],
+      Renminbi: ["Yuan", "Chinese yuan", "RMB", "CNY", "Chinese renminbi"],
+      "Swiss franc": ["Franc", "CHF", "Swiss francs"],
+      "Australian dollar": ["AUD", "Aussie dollar", "A$"],
+      // Canadians and currency traders call it the loonie, after the bird on its dollar coin.
+      "Canadian dollar": ["Loonie", "C$"],
+      "Hong Kong dollar": ["HKD", "HK dollar", "HK$"],
+      "Singapore dollar": ["SGD", "S$"],
+      "Indian rupee": ["Rupee", "INR", "Rupees"],
+      "South Korean won": ["Korean won", "KRW"],
+      "Swedish krona": ["Krona", "SEK", "Swedish kronor"],
+      "Mexican peso": ["MXN"],
+      "New Zealand dollar": ["NZD", "NZ dollar"],
+      "Norwegian krone": ["NOK"],
+      "New Taiwan dollar": ["Taiwan dollar", "Taiwanese dollar", "NT dollar", "TWD"],
+      "Brazilian real": ["BRL", "Reais"],
+      "South African rand": ["ZAR"],
+      "Polish złoty": ["Zloty", "PLN"],
+      "Danish krone": ["DKK"],
+      "Indonesian rupiah": ["Rupiah", "IDR"],
+      "Turkish lira": ["Lira"],
+      "Thai baht": ["Baht", "THB"],
+      "Israeli new shekel": ["Shekel", "Israeli shekel", "ILS"],
+      "Hungarian forint": ["Forint", "HUF"],
+      "Czech koruna": ["Koruna", "CZK"],
+      "Chilean peso": ["CLP"],
+      "Philippine peso": ["PHP"],
+      "Malaysian ringgit": ["Ringgit", "MYR"],
+      "UAE dirham": ["United Arab Emirates dirham", "Emirati dirham", "AED"],
+      "Saudi riyal": ["Saudi Arabian riyal"],
+      // Outside the survey's 35, as "ruble" means it (an English word, so not read as part of the name).
+      "Russian ruble": ["Ruble", "Rouble", "Russian rouble", "RUB"],
+    },
+    // Redirects that describe a currency ("Currency of France", "Japanese money") rather than name it, and coins,
+    // notes, subunits, galleries, events, jokes and other currencies; "Dollar" on the Hong Kong dollar.
+    junkAliases: [
+      "United States currency", "U.S. currency", "One american dollar", "Yankee Dollar", "US money", "U.S. coin",
+      "Currency of the United States", "US Dorra", "Currencies pegged to the USD", "Cent", "US cents",
+      "United States Money", "Currency of United States", "Benjamin Franklins", "American currency", "American money",
+      "Smackaroo", "Smackaroos", "EuroCurrency", "Euro currency", "BAFFLING PIGS", "Teuro", "Currency of Finland",
+      "Currency of Austria", "Currency of Belgium", "Currency of France", "Currency of Ireland", "Currency of Italy",
+      "Currency of Latvia", "Currency of Luxembourg", "Currency of Malta", "Currency of the Netherlands",
+      "Currency of Portugal", "Currency of Slovakia", "Currency of Monaco", "Currency of the European Union",
+      "Currencies pegged to the euro", "Single European currency", "European single currency", "Japanese money",
+      "Gallery of Japanese banknotes", "Japan currency", "Gallery of Japanese paper money", "Coins of Japan",
+      "Japanese rin", "Fractional yen banknotes", "Japanese coin", "Japanese coins", "Anglo-Saxon pound", "Saxon Pound",
+      "British currency", "British money", "UK currency", "Currency of the United Kingdom", "Currency of England",
+      "GBPS 2", "Imperial currency", "PS1 coin", "Pound Area", "Currency in the United Kingdom", "English currency",
+      "GBP 826", "United Kingdom currency", "Sterling currency", "Sterling money", "UK money", "Penny sterling",
+      "Libra esterlina", "Zimbabwean yuan", "100 RMB note", "RMBY=", "Chinese Modern Coins", "Offshore renminbi",
+      "Currency in China", "Currency of China", "China currency", "China Money", "Chinese curency", "Francogeddon",
+      "Currency of Switzerland", "Australian currency", "Australian money", "Wombies", "Australian Royal",
+      "Currency of Australia", "Aussie money", "Canadian currency", "Canadian money", "Canada currency",
+      "Currency of Canada", "Dollar", "Singaporean five-dollar bill", "Singapore Orchid Series currency notes",
+      "Singapore Bird Series currency notes", "Singapore Ship Series currency notes", "Singapore coin",
+      "Singapore coins", "Singapore currency",
+    ],
+    // Currencies no longer issued, cryptocurrencies and gold: real names, free and said plainly.
+    knownNames: [
+      "Bitcoin", "Ethereum", "Ether", "Dogecoin", "Tether", "Solana", "Litecoin", "Ripple", "XRP", "Gold", "Silver",
+      "Deutsche Mark", "Deutschmark", "French franc", "Italian lira", "Spanish peseta", "Peseta", "Greek drachma",
+      "Drachma", "Dutch guilder", "Guilder", "Austrian schilling", "Irish pound", "Escudo", "Soviet ruble",
+      "Special drawing rights",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */
