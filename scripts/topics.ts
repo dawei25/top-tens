@@ -7982,6 +7982,31 @@ export const TOPICS: Topic[] = [
       "Special drawing rights",
     ],
   },
+  {
+    id: "science-countries",
+    debut: true,
+    category: "Science",
+    title: "Countries with the most top science research",
+    noun: "countries",
+    prompt:
+      "Name the 10 countries with the biggest share of papers in leading science journals in 2025 (Nature Index, each paper split among its authors' countries)",
+    page: "Nature Index",
+    // The Nature Index 2026 table (calendar year 2025): Share, its fractional count, is what it ranks by. The main
+    // article ("List of countries by number of scientific and technical journal articles") copies it with typos: Italy's
+    // 1917.22 there would put it below Australia's 1921.36, though its own rank says #10. This page's 1971.22 agrees
+    // with its rank and its per-person column (Share / population), as every one of its 50 rows does.
+    tables: [1],
+    name: "Country or territory",
+    value: "Share",
+    // Shown rounded: 52,735, not 52735.17.
+    scale: 1,
+    metric: "Nature Index share, 2025 (papers split among co-authors' countries)",
+    dataAsOf: "2025 (Nature Index 2026)",
+    universe: "countries",
+    // The table is the top 50: Italy #10 (1,971), Australia #11 (1,921). Every other country has less than Croatia's 49.
+    unlistedValue: "below the top 50",
+    junkAliases: ["Swedish sin"],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

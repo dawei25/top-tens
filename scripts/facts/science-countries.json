@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "Its Chinese Academy of Sciences alone has a share of 3,655, more than all of France, and 9 of the 10 top institutions are Chinese.",
+    "source": "https://en.wikipedia.org/wiki/Nature_Index",
+    "evidence": "Rank Institution Country Total share Count 1 Chinese Academy of Sciences China 3655.1 12822 2 Zhejiang University China 1276.85 3213 3 Harvard University United States 1259.01 4246 4 Tsinghua University China ... 10 Sichuan University China 880.93 1721 ... 6 France 6855 2850.78"
+  },
+  "United States": {
+    "text": "Harvard is the only institution outside China in the Nature Index's top 12, at #3.",
+    "source": "https://en.wikipedia.org/wiki/Nature_Index",
+    "evidence": "1 Chinese Academy of Sciences China 3655.1 12822 2 Zhejiang University China 1276.85 3213 3 Harvard University United States 1259.01 4246 4 Tsinghua University China 1213.59 ... 11 Fudan University China 872.5 2662 12 Sun Yat-sen University China 839.24 2160 13 Max Planck Society Germany 764.09 3218"
+  },
+  "Germany": {
+    "text": "Before the Second World War it had more science Nobel laureates than any other country. Its Max Planck Society is the top institution outside China and the US.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_Germany",
+    "evidence": "Before World War II, Germany had produced more Nobel laureates in scientific fields than any other nation, and was the preeminent country in the natural sciences. (Nature Index, top institutions: 12 Sun Yat-sen University China ... 13 Max Planck Society Germany 764.09)"
+  },
+  "United Kingdom": {
+    "text": "Isaac Newton's laws of motion and gravity and Charles Darwin's theory of evolution came from here.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_the_United_Kingdom",
+    "evidence": "Major theorists from the United Kingdom of Great Britain and Northern Ireland include Isaac Newton whose laws of motion and theory of gravitation have been recognized as foundational to modern science and Charles Darwin whose theory of evolution by natural selection was fundamental to the development of modern biology"
+  },
+  "Japan": {
+    "text": "It has won the most science Nobel Prizes in Asia.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_Japan",
+    "evidence": "Japan has received the most science Nobel Prizes in Asia"
+  },
+  "France": {
+    "text": "Its Academy of Sciences was founded by Louis XIV in 1666.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_France",
+    "evidence": "Science and technology in France has a long history dating back to the Académie des Sciences, founded by Louis XIV in 1666, at the suggestion of Jean-Baptiste Colbert"
+  },
+  "South Korea": {
+    "text": "The first cloned dog, Snuppy, was born here in 2005.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_South_Korea",
+    "evidence": "Recently, research and development in genetics and cloning has received increasing attention, with the first successful cloning of a dog, Snuppy (in 2005)"
+  },
+  "India": {
+    "text": "Its first Indian Institute of Technology opened at Kharagpur in 1951.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_India",
+    "evidence": "The Indian Institute of Technology (IIT) ... was inaugurated on 18 August 1951 at Kharagpur in West Bengal"
+  },
+  "Canada": {
+    "text": "The artificial pacemaker and the modern alkaline battery are Canadian, and so is the identification of the first black hole, Cygnus X-1.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_Canada",
+    "evidence": "Some of the most notable scientific developments in Canada include the creation of the modern alkaline battery and the polio vaccine ... Other major Canadian scientific contributions include the artificial cardiac pacemaker ... and the identification of the first black hole, Cygnus X-1."
+  },
+  "Italy": {
+    "text": "Galileo Galilei is called the first modern scientist, and Alessandro Volta invented the electric battery.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_in_Italy",
+    "evidence": "The scientist Galileo Galilei is called the first modern scientist. ... Alessandro Volta (inventor of the electric battery)"
+  }
+}
