@@ -8007,6 +8007,36 @@ export const TOPICS: Topic[] = [
     unlistedValue: "below the top 50",
     junkAliases: ["Swedish sin"],
   },
+  {
+    id: "f1-host-countries",
+    debut: true,
+    category: "Sports",
+    title: "Countries that have hosted the most F1 races",
+    noun: "countries",
+    prompt: "Name the 10 countries that have hosted the most Formula One World Championship races (1950 to the end of 2026)",
+    page: "List of Formula One Grands Prix",
+    // "By host nation", through the 2026 Abu Dhabi Grand Prix. A race counts where it was run, whatever its title: the
+    // San Marino Grand Prix (Imola) is Italy's, the Luxembourg and most European Grands Prix Germany's, the 1982 Swiss
+    // Grand Prix (Dijon) France's, and 2026's Bahrain Grand Prix Malaysia's. Every row's titles add up to its total.
+    // Brazil #10 (53), Japan #11 (42). Not f1-wins-by-country: that one counts the winners' nationalities.
+    tables: [2],
+    name: "Country",
+    value: "Total",
+    metric: "World Championship races hosted (1950–2026)",
+    dataAsOf: "end of the 2026 season",
+    universe: "countries",
+    // The table lists every country that has hosted one (34): every other country has none.
+    unlistedValue: "none",
+    notes: {
+      Italy: "with 26 San Marino Grands Prix at Imola",
+      // The Indianapolis 500 was a round of the championship from 1950 to 1960, and the page counts it.
+      "United States": "with 11 Indianapolis 500s",
+      // Their Grands Prix were run next door, and the page counts them there.
+      "San Marino": "its Grand Prix was run at Imola, in Italy",
+      Luxembourg: "its Grand Prix was run in Germany",
+    },
+    junkAliases: ["Swedish sin"],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

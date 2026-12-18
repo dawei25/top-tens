@@ -1051,5 +1051,12 @@
   "category": "Science",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "f1-host-countries",
+  "title": "Countries that have hosted the most F1 races",
+  "category": "Sports",
+  "blitz": true,
+  "debut": true
  }
 ]
