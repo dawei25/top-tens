@@ -25,12 +25,13 @@ const SHARED_FORMS = [
   "Congolese",
 ];
 import {
-  bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, junkRedirect, mangledForms, otherNamespace, placeholderName,
+  bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, isEnglishWord, junkRedirect, mangledForms, otherNamespace,
+  placeholderName,
 } from "./aliases";
 import { citysCountries, countryOf, DIVISIONS, isContinent, MAJOR_CITIES, UNIVERSES, whereIs, type Where } from "./gazetteer";
 import { parseValue } from "./build";
 import { KNOWN_DIR, NOT_PUZZLES } from "./lexicon";
-import { TOPICS, type Topic } from "./topics";
+import { ELEMENT_SYMBOLS, TOPICS, type Topic } from "./topics";
 
 const DIR = join(import.meta.dirname, "..", "public", "puzzles");
 const FACTS_DIR = join(import.meta.dirname, "facts");
@@ -294,6 +295,30 @@ export function countryJunkAliases(p: Pick<Puzzle, "answers" | "extras">, topic?
       if (meant.has(normalize(a))) continue;
       const why = COUNTRY_JUNK_NAMES.has(normalize(a)) ? "on COUNTRY_JUNK" : countryJunk(a, e.name);
       if (why) out.push(`${e.name}: "${a}" (${why})`);
+    }
+  }
+  return out;
+}
+
+/** Lists built from this day fail an alias whose symbol leaves a code or a word (`symbolAliases`). */
+export const SYMBOL_ALIAS_FROM = "2026-12-18";
+
+/**
+ * Aliases with a symbol in them (a currency sign, "∞") that normalize() drops, leaving two letters or fewer or a plain
+ * English word that is not the entry's own name, one of its other aliases or its element symbol: "US$" read as "us",
+ * "JP¥" as "jp", "CAN$" as "can", and gave top-10 currencies to a country's code without a confirm
+ * (traded-currencies, audit Dec 18); "∞ War" reads as "war". Junk them (`junkAliases`).
+ */
+export function symbolAliases(p: Pick<Puzzle, "answers" | "extras">): string[] {
+  const symbol = /\p{S}/u;
+  const out: string[] = [];
+  for (const e of [...p.answers, ...p.extras]) {
+    const own = new Set([e.name, ...e.aliases.filter((a) => !symbol.test(a)), ELEMENT_SYMBOLS[e.name] ?? ""].map(normalize));
+    for (const a of e.aliases) {
+      if (!symbol.test(a)) continue;
+      const n = normalize(a);
+      if (own.has(n)) continue;
+      if (n.replace(/ /g, "").length <= 2 || isEnglishWord(n)) out.push(`${e.name}: "${a}" reads as "${n}"`);
     }
   }
   return out;
@@ -720,6 +745,11 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   if ((p.source?.asOf ?? "") >= COUNTRY_JUNK_FROM) for (const m of countryJunked) err(`country alias that is no name of it: ${m}`);
   else if (countryJunked.length) {
     warn(`${countryJunked.length} country alias(es) that name something of the country's; dropped at its next rebuild: ${countryJunked.join("; ")}`);
+  }
+  const symbolic = symbolAliases(p);
+  if ((p.source?.asOf ?? "") >= SYMBOL_ALIAS_FROM) for (const m of symbolic) err(`alias whose symbol leaves a code or a word: ${m}`);
+  else if (symbolic.length) {
+    warn(`${symbolic.length} alias(es) whose symbol leaves a code or a word; junk at the next rebuild: ${symbolic.join("; ")}`);
   }
   const rankedBelow = rankedBelowUnranked(p, topic);
   if ((p.source?.asOf ?? "") >= RANKED_BELOW_FROM) for (const m of rankedBelow) err(`a rank no figure backs: ${m}; set \`rankedTop\``);
