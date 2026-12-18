@@ -1,0 +1,30 @@
+{
+  "id": "deadliest-animals",
+  "judgedAt": "2026-12-18",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 3,
+  "scores": { "recognizability": 4, "curve": 2, "fairness": 3, "data": 3, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 5, "livesLost": 4, "guesses": 15 },
+  "fan": { "found": 10, "livesLost": 4, "guesses": 19 },
+  "blitzCasual": null,
+  "difficulty": 3,
+  "tags": ["science", "animals", "health"],
+  "audience": "curious players",
+  "summary": "A great twist (snails, assassin bugs and tapeworms out-kill lions), but too hard for a daily. After mosquitoes, humans, snakes, dogs and scorpions, a casual player loses lives on crocodiles, hippos, lions and elephants and stops at 5. Free play.",
+  "reasons": [
+    "Casual (guesses written before reading the key) found 5: mosquito, humans, snake, dog, scorpion. Hippo (#12), crocodile (#11), lion (#14) and elephant (#12) cost four lives. Shark, bear, spider, jellyfish, rat and tiger were free. A second casual also found 5 on her own knowledge, and 6 only because \"flies\" handed her Tsetse flies. The crowd average comes out about 4.5, under the 5 to 6 target.",
+    "Fan (knows the viral deadliest-animals chart) got 10/10 in 19 guesses but lost 4 lives on the same four big animals.",
+    "Curve is 2: four gimmes, then scorpions, then five parasites and disease carriers (snails, assassin bugs, tsetse flies, roundworms, tapeworms) that most players never name. They make great reveals, but half the board is a stretch.",
+    "Fairness is 3. Each big-animal miss is a near miss with a figure (crocodiles 1,000 at #11), and the prompt warns that diseases count. But these are the guesses nearly everyone makes, and four of them use up a casual's lives before they reach the parasites. Sharks, bears and wolves are free, as they should be.",
+    "Data is 3. The prompt names its source (CNET, 2016), which is the only complete column, and #10 tapeworms (2,000) against #11 crocodiles (1,000) sits in it with no citation-needed tag. But the figures are rounded estimates from around 2014, the page carries an unreliable-sources tag (May 2025), Business Insider's column puts tapeworms (700) below crocodiles, and tsetse flies' 10,000 is far above today's toll (WHO has recorded under 1,000 sleeping-sickness cases a year since 2018). Every fact agrees with its evidence and with the figure shown beside it. The three tied 10,000 rows sit at #5 to #7 in table order, and the reveal shows the same figure for each, so the split reads as a tie.",
+    "The bank has no other animal list apart from dog breeds, so this isn't a weaker copy of anything. It is worth having in free play."
+  ],
+  "fixes": [
+    "Sent to free play: remove `debut: true` from deadliest-animals in scripts/topics.ts, or it waits out of random play for good.",
+    "Matcher (src/game/match.ts, coordinator): \"flies\" offers Tsetse flies (#7) to confirm, and \"bugs\" does the same with Assassin bugs (#6). That hands over two of the hardest answers for typing a category word (JUDGE.md step 5). Add the bug kinds (fly, bug, insect, worm, parasite) to CATEGORIES so these words ask for more, and guard it with a match test on this puzzle. Today \"fly\", \"bug\" and \"worms\" say \"isn't in this ranking\" (they are known names from elsewhere, such as the city of Worms). Here that is false: tsetse flies, assassin bugs, roundworms and tapeworms are all ranked.",
+    "Aliases (scripts/topics.ts): knownNames makes Cobra, King cobra, Black mamba, Rattlesnake, Viper, Python and Anaconda free, but they are snakes, which the table counts as Snakes (#3). So \"Cobra isn't in this ranking\" misleads. Make them Snakes aliases, together with Mamba, Taipan, Krait, Venomous snake(s) and Poisonous snake(s), which now say \"Not one of the 16 animals here\". Do the same with Anopheles, Malaria mosquito, Aedes and Tiger mosquito for Mosquitoes, Water snail(s) for Freshwater snails, and Nile crocodile and Saltwater crocodile for Crocodiles (#11, which costs a life, as \"croc\" already does).",
+    "Humans (#2): \"man\" says \"Man isn't in this ranking\", yet \"man is the deadliest animal\" is the stock phrase. Add Man and Humanity as Humans aliases. People could be one too, since on this list it can only mean humans. This is the coordinator's call against the no-plain-words rule.",
+    "Deer (#16, 130, costs a life): check CNET's deer slide. The 130 looks like US deer-vehicle deaths, which reads as a world figure. Either label it (US, car crashes) or make deer free. Americans know the line that deer kill more of them than any other animal, so they will type it."
+  ]
+}

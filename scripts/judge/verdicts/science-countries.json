@@ -1,0 +1,28 @@
+{
+  "id": "science-countries",
+  "judgedAt": "2026-12-18",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 3,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 23, "named": 25 },
+  "difficulty": 2,
+  "tags": ["science", "countries", "research"],
+  "audience": "anyone",
+  "summary": "The figures are sourced and the prompt says what they measure, but the answers are the usual ten big economies. A casual player found 9 of 10, and 8 of the 10 were answers on nuclear-countries three weeks earlier. Free play and Blitz, not Today's list.",
+  "reasons": [
+    "Too easy for a daily: the casual player found 9/10 (all but Italy) before Russia #24, Switzerland #13, Israel #19, Sweden #15 and Singapore #16 used up the lives, so the crowd average lands near 6.3. The fan found 10/10 after losing 2 lives",
+    "The same set again: the G7 plus China, India and South Korea. 8 answers match countries-gdp and nuclear-countries (Today's list Dec 15), and 7 match countries-exports (Dec 18) and military-spending (Blitz Dec 25). It would also follow body-elements (Science, Dec 26) and nobel-countries (Blitz Dec 27)",
+    "The measure passes the third data check: the prompt names leading journals and the per-author split, and the metric line labels every figure. Counting whole papers ('Count' on the same page) would put Australia and Spain in place of South Korea and India, so that clause matters, and it is there",
+    "#10 vs #11 (Italy 1,971 vs Australia 1,921) is cited on the Nature Index page, with no tags. Its per-person column matches 1971.22, and the list page's 1917.22 contradicts that page's own ranking. Facts all match their evidence and the figures shown",
+    "A clean matcher: usa, america, uk, england, korea, holland, swiss, prc and typos like itlay and germnay all work. Typing science, nature, research, harvard, cern, ussr or europe is free and never hands over a top-10 answer"
+  ],
+  "fixes": [
+    "Hong Kong and Macao (hong kong, hk, macau) each cost a life with \"below the top 50\". Nature Index counts them inside China: neither appears among the 182 places in the list page's copy of the same 2026 table, which includes much smaller places like Greenland, French Polynesia and the Faroe Islands. Hong Kong would be well inside the top 50 if it were counted separately. Make both free, with a line saying they count as China. Puerto Rico and Guam are also missing from the full table (probably counted in the US) and should get the same check",
+    "Title: 'Countries with the most top science research' reads awkwardly and doesn't say what is counted. Suggest 'Countries with the most papers in top science journals'. Do not switch to 'Countries that publish the most scientific papers': that reads as all papers, where India ranks far higher and Russia and Brazil come into contention, so it would fail the narrower-than-it-reads check",
+    "Optional: the list page 'List of countries by number of scientific and technical journal articles' has the same Nature Index 2026 table down to #182 (Estonia #51, Ukraine #52, Nigeria #70). Misses like ukraine and nigeria could then show a rank instead of \"below the top 50\", and score in Blitz. Use it only for ranks 51 and below: its top 50 has typos (Italy 1917.22, Switzerland 1756.46, Poland 528.30, Mexico 181.36)",
+    "Judged free-play: remove `debut: true` from science-countries in scripts/topics.ts, or it waits out of random play for good"
+  ]
+}
