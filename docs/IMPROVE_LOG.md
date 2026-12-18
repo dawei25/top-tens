@@ -2,6 +2,31 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-18, weekly lineup (Dec 28 to Jan 3), proposed
+
+- Supabase is still paused (its address doesn't resolve): no notes, ratings or misses again. Fathom runs to Jan 12.
+- The pool had ten approved dailies, but the judges held four for January (italy-cities, tech-companies, anime-films,
+  film-directors) and four of the other six are US lists. Kept to two US lists a week, so five new lists were built
+  (six more ideas dropped at build: translated books, writing systems, two sports ideas, causes of death, airports by
+  country). Judged: traded-currencies, f1-host-countries and chinese-surnames daily lists; science-countries (a casual
+  player finds 9 by typing big economies) and deadliest-animals (half its board is parasites: 5) free play.
+- Coverage audit of the three new dailies: traded-currencies 105 of 115 blind guesses as expected, f1-host-countries
+  130 of 133, chinese-surnames well for Western, Hong Kong and Taiwan players but 7 of 30 for Singapore and Malaysia
+  spellings. Fixed: the page's romanisation columns as aliases, eight rare namesakes left out so "chang", "chao",
+  "heng" and "yong" read as the common surname; currency symbol aliases that normalized to country codes ("us",
+  "ch", "can") and gave answers away; Grand Prix names, "Abu Dhabi", "Monte Carlo", "Styria" on f1-host-countries.
+  The same symbol check found live leaks on older lists ("war" was Avengers: Infinity War on films-gross and
+  us-box-office, "o o" Oxygen on elements-crust): patched in the built files, with a validate check.
+- Matcher: kinds of creature on lists of animals ("bugs" is not Assassin bugs), and a full name on a list of
+  surnames is its family name to confirm ("jackie chan" is Chan). Left: "tan" is Tán (#53) though Singapore's Tan is
+  Chén; the build keeps no alias equal to another entry's exact name, and no other list needs it.
+- Old vs new matching on every list: currency and Grand Prix names typed on country lists now say they aren't in the
+  ranking instead of offering the country ("south african rand"), and formal names spread ("kingdom of belgium").
+- Proposed: state-income, switch-games, f1-host-countries (not before Dec 30: six answers shared with Dec 27),
+  chinese-surnames, traded-currencies (New Year's Day), oldest-presidents, africa-area. Spares: us-counties,
+  state-capitals. Doc sent with a push; Sunday Dec 20 18:00 HKT fallback set. Asked whether he still wants to approve
+  each week, after three lineups in a row went in at the fallback.
+
 ## 2026-12-14, list build for the Dec 28 lineup, and Fathom runway
 
 - Started early, as the Dec 21 lineup doc promised: the bank of fresh approved dailies was down to the two spares.
