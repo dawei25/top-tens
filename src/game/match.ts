@@ -439,6 +439,8 @@ export function judgeGuess(
     if (r.kind === "typo" || carries(r.entry, alt.split(" ").filter((w) => !GENERIC.has(w)))) fallback ??= r;
   }
   if (first.kind !== "unknown") return first;
+  const family = familyName(guess, puzzle, found, lex, offered);
+  if (family) return family;
   if (fallback) return fallback;
   const head = seriesHead(guess, puzzle, found);
   if (head) return head;
@@ -451,6 +453,39 @@ export function judgeGuess(
   }
   if (first.named) return { kind: "unknown", junk: false };
   return { kind: "unknown", junk: !literal && isJunk(raw, lex) && !sharesWord(guess, puzzle) };
+}
+
+/**
+ * On a list of surnames, someone's full name is read as their family name, to confirm: "jackie chan" is Chan, "bruce
+ * lee" Lee. On a list of East Asian surnames the name may come first ("xi jinping" is Xi), so both ends are tried, and
+ * when both name a surname ("yao ming", "ang lee") both are offered; elsewhere only the last word is, so "taylor swift"
+ * is not Taylor (coverage audit, Dec 18: famous names got no credit on chinese-surnames).
+ */
+const SURNAME_NOUN = /\bsurnames$/;
+const FAMILY_FIRST = /\b(china|chinese|korea|korean|vietnam|vietnamese)\b/i;
+function familyName(guess: string, puzzle: Puzzle, found: Set<number>, lex?: Lexicon, offered?: string[]): Verdict | undefined {
+  if (!SURNAME_NOUN.test(normalize(puzzle.noun ?? ""))) return undefined;
+  const words = guess.split(" ");
+  // A place is not someone: "hong kong" is not Kong.
+  if (words.length < 2 || words.length > 3 || isCountryName(guess, lex)) return undefined;
+  const ends = FAMILY_FIRST.test(puzzle.title) ? [words[words.length - 1], words[0]] : [words[words.length - 1]];
+  const entries: Entry[] = [];
+  const names: string[] = [];
+  for (const w of new Set(ends)) {
+    const r = judgeReading(w, w, puzzle, found, lex, offered);
+    if (r.kind === "correct" || r.kind === "near" || r.kind === "duplicate") {
+      if (!entries.includes(r.entry)) entries.push(r.entry);
+    } else if (r.kind === "typo") names.push(...r.suggestions);
+  }
+  for (const e of entries) if (!names.includes(e.name)) names.push(e.name);
+  if (entries.length === 1 && names.length === 1) {
+    const e = entries[0];
+    const top = puzzle.answers.includes(e);
+    if (top && found.has(e.rank)) return { kind: "duplicate", entry: e };
+    return { kind: top ? "correct" : "near", entry: e, corrected: true };
+  }
+  if (names.length >= 2 && names.length <= MAX_CHOICES) return { kind: "typo", suggestions: [...names].sort((a, b) => a.localeCompare(b)) };
+  return undefined;
 }
 
 /**

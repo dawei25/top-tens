@@ -380,6 +380,21 @@ describe("coverage audit: matching rules", () => {
   it("pixar-films: bugs is A Bug's Life to confirm", () => {
     expect(judge("pixar-films", "bugs")).toMatchObject({ entry: expect.objectContaining({ name: "A Bug's Life" }), corrected: true });
   });
+  // On a list of surnames a full name is its family name, to confirm (coverage audit, Dec 18: "jackie chan" said it
+  // isn't in this ranking, "bruce lee" and "xi jinping" found nothing).
+  it.each([
+    ["chinese-surnames", "jackie chan", "Chén", "correct"],
+    ["chinese-surnames", "bruce lee", "Lǐ", "correct"],
+    ["chinese-surnames", "xi jinping", "Xí", "near"],
+    ["us-surnames", "john smith", "Smith", "correct"],
+  ])("%s: %s is %s to confirm", (id, guess, name, kind) => {
+    expect(judge(id, guess)).toMatchObject({ kind, entry: expect.objectContaining({ name }), corrected: true });
+  });
+  it("surnames: a place or a Western first name is no one's family name", () => {
+    expect(judge("chinese-surnames", "hong kong")).toMatchObject({ kind: "unknown" });
+    expect(judge("us-surnames", "taylor swift")).toMatchObject({ kind: "unknown" });
+    expect(judge("chinese-surnames", "yao ming")).toMatchObject({ kind: "typo", suggestions: ["Míng", "Yáo"] });
+  });
   it("deadliest-animals: a row's own name still counts", () => {
     expect(judge("deadliest-animals", "tsetse fly")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Tsetse flies" }) });
     expect(judge("deadliest-animals", "assassin bug")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Assassin bugs" }) });
