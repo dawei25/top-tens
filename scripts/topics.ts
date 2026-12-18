@@ -8069,8 +8069,62 @@ export const TOPICS: Topic[] = [
       // Their Grands Prix were run next door, and the page counts them there.
       "San Marino": "its Grand Prix was run at Imola, in Italy",
       Luxembourg: "its Grand Prix was run in Germany",
+      // Fans know 19 Malaysian Grands Prix (1999-2017): the page counts 2026's Bahrain Grand Prix here, "held at the
+      // Sepang International Circuit in Malaysia, as a result of the 2026 Iran war".
+      Malaysia: "with the 2026 Bahrain Grand Prix, run at Sepang",
     },
-    junkAliases: ["Swedish sin"],
+    // Each host's races by title, as the page's "by race title" table counts them, and in "GP" form: "Monaco GP",
+    // "Luxembourg Grand Prix" (run in Germany), "Indianapolis 500". The European Grand Prix was run in four of them, so
+    // it offers those; the Bahrain and Swiss Grands Prix, each run once elsewhere (Sepang, Dijon), are their own
+    // country's. Then the UAE's race by its name ("Abu Dhabi"; not "Dubai", which never had one), Austria's Styria
+    // (the Styrian Grand Prix; "styria" was corrected to Syria), Monaco's district, West Germany and a common slip
+    // (audit, Dec 18). Circuits (Silverstone, Monza) stay free: no name of a country. None of these is a name of the
+    // country on other lists (aliases.ts `countryJunk`, lexicon.ts SUBDIVISIONS).
+    aliases: {
+      Argentina: ["Argentine Grand Prix", "Argentine GP"],
+      Australia: ["Australian Grand Prix", "Australian GP"],
+      Austria: ["Austrian Grand Prix", "Austrian GP", "Styrian Grand Prix", "Styrian GP", "Styria"],
+      Azerbaijan: ["Azerbaijan Grand Prix", "Azerbaijan GP", "European Grand Prix", "European GP"],
+      Bahrain: ["Bahrain Grand Prix", "Bahrain GP", "Sakhir Grand Prix", "Sakhir GP"],
+      Belgium: ["Belgian Grand Prix", "Belgian GP"],
+      Brazil: ["Brazilian Grand Prix", "Brazilian GP", "São Paulo Grand Prix", "São Paulo GP"],
+      Canada: ["Canadian Grand Prix", "Canadian GP"],
+      China: ["Chinese Grand Prix", "Chinese GP"],
+      France: ["French Grand Prix", "French GP"],
+      Germany: ["Eifel Grand Prix", "Eifel GP", "European Grand Prix", "European GP", "German Grand Prix", "German GP",
+        "Luxembourg Grand Prix", "Luxembourg GP", "West Germany"],
+      Hungary: ["Hungarian Grand Prix", "Hungarian GP"],
+      India: ["Indian Grand Prix", "Indian GP"],
+      Italy: ["Emilia Romagna Grand Prix", "Emilia Romagna GP", "Italian Grand Prix", "Italian GP",
+        "Pescara Grand Prix", "Pescara GP", "San Marino Grand Prix", "San Marino GP", "Tuscan Grand Prix", "Tuscan GP"],
+      Japan: ["Japanese Grand Prix", "Japanese GP", "Pacific Grand Prix", "Pacific GP"],
+      Malaysia: ["Malaysian Grand Prix", "Malaysian GP"],
+      Mexico: ["Mexican Grand Prix", "Mexican GP", "Mexico City Grand Prix", "Mexico City GP"],
+      Monaco: ["Monaco Grand Prix", "Monaco GP", "Monte Carlo", "Montecarlo"],
+      Morocco: ["Moroccan Grand Prix", "Moroccan GP"],
+      Netherlands: ["Dutch Grand Prix", "Dutch GP"],
+      Portugal: ["Portuguese Grand Prix", "Portuguese GP"],
+      Qatar: ["Qatar Grand Prix", "Qatar GP"],
+      Russia: ["Russian Grand Prix", "Russian GP"],
+      "Saudi Arabia": ["Saudi Arabian Grand Prix", "Saudi Arabian GP"],
+      Singapore: ["Singapore Grand Prix", "Singapore GP"],
+      "South Africa": ["South African Grand Prix", "South African GP"],
+      "South Korea": ["Korean Grand Prix", "Korean GP"],
+      Spain: ["Barcelona-Catalunya Grand Prix", "Barcelona-Catalunya GP", "European Grand Prix", "European GP",
+        "Spanish Grand Prix", "Spanish GP"],
+      Sweden: ["Swedish Grand Prix", "Swedish GP"],
+      Switzerland: ["Swiss Grand Prix", "Swiss GP"],
+      Turkey: ["Turkish Grand Prix", "Turkish GP"],
+      "United Arab Emirates": ["Abu Dhabi Grand Prix", "Abu Dhabi GP", "Abu Dhabi"],
+      "United Kingdom": ["70th Anniversary Grand Prix", "70th Anniversary GP", "British Grand Prix", "British GP",
+        "European Grand Prix", "European GP", "UK GP", "Brittain", "Great Brittain"],
+      "United States": ["Caesars Palace Grand Prix", "Caesars Palace GP", "Dallas Grand Prix", "Dallas GP",
+        "Detroit Grand Prix", "Detroit GP", "Las Vegas Grand Prix", "Las Vegas GP", "Miami Grand Prix", "Miami GP",
+        "United States Grand Prix", "United States GP", "United States Grand Prix West", "US Grand Prix West",
+        "US Grand Prix", "US GP", "USA GP", "Indianapolis 500", "Indy 500"],
+    },
+    // A redirect, not a name.
+    junkAliases: ["Swedish sin", "Belgium facts"],
   },
   {
     id: "chinese-surnames",

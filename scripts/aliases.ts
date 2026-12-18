@@ -472,6 +472,8 @@ export function countryJunk(alias: string, country: string): string | null {
   if (/\sday$/i.test(a)) return "a holiday, not the country";
   if (/\b(regime|junta|dictatorship)$/i.test(a)) return "a regime, not the country";
   if (/^(the\s+)?(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+republic\b/i.test(a)) return "a period, not the country";
+  // f1-host-countries names its hosts by their races ("Monaco GP"): the country there, no name of it elsewhere.
+  if (/\b(grand prix|gp)\b|\b(indianapolis|indy) 500$/i.test(a)) return "a race, not the country";
   if (countryOf(a)) return null;
   const words = normalize(a).split(" ").filter(Boolean);
   if (words.length > 1 && words.every((w) => STATE_CLASS.has(w))) return "a class of state, not the country";

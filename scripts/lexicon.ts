@@ -47,6 +47,9 @@ const SUBDIVISIONS = [
   // Former countries and historic lands ("prussia" was corrected to Russia on a country list)
   "Prussia", "Yugoslavia", "Czechoslovakia", "Austria-Hungary", "Ottoman Empire", "Rhodesia", "Bohemia", "Bavaria",
   "Catalonia", "Kurdistan", "Siberia", "Scandinavia", "Mesopotamia",
+  // Parts of countries f1-host-countries names its hosts by (the Styrian and Abu Dhabi Grands Prix): that country there,
+  // known names elsewhere ("styria" was corrected to Syria there), never a name of the country on other lists.
+  "Styria", "Abu Dhabi",
 ];
 
 const require = createRequire(import.meta.url);
