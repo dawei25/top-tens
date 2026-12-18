@@ -7812,6 +7812,79 @@ export const TOPICS: Topic[] = [
     // Subtitles that are plain words: "superhero" cost a life at #32, "first movie" at #16 (judge, Dec 14).
     junkAliases: ["Super Hero", "The First Movie"],
   },
+  // Dec 18: candidates for the week of Dec 28 and later.
+  {
+    id: "deadliest-animals",
+    debut: true,
+    category: "Science",
+    title: "Animals that kill the most people",
+    noun: "animals",
+    prompt: "Name the 10 animals that kill the most people a year, counting the diseases they spread (humans count too; CNET, 2016)",
+    page: "List of deadliest animals to humans",
+    // The page sets four sources side by side (CNET, Business Insider, BBC News, Discover Wildlife). One column ranks
+    // every row: CNET's (October 2016), the only one with a figure for each of the 16 animals, and the order the table
+    // already sorts them in. Freshwater snails, assassin bugs and tsetse flies tie on 10,000 at #5 to #7 (table order).
+    // Tapeworms (#10, 2,000) lead crocodiles (#11, 1,000) by 1,000; elephants and hippos share #12 (500). Humans
+    // count: the table ranks them (#2, 475,000 homicides) and the prompt says so. The page's notes say mosquitoes,
+    // dogs, snails, assassin bugs and tsetse flies kill by the diseases they spread: the prompt says that too, and
+    // each figure names its disease. Every other animal (sharks, bears, jellyfish) is in no column: free.
+    tables: [0],
+    name: "Animal",
+    value: "CNET",
+    metric: "People killed a year (CNET, 2016)",
+    dataAsOf: "2016 (CNET)",
+    rename: { "Human beings": "Humans", Ascaris: "Ascaris roundworms" },
+    // The redirected titles the table links: the articles themselves, for their redirects and facts.
+    articles: { Mosquitoes: "Mosquito", "Assassin bugs": "Reduviidae", Tapeworms: "Eucestoda" },
+    aliases: {
+      Mosquitoes: ["Mosquito", "Mosquitos", "Mozzie", "Mozzies"],
+      // Not "people" or "man": plain words.
+      Humans: ["Human", "Human being", "Human beings", "Homo sapiens", "Mankind", "Humankind"],
+      Snakes: ["Snake", "Serpent", "Serpents"],
+      Dogs: ["Dog", "Domestic dog", "Canis familiaris"],
+      "Freshwater snails": ["Freshwater snail", "Snail", "Snails"],
+      // Kissing bugs are the assassin bugs that spread Chagas disease (Reduviidae, "known as kissing bugs").
+      "Assassin bugs": ["Assassin bug", "Kissing bug", "Kissing bugs", "Triatomine", "Triatomine bugs"],
+      "Tsetse flies": ["Tsetse fly", "Tsetse", "Tsetses", "Tse tse fly"],
+      Scorpions: ["Scorpion"],
+      // CNET's name for the row; Ascaris is "the large intestinal roundworm".
+      "Ascaris roundworms": ["Ascaris", "Roundworm", "Roundworms", "Giant roundworm", "Ascaris lumbricoides"],
+      Tapeworms: ["Tapeworm"],
+      Crocodiles: ["Crocodile", "Croc"],
+      Elephants: ["Elephant"],
+      Hippopotamuses: ["Hippopotamus", "Hippo", "Hippos", "Hippopotami"],
+      Lions: ["Lion"],
+      "African buffalo": ["Buffalo", "Cape buffalo", "Buffaloes", "African buffaloes"],
+    },
+    // How each kills, as the page's notes say (the table names homicide for humans).
+    notes: {
+      Mosquitoes: "malaria and other diseases",
+      Humans: "homicide",
+      Dogs: "mostly rabies",
+      "Freshwater snails": "tropical diseases",
+      "Assassin bugs": "Chagas disease",
+      "Tsetse flies": "sleeping sickness",
+    },
+    // Redirects that name a bite, an infection, a larva, a word in Hindi or a plain word, not the animal.
+    junkAliases: [
+      "Mosquito bites", "Mosquito bite", "Mosquito larva", "Nipper", "Dusk biter", "Macchar", "Reduviid bite",
+      "Tapeworm infection", "Hexacanthe", "Hexacanth",
+    ],
+    // Famous dangerous animals no column counts: real names, free and said plainly, never corrected into an answer.
+    knownNames: [
+      "Shark", "Sharks", "Great white shark", "Bull shark", "Tiger shark", "Bear", "Bears", "Grizzly bear", "Polar bear",
+      "Brown bear", "Black bear", "Wolf", "Wolves", "Jellyfish", "Box jellyfish", "Spider", "Spiders", "Black widow",
+      "Brown recluse", "Funnel-web spider", "Bee", "Bees", "Honey bee", "Africanized bee", "Killer bees", "Wasp", "Wasps",
+      "Hornet", "Hornets", "Ant", "Ants", "Fire ant", "Horse", "Horses", "Cow", "Cows", "Cattle", "Bull", "Tiger", "Tigers",
+      "Leopard", "Leopards", "Jaguar", "Cougar", "Mountain lion", "Hyena", "Hyenas", "Rat", "Rats", "Flea", "Fleas",
+      "Tick", "Ticks", "Sandfly", "Sand fly", "Blackfly", "Housefly", "Cobra", "King cobra", "Black mamba", "Rattlesnake",
+      "Viper", "Python", "Anaconda", "Alligator", "Alligators", "Komodo dragon", "Pufferfish", "Cone snail", "Stonefish",
+      "Poison dart frog", "Blue-ringed octopus", "Octopus", "Stingray", "Electric eel", "Piranha", "Orca", "Killer whale",
+      "Gorilla", "Chimpanzee", "Monkey", "Baboon", "Rhinoceros", "Rhino", "Moose", "Bison", "Kangaroo", "Camel",
+      "Cassowary", "Ostrich", "Bat", "Bats", "Fox", "Cat", "Cats", "Pig", "Pigs", "Wild boar", "Swan", "Goose", "Eagle",
+      "Lice", "Louse", "Cockroach", "Leech", "Leeches", "Guinea worm", "Hookworm", "Fluke", "Platypus", "Walrus", "Seal",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

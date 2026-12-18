@@ -1030,5 +1030,12 @@
   "category": "Entertainment",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "deadliest-animals",
+  "title": "Animals that kill the most people",
+  "category": "Science",
+  "blitz": false,
+  "debut": true
  }
 ]
