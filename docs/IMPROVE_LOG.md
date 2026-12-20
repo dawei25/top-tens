@@ -2,6 +2,17 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-20, weekly lineup (Dec 28 to Jan 3), Sunday fallback
+
+- No answer from the owner by Sun Dec 20 18:00 HKT (the doc is unchanged, no comments, no reply in chat): scheduled
+  as proposed, n=70 to 76. The fourth lineup in a row to go in at the fallback; his answer on whether he still wants
+  to approve each week is still open.
+- The Blitz fill took no spare or held list: rice-countries, military-personnel and science-countries (new, free
+  play), solar-countries, then reruns (world-cities, farm-products, world-heritage-countries).
+- Two judge conditions checked before scheduling: "super smash brothers" finds Smash Ultimate, and "chang" finds
+  Zhang on chinese-surnames.
+- Supabase is still paused, so no notes, ratings or misses again.
+
 ## 2026-12-18, weekly lineup (Dec 28 to Jan 3), proposed
 
 - Supabase is still paused (its address doesn't resolve): no notes, ratings or misses again. Fathom runs to Jan 12.

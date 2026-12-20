@@ -412,5 +412,47 @@
   "date": "2026-12-27",
   "id": "immigrant-countries",
   "blitz": "nobel-countries"
+ },
+ {
+  "n": 70,
+  "date": "2026-12-28",
+  "id": "state-income",
+  "blitz": "rice-countries"
+ },
+ {
+  "n": 71,
+  "date": "2026-12-29",
+  "id": "switch-games",
+  "blitz": "military-personnel"
+ },
+ {
+  "n": 72,
+  "date": "2026-12-30",
+  "id": "f1-host-countries",
+  "blitz": "science-countries"
+ },
+ {
+  "n": 73,
+  "date": "2026-12-31",
+  "id": "chinese-surnames",
+  "blitz": "solar-countries"
+ },
+ {
+  "n": 74,
+  "date": "2027-01-01",
+  "id": "traded-currencies",
+  "blitz": "world-cities"
+ },
+ {
+  "n": 75,
+  "date": "2027-01-02",
+  "id": "oldest-presidents",
+  "blitz": "farm-products"
+ },
+ {
+  "n": 76,
+  "date": "2027-01-03",
+  "id": "africa-area",
+  "blitz": "world-heritage-countries"
  }
 ]

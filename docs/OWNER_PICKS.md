@@ -91,6 +91,13 @@ measure of how well the picks match his taste.
 | Dec 21 | Fri 25 | christmas-films / military-spending | no answer, scheduled as proposed | Christmas Day; casual 6 |
 | Dec 21 | Sat 26 | body-elements / expensive-films | no answer, scheduled as proposed | late in the week (the elements-crust format again); casual 8 |
 | Dec 21 | Sun 27 | immigrant-countries / nobel-countries | no answer, scheduled as proposed | UN 2024 figures for nine edited rows; an easy Sunday (casual 9). Spares: oldest-presidents (held a week: US history beside first-states), us-counties |
+| Dec 28 | Mon 28 | state-income / rice-countries | no answer, scheduled as proposed | Sun Dec 20 18:00 HKT fallback (the lineup went out Fri Dec 18; no doc edits or comments); casual 8 |
+| Dec 28 | Tue 29 | switch-games / military-personnel | no answer, scheduled as proposed | the "super smash brothers" alias is in; casual 8 |
+| Dec 28 | Wed 30 | f1-host-countries / science-countries | no answer, scheduled as proposed | new list; not before Dec 30 (six answers shared with immigrant-countries on Dec 27); casual 8 |
+| Dec 28 | Thu 31 | chinese-surnames / solar-countries | no answer, scheduled as proposed | new list; Hong Kong, Taiwan and Singapore spellings added after the coverage audit; casual 8 |
+| Dec 28 | Fri 1 | traded-currencies / world-cities | no answer, scheduled as proposed | new list; New Year's Day; casual 8 |
+| Dec 28 | Sat 2 | oldest-presidents / farm-products | no answer, scheduled as proposed | the spare held since Dec 13; a hard day (casual 6) |
+| Dec 28 | Sun 3 | africa-area / world-heritage-countries | no answer, scheduled as proposed | casual 8. Spares: us-counties, state-capitals. His answer on whether he still wants to approve each week: none yet |
 
 Players' signals (not the owner's): painters (Nov 17 daily) drew one note and one down, too hard: "obscure for the
 average player; free play, not a daily". One player, so logged, not acted on; judges should weigh it for art lists.
