@@ -1068,8 +1068,7 @@
   "id": "constellations",
   "title": "Largest constellations",
   "category": "Science",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "diplomatic-missions",

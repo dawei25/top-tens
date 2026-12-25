@@ -1,0 +1,49 @@
+{
+  "id": "constellations",
+  "judgedAt": "2026-12-25",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 2,
+  "scores": {
+    "recognizability": 3,
+    "curve": 3,
+    "fairness": 2,
+    "data": 4,
+    "fun": 3,
+    "blitzDepth": 5
+  },
+  "casual": {
+    "found": 2,
+    "livesLost": 5,
+    "guesses": 8
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 4,
+    "guesses": 14
+  },
+  "blitzCasual": {
+    "scored": 22,
+    "named": 24
+  },
+  "difficulty": 4,
+  "tags": ["science", "space", "astronomy"],
+  "audience": "stargazers",
+  "summary": "Clean official IAU data and a good reveal (Orion is only #26, the Big Dipper isn't a constellation). But a typical player's guesses are star signs and Orion, and almost every one costs a life: our casual found 2 before running out. Free play, not a daily.",
+  "reasons": [
+    "Casual (written before reading the key): 14 guesses planned, game over after 8. Found Ursa Major and Virgo. Lost all 5 lives on Orion #26, Leo #12, Scorpio #33, Cassiopeia #25 and Sagittarius #15. Big Dipper was free. Pegasus, Draco, Hydra and Aquarius were still to come and never got played.",
+    "A generous casual who leans on mythology (Pegasus, Hercules, Hydra, Draco) still stops at 5, after Orion, Phoenix #37, Andromeda #19, Perseus #24 and Leo. So the casual range is 2 to 5. That puts the crowd average around 3 to 4.5, under the 5 to 6 target.",
+    "Fan: 10/10 in 14 guesses, 4 lives lost (Leo #12, Ophiuchus #11, Boötes #13, Pisces #14). Even a fan finishes with one life left.",
+    "Fairness is the real problem. The constellations people know are the zodiac plus Orion, Cassiopeia, Andromeda and Perseus. Only 2 of the 12 signs make the top 10, and a constellation's name says nothing about its size, so there's nothing to reason from: Leo (#12) and Virgo (#2) look the same to a non-astronomer. Every miss shows a rank and a share, but they land five at a time.",
+    "Freshness: it's a new set of answers in Science (no overlap with the element or country lists), so it would feel new. But it's the third astronomy list, and like brightest-stars and moons it's too hard for a casual player.",
+    "Data checks pass. The areas match the page's table (Aquarius 979.854 vs Ophiuchus 948.340, Leo 946.964), with no citation-needed tags. The page has a general 'lacks inline citations' banner and lists Ridpath as its source, and these are the standard IAU figures. All 10 facts agree with their quoted evidence in the cached articles. Serpens's 1.54% covers both halves, which is what 'Serpens' means.",
+    "Matching works well. Asterisms are free: big dipper, plough, little dipper, summer triangle, orion's belt, pleiades, north star. One-word meanings are free too (lion, dragon, whale, virgin, bull, scorpion). Great bear, water bearer, water snake, sea monster and winged horse all work. So do star-sign spellings like scorpio, capricorn, sagitarius and pices, and typos like hyrda, eradanus, pegasis, centarus, aquarious and ursa majer. Subject words are free (constellation, zodiac, star sign, iau, galaxy).",
+    "As a Blitz it's deep: the casual scored 22 of 24 in 90 s, since the zodiac alone gives 12. alsoBlitz stays false only because the brief requires recognizability 4. It still plays in Random Blitz as a free-play list."
+  ],
+  "fixes": [
+    "This debut list goes to free play, so remove `debut: true` from constellations in scripts/topics.ts. Otherwise it stays out of random play for good.",
+    "Not blocking: add 'Water Carrier' and 'Water-carrier' to Aquarius. The Aquarius article gives it as the meaning of the name ('Its name is Latin for \"water-carrier\"'), and today 'water carrier' is not recognized. For consistency with the other English names, also add 'Serpent Bearer' to Ophiuchus and 'Sea Goat' to Capricornus (both are free today).",
+    "Not blocking, coordinator (src/game/match.ts): 'major' typed alone asks 'did you mean Ursa Major?', while 'minor' offers Canis Minor / Leo Minor / Ursa Minor. It's a generic word that Canis Major shares, so it should offer both or be free. Unlikely to be typed.",
+    "Cosmetic: the source page is now titled 'IAU designated constellations by solid angle' ('by area' redirects to it). The source name could follow."
+  ]
+}

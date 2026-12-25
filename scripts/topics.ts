@@ -8302,12 +8302,12 @@ export const TOPICS: Topic[] = [
   // years: Jin Jiang 1,439,756 rooms in the ranking, 235,500 in the table).
   {
     id: "constellations",
-    debut: true,
+    // Free play, not a daily (list judge, Dec 25: casual 2, the zodiac costs a life almost every time).
     category: "Science",
     title: "Largest constellations",
     noun: "constellations",
     prompt: "Name the 10 largest constellations, by how much of the sky they cover (of the IAU's 88)",
-    page: "IAU designated constellations by area",
+    page: "IAU designated constellations by solid angle",
     // The IAU's 88, by the area inside their official boundaries (square degrees of the whole sky's 41,253). #10
     // Aquarius (979.854) leads #11 Ophiuchus (948.340) by 31.5; Leo (#12, 946.964) is next.
     tables: [0],
@@ -8320,20 +8320,22 @@ export const TOPICS: Topic[] = [
     unit: " sq. deg.",
     dataAsOf: "the IAU boundaries (1930)",
     fullPool: "all 88 constellations the IAU recognizes",
-    // English names the IAU list gives ("great bear", "water-bearer", "sea monster") and the zodiac's usual spellings.
-    // Not the one-word meanings that are plain words ("dragon", "whale", "lion", "virgin").
+    // English names the IAU list or the article gives ("great bear", "water-bearer", "sea monster", "serpent-bearer")
+    // and the zodiac's usual spellings. Not the one-word meanings that are plain words ("dragon", "whale", "lion").
     aliases: {
       // "Commonly represented as a water snake" (Hydra's article); Hydrus is the lesser one.
       Hydra: ["Water Snake"],
       "Ursa Major": ["Great Bear"],
       "Ursa Minor": ["Little Bear", "Lesser Bear"],
       Cetus: ["Sea Monster"],
-      Aquarius: ["Water Bearer", "Water-bearer"],
+      // "Its name is Latin for "water-carrier"" (Aquarius's article).
+      Aquarius: ["Water Bearer", "Water-bearer", "Water Carrier", "Water-carrier"],
+      Ophiuchus: ["Serpent Bearer", "Serpent-bearer"],
       Pegasus: ["Winged Horse"],
       Eridanus: ["River Eridanus"],
       Hydrus: ["Lesser Water Snake"],
       Scorpius: ["Scorpio"],
-      Capricornus: ["Capricorn"],
+      Capricornus: ["Capricorn", "Sea Goat", "Sea-goat"],
       "Canis Major": ["Great Dog", "Greater Dog"],
       "Canis Minor": ["Little Dog", "Lesser Dog"],
       Crux: ["Southern Cross"],
