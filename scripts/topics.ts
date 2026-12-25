@@ -8428,6 +8428,29 @@ export const TOPICS: Topic[] = [
       "The Vogue", "Greenfield Estates", "Denver East",
     ],
   },
+  {
+    id: "potato-countries",
+    debut: true,
+    category: "Oddball",
+    title: "Countries that grow the most potatoes",
+    noun: "countries",
+    prompt: "Name the 10 countries that grow the most potatoes (FAO, 2022)",
+    page: "List of countries by potato production",
+    // FAOSTAT's 2022 harvest, the page's latest column. #10 the Netherlands (6,915,900 t) leads #11 Canada (6,248,376
+    // t) by 668,000 t; Egypt (#12) and Poland (#13) are next.
+    tables: [0],
+    name: "Country",
+    value: "2022",
+    metric: "Potatoes harvested (2022)",
+    unit: " tonnes",
+    dataAsOf: "2022",
+    // Fiji's row has no figure since 2019 (44 t then): said so, not ranked. A country the table doesn't list grew
+    // none FAO recorded.
+    notes: { Fiji: "none recorded since 2019 (44 tonnes)" },
+    unlistedValue: "none recorded",
+    skip: ["World", ...DEPENDENCIES],
+    universe: "countries",
+  },
 ];
 
 /** Table indexes from..to, inclusive. */
