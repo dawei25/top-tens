@@ -137,9 +137,13 @@ for (const vp of VIEWPORTS) {
     assert.ok(await roll.isVisible());
     await besidePanel(page, "a rolled list");
 
-    // It rolls another list, a fresh game, which offers it too.
+    // It rolls another list, a fresh game, which offers it too. The old game stays on screen until the new list's
+    // screen replaces it (Loading in between), so wait for the old GIVE UP to go before the new one: waiting on GIVE UP
+    // alone measured the Loading screen under a busy suite (verify, Dec 25).
+    const oldGiveUp = await page.getByTestId("give-up").elementHandle();
     await roll.click();
     await page.waitForFunction((h) => location.hash !== h, first);
+    await page.waitForFunction((el) => !el.isConnected, oldGiveUp);
     await page.getByTestId("give-up").waitFor();
     const second = await hash(page);
     assert.match(second, /^#p-/);
