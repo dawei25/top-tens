@@ -72,6 +72,13 @@ export interface Topic {
    * not Tasmania (#78) in the box to confirm (list judge, Nov 20). Their islands keep every other country they're in.
    */
   landmassCountries?: string[];
+  /**
+   * Rows that share a name with another row are told apart by their article title's part after a comma, as a
+   * qualifier: "Kansas City, Missouri" and "Kansas City, Kansas" become "Kansas City (Missouri)" and "Kansas City
+   * (Kansas)", each an answer, the plain name offering both. Without it the second is dropped as the same thing listed
+   * twice (build.ts `distinctRows`).
+   */
+  commaTags?: boolean;
   /** Take names from cell text instead of the first link's text. */
   nameFromText?: boolean;
   /** Take names from the first link's article title ("Nokia 1100" for a cell showing "1100"). */
@@ -8357,9 +8364,9 @@ export const TOPICS: Topic[] = [
     prompt: "Name the 10 countries with the most diplomatic posts abroad: embassies, consulates and missions (Lowy Institute, 2024)",
     page: "List of countries by number of diplomatic missions",
     // The Lowy Institute's Global Diplomacy Index 2024: every embassy, high commission, consulate, permanent mission
-    // and other representation each country runs abroad. The index covers 66 countries (the G20, the OECD and Asia),
-    // the page 65 and the EU. #10 Brazil (208) leads #11 Italy (206) by 2; the UK and Germany share 225 (#7, #8, the
-    // table's order).
+    // and other representation each country runs abroad. The index ranks some 65 countries (mostly the G20, Europe and
+    // Asia), and the page lists those and the EU. #10 Brazil (208) leads #11 Italy (206) by 2; the UK and Germany
+    // share 225 (#7, #8, the table's order).
     tables: [0],
     name: "Country",
     value: "Total number of posts",
@@ -8370,6 +8377,43 @@ export const TOPICS: Topic[] = [
     // "outside the top 65". The EU is no country.
     universeNamesOnly: true,
     skip: ["European Union", ...DEPENDENCIES],
+  },
+  {
+    id: "us-cities-1900",
+    debut: true,
+    category: "Culture",
+    title: "Largest US cities in 1900",
+    noun: "cities",
+    placesIn: "United States",
+    prompt: "Name the 10 most populous cities in the United States in 1900 (census)",
+    page: "1900 United States census",
+    // The census's top 100 (the page's City rankings). Brooklyn had joined New York City in 1898, so it is in New
+    // York's 3,437,202 and has no row: free. Los Angeles was #36 (102,479), Houston #85, Dallas #88; Phoenix, Miami
+    // and Las Vegas aren't in the 100: free, as known names. #10 Cincinnati (325,902) leads #11 Pittsburgh (321,616)
+    // by 4,286; New Orleans (#12, 287,104) is next.
+    tables: [1],
+    name: "City",
+    value: "Population",
+    metric: "Population (1900 census)",
+    dataAsOf: "1900",
+    // Two names are two cities each: Kansas City (#22 Missouri, #76 Kansas) and Portland (#42 Oregon, #78 Maine).
+    // Each is an answer with its state in brackets (`commaTags`); "kansas city" and "portland" offer both.
+    commaTags: true,
+    // us-cities' junk, and redirects naming a railway, an office, a group, a song, a person, residents, a district,
+    // a metro area or a description, not the city.
+    junkAliases: [
+      "Monroe May Elementary", "Monroe may", "San diego beaches", "Fort Worth United Soccer Club", "Sister Cities Chicago",
+      "Land of smelly onions", "Houstonians", "New York Shitty", "United States largest city", "Urban Chicago",
+      "Chicagoland urban area", "Philadelphia Commuter Rail", "Philadelphia Regional Rail", "Philadelphia Suburban Rail",
+      "Philadelphia City Controller", "Philadelphia Artists Equity", "Baltimoreans", "Baltimore DOT", "Ballermore, Murderland",
+      "Ballamore, Murderland", "Ballermore, Murdaland", "Ballamore, Murdaland", "Druid, Maryland", "Druid, MD",
+      "East Baltimore, Maryland", "Protestant immigration to Baltimore", "Muslim immigration to Baltimore",
+      "Evangelical Protestant immigration to Baltimore", "Evangelical immigration to Baltimore",
+      "Mainline Protestant immigration to Baltimore", "Mainline immigration to Baltimore",
+      "Black Protestant immigration to Baltimore", "African Protestant immigration to Baltimore", "Poznan, Ohio",
+      "Buffalonian", "Downtown Buffalo, New York", "Ice boom", "San francisco radio stations", "San Franciscan",
+      "San Franciscans", "Cincinnati Rap", "Cincinnati sister cities", "Mathias Denman", "Don't Trash the 'Nati",
+    ],
   },
 ];
 

@@ -535,7 +535,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
           aliasSeeds: seeds.map(cleanName).filter((s) => s && s.length > 1),
           redirectTarget: target,
           link: nameCell.link,
-          tag: rowTag(yc >= 0 ? r[yc] : undefined, nameCell.link),
+          tag: rowTag(yc >= 0 ? r[yc] : undefined, nameCell.link, topic.commaTags),
           ...(numbered ? { part: { base, link: r[pc]?.link } } : {}),
           ...(ccol >= 0 ? { country: cellCountries(r[ccol], unknownCountries) } : {}),
           ...(year ? { year } : {}),
@@ -649,10 +649,12 @@ const qualifierOf = (title?: string) => title?.match(/\(([^()]+)\)$/)?.[1];
 
 /**
  * What tells a row apart from a namesake: the year in its article's qualifier ("(2019 film)"), else the qualifier
- * without the kind of work ("Queen" from "(Queen album)", "city", "Berlin"), else its Year column ("1994").
+ * without the kind of work ("Queen" from "(Queen album)", "city", "Berlin"), else its Year column ("1994"). With
+ * `commas` (topics.ts `commaTags`), a place's title after its comma counts as a qualifier: "Kansas" in "Kansas City,
+ * Kansas".
  */
-function rowTag(yearCell: Cell | undefined, link?: string): string | undefined {
-  const q = qualifierOf(link);
+export function rowTag(yearCell: Cell | undefined, link?: string, commas = false): string | undefined {
+  const q = qualifierOf(link) ?? (commas ? link?.match(/,\s*([^,()]+)$/)?.[1] : undefined);
   const who = q?.replace(/\s+(album|song|single|film|novel|book|video game|game|TV series)$/i, "");
   return q?.match(YEAR_IN)?.[0] ?? who ?? yearCell?.text.match(YEAR_IN)?.[0];
 }

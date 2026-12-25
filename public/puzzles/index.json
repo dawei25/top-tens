@@ -1077,5 +1077,12 @@
   "category": "Culture",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "us-cities-1900",
+  "title": "Largest US cities in 1900",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
  }
 ]
