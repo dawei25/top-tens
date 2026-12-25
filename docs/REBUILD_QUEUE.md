@@ -24,6 +24,14 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
       film-directors alone, re-checks #3 and #4 (the Russos and Nolan) and #10 against #11, and commits. Not later than
       Jan 3 (never today's or tomorrow's daily). If its day moves, do it two days or more before the new day.
 
+- [ ] **Lexicon: a misspelling redirect isn't a name of its own** (coordinator, Dec 25; needs a lexicon retrain and a
+      bank-wide compare). us-cities-1900 carries Wikipedia's redirect "Cincinatti", so the retrained lexicon made it a
+      known name, and on world-series-wins "cincinatti", "cincinati" and "cinncinnati" stopped offering the Cincinnati
+      Reds (free now, no life). Proposal: an alias the bank stores as a misspelling of its own entry's name goes into
+      `slips` only, not into the known names. A matcher fallback (judge the word the slip stands for) was tried and
+      dropped: it changed 3,525 guesses bank-wide, many against the natural reading ("americans" offered American Dad!).
+      Before merging, compare old and new on every stored single-word slip (each one-word alias the lexicon stores as a
+      slip of a one-word name, judged on every list with that name as a word).
 - [ ] **Dec 14 list judges: what waits for later rebuilds** (data agent). The fixes on germany-cities, tech-companies,
       anime-films, switch-games, africa-area and spanish-countries are built (aliases.test.ts "list judges, Dec 14").
       - **Text rows ranked below the table (validate.ts `textRowsBelowTable`, a warning):** a famous name ranked from
