@@ -7382,6 +7382,11 @@ export const TOPICS: Topic[] = [
     // Favreau's total leaves out The Mandalorian and Grogu (May 2026), while the page counts every other 2026 film
     // (The Odyssey, Toy Story 5): with its $345.8 million he is #10 at $4.68 billion, and J. J. Abrams (#11, $4.64
     // billion) is $44 million behind; Robert Zemeckis (#12, $4.40 billion) is next (list judge, Dec 14).
+    // Rebuilt Dec 25 from the page as edited Dec 23, which counts Avengers: Doomsday (Dec 18): the Russos went from
+    // $6.91 to $7.99 billion, still #4, $86 million behind Nolan. Doomsday is still in cinemas ($1.253 billion by Dec
+    // 24 per its article), so they pass Nolan once the page catches up: a refetch and rebuild before its day shows it.
+    // #10 and #11 are unchanged (Favreau $4.68 billion, Abrams $4.64 billion); Francis Lawrence (Sunrise on the
+    // Reaping) rose to #13 at $4.35 billion.
     tables: [0],
     name: "Name",
     value: "Worldwide box office",
