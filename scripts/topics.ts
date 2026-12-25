@@ -8411,6 +8411,15 @@ export const TOPICS: Topic[] = [
         source: "Cleveland's article, population table: \"1900 381,768\" (the Census Bureau's 1790 to 1990 table, the census pages' own source)",
       },
     },
+    // Names the auditor typed that read as no answer (Dec 25): the District itself (the census counts Washington as
+    // the District of Columbia), New York's nickname Gotham (its article's infobox), and St. Louis's old spelling,
+    // which its redirects give ("St. Lewis, Missouri"). Not Chicago's "the Chi": normalize() drops the "the", so it
+    // would make bare "chi" (a Greek letter) Chicago.
+    aliases: {
+      Washington: ["District of Columbia"],
+      "New York": ["Gotham"],
+      "St. Louis": ["Saint Lewis", "St. Lewis"],
+    },
     // us-cities' junk, and redirects naming a railway, an office, a group, a song, a person, residents, a district,
     // a metro area or a description, not the city.
     junkAliases: [
