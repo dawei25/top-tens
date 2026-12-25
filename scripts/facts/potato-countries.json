@@ -10,9 +10,9 @@
     "evidence": "In India, Edward Terry mentioned the potato in his travel accounts of the banquet at Ajmer by Asaph Khan to Sir Thomas Roe, the British Ambassador in 1675"
   },
   "Ukraine": {
-    "text": "In Ukraine, as in Russia and Belarus, newly harvested early potatoes are a special delicacy.",
-    "source": "https://en.wikipedia.org/wiki/Potato",
-    "evidence": "In Germany, Northern Europe (Finland, Latvia and especially Scandinavian countries), Eastern Europe (Russia, Belarus and Ukraine) and Poland, newly harvested, early ripening varieties are considered a special delicacy"
+    "text": "Ukraine grew more potatoes in 2022 than Russia or the United States, despite the war.",
+    "source": "https://ourworldindata.org/grapher/potato-production",
+    "evidence": "FAOSTAT 2022, potato production (tonnes): Ukraine 20,899,210; Russia 18,887,678; United States 18,236,860"
   },
   "Russia": {
     "text": "Russians grew potatoes only in garden plots until the grain failure of 1838 to 1839 sent them into the fields.",
@@ -44,9 +44,9 @@
     "source": "https://en.wikipedia.org/wiki/List_of_countries_by_potato_production",
     "evidence": "Pakistan | 7,936,884 (2022) | 5,872,960 (2021) | 4,552,656 (2020) | 4,869,312 (2019) | 4,591,776 (2018) | 3,852,897 (2017) | 3,977,595 (2016)"
   },
-  "Netherlands": {
-    "text": "The Netherlands built a potato-starch industry in the 19th century, led by the entrepreneur Willem Albert Scholten.",
-    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
-    "evidence": "The Dutch potato-starch industry grew rapidly in the 19th century, especially under the leadership of entrepreneur Willem Albert Scholten (1819–92)"
+  "Egypt": {
+    "text": "Egypt grows more potatoes than any other country in Africa: 7.2 million tonnes in 2022, against Algeria's 4.3 million.",
+    "source": "https://ourworldindata.org/grapher/potato-production",
+    "evidence": "FAOSTAT 2022, potato production (tonnes): Egypt 7,210,464; Algeria 4,321,830; Ethiopia 4,186,455; South Africa 2,532,217 (no other African country above 2 million)"
   }
 }

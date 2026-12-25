@@ -562,7 +562,8 @@ export async function readRows(topic: Topic): Promise<Row[]> {
     rows.push(article ? { ...row, redirectTarget: article, link: article, aliasSeeds: [...row.aliasSeeds, cleanName(article)] } : row);
     console.log(`     ${topic.id}: ${t.name} ${t.value}${t.year ? ` (${t.year})` : ""} from ${t.page ? `"${t.page}"` : "the page's text"} ("${t.says}")`);
   }
-  for (const name of Object.keys(topic.overrides ?? {})) {
+  for (const [name, o] of Object.entries(topic.overrides ?? {})) {
+    if (!parseValue(o.value, topic.signed)) continue; // "–": the row is meant to be left without a rank
     if (!rows.some((r) => r.name === (topic.rename?.[name] ?? name))) console.log(`warn ${topic.id}: override for "${name}", which is not a row`);
   }
   if (unknownCountries.size) console.log(`warn ${topic.id}: country cells naming no known country (gazetteer.ts): ${[...unknownCountries].join(", ")}`);

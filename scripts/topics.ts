@@ -238,7 +238,8 @@ export interface Topic {
   rename?: Record<string, string>;
   /**
    * A row's figure when the table's is stale or unreadable, by the name the table gives, with where it comes from:
-   * Dhaka's 2022 census where the table still has 2011's. `value` is read like a table cell ("10,278,882").
+   * Dhaka's 2022 census where the table still has 2011's. `value` is read like a table cell ("10,278,882"); one
+   * that is no figure ("–") leaves the row an answer without a rank (Malaysia's potatoes: FAO has none).
    */
   overrides?: Record<string, { value: string; source: string }>;
   /**
@@ -8436,17 +8437,47 @@ export const TOPICS: Topic[] = [
     noun: "countries",
     prompt: "Name the 10 countries that grow the most potatoes (FAO, 2022)",
     page: "List of countries by potato production",
-    // FAOSTAT's 2022 harvest, the page's latest column. #10 the Netherlands (6,915,900 t) leads #11 Canada (6,248,376
-    // t) by 668,000 t; Egypt (#12) and Poland (#13) are next.
+    // FAOSTAT's 2022 harvest as FAO now gives it. The page's column is a May 2024 pull, and FAO has since revised
+    // 2022: about 80 of its 156 rows differ from FAO's current release (Egypt 6,155,467 t then, 7,210,464 now;
+    // Ethiopia 1.29 to 4.19 million; Kazakhstan 4.08 to 2.20 million), while 2016 to 2021 mostly match it to the
+    // tonne (list judge, Dec 25). So every row takes FAO's current 2022 figure, as Our World in Data mirrors it
+    // (potato-production, FAO 2025 release, updated Nov 23, 2026), cut to whole tonnes. #10 Egypt (7,210,464 t) leads
+    // #11 the Netherlands (6,915,900 t) by 295,000 t; Canada (#12, 6,275,106 t) is next. FAO's 2024 figures have the
+    // same ten (#11 Turkey).
     tables: [0],
     name: "Country",
     value: "2022",
     metric: "Potatoes harvested (2022)",
     unit: " tonnes",
     dataAsOf: "2022",
-    // Fiji's row has no figure since 2019 (44 t then): said so, not ranked. A country the table doesn't list grew
-    // none FAO recorded.
-    notes: { Fiji: "none recorded since 2019 (44 tonnes)" },
+    overrides: {
+      ...faoFigures("FAOSTAT 2022, potatoes, production (Our World in Data, potato-production, FAO 2025 release)", {
+        China: "92,299,000", Russia: "18,887,678", "United States": "18,236,860", Canada: "6,275,106",
+        Egypt: "7,210,464", Peru: "6,047,211", "United Kingdom": "5,062,283", Algeria: "4,321,830",
+        Kazakhstan: "2,204,735", Brazil: "3,926,076", Belarus: "3,858,797", Iran: "2,599,088",
+        "South Africa": "2,532,217", Argentina: "2,259,131", Japan: "2,283,000", Mexico: "1,878,976",
+        Kenya: "1,831,809", Malawi: "1,442,661", Ethiopia: "4,186,455", Nigeria: "1,227,512", Australia: "1,462,066",
+        Tanzania: "431,000", Tajikistan: "1,094,400", Lebanon: "831,109", "South Korea": "480,601",
+        Guatemala: "643,343", Finland: "533,290", "North Korea": "536,177", Sudan: "520,065", Israel: "488,221",
+        Venezuela: "528,712", "New Zealand": "428,404", Myanmar: "439,120", Switzerland: "382,029",
+        Cameroon: "372,336", Burundi: "423,241", Armenia: "351,392", Yemen: "315,927", Libya: "330,403",
+        "Bosnia and Herzegovina": "286,372", Niger: "359,139", Madagascar: "251,258", Uganda: "434,000",
+        Jordan: "144,764", Moldova: "171,799", Lesotho: "133,101", Cyprus: "85,160", Mozambique: "495,839",
+        Palestine: "82,000", Taiwan: "61,428", Uruguay: "91,000", Chad: "35,617", Kuwait: "14,781", Haiti: "35,039",
+        Bhutan: "31,145", "Burkina Faso": "34,185", Panama: "26,975", Honduras: "27,071", Montenegro: "33,357",
+        Mauritius: "16,518", Namibia: "14,518", Zimbabwe: "534,543", Eswatini: "8,576", "El Salvador": "7,727",
+        Paraguay: "1,259", Laos: "300", Comoros: "3,494", Botswana: "3,393", Mauritania: "2,394",
+        "United Arab Emirates": "1,291", "Central African Republic": "1,393",
+        "Papua New Guinea": "1,267", "East Timor": "1,042", Qatar: "466", Eritrea: "58",
+        Bahrain: "110", "Democratic Republic of the Congo": "105,457", "Republic of the Congo": "7,129",
+      }),
+      // The page's 520,000 t (55,000 t for 2021) is no FAO figure: FAO publishes no potato series for Malaysia.
+      Malaysia: { value: "–", source: "FAOSTAT has no potato series for Malaysia (Our World in Data, potato-production)" },
+    },
+    // Fiji's row has no figure since 2019 (44 t then), FAO's either, and Malaysia has none from FAO: said so, not
+    // ranked. Vanuatu, which the table leaves out, grew 3 t in FAO's 2022 figures. Any other country the table
+    // doesn't list grew none FAO recorded.
+    notes: { Fiji: "none recorded since 2019 (44 tonnes)", Malaysia: "no FAO figure", Vanuatu: "3 tonnes (FAO)" },
     unlistedValue: "none recorded",
     skip: ["World", ...DEPENDENCIES],
     universe: "countries",
@@ -8514,6 +8545,11 @@ export const TOPICS: Topic[] = [
     ],
   },
 ];
+
+/** A table's figures replaced from one source, by the name the table gives (`overrides`). */
+function faoFigures(source: string, values: Record<string, string>): Record<string, { value: string; source: string }> {
+  return Object.fromEntries(Object.entries(values).map(([name, value]) => [name, { value, source }]));
+}
 
 /** Table indexes from..to, inclusive. */
 function range(from: number, to: number): number[] {
