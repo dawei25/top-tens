@@ -373,6 +373,7 @@ stronger.
 | (list judge, Dec 25) us-cities-1900: Cleveland showed 391,768, a typo on two Wikipedia pages; the census table they cite and Cleveland's article say 381,768 | a page's figure that disagrees with the source it cites | topics.ts override citing the census table; aliases.test.ts "Cleveland's census figure" |
 | (list judge, Dec 25) potato-countries: Egypt cost a life for a right answer: the page's FAO column is a May 2024 pull, and FAO's revision of 2022 put Egypt (7.21 Mt) above the Netherlands at #10 | a source that revises its figures, read from an old pull | topics.ts `faoFigures` (FAO's current release via Our World in Data); docs/JUDGE.md's fourth data check (compare #8 to #13 with the source's current release) |
 | (verify, Dec 25) two full runs failed in reroll.e2e.cjs (phone): after Roll new list the layout check found no guess input | a browser check that waits for an element the old screen also has (GIVE UP), so it runs while the next screen is still loading | reroll.e2e.cjs waits for the old game's GIVE UP to leave the page first (reproduced by slowing puzzle loads); a wait after a navigation names something only the new screen has |
+| (owner, Dec 25) Google sign-in failed; synced stats, notes, ratings and missed guesses had been down since about Dec 6 | the free Supabase project paused after a week of low database activity, and nothing watched it | `.github/workflows/keep-alive.yml`: one read-only call a day keeps it awake, and a failed run emails the owner; docs/BACKEND.md "Keep-alive" |
 
 ## What good looks like
 

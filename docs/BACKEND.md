@@ -328,6 +328,14 @@ Figures as of late 2026, from secondary sources: check supabase.com/pricing and 
 
 ## Running it
 
+- **Keep-alive** (Dec 25, 2026): `.github/workflows/keep-alive.yml` makes one read-only call a day (`list_stats`,
+  10:41 Hong Kong time), so the free project isn't paused for inactivity. It was, from about Dec 6, and Google
+  sign-in, synced stats, notes, ratings and missed guesses were down for three weeks before anyone noticed. The script
+  (`.github/keep-alive.sh`) reads the project address and publishable key from the live site's code, so it follows
+  whatever Vercel deploys; repository variables `SUPABASE_URL` and `SUPABASE_KEY` override that. A failed run is the
+  alarm: GitHub emails it to whoever last edited the schedule line. A paused project needs the dashboard's Resume
+  project (possible for a year after the pause); the keep-alive can't wake it. GitHub turns off a public repository's
+  scheduled workflows after 60 days without repository activity; the weekly lineup commits keep it on.
 - **Tuning**: `ESTIMATE_WEIGHT` (W = 30, the blend) and `MIN_PLAYERS` (50, Stats' "Vs players") in
   `src/net/crowd.ts`; Blitz buckets are 50 points (`list_stats`); stats cache 5 min, averages 10 min
   (`src/net/service.ts`).
