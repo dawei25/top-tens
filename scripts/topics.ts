@@ -8451,6 +8451,33 @@ export const TOPICS: Topic[] = [
     skip: ["World", ...DEPENDENCIES],
     universe: "countries",
   },
+  {
+    id: "fish-countries",
+    debut: true,
+    category: "Business",
+    title: "Countries that catch the most fish",
+    noun: "countries",
+    prompt: "Name the 10 countries that catch the most wild fish and seafood (FAO, 2023; not fish farming)",
+    page: "Fishing industry by country",
+    // FAO's 2023 figures (World Food and Agriculture Statistical Yearbook 2025), capture only: fish, crustaceans and
+    // molluscs caught in the wild, not farmed. In thousands of tonnes in the table, shown in tonnes ("2,144,900"), as
+    // millions would show #10 and #11 both as 2.1. #10 Chile (2,144,900 t) leads #11 Bangladesh (2,062,700 t) by
+    // 82,200 t; Mexico (#12) is next.
+    tables: [0],
+    name: "Country",
+    value: "Capture",
+    metric: "Wild catch (2023)",
+    scale: 0.001,
+    unit: " tonnes",
+    dataAsOf: "2023",
+    // A row with "–" caught none FAO recorded. Kyrgyzstan's 0.0 thousand is under 50 t: "0 tonnes (under 50)".
+    unlistedValue: "none recorded",
+    notes: { Kyrgyzstan: "under 50" },
+    // Countries the table leaves out that do fish (Taiwan, Gaza's fishermen): no figure, so free rather than
+    // "none recorded".
+    skip: ["World total (2023)", "Taiwan", "Palestine", "Kosovo", ...DEPENDENCIES],
+    universe: "countries",
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

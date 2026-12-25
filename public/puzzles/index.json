@@ -1090,5 +1090,12 @@
   "category": "Oddball",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "fish-countries",
+  "title": "Countries that catch the most fish",
+  "category": "Business",
+  "blitz": true,
+  "debut": true
  }
 ]
