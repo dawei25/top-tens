@@ -8348,6 +8348,29 @@ export const TOPICS: Topic[] = [
       "Great Square of Pegasus", "Pleiades", "Seven Sisters", "Hyades", "Milky Way", "Andromeda Galaxy",
     ],
   },
+  {
+    id: "diplomatic-missions",
+    debut: true,
+    category: "Culture",
+    title: "Countries with the most diplomatic posts",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most diplomatic posts abroad: embassies, consulates and missions (Lowy Institute, 2024)",
+    page: "List of countries by number of diplomatic missions",
+    // The Lowy Institute's Global Diplomacy Index 2024: every embassy, high commission, consulate, permanent mission
+    // and other representation each country runs abroad. The index covers 66 countries (the G20, the OECD and Asia),
+    // the page 65 and the EU. #10 Brazil (208) leads #11 Italy (206) by 2; the UK and Germany share 225 (#7, #8, the
+    // table's order).
+    tables: [0],
+    name: "Country",
+    value: "Total number of posts",
+    metric: "Diplomatic posts abroad (2024)",
+    dataAsOf: "2024",
+    universe: "countries",
+    // A country the index leaves out (Egypt, Iran, Nigeria, Cuba) has no count: free, said plainly, not a life with
+    // "outside the top 65". The EU is no country.
+    universeNamesOnly: true,
+    skip: ["European Union", ...DEPENDENCIES],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

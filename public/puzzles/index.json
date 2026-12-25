@@ -1070,5 +1070,12 @@
   "category": "Science",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "diplomatic-missions",
+  "title": "Countries with the most diplomatic posts",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
  }
 ]
