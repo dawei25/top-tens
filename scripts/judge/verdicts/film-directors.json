@@ -1,7 +1,7 @@
 {
   "id": "film-directors",
   "judgedAt": "2026-12-14",
-  "decision": "fix-first",
+  "decision": "daily-list",
   "alsoBlitz": false,
   "priority": 6,
   "scores": { "recognizability": 4, "curve": 4, "fairness": 4, "data": 2, "fun": 4, "blitzDepth": 3 },
@@ -24,5 +24,6 @@
     "Ranks 51-57 are made up. The table stops at #50 ($2.68B) and many directors fall between that and $1.9B, so 'Quentin Tarantino is #53 with $1,900,000,000' is false (same for Soderbergh #51, Fincher #52, Villeneuve #54, Stone #55, Harlin #56, Yamazaki #57). Make these seven unranked (e.g. `cited` instead of `textRows`) so they read 'outside the top 50, with $1,900,000,000'. Guard: a validate.ts warning when a textRows figure from another article ranks below a table that is a top-N cut.",
     "David Yates (#7): \"david yeats\" reads as not an answer (the poet's spelling), which tells the player Yates isn't on the list. Add \"David Yeats\" as an alias. Also missing, but minor: \"jj abraham\", \"jim cameron\".",
     "J. J. Abrams' fact says The Force Awakens is 'the most expensive film ever made'. The bank's expensive-films list (Dec 26) has Jurassic World Dominion at #1 and The Force Awakens at #2. If Abrams stays in the top 10, use another fact (e.g. The Force Awakens is his highest-grossing film, at $2.07B)."
-  ]
+  ],
+  "recheck": {"at":"2026-12-25","note":"Coordinator, Dec 25: the fix is in (Favreau's total counts The Mandalorian and Grogu: #10 $4.68B over Abrams $4.64B), and the list is rebuilt with Avengers: Doomsday in the Russos' total (still #4; the top 10 is unchanged, so no new judge). Doomsday is still in cinemas: refetch just before its day, as the Russos will pass Nolan (#3).","decision":"daily-list (the fix-first item is done)"}
 }

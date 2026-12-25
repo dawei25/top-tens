@@ -1,7 +1,7 @@
 {
   "id": "potato-countries",
   "judgedAt": "2026-12-25",
-  "decision": "fix-first",
+  "decision": "daily-list",
   "alsoBlitz": true,
   "priority": 6,
   "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 3, "fun": 4, "blitzDepth": 5 },
@@ -24,5 +24,6 @@
     "scripts/facts/potato-countries.json: add an Egypt fact with a source and quoted evidence (it enters the top 10). The Netherlands fact is no longer needed.",
     "scripts/facts/potato-countries.json, Ukraine (optional, during the same rebuild): the fact is generic. Its evidence sentence lists Germany, Scandinavia, Russia, Belarus, Ukraine and Poland, and says nothing about Ukraine at #3. Better: \"Ukraine grew more potatoes in 2022 than Russia or the United States.\" (from the table: 20,899,210 vs 18,887,678 and 18,236,860).",
     "Matcher (src/game, coordinator, low priority): through the leading-name rule, \"french fries\" counts as France (#8, top 10), and \"dutch oven\" and \"chinese food\" count as the Netherlands and China. \"belgian fries\" and \"irish potato\" offer Belgium and Ireland, which cost a life if confirmed. Food words after a demonym should probably be free on country lists."
-  ]
+  ],
+  "recheck": {"at":"2026-12-25","note":"Coordinator, Dec 25: the fix is in. Every row takes FAO's current 2022 figure (Our World in Data's mirror, FAO 2025 release): Egypt #10 (7,210,464 t), the Netherlands #11, Canada #12; Egypt has a fact and Ukraine's is specific. As the judge said, a daily-list after the fix, late in a week; expected casual 6 to 7.","decision":"daily-list (the fix-first item is done)"}
 }

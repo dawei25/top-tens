@@ -1,7 +1,7 @@
 {
   "id": "state-capitals",
   "judgedAt": "2026-12-14",
-  "decision": "fix-first",
+  "decision": "daily-list",
   "alsoBlitz": false,
   "priority": 7,
   "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 3, "fun": 4, "blitzDepth": 5 },
@@ -24,5 +24,6 @@
     "Before it runs (scripts/topics.ts, state-capitals junkAliases): drop the description redirects \"Capital of Arizona\", \"Capital of Ohio\", \"Capital of Indiana\", \"Capital of Colorado\", \"State capital of Colorado\", \"Colorado state capital\", \"Capital of Tennessee\", \"Capital of Oklahoma\", \"Capital of Massachusetts\", \"Capital of california\" and \"Capital of Georgia\". After the rebuild, \"capital of ohio\", \"capital of georgia\" and \"colorado state capital\" should be free, the same as \"capital of texas\" already is. Guard: a validate.ts check that fails any alias reading \"capital of X\" or \"X (state) capital\" on a list whose answers are capitals, recorded in docs/IMPROVE.md.",
     "Add \"PHX\" to Phoenix's aliases: \"phx\" now says \"isn't in this ranking\", though \"Phx, az\" is already an alias.",
     "Low priority: a city name with a different state gets corrected to a capital. \"charleston sc\" offers Charleston, West Virginia (#40), and \"salem massachusetts\" offers Salem, Oregon (#25); both cost a life if confirmed. \"columbus georgia\" offers Columbus, Ohio (#3). \"charleston south carolina\" and \"augusta georgia\" are already free. Adding Charleston, SC; Salem, Massachusetts; Columbus, Georgia to knownNames should make these free too."
-  ]
+  ],
+  "recheck": {"at":"2026-12-25","note":"Coordinator, Dec 25: the fix is in. \"capital of ohio\", \"texas capital\" and \"capital city of indiana\" give nothing away (validate.ts nounPlaceAliases, Dec 14); the cities themselves still count.","decision":"daily-list (the fix-first item is done)"}
 }

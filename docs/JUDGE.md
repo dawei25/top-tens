@@ -65,6 +65,10 @@ figure the game shows beside it and with its own quoted evidence (a fact said "o
 226); and no figure the game shows is narrower than it reads: read the page's notes beside the obvious misses'
 figures (switch-games showed Minecraft's 6.77 million, physical copies in Japan, France and Spain only, as its sales).
 A narrower figure is labelled ("Japan only") or the entry is free. Any one failing is `fix-first`.
+A fourth for figures a source revises (FAO, the UN, the World Bank; Dec 25): the page's column may be an old pull.
+Check #8 to #13 against the source's current release where you can reach it (Our World in Data mirrors FAO):
+potato-countries' May 2024 pull had the Netherlands #10, and FAO's revision put Egypt there, so typing Egypt cost a
+life for a right answer. A changed #10 or #11 is `fix-first`.
 
 ## Decisions
 

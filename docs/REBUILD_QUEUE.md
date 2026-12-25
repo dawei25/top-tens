@@ -19,6 +19,10 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
       billion) as before, and no fact quotes a total. Doomsday is still in cinemas ($1.253 billion by Dec 24 per its
       article), so the Russos pass Nolan once the page catches up: refetch the page (drop its `.cache/wiki` file) and
       rebuild film-directors alone just before its day to show that.
+- [ ] **film-directors: refetch and rebuild on the Jan 1 run** (coordinator, Dec 25). Proposed for Tue Jan 5. The
+      weekly run of Fri Jan 1 drops `.cache/wiki`'s file for "List of highest-grossing film directors", rebuilds
+      film-directors alone, re-checks #3 and #4 (the Russos and Nolan) and #10 against #11, and commits. Not later than
+      Jan 3 (never today's or tomorrow's daily). If its day moves, do it two days or more before the new day.
 
 - [ ] **Dec 14 list judges: what waits for later rebuilds** (data agent). The fixes on germany-cities, tech-companies,
       anime-films, switch-games, africa-area and spanish-countries are built (aliases.test.ts "list judges, Dec 14").
