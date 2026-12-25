@@ -72,6 +72,13 @@ export interface Topic {
    * not Tasmania (#78) in the box to confirm (list judge, Nov 20). Their islands keep every other country they're in.
    */
   landmassCountries?: string[];
+  /**
+   * Rows that share a name with another row are told apart by their article title's part after a comma, as a
+   * qualifier: "Kansas City, Missouri" and "Kansas City, Kansas" become "Kansas City (Missouri)" and "Kansas City
+   * (Kansas)", each an answer, the plain name offering both. Without it the second is dropped as the same thing listed
+   * twice (build.ts `distinctRows`).
+   */
+  commaTags?: boolean;
   /** Take names from cell text instead of the first link's text. */
   nameFromText?: boolean;
   /** Take names from the first link's article title ("Nokia 1100" for a cell showing "1100"). */
@@ -231,7 +238,8 @@ export interface Topic {
   rename?: Record<string, string>;
   /**
    * A row's figure when the table's is stale or unreadable, by the name the table gives, with where it comes from:
-   * Dhaka's 2022 census where the table still has 2011's. `value` is read like a table cell ("10,278,882").
+   * Dhaka's 2022 census where the table still has 2011's. `value` is read like a table cell ("10,278,882"); one
+   * that is no figure ("–") leaves the row an answer without a rank (Malaysia's potatoes: FAO has none).
    */
   overrides?: Record<string, { value: string; source: string }>;
   /**
@@ -7382,6 +7390,11 @@ export const TOPICS: Topic[] = [
     // Favreau's total leaves out The Mandalorian and Grogu (May 2026), while the page counts every other 2026 film
     // (The Odyssey, Toy Story 5): with its $345.8 million he is #10 at $4.68 billion, and J. J. Abrams (#11, $4.64
     // billion) is $44 million behind; Robert Zemeckis (#12, $4.40 billion) is next (list judge, Dec 14).
+    // Rebuilt Dec 25 from the page as edited Dec 23, which counts Avengers: Doomsday (Dec 18): the Russos went from
+    // $6.91 to $7.99 billion, still #4, $86 million behind Nolan. Doomsday is still in cinemas ($1.253 billion by Dec
+    // 24 per its article), so they pass Nolan once the page catches up: a refetch and rebuild before its day shows it.
+    // #10 and #11 are unchanged (Favreau $4.68 billion, Abrams $4.64 billion); Francis Lawrence (Sunrise on the
+    // Reaping) rose to #13 at $4.35 billion.
     tables: [0],
     name: "Name",
     value: "Worldwide box office",
@@ -8282,7 +8295,277 @@ export const TOPICS: Topic[] = [
       "Kobayashi",
     ],
   },
+  // Dec 25: candidates for the week of Jan 4. Dropped before building: countries by sheep and by cattle (Wikipedia has
+  // no such list; the Sheep article's FAO 2021 box is a top 10), IKEA stores by country (no table: the IKEA article
+  // writes "Current stores" inside its first-openings timeline, several countries to a cell, each count cited on its
+  // own with no common date, and #10 Japan leads #11 the Netherlands by one store) and hotel companies by rooms (the
+  // rooms ranking on List of chained-brand hotels is a top 10 with no date; its full table's counts are of other
+  // years: Jin Jiang 1,439,756 rooms in the ranking, 235,500 in the table).
+  {
+    id: "constellations",
+    // Free play, not a daily (list judge, Dec 25: casual 2, the zodiac costs a life almost every time).
+    category: "Science",
+    title: "Largest constellations",
+    noun: "constellations",
+    prompt: "Name the 10 largest constellations, by how much of the sky they cover (of the IAU's 88)",
+    page: "IAU designated constellations by solid angle",
+    // The IAU's 88, by the area inside their official boundaries (square degrees of the whole sky's 41,253). #10
+    // Aquarius (979.854) leads #11 Ophiuchus (948.340) by 31.5; Leo (#12, 946.964) is next.
+    tables: [0],
+    name: "Constellation",
+    value: "sq. deg.",
+    // Ranked by square degrees, shown as the table's share of the whole sky ("3.16%"), which reads at a glance.
+    shownCol: 5,
+    shownAs: /^(\d+\.\d+%)$/,
+    metric: "Share of the whole sky",
+    unit: " sq. deg.",
+    dataAsOf: "the IAU boundaries (1930)",
+    fullPool: "all 88 constellations the IAU recognizes",
+    // English names the IAU list or the article gives ("great bear", "water-bearer", "sea monster", "serpent-bearer")
+    // and the zodiac's usual spellings. Not the one-word meanings that are plain words ("dragon", "whale", "lion").
+    aliases: {
+      // "Commonly represented as a water snake" (Hydra's article); Hydrus is the lesser one.
+      Hydra: ["Water Snake"],
+      "Ursa Major": ["Great Bear"],
+      "Ursa Minor": ["Little Bear", "Lesser Bear"],
+      Cetus: ["Sea Monster"],
+      // "Its name is Latin for "water-carrier"" (Aquarius's article).
+      Aquarius: ["Water Bearer", "Water-bearer", "Water Carrier", "Water-carrier"],
+      Ophiuchus: ["Serpent Bearer", "Serpent-bearer"],
+      Pegasus: ["Winged Horse"],
+      Eridanus: ["River Eridanus"],
+      Hydrus: ["Lesser Water Snake"],
+      Scorpius: ["Scorpio"],
+      Capricornus: ["Capricorn", "Sea Goat", "Sea-goat"],
+      "Canis Major": ["Great Dog", "Greater Dog"],
+      "Canis Minor": ["Little Dog", "Lesser Dog"],
+      Crux: ["Southern Cross"],
+      "Corona Borealis": ["Northern Crown"],
+      "Corona Australis": ["Southern Crown"],
+      "Piscis Austrinus": ["Southern Fish"],
+      "Triangulum Australe": ["Southern Triangle"],
+    },
+    // Redirects that name a star, a meteor shower, an asterism or a plain word ("Virgin"), not the constellation.
+    junkAliases: [
+      "Virgin", "Hydrae", "Great and Little Bear", "Delaware Diamond", "TYC 3429-697-1", "DH Ursae Majoris",
+      "Alpha Ursae Majorids", "Alpha Ursa Majorids", "AA Ceti", "Keystone", "Nu Eridanids", "Omicron Eridanids",
+      "USNOA2 0750-21400328",
+    ],
+    // Asterisms (star patterns inside or across constellations) and other sky objects players name: real names, free
+    // and said plainly, never their constellation. The Big Dipper is part of Ursa Major, not Ursa Major.
+    knownNames: [
+      "Big Dipper", "Plough", "The Plough", "Little Dipper", "Orion's Belt", "Summer Triangle", "Winter Triangle",
+      "Great Square of Pegasus", "Pleiades", "Seven Sisters", "Hyades", "Milky Way", "Andromeda Galaxy",
+    ],
+  },
+  {
+    id: "diplomatic-missions",
+    debut: true,
+    category: "Culture",
+    title: "Countries with the most diplomatic posts",
+    noun: "countries",
+    prompt: "Name the 10 countries with the most diplomatic posts abroad: embassies, consulates and missions (Lowy Institute, 2024)",
+    page: "List of countries by number of diplomatic missions",
+    // The Lowy Institute's Global Diplomacy Index 2024: every embassy, high commission, consulate, permanent mission
+    // and other representation each country runs abroad. The index ranks some 65 countries (mostly the G20, Europe and
+    // Asia), and the page lists those and the EU. #10 Brazil (208) leads #11 Italy (206) by 2; the UK and Germany
+    // share 225 (#7, #8, the table's order).
+    tables: [0],
+    name: "Country",
+    value: "Total number of posts",
+    metric: "Diplomatic posts abroad (2024)",
+    dataAsOf: "2024",
+    universe: "countries",
+    // A country the index leaves out (Egypt, Iran, Nigeria, Cuba) has no count: free, said plainly, not a life with
+    // "outside the top 65". The EU is no country.
+    universeNamesOnly: true,
+    skip: ["European Union", ...DEPENDENCIES],
+  },
+  {
+    id: "us-cities-1900",
+    debut: true,
+    category: "Culture",
+    title: "Largest US cities in 1900",
+    noun: "cities",
+    placesIn: "United States",
+    prompt: "Name the 10 most populous cities in the United States in 1900 (census)",
+    page: "1900 United States census",
+    // The census's top 100 (the page's City rankings). Brooklyn had joined New York City in 1898, so it is in New
+    // York's 3,437,202 and has no row: free. Los Angeles was #36 (102,479), Houston #85, Dallas #88; Phoenix, Miami
+    // and Las Vegas aren't in the 100: free, as known names. #10 Cincinnati (325,902) leads #11 Pittsburgh (321,616)
+    // by 4,286; New Orleans (#12, 287,104) is next.
+    tables: [1],
+    name: "City",
+    value: "Population",
+    metric: "Population (1900 census)",
+    dataAsOf: "1900",
+    // Two names are two cities each: Kansas City (#22 Missouri, #76 Kansas) and Portland (#42 Oregon, #78 Maine).
+    // Each is an answer with its state in brackets (`commaTags`); "kansas city" and "portland" offer both.
+    commaTags: true,
+    // Both Wikipedia pages have 391,768, a typo (list judge, Dec 25): the Census Bureau table they cite (Population of
+    // the 100 Largest Cities and Other Urban Places in the United States: 1790 to 1990) and Cleveland's own article
+    // give 381,768, 46.1% up on 1890's 261,353. Still #7 (Baltimore 508,957, Buffalo 352,387).
+    overrides: {
+      Cleveland: {
+        value: "381,768",
+        source: "Cleveland's article, population table: \"1900 381,768\" (the Census Bureau's 1790 to 1990 table, the census pages' own source)",
+      },
+    },
+    // Names the auditor typed that read as no answer (Dec 25): the District itself (the census counts Washington as
+    // the District of Columbia), New York's nickname Gotham (its article's infobox), and St. Louis's old spelling,
+    // which its redirects give ("St. Lewis, Missouri"). Not Chicago's "the Chi": normalize() drops the "the", so it
+    // would make bare "chi" (a Greek letter) Chicago.
+    aliases: {
+      Washington: ["District of Columbia"],
+      "New York": ["Gotham"],
+      "St. Louis": ["Saint Lewis", "St. Lewis"],
+    },
+    // us-cities' junk, and redirects naming a railway, an office, a group, a song, a person, residents, a district,
+    // a metro area or a description, not the city.
+    junkAliases: [
+      "Monroe May Elementary", "Monroe may", "San diego beaches", "Fort Worth United Soccer Club", "Sister Cities Chicago",
+      "Land of smelly onions", "Houstonians", "New York Shitty", "United States largest city", "Urban Chicago",
+      "Chicagoland urban area", "Philadelphia Commuter Rail", "Philadelphia Regional Rail", "Philadelphia Suburban Rail",
+      "Philadelphia City Controller", "Philadelphia Artists Equity", "Baltimoreans", "Baltimore DOT", "Ballermore, Murderland",
+      "Ballamore, Murderland", "Ballermore, Murdaland", "Ballamore, Murdaland", "Druid, Maryland", "Druid, MD",
+      "East Baltimore, Maryland", "Protestant immigration to Baltimore", "Muslim immigration to Baltimore",
+      "Evangelical Protestant immigration to Baltimore", "Evangelical immigration to Baltimore",
+      "Mainline Protestant immigration to Baltimore", "Mainline immigration to Baltimore",
+      "Black Protestant immigration to Baltimore", "African Protestant immigration to Baltimore", "Poznan, Ohio",
+      "Buffalonian", "Downtown Buffalo, New York", "Ice boom", "San francisco radio stations", "San Franciscan",
+      "San Franciscans", "Cincinnati Rap", "Cincinnati sister cities", "Mathias Denman", "Don't Trash the 'Nati",
+      // A building, an area and a school among ranks 11+ (list judge, Dec 25): each cost a life if typed.
+      "The Vogue", "Greenfield Estates", "Denver East",
+    ],
+  },
+  {
+    id: "potato-countries",
+    debut: true,
+    category: "Oddball",
+    title: "Countries that grow the most potatoes",
+    noun: "countries",
+    prompt: "Name the 10 countries that grow the most potatoes (FAO, 2022)",
+    page: "List of countries by potato production",
+    // FAOSTAT's 2022 harvest as FAO now gives it. The page's column is a May 2024 pull, and FAO has since revised
+    // 2022: about 80 of its 156 rows differ from FAO's current release (Egypt 6,155,467 t then, 7,210,464 now;
+    // Ethiopia 1.29 to 4.19 million; Kazakhstan 4.08 to 2.20 million), while 2016 to 2021 mostly match it to the
+    // tonne (list judge, Dec 25). So every row takes FAO's current 2022 figure, as Our World in Data mirrors it
+    // (potato-production, FAO 2025 release, updated Nov 23, 2026), cut to whole tonnes. #10 Egypt (7,210,464 t) leads
+    // #11 the Netherlands (6,915,900 t) by 295,000 t; Canada (#12, 6,275,106 t) is next. FAO's 2024 figures have the
+    // same ten (#11 Turkey).
+    tables: [0],
+    name: "Country",
+    value: "2022",
+    metric: "Potatoes harvested (2022)",
+    unit: " tonnes",
+    dataAsOf: "2022",
+    overrides: {
+      ...faoFigures("FAOSTAT 2022, potatoes, production (Our World in Data, potato-production, FAO 2025 release)", {
+        China: "92,299,000", Russia: "18,887,678", "United States": "18,236,860", Canada: "6,275,106",
+        Egypt: "7,210,464", Peru: "6,047,211", "United Kingdom": "5,062,283", Algeria: "4,321,830",
+        Kazakhstan: "2,204,735", Brazil: "3,926,076", Belarus: "3,858,797", Iran: "2,599,088",
+        "South Africa": "2,532,217", Argentina: "2,259,131", Japan: "2,283,000", Mexico: "1,878,976",
+        Kenya: "1,831,809", Malawi: "1,442,661", Ethiopia: "4,186,455", Nigeria: "1,227,512", Australia: "1,462,066",
+        Tanzania: "431,000", Tajikistan: "1,094,400", Lebanon: "831,109", "South Korea": "480,601",
+        Guatemala: "643,343", Finland: "533,290", "North Korea": "536,177", Sudan: "520,065", Israel: "488,221",
+        Venezuela: "528,712", "New Zealand": "428,404", Myanmar: "439,120", Switzerland: "382,029",
+        Cameroon: "372,336", Burundi: "423,241", Armenia: "351,392", Yemen: "315,927", Libya: "330,403",
+        "Bosnia and Herzegovina": "286,372", Niger: "359,139", Madagascar: "251,258", Uganda: "434,000",
+        Jordan: "144,764", Moldova: "171,799", Lesotho: "133,101", Cyprus: "85,160", Mozambique: "495,839",
+        Palestine: "82,000", Taiwan: "61,428", Uruguay: "91,000", Chad: "35,617", Kuwait: "14,781", Haiti: "35,039",
+        Bhutan: "31,145", "Burkina Faso": "34,185", Panama: "26,975", Honduras: "27,071", Montenegro: "33,357",
+        Mauritius: "16,518", Namibia: "14,518", Zimbabwe: "534,543", Eswatini: "8,576", "El Salvador": "7,727",
+        Paraguay: "1,259", Laos: "300", Comoros: "3,494", Botswana: "3,393", Mauritania: "2,394",
+        "United Arab Emirates": "1,291", "Central African Republic": "1,393",
+        "Papua New Guinea": "1,267", "East Timor": "1,042", Qatar: "466", Eritrea: "58",
+        Bahrain: "110", "Democratic Republic of the Congo": "105,457", "Republic of the Congo": "7,129",
+      }),
+      // The page's 520,000 t (55,000 t for 2021) is no FAO figure: FAO publishes no potato series for Malaysia.
+      Malaysia: { value: "–", source: "FAOSTAT has no potato series for Malaysia (Our World in Data, potato-production)" },
+    },
+    // Fiji's row has no figure since 2019 (44 t then), FAO's either, and Malaysia has none from FAO: said so, not
+    // ranked. Vanuatu, which the table leaves out, grew 3 t in FAO's 2022 figures. Any other country the table
+    // doesn't list grew none FAO recorded.
+    notes: { Fiji: "none recorded since 2019 (44 tonnes)", Malaysia: "no FAO figure", Vanuatu: "3 tonnes (FAO)" },
+    unlistedValue: "none recorded",
+    skip: ["World", ...DEPENDENCIES],
+    universe: "countries",
+  },
+  {
+    id: "fish-countries",
+    debut: true,
+    category: "Business",
+    title: "Countries that catch the most fish",
+    noun: "countries",
+    prompt: "Name the 10 countries that catch the most wild fish and seafood (FAO, 2023; not fish farming)",
+    page: "Fishing industry by country",
+    // FAO's 2023 figures (World Food and Agriculture Statistical Yearbook 2025), capture only: fish, crustaceans and
+    // molluscs caught in the wild, not farmed. In thousands of tonnes in the table, shown in tonnes ("2,144,900"), as
+    // millions would show #10 and #11 both as 2.1. #10 Chile (2,144,900 t) leads #11 Bangladesh (2,062,700 t) by
+    // 82,200 t; Mexico (#12) is next.
+    tables: [0],
+    name: "Country",
+    value: "Capture",
+    metric: "Wild catch (2023)",
+    scale: 0.001,
+    unit: " tonnes",
+    dataAsOf: "2023",
+    // A row with "–" caught none FAO recorded. Kyrgyzstan's 0.0 thousand is under 50 t: "0 tonnes (under 50)".
+    unlistedValue: "none recorded",
+    notes: { Kyrgyzstan: "under 50" },
+    // Countries the table leaves out that do fish (Taiwan, Gaza's fishermen): no figure, so free rather than
+    // "none recorded".
+    skip: ["World total (2023)", "Taiwan", "Palestine", "Kosovo", ...DEPENDENCIES],
+    // The colony's name reaches Indonesia, as Burma and Ceylon reach theirs; it offered the Netherlands (#47), which
+    // cost a life (audit, Dec 25).
+    aliases: { Indonesia: ["Dutch East Indies"] },
+    universe: "countries",
+  },
+  {
+    id: "india-states",
+    // Free play, not a daily (list judge, Dec 25).
+    category: "Geography",
+    title: "Most populous states of India",
+    noun: "states and union territories",
+    prompt: "Name the 10 most populous states and union territories of India (2011 census, in today's borders)",
+    page: "List of states and union territories of India by population",
+    // The 2011 census, the last India has held, by today's states (Andhra Pradesh without Telangana, which split off in
+    // 2014). Not the table's 2024 column: UIDAI figures that disagree with its 2023 one by half for Puducherry and for
+    // Dadra and Nagar Haveli and Daman and Diu. #10 Andhra Pradesh (49,577,103) leads #11 Odisha (41,974,219) by 7.6
+    // million; Telangana (#12, 35,003,674) is next.
+    tables: [0],
+    name: "State or Union Territory",
+    value: "2011 Census",
+    metric: "Population (2011 census)",
+    dataAsOf: "2011",
+    skip: ["India", "Total"],
+    // Ranks 11+ have no redirects in the cache: their old official names, from their articles ("Orissa" redirects
+    // to Odisha; Uttaranchal "the official name until 2007"; Puducherry "formerly known as Pondicherry"), and Delhi's
+    // name in the table's own text.
+    aliases: {
+      Odisha: ["Orissa"],
+      Uttarakhand: ["Uttaranchal"],
+      Puducherry: ["Pondicherry"],
+      Delhi: ["National Capital Territory of Delhi", "NCT of Delhi"],
+    },
+    // Not names of a state: a song form, town grades, a legislature, religious groups, and "ad", a plain word.
+    // "UP" and "MP" stay, the way Indians write the two states.
+    junkAliases: [
+      "Koli Geet", "Special Grade Municipalities", "Selection Grade Municipalities", "Special Grade Municipalitie",
+      "Selection Grade Municipalitie", "West Bengal Legislature", "Gujarati Hindus", "Gujarati Hindu", "Telugu Hindu",
+      "Telugu Hindus", "AD",
+      // Parts of a state, not names for it (list judge, Dec 25).
+      "Eastern Madhya Pradesh", "Gujarat Division", "Western Gujarat", "Eastern Gujarat", "East Gujarat", "West Gujarat",
+      "Western Rajasthan", "West Rajasthan", "Eastern Rajasthan", "East Rajasthan", "South Rajasthan",
+      "Southern Rajasthan", "North Rajasthan", "Northern Rajasthan", "Western Bengal",
+    ],
+  },
 ];
+
+/** A table's figures replaced from one source, by the name the table gives (`overrides`). */
+function faoFigures(source: string, values: Record<string, string>): Record<string, { value: string; source: string }> {
+  return Object.fromEntries(Object.entries(values).map(([name, value]) => [name, { value, source }]));
+}
 
 /** Table indexes from..to, inclusive. */
 function range(from: number, to: number): number[] {

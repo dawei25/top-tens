@@ -2226,10 +2226,11 @@ describe("aliases as built: what players type", () => {
       // Metro employment areas among the redirects; the prefecture's capital is in the note on Okinawa City.
       ["japan-cities", "kobe mea", "correct? Kobe"],
       // A constellation's name is no star: its Flamsteed-numbered redirects ("16 Boötes") are gone. The Bayer names stay.
-      ["brightest-stars", "bootes", "unknown"],
-      ["brightest-stars", "boötes", "unknown"],
+      // Since constellations (Dec 25) the lexicon knows the names: free known names, still no star.
+      ["brightest-stars", "bootes", "known"],
+      ["brightest-stars", "boötes", "known"],
       ["brightest-stars", "bootis", "unknown"],
-      ["brightest-stars", "auriga", "unknown"],
+      ["brightest-stars", "auriga", "known"],
       ["brightest-stars", "alpha bootis", "correct Arcturus"],
       ["brightest-stars", "alpha aurigae", "correct Capella"],
       // A match redirect is no name of Messi; a city or a first name alone is no one's surname alias, only a choice.
@@ -3146,6 +3147,50 @@ describe("aliases as built: what players type", () => {
       ["science-countries", "puerto rico", "known"],
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
+    });
+  });
+  describe("list judges, Dec 25", () => {
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it("us-cities-1900 shows Cleveland's census figure, not the pages' typo (391,768)", () => {
+      expect(entry("us-cities-1900", "Cleveland")?.value).toBe("381,768");
+      expect(entry("us-cities-1900", "Cleveland")?.rank).toBe(7);
+    });
+    it.each([
+      // A building, an area and a school were redirects to Indianapolis, Columbus and Denver: each cost a life.
+      ["us-cities-1900", "the vogue", /^(unknown|known)$/],
+      ["us-cities-1900", "greenfield estates", /^(unknown|known)$/],
+      // A school's name now asks "did you mean Denver?" before it counts, instead of costing a life at once.
+      ["us-cities-1900", "denver east", /^(?!near Denver$|correct).*/],
+      // Two cities of one name are both answers (`commaTags`); the plain name offers both.
+      ["us-cities-1900", "kansas city", /^choose /],
+      ["us-cities-1900", "portland maine", /^near Portland \(Maine\)$/],
+      // Brooklyn had joined New York in 1898: free.
+      ["us-cities-1900", "brooklyn", /^(unknown|known)$/],
+      // constellations: an asterism is free, never its constellation; the English names the articles give.
+      ["constellations", "big dipper", /^known$/],
+      ["constellations", "plough", /^known$/],
+      ["constellations", "water carrier", /^correct Aquarius$/],
+      ["constellations", "serpent bearer", /^near Ophiuchus$/],
+      ["constellations", "sea goat", /^near Capricornus$/],
+      // diplomatic-missions: a country the Lowy index leaves out is free, not a life.
+      ["diplomatic-missions", "egypt", /^known$/],
+      // fish-countries: Taiwan fishes but the FAO table leaves it out: free, not "none recorded".
+      ["fish-countries", "taiwan", /^(unknown|known)$/],
+      // india-states: old official names count; "ad" is a plain word, not Andhra Pradesh; "UP" is how Indians write it.
+      ["india-states", "orissa", /^near Odisha$/],
+      ["india-states", "pondicherry", /^near Puducherry$/],
+      ["india-states", "ad", /^(unknown|known)$/],
+      ["india-states", "up", /^correct Uttar Pradesh$/],
+    ])("%s: %s", (id, guess, want) => {
+      expect(read(id, guess)).toMatch(want);
     });
   });
 });

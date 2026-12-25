@@ -1,0 +1,25 @@
+{
+  "id": "diplomatic-missions",
+  "judgedAt": "2026-12-25",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 4,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": { "scored": 24, "named": 26 },
+  "difficulty": 2,
+  "tags": ["geography", "politics", "diplomacy"],
+  "audience": "news followers",
+  "summary": "Clean, well-sourced data, and it just passes as a daily: a casual player names seven big powers in seven guesses and ends on 8. Turkey at #3 is the one real surprise. It is the fifth big-powers country daily in a month, so run it late in the week of Jan 4 or later in January.",
+  "reasons": [
+    "Casual 8/10 (crowd average near 6, the top of the target). USA, China, Russia, UK, France, Germany and Japan all hit on the first seven guesses. The lives went on India #12, Canada #15, Switzerland #18, Italy #11 and Australia #25, with Brazil found in between. Two more casual players got 9 and 8. The fan got 10/10 and lost 2 lives",
+    "Are the hooks enough? Only just. Turkey #3 is a fair stretch and the best reveal, but the casual players rarely typed it. India #12 and Italy #11 (206, two behind Brazil) are good near misses. They keep it off science-countries' 9, but the score is held down by lives lost on other big countries, not by anything a player has to work out",
+    "Sameness: 8 of 10 answers match countries-gdp. 6 or 7 match each of nuclear-countries (Dec 15), countries-exports (Dec 18), immigrant-countries (Dec 27) and f1-host-countries (Dec 30), and the Blitzes military-spending, science-countries, solar-countries and world-heritage-countries (Jan 3)",
+    "Data passes the three checks. One cited table (Lowy 2024) with no tags. #10 Brazil 208 vs #11 Italy 206 is sourced. The UK-Germany tie at 225 is inside the top 10, so it decides nothing. The page's 65 countries plus the EU are the index's 66, so no covered country is missing, and no country outside it is known to come near 208. Facts match their evidence and the table. Small quirk: the US's four columns add to 270, not 271; its rank is safe either way",
+    "Clean matcher: turkiye, türkiye, england, britain, america, prc, deutschland, espana, brasil and typos (tukey, spian, germnay) all work. Egypt, Iran, Cuba, Qatar, Ukraine, the Vatican and the EU are free with 'isn't in this ranking'. Typing embassy, diplomacy, un or g20 hands over nothing. Every casual miss shows a rank and its posts ('Italy is #11 with 206 diplomatic posts abroad')"
+  ],
+  "fixes": [
+    "Optional: Turkey's fact says '252 embassies and consulates', but the 252 also counts 12 permanent missions and 2 other offices. Its page says 'diplomatic and consular missions', so write '252 posts' instead. Better still, swap it for a sourced fact on why Turkey's network grew so large. Turkey is the list's one surprise, and the current fact only repeats the rank and figure already shown beside it"
+  ]
+}

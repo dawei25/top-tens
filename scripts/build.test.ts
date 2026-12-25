@@ -23,6 +23,7 @@ import {
   rankOf,
   rankRows,
   readFacts,
+  rowTag,
   regionalNamesake,
   regionColumn,
   sameKey,
@@ -149,6 +150,17 @@ describe("country cells", () => {
     const unknown = new Set<string>();
     expect(cellCountries(cell("France, Atlantis"), unknown)).toEqual(["France"]);
     expect([...unknown]).toEqual(["Atlantis"]);
+  });
+});
+
+describe("rowTag", () => {
+  it("tells namesakes apart by an article's qualifier, and by the part after its comma only with commaTags", () => {
+    expect(rowTag(undefined, "North Vancouver (city)")).toBe("city");
+    expect(rowTag(undefined, "Kansas City, Kansas")).toBeUndefined();
+    expect(rowTag(undefined, "Kansas City, Kansas", true)).toBe("Kansas");
+    expect(rowTag(undefined, "Portland, Maine", true)).toBe("Maine");
+    expect(rowTag(undefined, "Washington, D.C.", true)).toBe("D.C.");
+    expect(rowTag(undefined, "Chicago", true)).toBeUndefined();
   });
 });
 

@@ -10,10 +10,15 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
 
 ## Pending
 
-- [ ] **film-directors: rebuild before its first day** (coordinator, Dec 14). Avengers: Doomsday opens Dec 18 and
+- [x] **film-directors: rebuild before its first day** (coordinator, Dec 14). Avengers: Doomsday opens Dec 18 and
       adds to the Russo brothers' total (and the page may move Favreau, #10, or Abrams, #11). Rebuild it alone once the
       page has the film's gross, re-check #10 against #11 and the facts that quote totals, and re-run its list judge if
       the top 10 moves. Not before the week of Jan 4 in any case (its verdict).
+      **Rebuilt Dec 25** (data agent) from the page as edited Dec 23: the Russos $6.91 to $7.99 billion, still #4, $86
+      million behind Nolan; the same ten in the same order, #10 Favreau ($4.68 billion) over #11 Abrams ($4.64
+      billion) as before, and no fact quotes a total. Doomsday is still in cinemas ($1.253 billion by Dec 24 per its
+      article), so the Russos pass Nolan once the page catches up: refetch the page (drop its `.cache/wiki` file) and
+      rebuild film-directors alone just before its day to show that.
 
 - [ ] **Dec 14 list judges: what waits for later rebuilds** (data agent). The fixes on germany-cities, tech-companies,
       anime-films, switch-games, africa-area and spanish-countries are built (aliases.test.ts "list judges, Dec 14").

@@ -1,0 +1,28 @@
+{
+  "id": "potato-countries",
+  "judgedAt": "2026-12-25",
+  "decision": "fix-first",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 3, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 7, "livesLost": 5, "guesses": 12 },
+  "fan": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "blitzCasual": { "scored": 24, "named": 24 },
+  "difficulty": 2,
+  "tags": ["geography", "food", "farming"],
+  "audience": "anyone",
+  "summary": "A good Oddball daily, and it avoids rice's problem: there's no region to sweep, and potato folklore (Ireland #74, Peru #14, Poland #13) is the fun. But FAO has since revised its 2022 figures, and Egypt (7.21 Mt) is now #10, not the Netherlands.",
+  "reasons": [
+    "Casual, written before the replay: china, usa, russia, ireland, india, germany, poland, canada, peru, ukraine, france, uk. 7/10 found, all 5 lives lost (Ireland #74, Poland #13, Canada #11, Peru #14, UK #16). Three other orders found 5, 6 and 8. Fan: 9/10, out of lives on Belarus, Canada, Peru and the UK. Casual 7 puts the crowd average near 5.5, inside the target.",
+    "Rice's problem is gone. Rice means Asia, so walking Asia's map finds all ten. Potatoes point nowhere in particular, and the folklore guesses (Ireland, Peru, Poland, Canada, the UK, Belgium) are the traps, each shown with its rank and tonnes. Ireland at #74 with 367,950 t is the reveal people will talk about. Ukraine at #3, ahead of Russia and the US, is the surprise that's still gettable. Bangladesh and Pakistan are the two stretch answers, and they make sense once revealed.",
+    "The weak spot is overlap. 6 of the 10 are the usual big-economy six (China, India, US, Russia, Germany, France: countries-gdp's six, 7 shared with military-spending), and the big-country reflex alone finds 6. The week before also has a lot of countries: rice-countries Blitz Dec 28, military-personnel Dec 29, science Dec 30, solar Dec 31, farm-products Blitz Jan 2, world-heritage Jan 3. Run it late in the week (Jan 7 to 10).",
+    "Data: the page's table comes from a FAOSTAT pull of May 2024. FAO's current release (Our World in Data's FAO series, which matches the page to the tonne for 2016 to 2021) revised 2022: Egypt went from 6,155,467 t to 7,210,464 t, which puts it 294,564 t ahead of the Netherlands' 6,915,900. FAO's 2023 and 2024 figures also have Egypt in the top 10 and the Netherlands out. So the #10 the game shows is wrong for the year it names, and a player who types Egypt loses a life for a right answer.",
+    "Matching is clean: holland, dutch, america, bangledesh, ukrane, deutschland, eire, turkiye and russian federation all work. England, Scotland and Britain go to the UK (#16, with a figure). Potato words (potato, fries, chips, crisps, spud, vodka), Idaho, PEI, Andes, regions and dependencies are all free. Every miss shows a figure, and every top-10 fact matches its quoted evidence and the figure shown."
+  ],
+  "fixes": [
+    "potato-countries: take the 2022 column from FAOSTAT's current release instead of the page's May 2024 pull, the way rice-countries overrode China and India. The top 10 becomes China 92,299,000; India 56,176,000; Ukraine 20,899,210; Russia 18,887,678; United States 18,236,860; Germany 10,683,400; Bangladesh 10,144,835; France 8,067,380; Pakistan 7,936,884; Egypt 7,210,464. Then #11 Netherlands 6,915,900, #12 Canada 6,275,106, #13 Peru 6,047,211, #14 Poland 6,030,930. 73 of the 152 rows changed (UK 4,797,301 to 5,062,283; Ethiopia 1,294,304 to 4,186,455; Kazakhstan 4,080,473 to 2,204,735), so take the whole column, not just Egypt. Source: FAOSTAT QCL, potatoes, production, 2022 (mirrored to the tonne at ourworldindata.org/grapher/potato-production). Alternative: FAO 2024, which the Potato article already cites for its top five (retrieved Jul 2026). It has the same ten with Egypt, and #11 Turkey 6.90 Mt sits 1.18 Mt behind, a cleaner cut. Update the topics.ts comment either way. Rebuild potato-countries only.",
+    "scripts/facts/potato-countries.json: add an Egypt fact with a source and quoted evidence (it enters the top 10). The Netherlands fact is no longer needed.",
+    "scripts/facts/potato-countries.json, Ukraine (optional, during the same rebuild): the fact is generic. Its evidence sentence lists Germany, Scandinavia, Russia, Belarus, Ukraine and Poland, and says nothing about Ukraine at #3. Better: \"Ukraine grew more potatoes in 2022 than Russia or the United States.\" (from the table: 20,899,210 vs 18,887,678 and 18,236,860).",
+    "Matcher (src/game, coordinator, low priority): through the leading-name rule, \"french fries\" counts as France (#8, top 10), and \"dutch oven\" and \"chinese food\" count as the Netherlands and China. \"belgian fries\" and \"irish potato\" offer Belgium and Ireland, which cost a life if confirmed. Food words after a demonym should probably be free on country lists."
+  ]
+}

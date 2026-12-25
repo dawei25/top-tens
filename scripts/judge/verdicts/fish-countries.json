@@ -1,0 +1,26 @@
+{
+  "id": "fish-countries",
+  "judgedAt": "2026-12-25",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 7, "livesLost": 5, "guesses": 12 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": { "scored": 28, "named": 28 },
+  "difficulty": 3,
+  "tags": ["geography", "food", "fishing"],
+  "audience": "anyone",
+  "summary": "A clean FAO list with a good shape: five easy ones, India, Indonesia and Vietnam if you think about it, and Peru and Chile to find out. The famous fishing nations (Iceland, the UK, Canada) cost lives, but each one shows its tonnage.",
+  "reasons": [
+    "Casual found 7 and ran out on Iceland, Canada, Australia, the UK and the Philippines; a casual who goes by fishing reputation found 5. Expect 6 to 7, a crowd average near 5.5.",
+    "Good curve: China, USA, Japan, Russia and Norway are easy; Indonesia, India and Vietnam come with thought; Peru and Chile feel fair once revealed (anchoveta, the Humboldt Current).",
+    "Fairness 3: the misses are good lessons (Iceland #18 at 1.3 million t, Canada #30, Australia #61) but the fishing-nation reputations burn lives fast.",
+    "Data checks pass: the table cites the FAO Yearbook 2025, there is no citation-needed tag, and Chile (2,144,900 t) leads Bangladesh (2,062,700 t). Capture includes freshwater fish, which 'wild fish' covers. Taiwan, the Faroes and Greenland are free, and 'fish', 'seafood', 'salmon' and 'alaska' give nothing away.",
+    "Closest in the bank is coastline-countries (6 shared answers, ran Nov 18). This one turns it around (a long coast is not a big catch), so it is not a weaker copy. It shares 4 answers with rice-countries (Blitz Dec 28)."
+  ],
+  "fixes": [
+    "Japan fact: Tsukiji's wholesale market closed in October 2018 and moved to Toyosu, but the fact still reads as though it is the hub ('one of the world's largest seafood markets'). Mention the move to Toyosu, or use a fact about Japan's catch.",
+    "Norway fact: 'world's largest producer of salmon' is about farmed salmon, which falls under Norway's 1,649,800 t of aquaculture, not the 2,356,000 t of wild catch shown. On a 'not fish farming' list it suggests the salmon counted. Use a fact about the wild catch (cod, herring, mackerel), or say the salmon is farmed and doesn't count here."
+  ]
+}

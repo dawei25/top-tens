@@ -1,0 +1,52 @@
+{
+  "New York": {
+    "text": "In 1900 New York became the first US city past 3 million: the first census since Brooklyn, Queens and Staten Island joined it in 1898.",
+    "source": "https://en.wikipedia.org/wiki/List_of_most_populous_cities_in_the_United_States_by_decade",
+    "evidence": "1900: First city in the US to surpass 3 million residents. This is the first census after the consolidation of New York City and County with Brooklyn/Kings County, western Queens County, and Richmond County. ... 1890: Brooklyn would be politically absorbed into New York City in 1898"
+  },
+  "Chicago": {
+    "text": "Chicago, Illinois, passed 1 million people and overtook Philadelphia as America's second city around 1890.",
+    "source": "https://en.wikipedia.org/wiki/List_of_most_populous_cities_in_the_United_States_by_decade",
+    "evidence": "1890: Third city in the US to reach 1 million. Chicago overtakes Philadelphia as the nation's second most populous city shortly after they both pass the 1 million mark."
+  },
+  "Philadelphia": {
+    "text": "Philadelphia, Pennsylvania, was the second US city to reach 1 million people, by the 1890 census.",
+    "source": "https://en.wikipedia.org/wiki/List_of_most_populous_cities_in_the_United_States_by_decade",
+    "evidence": "1890: Philadelphia, Pennsylvania, 1,046,964: Second city in the US to reach 1 million."
+  },
+  "St. Louis": {
+    "text": "Four years after this census, St. Louis, Missouri, hosted the World's Fair and the Olympics, the first Games outside Europe.",
+    "source": "https://en.wikipedia.org/wiki/St._Louis",
+    "evidence": "In 1904, the city hosted the World's Fair and the Olympics, becoming the first non-European city to host the games"
+  },
+  "Boston": {
+    "text": "Boston, Massachusetts, opened America's first subway in 1897, three years before this census.",
+    "source": "https://en.wikipedia.org/wiki/Boston",
+    "evidence": "Boston's many firsts include the nation's first public park (Boston Common, 1634), the first public school (Boston Latin School, 1635), and the first subway system (Tremont Street subway, 1897)"
+  },
+  "Baltimore": {
+    "text": "Baltimore, Maryland, was the second US city after New York to pass 100,000 people, in the 1840 census.",
+    "source": "https://en.wikipedia.org/wiki/List_of_most_populous_cities_in_the_United_States_by_decade",
+    "evidence": "1840: Baltimore, Maryland, 102,313: Second city in the US, after New York, to surpass 100,000."
+  },
+  "Cleveland": {
+    "text": "Cleveland, Ohio, kept climbing: by 1920 it was the fifth-largest US city, with 796,841 people.",
+    "source": "https://en.wikipedia.org/wiki/Cleveland",
+    "evidence": "By 1920 Cleveland had grown into a densely populated metropolis of 796,841, making it the fifth-largest city in the nation"
+  },
+  "Buffalo": {
+    "text": "A year after this census, Buffalo, New York, hosted the Pan-American Exposition, where President McKinley was assassinated.",
+    "source": "https://en.wikipedia.org/wiki/Buffalo,_New_York",
+    "evidence": "Buffalo hosted the 1901 Pan-American Exposition after the Spanish–American War ... At the exposition, President William McKinley was assassinated by anarchist Leon Czolgosz"
+  },
+  "San Francisco": {
+    "text": "1900 was the last time San Francisco, California, made the top 10, and its last census before the 1906 earthquake and fire.",
+    "source": "https://en.wikipedia.org/wiki/List_of_most_populous_cities_in_the_United_States_by_decade",
+    "evidence": "1900: San Francisco, California, 342,782: Last appearance in top 10. Last census before earthquake and fire."
+  },
+  "Cincinnati": {
+    "text": "1900 was the last census in which Cincinnati, Ohio, was among the 10 largest US cities.",
+    "source": "https://en.wikipedia.org/wiki/List_of_most_populous_cities_in_the_United_States_by_decade",
+    "evidence": "1900: Cincinnati, Ohio, 325,902: Last appearance in the top 10."
+  }
+}

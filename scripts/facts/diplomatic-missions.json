@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "China has no honorary consulates at all, and in 2015 it opened its largest embassy abroad in Pakistan.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_China",
+    "evidence": "Much like the US, the PRC does not have honorary consulates in other countries. In 2015, China opened its largest diplomatic mission in Pakistan."
+  },
+  "United States": {
+    "text": "The first US embassy anywhere was John Adams's own house in The Hague, when the Dutch recognized American independence in 1782.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_the_United_States",
+    "evidence": "On April 19, 1782, John Adams was received by the States General and the Dutch Republic as they were the first country, together with Morocco and France, to recognize the U.S. as an independent government. John Adams then became the first U.S. ambassador to the Netherlands and the house that he had purchased there, at Fluwelen Burgwal 18 in The Hague, became the first U.S. embassy in the world."
+  },
+  "Turkey": {
+    "text": "Turkey runs more consulates than any other country in the index: 93, two more than China or Spain.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_diplomatic_missions",
+    "evidence": "Turkey 252 145 93 12 2 ... China 274 173 91 8 2 ... Spain 218 116 91 10 1 (Total number of posts, Embassies/High Commissions, Consulates/Consulates-General, Permanent missions, Other representations); no other row has more than 91 consulates"
+  },
+  "Japan": {
+    "text": "Japan's first ambassadors to a Western country sailed to Spain in 1613.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_Japan",
+    "evidence": "The first Japanese ambassadors to a Western country travelled to Spain in 1613."
+  },
+  "France": {
+    "text": "France belongs to more international organizations than any other country. Its first envoys abroad went to the Swiss in 1522.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_France",
+    "evidence": "is a member of more multilateral organisations than any other country. France's permanent representation abroad began in the reign of Francis I, when in 1522 he sent a delegation to the Swiss."
+  },
+  "Russia": {
+    "text": "Short of money after 1992, Russia closed its embassies in seven countries, among them Sierra Leone, Liberia and Somalia.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_Russia",
+    "evidence": "After 1992, due to financial reasons, embassies in Freetown (Sierra Leone), Monrovia (Liberia), Maseru (Lesotho), Mogadishu (Somalia), Niamey (Niger), Ouagadougou (Burkina Faso), and Port Moresby (Papua New Guinea) were closed."
+  },
+  "United Kingdom": {
+    "text": "In other Commonwealth countries, Britain's embassies are called High Commissions, run by High Commissioners.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_the_United_Kingdom",
+    "evidence": "UK diplomatic missions to capitals of other Commonwealth of Nations member countries are known as High Commissions (headed by 'High Commissioners')."
+  },
+  "Germany": {
+    "text": "Besides its embassies and consulates, Germany has 337 honorary consuls, which are not counted among its posts.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_Germany",
+    "evidence": "In addition, there are 337 honorary consuls, which are not included in this list."
+  },
+  "Spain": {
+    "text": "Spain has almost as many consulates (91) as embassies (116), and more consulates than the United States (83).",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_diplomatic_missions",
+    "evidence": "Spain 218 116 91 10 1 ... United States 271 168 83 11 8 (Total number of posts, Embassies/High Commissions, Consulates/Consulates-General, Permanent missions, Other representations)"
+  },
+  "Brazil": {
+    "text": "Brazil has diplomatic relations with every other UN member. Its foreign ministry was founded by Emperor Pedro I in 1823.",
+    "source": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_of_Brazil",
+    "evidence": "The Ministry of Foreign Affairs of Brazil was established by Emperor Pedro I in 1823, shortly after the independence of Brazil. Brazil maintains diplomatic relations with all the other 192 member states of the United Nations"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "Hydra": {
+    "text": "Hydra is the longest constellation as well as the largest: it stretches over 100 degrees across the sky.",
+    "source": "https://en.wikipedia.org/wiki/Hydra_(constellation)",
+    "evidence": "Hydra is the largest of the 88 modern constellations, measuring 1303 square degrees, and also the longest at over 100 degrees."
+  },
+  "Virgo": {
+    "text": "Virgo is the largest constellation of the zodiac: the Sun takes 44 days to cross it, longer than any other.",
+    "source": "https://en.wikipedia.org/wiki/Virgo_(constellation)",
+    "evidence": "As the largest zodiac constellation, the Sun takes 44 days to pass through it, longer than any other."
+  },
+  "Ursa Major": {
+    "text": "The Big Dipper, or the Plough, is not a constellation: it is the seven main stars of Ursa Major, the Great Bear.",
+    "source": "https://en.wikipedia.org/wiki/Ursa_Major",
+    "evidence": "Ursa Major, also known as the Great Bear ... Ursa Major is primarily known from the asterism of its main seven stars, which has been called the \"Big Dipper\", \"the Wagon\", \"Charles's Wain\", or \"the Plough\", among other names."
+  },
+  "Cetus": {
+    "text": "Cetus is the sea monster of Greek myth that both Perseus and Heracles had to slay. In English it is sometimes called the whale.",
+    "source": "https://en.wikipedia.org/wiki/Cetus_(constellation)",
+    "evidence": "Cetus is a constellation, sometimes called 'the whale' in English. In Greek mythology, the Cetus was a large sea monster which both Perseus and Heracles needed to slay."
+  },
+  "Hercules": {
+    "text": "Hercules is big but faint: it is the largest of the 50 constellations with no star brighter than magnitude 2.5.",
+    "source": "https://en.wikipedia.org/wiki/Hercules_(constellation)",
+    "evidence": "It is the fifth-largest of the modern constellations and is the largest of the 50 which have no stars brighter than apparent magnitude +2.5."
+  },
+  "Eridanus": {
+    "text": "Eridanus is a river in the sky. Its brightest star, Achernar, is named \"the river's end\".",
+    "source": "https://en.wikipedia.org/wiki/Eridanus_(constellation)",
+    "evidence": "It is represented as a river. ... At its southern end is the magnitude 0.5 star Achernar, designated Alpha Eridani. ... whose traditional name means \"the river's end\"."
+  },
+  "Pegasus": {
+    "text": "51 Pegasi, a star in Pegasus, was the first Sun-like star found to have a planet.",
+    "source": "https://en.wikipedia.org/wiki/Pegasus_(constellation)",
+    "evidence": "51 Pegasi was the first Sun-like star discovered to have an exoplanet companion."
+  },
+  "Draco": {
+    "text": "Draco's star Thuban was the pole star from 3942 to 1793 BC, and Egypt's pyramids had passages lined up to see it.",
+    "source": "https://en.wikipedia.org/wiki/Draco_(constellation)",
+    "evidence": "Thuban (α Draconis) was the northern pole star from 3942 BC, when it moved farther north than Theta Boötis, until 1793 BC. The Egyptian Pyramids were designed to have one side facing north, with an entrance passage geometrically aligned so that Thuban would be visible at night."
+  },
+  "Centaurus": {
+    "text": "Centaurus holds Alpha Centauri, the nearest star system to ours, and more stars you can see with the naked eye than any other constellation (281).",
+    "source": "https://en.wikipedia.org/wiki/Centaurus",
+    "evidence": "Notable stars include Alpha Centauri, the nearest star system to the Solar System ... Centaurus has 281 stars above magnitude 6.5, meaning that they are visible to the unaided eye, the most of any constellation."
+  },
+  "Aquarius": {
+    "text": "Aquarius lies in a part of the sky called the Sea, beside other watery constellations: Cetus, Pisces and Eridanus.",
+    "source": "https://en.wikipedia.org/wiki/Aquarius_(constellation)",
+    "evidence": "It is found in a region often called the Sea due to its profusion of constellations with watery associations such as Cetus the whale, Pisces the fish, and Eridanus the river."
+  }
+}

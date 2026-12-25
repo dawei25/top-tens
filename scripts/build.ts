@@ -535,7 +535,7 @@ export async function readRows(topic: Topic): Promise<Row[]> {
           aliasSeeds: seeds.map(cleanName).filter((s) => s && s.length > 1),
           redirectTarget: target,
           link: nameCell.link,
-          tag: rowTag(yc >= 0 ? r[yc] : undefined, nameCell.link),
+          tag: rowTag(yc >= 0 ? r[yc] : undefined, nameCell.link, topic.commaTags),
           ...(numbered ? { part: { base, link: r[pc]?.link } } : {}),
           ...(ccol >= 0 ? { country: cellCountries(r[ccol], unknownCountries) } : {}),
           ...(year ? { year } : {}),
@@ -562,7 +562,8 @@ export async function readRows(topic: Topic): Promise<Row[]> {
     rows.push(article ? { ...row, redirectTarget: article, link: article, aliasSeeds: [...row.aliasSeeds, cleanName(article)] } : row);
     console.log(`     ${topic.id}: ${t.name} ${t.value}${t.year ? ` (${t.year})` : ""} from ${t.page ? `"${t.page}"` : "the page's text"} ("${t.says}")`);
   }
-  for (const name of Object.keys(topic.overrides ?? {})) {
+  for (const [name, o] of Object.entries(topic.overrides ?? {})) {
+    if (!parseValue(o.value, topic.signed)) continue; // "–": the row is meant to be left without a rank
     if (!rows.some((r) => r.name === (topic.rename?.[name] ?? name))) console.log(`warn ${topic.id}: override for "${name}", which is not a row`);
   }
   if (unknownCountries.size) console.log(`warn ${topic.id}: country cells naming no known country (gazetteer.ts): ${[...unknownCountries].join(", ")}`);
@@ -649,10 +650,12 @@ const qualifierOf = (title?: string) => title?.match(/\(([^()]+)\)$/)?.[1];
 
 /**
  * What tells a row apart from a namesake: the year in its article's qualifier ("(2019 film)"), else the qualifier
- * without the kind of work ("Queen" from "(Queen album)", "city", "Berlin"), else its Year column ("1994").
+ * without the kind of work ("Queen" from "(Queen album)", "city", "Berlin"), else its Year column ("1994"). With
+ * `commas` (topics.ts `commaTags`), a place's title after its comma counts as a qualifier: "Kansas" in "Kansas City,
+ * Kansas".
  */
-function rowTag(yearCell: Cell | undefined, link?: string): string | undefined {
-  const q = qualifierOf(link);
+export function rowTag(yearCell: Cell | undefined, link?: string, commas = false): string | undefined {
+  const q = qualifierOf(link) ?? (commas ? link?.match(/,\s*([^,()]+)$/)?.[1] : undefined);
   const who = q?.replace(/\s+(album|song|single|film|novel|book|video game|game|TV series)$/i, "");
   return q?.match(YEAR_IN)?.[0] ?? who ?? yearCell?.text.match(YEAR_IN)?.[0];
 }

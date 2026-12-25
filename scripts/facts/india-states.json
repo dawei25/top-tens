@@ -1,0 +1,52 @@
+{
+  "Uttar Pradesh": {
+    "text": "Uttar Pradesh has given India nine prime ministers, more than any other state.",
+    "source": "https://en.wikipedia.org/wiki/Uttar_Pradesh",
+    "evidence": "The state has provided nine of India's prime ministers, which is more than any other state"
+  },
+  "Maharashtra": {
+    "text": "A third of all Indian films are made in Maharashtra, most of them in Mumbai.",
+    "source": "https://en.wikipedia.org/wiki/Maharashtra",
+    "evidence": "Mumbai is the largest centre for film and television production and a third of all Indian films are produced in the state"
+  },
+  "Bihar": {
+    "text": "Buddhist tradition holds that the Buddha attained enlightenment at Bodh Gaya, in Bihar.",
+    "source": "https://en.wikipedia.org/wiki/Bihar",
+    "evidence": "According to Buddhist tradition, the Buddha attained enlightenment in Bodh Gaya at the Mahabodhi Temple, a UNESCO World Heritage Site"
+  },
+  "West Bengal": {
+    "text": "West Bengal runs from the Darjeeling hills in the Himalayas down to the Sundarbans on the Bay of Bengal.",
+    "source": "https://en.wikipedia.org/wiki/West_Bengal",
+    "evidence": "West Bengal includes the Darjeeling Himalayan hill region, the Ganges delta, the Rarh region, the coastal Sundarbans and the Bay of Bengal"
+  },
+  "Madhya Pradesh": {
+    "text": "Madhya Pradesh, nicknamed the Heart of India, has the country's largest reserves of diamonds and copper.",
+    "source": "https://en.wikipedia.org/wiki/Madhya_Pradesh",
+    "evidence": "Nickname: Heart of India ... Rich in mineral resources, Madhya Pradesh has the largest reserves of diamond and copper in India"
+  },
+  "Tamil Nadu": {
+    "text": "Tamil, Tamil Nadu's official language, was the first in India to be recognised as a classical language.",
+    "source": "https://en.wikipedia.org/wiki/Tamil_Nadu",
+    "evidence": "it is the home of the Tamils, who speak the Tamil language, the state's official language and the first to be recognised as a classical language in India"
+  },
+  "Rajasthan": {
+    "text": "Rajasthan is India's largest state by area, at 342,239 square kilometres.",
+    "source": "https://en.wikipedia.org/wiki/Rajasthan",
+    "evidence": "It is the largest Indian state by area and the seventh largest by population ... Area • Total342,239 km2 (132,139 sq mi) • Rank1st"
+  },
+  "Karnataka": {
+    "text": "Karnataka's capital, Bengaluru, is known as the Silicon Valley of India for its part in the country's IT industry.",
+    "source": "https://en.wikipedia.org/wiki/Karnataka",
+    "evidence": "The capital of the state, Bengaluru, is known as the Silicon Valley of India, for its immense contributions to the country's information technology sector"
+  },
+  "Gujarat": {
+    "text": "Gujarat has the longest coastline of any Indian state, about 2,340 kilometres.",
+    "source": "https://en.wikipedia.org/wiki/Gujarat",
+    "evidence": "Its coastline of about 2,340 km (1,450 mi) is the longest in the country, most of which lies on the Kathiawar peninsula"
+  },
+  "Andhra Pradesh": {
+    "text": "Andhra Pradesh was split in 2014. Counted with Telangana, the old state had 84.6 million people in 2011, enough for fifth place.",
+    "source": "https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_population",
+    "evidence": "2011 Census: Andhra Pradesh 49,577,103 + Telangana 35,003,674 = 84,580,777, between West Bengal (91,276,115, #4) and Madhya Pradesh (72,626,809, #5). Andhra Pradesh article: \"Previously was Undivided Andhra Pradesh; Bifurcation 2 June 2014\""
+  }
+}

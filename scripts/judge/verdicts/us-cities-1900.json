@@ -1,0 +1,49 @@
+{
+  "id": "us-cities-1900",
+  "judgedAt": "2026-12-25",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 7,
+  "scores": {
+    "recognizability": 4,
+    "curve": 4,
+    "fairness": 4,
+    "data": 4,
+    "fun": 4,
+    "blitzDepth": 5
+  },
+  "casual": {
+    "found": 7,
+    "livesLost": 5,
+    "guesses": 12
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 1,
+    "guesses": 11
+  },
+  "blitzCasual": {
+    "scored": 25,
+    "named": 30
+  },
+  "difficulty": 3,
+  "tags": [
+    "history",
+    "geography",
+    "united states",
+    "cities"
+  ],
+  "audience": "Americans and history buffs; anyone who knows US cities",
+  "summary": "US cities with a time-travel twist: the modern reflexes (Los Angeles, Houston) are wrong, and Buffalo, Cleveland and Cincinnati are right. Pittsburgh, New Orleans, Detroit and Washington just miss at #11 to #15. One figure to fix: Cleveland had 381,768 people, not 391,768.",
+  "reasons": [
+    "Casual American: 7 found, 5 lives lost (Los Angeles #36, Detroit #13, New Orleans #12, Pittsburgh #11, Washington #15), out of lives on guess 12. One who opens with Los Angeles and Houston also finds 7. A non-American who knows New York, Chicago, Boston and San Francisco finds 5. Fan 10/10 in 11 guesses, 1 lost (Pittsburgh). Crowd average about 5 to 5.5.",
+    "Plays nothing like us-cities, us-metros or us-counties: only New York, Chicago and Philadelphia are in another US top 10, and seven answers are in none. The year turns the modern reflex around: Sun Belt cities are wrong, Great Lakes and East Coast ports are right. But it is still a US-places list, and its Culture label means the category rotation won't keep it away from us-counties: put them at opposite ends of the week, or a week apart.",
+    "Lives feel fair. The ones that burn are real near misses (Pittsburgh is 4,286 behind Cincinnati; New Orleans, Detroit, Milwaukee and Washington are within 47,000 of #10). Modern cities cost a life only if they made the 1900 top 100, and the prompt says 1900 plainly. Los Angeles at #36 with 102,479 people is the best reveal on the list. Phoenix, Miami, Las Vegas and Brooklyn are free.",
+    "A non-American can reason part of the way (no Sun Belt; think ports, rivers and the Great Lakes) but can't tell Cleveland from Detroit or Buffalo from Milwaukee without knowing. That is why the casual score runs 5 to 7.",
+    "Data: Census Bureau figures (the page's ref 9), no citation-needed tags, so #10 and #11 are sourced. All ten facts name the state and agree with their evidence. Misspellings, nicknames and 'pittsburg' work, Kansas City and Portland offer both rows, and the subject words (city, usa, ohio, 1900) are free."
+  ],
+  "fixes": [
+    "Cleveland (#7) shows 391,768, a typo on both the '1900 United States census' and the 'by decade' list pages. The Census Bureau table those pages cite (ref 9, 'Population of the 100 Largest Cities and Other Urban Places in the United States: 1790 to 1990') gives 381,768, and so does the Cleveland article's population table (+46.1% on 1890's 261,353; 391,768 would be +49.9%). Override the value to 381,768 in scripts/topics.ts with a comment. The rank doesn't change (Baltimore 508,957 > Cleveland > Buffalo 352,387).",
+    "Low priority: three aliases on rank-11+ entries are redirects, not names of the city: 'The Vogue' (Indianapolis), 'Greenfield Estates' (Columbus), 'Denver East' (Denver). Each costs a life if typed. Add them to junkAliases here, and in us-cities if they appear there too."
+  ]
+}

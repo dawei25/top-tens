@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "When the potato reached China late in the Ming dynasty, it was first a delicacy of the imperial family.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
+    "evidence": "Following its introduction into China toward the end of the Ming dynasty, the potato immediately became a delicacy of the imperial family"
+  },
+  "India": {
+    "text": "One early record of potatoes in India is Edward Terry's account of a banquet at Ajmer for the British ambassador, Sir Thomas Roe.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
+    "evidence": "In India, Edward Terry mentioned the potato in his travel accounts of the banquet at Ajmer by Asaph Khan to Sir Thomas Roe, the British Ambassador in 1675"
+  },
+  "Ukraine": {
+    "text": "Ukraine grew more potatoes in 2022 than Russia or the United States, despite the war.",
+    "source": "https://ourworldindata.org/grapher/potato-production",
+    "evidence": "FAOSTAT 2022, potato production (tonnes): Ukraine 20,899,210; Russia 18,887,678; United States 18,236,860"
+  },
+  "Russia": {
+    "text": "Russians grew potatoes only in garden plots until the grain failure of 1838 to 1839 sent them into the fields.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
+    "evidence": "Although potatoes had become widely familiar in Russia by 1800, they were confined to garden plots until the grain failure in 1838–39 persuaded peasants and landlords in central and northern Russia to devote their fallow fields to raising potatoes"
+  },
+  "United States": {
+    "text": "Two thirds of the United States' potatoes come from five states: Idaho, Washington, Oregon, Colorado and Maine.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
+    "evidence": "two-thirds of the crop comes from Idaho, Washington, Oregon, Colorado, and Maine"
+  },
+  "Germany": {
+    "text": "Frederick the Great of Prussia ordered his farmers to grow potatoes in 1756, against their doubts.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
+    "evidence": "In the German lands, Frederick the Great, king of Prussia, strove successfully to overcome farmers' skepticism about the potato, and in 1756 he issued an official proclamation mandating its cultivation"
+  },
+  "Bangladesh": {
+    "text": "British traders brought the potato to Bengal, where it took the name alu.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
+    "evidence": "British traders introduced potatoes to Bengal as a root crop, alu"
+  },
+  "France": {
+    "text": "In 1774 the French physician Antoine Parmentier published a study showing how nourishing the potato is.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_potato",
+    "evidence": "French physician Antoine Parmentier studied the potato intensely and in Examen chymique des pommes de terres (\"Chemical examination of potatoes\") (Paris, 1774) showed their enormous nutritional value"
+  },
+  "Pakistan": {
+    "text": "Pakistan's potato harvest doubled in six years, from 4.0 million tonnes in 2016 to 7.9 million in 2022.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_potato_production",
+    "evidence": "Pakistan | 7,936,884 (2022) | 5,872,960 (2021) | 4,552,656 (2020) | 4,869,312 (2019) | 4,591,776 (2018) | 3,852,897 (2017) | 3,977,595 (2016)"
+  },
+  "Egypt": {
+    "text": "Egypt grows more potatoes than any other country in Africa: 7.2 million tonnes in 2022, against Algeria's 4.3 million.",
+    "source": "https://ourworldindata.org/grapher/potato-production",
+    "evidence": "FAOSTAT 2022, potato production (tonnes): Egypt 7,210,464; Algeria 4,321,830; Ethiopia 4,186,455; South Africa 2,532,217 (no other African country above 2 million)"
+  }
+}
