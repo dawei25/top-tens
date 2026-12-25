@@ -1063,5 +1063,12 @@
   "category": "Oddball",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "constellations",
+  "title": "Largest constellations",
+  "category": "Science",
+  "blitz": true,
+  "debut": true
  }
 ]

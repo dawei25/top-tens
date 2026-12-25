@@ -8287,6 +8287,67 @@ export const TOPICS: Topic[] = [
       "Kobayashi",
     ],
   },
+  // Dec 25: candidates for the week of Jan 4. Dropped before building: countries by sheep and by cattle (Wikipedia has
+  // no such list; the Sheep article's FAO 2021 box is a top 10), IKEA stores by country (no table: the IKEA article
+  // writes "Current stores" inside its first-openings timeline, several countries to a cell, each count cited on its
+  // own with no common date, and #10 Japan leads #11 the Netherlands by one store) and hotel companies by rooms (the
+  // rooms ranking on List of chained-brand hotels is a top 10 with no date; its full table's counts are of other
+  // years: Jin Jiang 1,439,756 rooms in the ranking, 235,500 in the table).
+  {
+    id: "constellations",
+    debut: true,
+    category: "Science",
+    title: "Largest constellations",
+    noun: "constellations",
+    prompt: "Name the 10 largest constellations, by how much of the sky they cover (of the IAU's 88)",
+    page: "IAU designated constellations by area",
+    // The IAU's 88, by the area inside their official boundaries (square degrees of the whole sky's 41,253). #10
+    // Aquarius (979.854) leads #11 Ophiuchus (948.340) by 31.5; Leo (#12, 946.964) is next.
+    tables: [0],
+    name: "Constellation",
+    value: "sq. deg.",
+    // Ranked by square degrees, shown as the table's share of the whole sky ("3.16%"), which reads at a glance.
+    shownCol: 5,
+    shownAs: /^(\d+\.\d+%)$/,
+    metric: "Share of the whole sky",
+    unit: " sq. deg.",
+    dataAsOf: "the IAU boundaries (1930)",
+    fullPool: "all 88 constellations the IAU recognizes",
+    // English names the IAU list gives ("great bear", "water-bearer", "sea monster") and the zodiac's usual spellings.
+    // Not the one-word meanings that are plain words ("dragon", "whale", "lion", "virgin").
+    aliases: {
+      // "Commonly represented as a water snake" (Hydra's article); Hydrus is the lesser one.
+      Hydra: ["Water Snake"],
+      "Ursa Major": ["Great Bear"],
+      "Ursa Minor": ["Little Bear", "Lesser Bear"],
+      Cetus: ["Sea Monster"],
+      Aquarius: ["Water Bearer", "Water-bearer"],
+      Pegasus: ["Winged Horse"],
+      Eridanus: ["River Eridanus"],
+      Hydrus: ["Lesser Water Snake"],
+      Scorpius: ["Scorpio"],
+      Capricornus: ["Capricorn"],
+      "Canis Major": ["Great Dog", "Greater Dog"],
+      "Canis Minor": ["Little Dog", "Lesser Dog"],
+      Crux: ["Southern Cross"],
+      "Corona Borealis": ["Northern Crown"],
+      "Corona Australis": ["Southern Crown"],
+      "Piscis Austrinus": ["Southern Fish"],
+      "Triangulum Australe": ["Southern Triangle"],
+    },
+    // Redirects that name a star, a meteor shower, an asterism or a plain word ("Virgin"), not the constellation.
+    junkAliases: [
+      "Virgin", "Hydrae", "Great and Little Bear", "Delaware Diamond", "TYC 3429-697-1", "DH Ursae Majoris",
+      "Alpha Ursae Majorids", "Alpha Ursa Majorids", "AA Ceti", "Keystone", "Nu Eridanids", "Omicron Eridanids",
+      "USNOA2 0750-21400328",
+    ],
+    // Asterisms (star patterns inside or across constellations) and other sky objects players name: real names, free
+    // and said plainly, never their constellation. The Big Dipper is part of Ursa Major, not Ursa Major.
+    knownNames: [
+      "Big Dipper", "Plough", "The Plough", "Little Dipper", "Orion's Belt", "Summer Triangle", "Winter Triangle",
+      "Great Square of Pegasus", "Pleiades", "Seven Sisters", "Hyades", "Milky Way", "Andromeda Galaxy",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */
