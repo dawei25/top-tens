@@ -2,6 +2,39 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-25, weekly lineup (Jan 4-10), proposed
+
+- Supabase is still paused (its address doesn't resolve): no notes, ratings or misses for a third week. Fathom runs to
+  Jan 12, so the Jan 1 run extends it.
+- The pool held four ready dailies (us-counties, italy-cities, tech-companies, film-directors) and state-capitals,
+  whose fix was in. One data round built six lists and refreshed film-directors with Avengers: Doomsday (the same ten;
+  the Russos $86 million behind Nolan, so it is refetched on the Jan 1 run). Four ideas dropped at build: sheep and
+  cattle by country, IKEA stores, hotel companies (no usable table). Judged: diplomatic-missions, us-cities-1900 and
+  fish-countries daily lists; potato-countries fix-first, then fixed (FAO revised its 2022 figures and Egypt is #10,
+  not the Netherlands); constellations (a casual player finds 2) and india-states (5 outside India) free play.
+- Coverage audit of the three new dailies: us-cities-1900 95 of 97 blind guesses as expected, diplomatic-missions 103
+  of 103, fish-countries 97 of 98. Data fixes: Cleveland's 1900 census figure (a typo on two Wikipedia pages), junk
+  aliases on us-cities-1900, Japan's and Norway's facts on fish-countries, Turkey's on diplomatic-missions.
+- Matcher: "united state" found nothing on every list with the United States (generic words that together are one
+  slip from a whole name are now that name, to confirm), and seas named after places read as the place
+  ("philippine sea" offered the Philippines at #13 on fish-countries, a life). Rows in docs/IMPROVE.md; JUDGE.md has a
+  fourth data check, for figures a source revises (the potato bug).
+- Old vs new matching on every list (307,000 guesses, 12,890 changed): no top-10 answer newly given away. "Dutch East
+  Indies" now finds Indonesia, not the Netherlands. The new list's city forms ("Baltimore, Maryland") became known
+  names, so a few odd guesses that offered a place to confirm are free now. One loss queued for the next lexicon
+  retrain: us-cities-1900's redirect "Cincinatti" became a name of its own, and three misspellings stopped offering
+  the Cincinnati Reds (free, no life). A matcher fallback for it changed 3,525 guesses, many against the natural
+  reading, and was dropped.
+- Two full verifies failed at the same step of reroll.e2e.cjs (phone): after Roll new list it found no guess input.
+  Alone the spec passed every time, and all 120 random-play lists open fine on a phone. A race in the spec: it waited
+  for GIVE UP, which the old game still showed while the next list loaded, so it measured the Loading screen under a
+  busy suite (reproduced by slowing puzzle loads). Fixed in the spec, test only: it waits for the old game to go
+  first. The frontend agent may prefer a list id on the game screen, as Blitz and Past runs have.
+- Proposed: us-counties, film-directors, fish-countries, italy-cities, diplomatic-missions, tech-companies,
+  us-cities-1900. Spares: potato-countries, state-capitals, anime-films, f1-wins-by-country. Doc sent with a push;
+  Sunday Dec 27 18:00 HKT fallback set. Asked again whether he wants to keep approving each week (four fallbacks in
+  a row).
+
 ## 2026-12-20, weekly lineup (Dec 28 to Jan 3), Sunday fallback
 
 - No answer from the owner by Sun Dec 20 18:00 HKT (the doc is unchanged, no comments, no reply in chat): scheduled
