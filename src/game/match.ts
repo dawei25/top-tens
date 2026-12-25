@@ -701,6 +701,12 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   };
   if (words.every(aboutList) && !words.every(smallNumber)) {
     if (strong.length) return fits(strong, false);
+    // Generic words that together are one slip from a whole name are that name, to confirm: "united state" is the
+    // United States (coverage audit, Dec 25: it found nothing on any country list). One word alone stays a category.
+    // The slip falls in a word of four letters or more: "las city" is not "LA City" (Los Angeles).
+    const slip = (c: Candidate) => Math.min(c.pair[0].length, c.pair[1].length) >= 4;
+    const whole = words.filter((w) => !smallNumber(w)).length > 1 ? candidates.filter((c) => !c.viaWord && c.dist === 1 && slip(c) && !c.entry.elsewhere) : [];
+    if (whole.length === 1) return resolve(whole[0], true);
     const fit = fitCount();
     return { kind: "unknown", junk: false, ...(fit > 1 || (category && fit > 0) ? { vague: fit } : {}) };
   }
@@ -805,8 +811,12 @@ function judgeReading(raw: string, guess: string, puzzle: Puzzle, found: Set<num
   const slipDist = ownName
     ? Math.min(...candidates.filter((c) => c.dist <= 2 && [c.entry.name, ...c.entry.aliases].some((n) => isSlipOf(guess, n, lex))).map((c) => c.dist))
     : Infinity;
+  // A body of water named after a place is no slip of the place: "japan sea" is not "japanese" (Japan), "philippine
+  // sea" not the Philippines (coverage audit, Dec 25, fish-countries).
+  const water = watersList(puzzle) && guess.split(" ").some((w) => WATERS.has(w));
   const close = candidates.filter((c) => {
     if (c.entry.elsewhere) return false;
+    if (water && !formsOf(c.entry).forms.some((f) => f.split(" ").some((w) => WATERS.has(w)))) return false;
     if (ownName && c.dist !== slipDist) return false;
     // A misspelling the bank stores finds its own entry, a plain word or someone's name though it is: "lily" is Lilly.
     if (c.dist <= 2 && [c.entry.name, ...c.entry.aliases].some((n) => isSlipOf(guess, n, lex))) return true;
@@ -1395,6 +1405,12 @@ const QUALIFIERS = new Set(
  * is another player on the list) and "seven nation army" is not Seven. Words that say what kind of thing it is don't
  * count ("baby shark song").
  */
+const WATERS = new Set("sea seas ocean oceans bay gulf strait straits channel current river rivers lake lakes sound".split(" "));
+const PLACE_ROWS = /\b(countries|states|territories|provinces|nations|capitals)$/;
+/** A list of places that are not bodies of water: there "x sea" or "x river" names the water, not the place. */
+function watersList(puzzle: Puzzle): boolean {
+  return (placeList(puzzle) || PLACE_ROWS.test(normalize(puzzle.noun ?? ""))) && ![...subjectWords(puzzle.noun)].some((w) => WATERS.has(w));
+}
 function leadingName(guess: string, puzzle: Puzzle, lex?: Lexicon): Entry | undefined {
   const entries = [...puzzle.answers, ...puzzle.extras];
   const words = guess.split(" ");
@@ -1402,9 +1418,13 @@ function leadingName(guess: string, puzzle: Puzzle, lex?: Lexicon): Entry | unde
   const numbersOf = (s: string) => digitsOf(numbersAsDigits(s)).split(" ");
   // What the list is about says nothing about who made it: "french language", "citadel hedge fund", "wicked broadway".
   const subject = subjectWords(puzzle.noun);
+  // On a list of places, a place's name followed by a body of water names the water: "indian ocean" is not India,
+  // "philippine sea" not the Philippines (coverage audit, Dec 25, fish-countries). Not on a list of waters.
+  const waters = watersList(puzzle);
   for (let k = words.length - 1; k >= 1; k--) {
     const head = words.slice(0, k).join(" ");
     if (words.slice(0, k).every((w) => GENERIC.has(w))) continue;
+    if (waters && words.slice(k).some((w) => WATERS.has(w))) continue;
     // A short name ("u2", "bts") counts only to pick among the entries it shares by the rest ("u2 vertigo").
     const short = head.replace(/ /g, "").length < 4;
     // A number after the name names a different one: "frozen 3" is not Frozen, "bridgerton 2" not its first season,

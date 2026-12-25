@@ -405,6 +405,40 @@ describe("coverage audit: matching rules", () => {
   ])("%s: %s gives no answer away", (id, guess) => {
     expect(judge(id, guess).kind).toBe("unknown");
   });
+  // Every word a generic one ("united", "state"), but together one slip from a whole name: a name to confirm, not a
+  // category (coverage audit, Dec 25: "united state" found nothing on any country list).
+  it.each([
+    ["countries-gdp", "united state", "United States"],
+    ["countries-gdp", "the united state", "United States"],
+    ["countries-population", "united state", "United States"],
+  ])("%s: %s is %s to confirm", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ kind: expect.stringMatching(/correct|near/), entry: expect.objectContaining({ name }), corrected: true });
+  });
+  it.each([
+    ["countries-gdp", "united"],
+    ["countries-gdp", "state"],
+    ["us-states-population", "united state"],
+    ["us-states-population", "new state"],
+  ])("%s: %s alone still names nothing", (id, guess) => {
+    expect(judge(id, guess).kind).not.toMatch(/correct|near/);
+  });
+  // A body of water named after a place names the water, not the place (coverage audit, Dec 25, fish-countries:
+  // "philippine sea" offered the Philippines, "japan sea" Japan by a slip of "japanese").
+  it.each([
+    ["countries-gdp", "philippine sea"],
+    ["countries-gdp", "japan sea"],
+    ["countries-gdp", "irish sea"],
+    ["coastline-countries", "norwegian sea"],
+    ["coastline-countries", "peru current"],
+  ])("%s: %s is no country", (id, guess) => {
+    expect(judge(id, guess).kind).toBe("unknown");
+  });
+  it.each([
+    ["lakes", "lake superior", "Lake Superior"],
+    ["rivers", "nile river", "Nile"],
+  ])("%s: %s still counts on a list of waters", (id, guess, name) => {
+    expect(judge(id, guess)).toMatchObject({ entry: expect.objectContaining({ name: expect.stringContaining(name.split(" ").pop()!) }) });
+  });
   it("deadliest-animals: a row's own name still counts", () => {
     expect(judge("deadliest-animals", "tsetse fly")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Tsetse flies" }) });
     expect(judge("deadliest-animals", "assassin bug")).toMatchObject({ kind: "correct", entry: expect.objectContaining({ name: "Assassin bugs" }) });
