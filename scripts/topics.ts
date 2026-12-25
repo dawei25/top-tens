@@ -8523,7 +8523,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "india-states",
-    debut: true,
+    // Free play, not a daily (list judge, Dec 25).
     category: "Geography",
     title: "Most populous states of India",
     noun: "states and union territories",
@@ -8554,6 +8554,10 @@ export const TOPICS: Topic[] = [
       "Koli Geet", "Special Grade Municipalities", "Selection Grade Municipalities", "Special Grade Municipalitie",
       "Selection Grade Municipalitie", "West Bengal Legislature", "Gujarati Hindus", "Gujarati Hindu", "Telugu Hindu",
       "Telugu Hindus", "AD",
+      // Parts of a state, not names for it (list judge, Dec 25).
+      "Eastern Madhya Pradesh", "Gujarat Division", "Western Gujarat", "Eastern Gujarat", "East Gujarat", "West Gujarat",
+      "Western Rajasthan", "West Rajasthan", "Eastern Rajasthan", "East Rajasthan", "South Rajasthan",
+      "Southern Rajasthan", "North Rajasthan", "Northern Rajasthan", "Western Bengal",
     ],
   },
 ];

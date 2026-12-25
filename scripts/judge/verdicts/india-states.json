@@ -1,0 +1,27 @@
+{
+  "id": "india-states",
+  "judgedAt": "2026-12-25",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 3,
+  "scores": { "recognizability": 3, "curve": 3, "fairness": 3, "data": 4, "fun": 3, "blitzDepth": 4 },
+  "casual": { "found": 7, "livesLost": 5, "guesses": 12 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 11 },
+  "blitzCasual": { "scored": 15, "named": 16 },
+  "difficulty": 3,
+  "tags": ["geography", "population", "india"],
+  "audience": "Indian players and geography fans",
+  "summary": "Clean census data, but it splits the crowd. Indian players clear it without losing a life, while Western players burn their lives on Kerala, Goa, Punjab, Delhi and Kashmir and finish anywhere from 3 to 7. Fine for free play, not a daily.",
+  "reasons": [
+    "A Western casual who follows the news found 7 (Uttar Pradesh, Maharashtra, Rajasthan, Tamil Nadu, West Bengal, Bihar, Gujarat) and lost all 5 lives on Kerala #13, Punjab #16, Goa #27, Delhi #19 and Kashmir #20. Type those famous names first, as many Western players will, and the game ends at 3. Expected: about 5 for a Western player, 9 to 10 for an Indian one.",
+    "An Indian casual found 10/10 in 10 guesses without losing a life, and the fan lost one life on Telangana #12. For them it is school knowledge, so it's too easy.",
+    "Recognizability 3: most Western adults can't come up with Madhya Pradesh, Karnataka or Andhra Pradesh on their own, and five of the states they do know cost a life.",
+    "The 2011 census works because the prompt says so. The page's 2023 and 2024 columns keep the same ten with Odisha at #11. Only the order changes: Bihar passes Maharashtra for #2, Rajasthan passes Tamil Nadu, Gujarat passes Karnataka.",
+    "Same country, same 2011 census and same measure as india-cities, which is already in free play. Delhi goes from a #2 gimme there to a #19 trap here."
+  ],
+  "fixes": [
+    "The list goes to free play: drop `debut: true` from the india-states topic in scripts/topics.ts, or it waits out of random play for good.",
+    "Karnataka's fact says Bengaluru \"has over 15 million residents\" and gives no measure, while india-cities in the same game shows Bengaluru at 8,443,675 (city proper, 2011). Use a fact without a figure, or say it is a metro-area estimate if the source does.",
+    "Optional cleanup, harmless in play: top-10 aliases that are regions or captions rather than names of the state (Eastern Madhya Pradesh, Gujarat Division, Western/Eastern/Northern/Southern Rajasthan and Western/Eastern/East/West Gujarat, \"West Bengal, Kolkata\", Tamil India, Tamland)."
+  ]
+}
