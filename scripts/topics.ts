@@ -8507,6 +8507,9 @@ export const TOPICS: Topic[] = [
     // Countries the table leaves out that do fish (Taiwan, Gaza's fishermen): no figure, so free rather than
     // "none recorded".
     skip: ["World total (2023)", "Taiwan", "Palestine", "Kosovo", ...DEPENDENCIES],
+    // The colony's name reaches Indonesia, as Burma and Ceylon reach theirs; it offered the Netherlands (#47), which
+    // cost a life (audit, Dec 25).
+    aliases: { Indonesia: ["Dutch East Indies"] },
     universe: "countries",
   },
   {
