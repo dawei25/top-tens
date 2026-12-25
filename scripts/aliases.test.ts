@@ -2226,10 +2226,11 @@ describe("aliases as built: what players type", () => {
       // Metro employment areas among the redirects; the prefecture's capital is in the note on Okinawa City.
       ["japan-cities", "kobe mea", "correct? Kobe"],
       // A constellation's name is no star: its Flamsteed-numbered redirects ("16 Boötes") are gone. The Bayer names stay.
-      ["brightest-stars", "bootes", "unknown"],
-      ["brightest-stars", "boötes", "unknown"],
+      // Since constellations (Dec 25) the lexicon knows the names: free known names, still no star.
+      ["brightest-stars", "bootes", "known"],
+      ["brightest-stars", "boötes", "known"],
       ["brightest-stars", "bootis", "unknown"],
-      ["brightest-stars", "auriga", "unknown"],
+      ["brightest-stars", "auriga", "known"],
       ["brightest-stars", "alpha bootis", "correct Arcturus"],
       ["brightest-stars", "alpha aurigae", "correct Capella"],
       // A match redirect is no name of Messi; a city or a first name alone is no one's surname alias, only a choice.
