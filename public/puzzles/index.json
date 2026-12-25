@@ -1097,5 +1097,12 @@
   "category": "Business",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "india-states",
+  "title": "Most populous states of India",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
  }
 ]

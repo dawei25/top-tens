@@ -8478,6 +8478,41 @@ export const TOPICS: Topic[] = [
     skip: ["World total (2023)", "Taiwan", "Palestine", "Kosovo", ...DEPENDENCIES],
     universe: "countries",
   },
+  {
+    id: "india-states",
+    debut: true,
+    category: "Geography",
+    title: "Most populous states of India",
+    noun: "states and union territories",
+    prompt: "Name the 10 most populous states and union territories of India (2011 census, in today's borders)",
+    page: "List of states and union territories of India by population",
+    // The 2011 census, the last India has held, by today's states (Andhra Pradesh without Telangana, which split off in
+    // 2014). Not the table's 2024 column: UIDAI figures that disagree with its 2023 one by half for Puducherry and for
+    // Dadra and Nagar Haveli and Daman and Diu. #10 Andhra Pradesh (49,577,103) leads #11 Odisha (41,974,219) by 7.6
+    // million; Telangana (#12, 35,003,674) is next.
+    tables: [0],
+    name: "State or Union Territory",
+    value: "2011 Census",
+    metric: "Population (2011 census)",
+    dataAsOf: "2011",
+    skip: ["India", "Total"],
+    // Ranks 11+ have no redirects in the cache: their old official names, from their articles ("Orissa" redirects
+    // to Odisha; Uttaranchal "the official name until 2007"; Puducherry "formerly known as Pondicherry"), and Delhi's
+    // name in the table's own text.
+    aliases: {
+      Odisha: ["Orissa"],
+      Uttarakhand: ["Uttaranchal"],
+      Puducherry: ["Pondicherry"],
+      Delhi: ["National Capital Territory of Delhi", "NCT of Delhi"],
+    },
+    // Not names of a state: a song form, town grades, a legislature, religious groups, and "ad", a plain word.
+    // "UP" and "MP" stay, the way Indians write the two states.
+    junkAliases: [
+      "Koli Geet", "Special Grade Municipalities", "Selection Grade Municipalities", "Special Grade Municipalitie",
+      "Selection Grade Municipalitie", "West Bengal Legislature", "Gujarati Hindus", "Gujarati Hindu", "Telugu Hindu",
+      "Telugu Hindus", "AD",
+    ],
+  },
 ];
 
 /** Table indexes from..to, inclusive. */

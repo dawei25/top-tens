@@ -3181,6 +3181,13 @@ describe("aliases as built: what players type", () => {
       ["constellations", "sea goat", /^near Capricornus$/],
       // diplomatic-missions: a country the Lowy index leaves out is free, not a life.
       ["diplomatic-missions", "egypt", /^known$/],
+      // fish-countries: Taiwan fishes but the FAO table leaves it out: free, not "none recorded".
+      ["fish-countries", "taiwan", /^(unknown|known)$/],
+      // india-states: old official names count; "ad" is a plain word, not Andhra Pradesh; "UP" is how Indians write it.
+      ["india-states", "orissa", /^near Odisha$/],
+      ["india-states", "pondicherry", /^near Puducherry$/],
+      ["india-states", "ad", /^(unknown|known)$/],
+      ["india-states", "up", /^correct Uttar Pradesh$/],
     ])("%s: %s", (id, guess, want) => {
       expect(read(id, guess)).toMatch(want);
     });
