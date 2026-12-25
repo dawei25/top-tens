@@ -3148,6 +3148,43 @@ describe("aliases as built: what players type", () => {
       expect(read(id, guess)).toBe(want);
     });
   });
+  describe("list judges, Dec 25", () => {
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it("us-cities-1900 shows Cleveland's census figure, not the pages' typo (391,768)", () => {
+      expect(entry("us-cities-1900", "Cleveland")?.value).toBe("381,768");
+      expect(entry("us-cities-1900", "Cleveland")?.rank).toBe(7);
+    });
+    it.each([
+      // A building, an area and a school were redirects to Indianapolis, Columbus and Denver: each cost a life.
+      ["us-cities-1900", "the vogue", /^(unknown|known)$/],
+      ["us-cities-1900", "greenfield estates", /^(unknown|known)$/],
+      // A school's name now asks "did you mean Denver?" before it counts, instead of costing a life at once.
+      ["us-cities-1900", "denver east", /^(?!near Denver$|correct).*/],
+      // Two cities of one name are both answers (`commaTags`); the plain name offers both.
+      ["us-cities-1900", "kansas city", /^choose /],
+      ["us-cities-1900", "portland maine", /^near Portland \(Maine\)$/],
+      // Brooklyn had joined New York in 1898: free.
+      ["us-cities-1900", "brooklyn", /^(unknown|known)$/],
+      // constellations: an asterism is free, never its constellation; the English names the articles give.
+      ["constellations", "big dipper", /^known$/],
+      ["constellations", "plough", /^known$/],
+      ["constellations", "water carrier", /^correct Aquarius$/],
+      ["constellations", "serpent bearer", /^near Ophiuchus$/],
+      ["constellations", "sea goat", /^near Capricornus$/],
+      // diplomatic-missions: a country the Lowy index leaves out is free, not a life.
+      ["diplomatic-missions", "egypt", /^known$/],
+    ])("%s: %s", (id, guess, want) => {
+      expect(read(id, guess)).toMatch(want);
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {

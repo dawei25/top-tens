@@ -8401,6 +8401,15 @@ export const TOPICS: Topic[] = [
     // Two names are two cities each: Kansas City (#22 Missouri, #76 Kansas) and Portland (#42 Oregon, #78 Maine).
     // Each is an answer with its state in brackets (`commaTags`); "kansas city" and "portland" offer both.
     commaTags: true,
+    // Both Wikipedia pages have 391,768, a typo (list judge, Dec 25): the Census Bureau table they cite (Population of
+    // the 100 Largest Cities and Other Urban Places in the United States: 1790 to 1990) and Cleveland's own article
+    // give 381,768, 46.1% up on 1890's 261,353. Still #7 (Baltimore 508,957, Buffalo 352,387).
+    overrides: {
+      Cleveland: {
+        value: "381,768",
+        source: "Cleveland's article, population table: \"1900 381,768\" (the Census Bureau's 1790 to 1990 table, the census pages' own source)",
+      },
+    },
     // us-cities' junk, and redirects naming a railway, an office, a group, a song, a person, residents, a district,
     // a metro area or a description, not the city.
     junkAliases: [
@@ -8415,6 +8424,8 @@ export const TOPICS: Topic[] = [
       "Black Protestant immigration to Baltimore", "African Protestant immigration to Baltimore", "Poznan, Ohio",
       "Buffalonian", "Downtown Buffalo, New York", "Ice boom", "San francisco radio stations", "San Franciscan",
       "San Franciscans", "Cincinnati Rap", "Cincinnati sister cities", "Mathias Denman", "Don't Trash the 'Nati",
+      // A building, an area and a school among ranks 11+ (list judge, Dec 25): each cost a life if typed.
+      "The Vogue", "Greenfield Estates", "Denver East",
     ],
   },
 ];
