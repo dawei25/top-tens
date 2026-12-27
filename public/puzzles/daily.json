@@ -454,5 +454,47 @@
   "date": "2027-01-03",
   "id": "africa-area",
   "blitz": "world-heritage-countries"
+ },
+ {
+  "n": 77,
+  "date": "2027-01-04",
+  "id": "us-counties",
+  "blitz": "mcdonalds-countries"
+ },
+ {
+  "n": 78,
+  "date": "2027-01-05",
+  "id": "film-directors",
+  "blitz": "skyscraper-cities"
+ },
+ {
+  "n": 79,
+  "date": "2027-01-06",
+  "id": "fish-countries",
+  "blitz": "spotify-songs"
+ },
+ {
+  "n": 80,
+  "date": "2027-01-07",
+  "id": "italy-cities",
+  "blitz": "retailers"
+ },
+ {
+  "n": 81,
+  "date": "2027-01-08",
+  "id": "diplomatic-missions",
+  "blitz": "us-states-area"
+ },
+ {
+  "n": 82,
+  "date": "2027-01-09",
+  "id": "tech-companies",
+  "blitz": "instagram"
+ },
+ {
+  "n": 83,
+  "date": "2027-01-10",
+  "id": "us-cities-1900",
+  "blitz": "landlocked-countries"
  }
 ]

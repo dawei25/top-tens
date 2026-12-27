@@ -98,6 +98,13 @@ measure of how well the picks match his taste.
 | Dec 28 | Fri 1 | traded-currencies / world-cities | no answer, scheduled as proposed | new list; New Year's Day; casual 8 |
 | Dec 28 | Sat 2 | oldest-presidents / farm-products | no answer, scheduled as proposed | the spare held since Dec 13; a hard day (casual 6) |
 | Dec 28 | Sun 3 | africa-area / world-heritage-countries | no answer, scheduled as proposed | casual 8. Spares: us-counties, state-capitals. His answer on whether he still wants to approve each week: none yet |
+| Jan 4 | Mon 4 | us-counties / mcdonalds-countries | no answer, scheduled as proposed | Sun Dec 27 18:00 HKT fallback (the lineup went out Fri Dec 25; no doc edits or comments); held since Dec 13; casual 7 |
+| Jan 4 | Tue 5 | film-directors / skyscraper-cities | no answer, scheduled as proposed | rebuilt Dec 25 with Avengers: Doomsday; refetch on the Jan 1 run (REBUILD_QUEUE); casual 8 |
+| Jan 4 | Wed 6 | fish-countries / spotify-songs | no answer, scheduled as proposed | new list; casual 6 to 7 |
+| Jan 4 | Thu 7 | italy-cities / retailers | no answer, scheduled as proposed | two weeks after germany-cities (Dec 24); casual 8 |
+| Jan 4 | Fri 8 | diplomatic-missions / us-states-area | no answer, scheduled as proposed | new list; the weakest pick (mostly big powers), late in the week as its judge asked; casual 8 |
+| Jan 4 | Sat 9 | tech-companies / instagram | no answer, scheduled as proposed | five weeks after market-cap-peak; casual 7 |
+| Jan 4 | Sun 10 | us-cities-1900 / landlocked-countries | no answer, scheduled as proposed | new list; the other US list, opposite end of the week from us-counties; casual 7 (5 outside the US). Spares: potato-countries, state-capitals, anime-films, f1-wins-by-country. His answer on whether he still wants to approve each week: none yet (fifth fallback in a row) |
 
 Players' signals (not the owner's): painters (Nov 17 daily) drew one note and one down, too hard: "obscure for the
 average player; free play, not a daily". One player, so logged, not acted on; judges should weigh it for art lists.

@@ -2,6 +2,17 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2026-12-27, weekly lineup (Jan 4-10), Sunday fallback
+
+- No answer from the owner by Sun Dec 27 18:00 HKT (the doc is unchanged, no comments, nothing in chat about the
+  lineup): scheduled as proposed, n=77 to 83. The fifth lineup in a row to go in at the fallback; his answer on
+  whether he still wants to approve each week is still open.
+- The Blitz fill took no spare or held list: mcdonalds-countries, skyscraper-cities, spotify-songs, retailers,
+  us-states-area, instagram, landlocked-countries (all reruns).
+- Supabase is back: the owner resumed the project after Dec 25 (it had been paused since about Dec 6). The
+  keep-alive's call answers, the auth server is healthy and the Google provider is on; notes, ratings and missed
+  guesses can flow again. A real Google sign-in is the owner's to try.
+
 ## 2026-12-25, weekly lineup (Jan 4-10), proposed
 
 - Supabase is still paused (its address doesn't resolve): no notes, ratings or misses for a third week. Fathom runs to
