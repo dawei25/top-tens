@@ -10372,6 +10372,396 @@
     "url": "https://en.wikipedia.org/wiki/Taiga"
    },
    "easy": false
+  },
+  {
+   "id": "indy-500-seats",
+   "kind": "sports",
+   "question": "How many seats does the Indianapolis Motor Speedway have?",
+   "unit": "seats",
+   "answer": 235000,
+   "definition": "permanent seating, roughly",
+   "fact": "Fans in the infield lift a typical race-day crowd for the Indianapolis 500 to between 350,000 and 400,000.",
+   "source": {
+    "title": "Indianapolis 500",
+    "url": "https://en.wikipedia.org/wiki/Indianapolis_500"
+   },
+   "easy": false
+  },
+  {
+   "id": "walmart-employees",
+   "kind": "everyday",
+   "question": "How many people work for Walmart, the world's biggest private employer?",
+   "unit": "million people",
+   "answer": 2.1,
+   "fact": "When it first sold shares to the public, Walmart had 38 stores.",
+   "source": {
+    "title": "Walmart",
+    "url": "https://en.wikipedia.org/wiki/Walmart"
+   },
+   "easy": false
+  },
+  {
+   "id": "bitcoin-cap",
+   "kind": "everyday",
+   "question": "How many bitcoins will ever exist?",
+   "unit": "million bitcoins",
+   "answer": 21,
+   "fact": "The reward for mining new coins keeps halving, so the last one should be mined around the year 2140.",
+   "source": {
+    "title": "Bitcoin",
+    "url": "https://en.wikipedia.org/wiki/Bitcoin"
+   },
+   "easy": false
+  },
+  {
+   "id": "dartboard-sections",
+   "kind": "sports",
+   "question": "How many sections with numbers are there on a standard dartboard?",
+   "unit": "sections",
+   "answer": 20,
+   "fact": "Each scores its own number, and thin rings inside every section double or treble it.",
+   "source": {
+    "title": "Darts",
+    "url": "https://en.wikipedia.org/wiki/Darts"
+   },
+   "easy": true
+  },
+  {
+   "id": "chinese-zodiac-animals",
+   "kind": "culture",
+   "question": "How many animals are there in the Chinese zodiac?",
+   "unit": "animals",
+   "answer": 12,
+   "fact": "Each year of the repeating cycle takes an animal, said to shape the personality of people born in it.",
+   "source": {
+    "title": "Chinese zodiac",
+    "url": "https://en.wikipedia.org/wiki/Chinese_zodiac"
+   },
+   "easy": true
+  },
+  {
+   "id": "us-states-bordering-mexico",
+   "kind": "places",
+   "question": "How many states of the US border Mexico?",
+   "unit": "states",
+   "answer": 4,
+   "fact": "The border runs 3,145 km across the continent and touches six Mexican states.",
+   "source": {
+    "title": "Mexico–United States border",
+    "url": "https://en.wikipedia.org/wiki/Mexico%E2%80%93United_States_border"
+   },
+   "easy": true
+  },
+  {
+   "id": "everything-i-do-weeks",
+   "kind": "culture",
+   "question": "How long did Bryan Adams's Everything I Do stay at No. 1 in the UK?",
+   "unit": "weeks",
+   "answer": 16,
+   "definition": "weeks in a row",
+   "fact": "It was the longest unbroken run at the top of the UK chart, beating the old record of 11 weeks.",
+   "source": {
+    "title": "(Everything I Do) I Do It for You",
+    "url": "https://en.wikipedia.org/wiki/(Everything_I_Do)_I_Do_It_for_You"
+   },
+   "easy": false
+  },
+  {
+   "id": "game-boy-sales",
+   "kind": "everyday",
+   "question": "How many Game Boys were sold, counting the Game Boy Color?",
+   "unit": "million consoles",
+   "answer": 118.69,
+   "fact": "Its best-selling game was Pokémon Red, Blue and Yellow, at 46 million copies.",
+   "source": {
+    "title": "Game Boy",
+    "url": "https://en.wikipedia.org/wiki/Game_Boy"
+   },
+   "easy": false
+  },
+  {
+   "id": "fifty-pence-sides",
+   "kind": "everyday",
+   "question": "How many sides does a British 50p coin have?",
+   "unit": "sides",
+   "answer": 7,
+   "fact": "It was the world's first coin with this many sides, a shape chosen as a compromise between too radical and too round.",
+   "source": {
+    "title": "Fifty pence (British coin)",
+    "url": "https://en.wikipedia.org/wiki/Fifty_pence_(British_coin)"
+   },
+   "easy": true
+  },
+  {
+   "id": "tiger-woods-masters",
+   "kind": "sports",
+   "question": "How many titles has Tiger Woods won at the Masters?",
+   "unit": "titles",
+   "answer": 5,
+   "fact": "His wins came over 22 years, the last of them in 2019.",
+   "source": {
+    "title": "Tiger Woods",
+    "url": "https://en.wikipedia.org/wiki/Tiger_Woods"
+   },
+   "easy": true
+  },
+  {
+   "id": "mens-400m-record",
+   "kind": "sports",
+   "question": "What is the men's 400 m world record time?",
+   "unit": "seconds",
+   "answer": 43.03,
+   "fact": "Wayde van Niekerk of South Africa set it at the Rio de Janeiro Olympics in 2016.",
+   "source": {
+    "title": "400 metres",
+    "url": "https://en.wikipedia.org/wiki/400_metres"
+   },
+   "easy": false
+  },
+  {
+   "id": "triple-jump-record",
+   "kind": "sports",
+   "question": "How far is the men's triple jump world record?",
+   "unit": "metres",
+   "answer": 18.29,
+   "fact": "Britain's Jonathan Edwards set it more than 30 years ago, and nobody has beaten it since.",
+   "source": {
+    "title": "Triple jump",
+    "url": "https://en.wikipedia.org/wiki/Triple_jump"
+   },
+   "easy": false
+  },
+  {
+   "id": "womens-100m-record",
+   "kind": "sports",
+   "question": "What is the women's 100 m world record time?",
+   "unit": "seconds",
+   "answer": 10.49,
+   "fact": "Florence Griffith Joyner set it in 1988, and no woman has run faster since.",
+   "source": {
+    "title": "Women's 100 metres world record progression",
+    "url": "https://en.wikipedia.org/wiki/Women's_100_metres_world_record_progression"
+   },
+   "easy": false
+  },
+  {
+   "id": "mojang-price",
+   "kind": "culture",
+   "question": "How much did Microsoft pay for Mojang, the studio behind Minecraft?",
+   "unit": "billion dollars",
+   "answer": 2.5,
+   "fact": "Minecraft's creator, Markus Persson, and the other two bosses left Mojang once the deal was done.",
+   "source": {
+    "title": "Mojang Studios",
+    "url": "https://en.wikipedia.org/wiki/Mojang_Studios"
+   },
+   "easy": false
+  },
+  {
+   "id": "lucasfilm-price",
+   "kind": "culture",
+   "question": "How much did Disney pay for Lucasfilm, the company behind Star Wars?",
+   "unit": "billion dollars",
+   "answer": 4.05,
+   "fact": "About half was paid in cash and half in Disney shares, worth about $6 billion today.",
+   "source": {
+    "title": "Lucasfilm",
+    "url": "https://en.wikipedia.org/wiki/Lucasfilm"
+   },
+   "easy": false
+  },
+  {
+   "id": "whatsapp-price",
+   "kind": "everyday",
+   "question": "How much did Facebook pay for WhatsApp?",
+   "unit": "billion dollars",
+   "answer": 19.3,
+   "fact": "A year before the deal, WhatsApp had about 50 staff; today about 3 billion people use it every month.",
+   "source": {
+    "title": "WhatsApp",
+    "url": "https://en.wikipedia.org/wiki/WhatsApp"
+   },
+   "easy": false
+  },
+  {
+   "id": "super-bowl-ad-cost",
+   "kind": "sports",
+   "question": "How much does a 30-second advert during the Super Bowl cost?",
+   "unit": "million dollars",
+   "answer": 8,
+   "definition": "2026 estimate",
+   "fact": "At the first Super Bowl it cost $37,500, and now it works out at over $266,000 a second.",
+   "source": {
+    "title": "Super Bowl advertising",
+    "url": "https://en.wikipedia.org/wiki/Super_Bowl_advertising"
+   },
+   "easy": false
+  },
+  {
+   "id": "powerball-record-jackpot",
+   "kind": "everyday",
+   "question": "What is the biggest Powerball lottery jackpot ever won?",
+   "unit": "billion dollars",
+   "answer": 2.04,
+   "fact": "Edwin Castro won it with a single ticket.",
+   "source": {
+    "title": "Powerball",
+    "url": "https://en.wikipedia.org/wiki/Powerball"
+   },
+   "easy": false
+  },
+  {
+   "id": "bitcoin-pizza",
+   "kind": "everyday",
+   "question": "How many bitcoins did Laszlo Hanyecz pay for two pizzas, the first bitcoin purchase?",
+   "unit": "bitcoins",
+   "answer": 10000,
+   "fact": "They were worth about $41 at the time, and the day is still marked as Bitcoin Pizza Day.",
+   "source": {
+    "title": "Bitcoin Pizza Day",
+    "url": "https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day"
+   },
+   "easy": false
+  },
+  {
+   "id": "queen-victoria-children",
+   "kind": "culture",
+   "question": "How many children did Queen Victoria have?",
+   "unit": "children",
+   "answer": 9,
+   "fact": "They married into royal and noble families across Europe, earning her the nickname grandmother of Europe.",
+   "source": {
+    "title": "Queen Victoria",
+    "url": "https://en.wikipedia.org/wiki/Queen_Victoria"
+   },
+   "easy": false
+  },
+  {
+   "id": "nokia-3310-sales",
+   "kind": "everyday",
+   "question": "How many Nokia 3310s were sold?",
+   "unit": "million phones",
+   "answer": 126,
+   "fact": "It is one of the most successful phones ever made, with a cult following for being almost indestructible.",
+   "source": {
+    "title": "Nokia 3310",
+    "url": "https://en.wikipedia.org/wiki/Nokia_3310"
+   },
+   "easy": false
+  },
+  {
+   "id": "oreos-per-year",
+   "kind": "food",
+   "question": "How many Oreos are made each year?",
+   "unit": "billion cookies",
+   "answer": 40,
+   "fact": "That's nearly a tenth of all the Oreos sold in the cookie's first hundred years.",
+   "source": {
+    "title": "Oreo",
+    "url": "https://en.wikipedia.org/wiki/Oreo"
+   },
+   "easy": false
+  },
+  {
+   "id": "honshu-share",
+   "kind": "places",
+   "round": "percent",
+   "question": "What share of Japan's people live on Honshu, its main island?",
+   "unit": "percent",
+   "answer": 81.9,
+   "definition": "2025",
+   "fact": "That's about 100.7 million people, and about 30% of all Japanese live in the Greater Tokyo Area.",
+   "source": {
+    "title": "Honshu",
+    "url": "https://en.wikipedia.org/wiki/Honshu"
+   },
+   "easy": false
+  },
+  {
+   "id": "grey-cars-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "What share of new cars are white, black, grey or silver?",
+   "unit": "percent",
+   "answer": 80,
+   "definition": "made in 2024",
+   "fact": "Red, blue and green cars each made up 2% to 9%, and every other colour together less than 2%.",
+   "source": {
+    "title": "Car colour popularity",
+    "url": "https://en.wikipedia.org/wiki/Car_colour_popularity"
+   },
+   "easy": false
+  },
+  {
+   "id": "nba-three-point-share",
+   "kind": "sports",
+   "round": "percent",
+   "question": "In the NBA, what share of three-point shots go in?",
+   "unit": "percent",
+   "answer": 37,
+   "definition": "2024-25 season",
+   "fact": "Teams tried 37.6 of them a game that season, against 2.8 in the shot's first NBA season.",
+   "source": {
+    "title": "Three-point field goal",
+    "url": "https://en.wikipedia.org/wiki/Three-point_field_goal"
+   },
+   "easy": false
+  },
+  {
+   "id": "dollar-bill-cotton",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "How much of a US dollar bill is cotton?",
+   "unit": "percent",
+   "answer": 75,
+   "fact": "The rest is linen, a blend that makes the notes harder to forge and longer-lasting than paper.",
+   "source": {
+    "title": "United States one-dollar bill",
+    "url": "https://en.wikipedia.org/wiki/United_States_one-dollar_bill"
+   },
+   "easy": false
+  },
+  {
+   "id": "monty-hall-switch",
+   "kind": "science",
+   "round": "percent",
+   "question": "In the Monty Hall puzzle, how often does switching doors win the car?",
+   "unit": "percent",
+   "answer": 66.67,
+   "fact": "Sticking with your first door wins only a third of the time, because the host always opens a door with a goat.",
+   "source": {
+    "title": "Monty Hall problem",
+    "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+   },
+   "easy": false
+  },
+  {
+   "id": "benfords-law-ones",
+   "kind": "science",
+   "round": "percent",
+   "question": "In real-world data like populations or prices, what share of numbers start with 1?",
+   "unit": "percent",
+   "answer": 30.1,
+   "fact": "If leading digits were spread evenly each would lead 11.1% of the time, but 9 leads less than 5% of the time.",
+   "source": {
+    "title": "Benford's law",
+    "url": "https://en.wikipedia.org/wiki/Benford's_law"
+   },
+   "easy": false
+  },
+  {
+   "id": "gunpowder-plot",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did Guy Fawkes and the Gunpowder Plot try to blow up Parliament?",
+   "unit": "year",
+   "answer": 1605,
+   "fact": "The plotters planned to blow up the House of Lords at the State Opening of Parliament, on 5 November.",
+   "source": {
+    "title": "Gunpowder Plot",
+    "url": "https://en.wikipedia.org/wiki/Gunpowder_Plot"
+   },
+   "easy": false
   }
  ]
 }
