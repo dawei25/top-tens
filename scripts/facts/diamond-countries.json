@@ -1,0 +1,52 @@
+{
+  "Russia": {
+    "text": "Russia's Mir mine in Siberia, the Soviet Union's first big diamond mine, is a pit more than 525 m deep and 1,200 m across.",
+    "source": "https://en.wikipedia.org/wiki/Mir_mine",
+    "evidence": "is an open pit diamond mine located in Mirny, Sakha Republic, in the Siberian region of eastern Russia. It was the Soviet Union's first developed diamond mine, and became its largest after open-pit mining began in 1957. The pit is more than 525 meters (1,722 ft) deep (4th in the world), has a diameter of 1,200 m (3,900 ft)"
+  },
+  "Botswana": {
+    "text": "Botswana's Jwaneng mine, run with De Beers, is the richest diamond mine in the world. Its name means \"a place of gems\".",
+    "source": "https://en.wikipedia.org/wiki/Jwaneng_diamond_mine",
+    "evidence": "The Jwaneng diamond mine is the richest diamond mine in the world ... located in south-central Botswana ... Jwaneng means \"a place of gems\" ... The mine is owned by Debswana, a joint venture between De Beers and the government of Botswana."
+  },
+  "Angola": {
+    "text": "Angola's diamonds were worth more than Botswana's in 2024, $1.41 billion to $1.36 billion, though Botswana mined more carats.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_diamond_production",
+    "evidence": "Botswana | 18,125,016 carats | 1,359,240 thousand USD; Angola | 14,027,003 carats | 1,412,180 thousand USD"
+  },
+  "Canada": {
+    "text": "Canada's first diamond mine, Ekati, opened in 1998 near Lac de Gras, 200 km south of the Arctic Circle.",
+    "source": "https://en.wikipedia.org/wiki/Ekati_Diamond_Mine",
+    "evidence": "The Ekati Diamond Mine, often simply called Ekati, was Canada's first surface and underground diamond mine ... about 200 km (120 mi) south of the Arctic Circle, near Lac de Gras. ... Ekati officially began operations on October 14, 1998"
+  },
+  "Democratic Republic of the Congo": {
+    "text": "Mbuji-Mayi, the DR Congo's second largest city, sits on one of the largest known diamond deposits in the world.",
+    "source": "https://en.wikipedia.org/wiki/Mbuji-Mayi",
+    "evidence": "It is considered to be the second largest city in the country, after the capital Kinshasa ... Mbuji-Mayi is the traditional centre of industrial diamond mining in Congo, being located on top of one of the largest known deposits in the world."
+  },
+  "South Africa": {
+    "text": "The Cullinan, the largest gem-quality rough diamond ever found (3,106 carats), came from a South African mine in 1905. Its biggest stone is in the British Sovereign's Sceptre.",
+    "source": "https://en.wikipedia.org/wiki/Cullinan_Diamond",
+    "evidence": "The Cullinan Diamond is the largest gem-quality rough diamond ever found, weighing 3,106 carats (621.20 g), discovered at the Premier No.2 mine in Cullinan, South Africa, on 26 January 1905. ... the largest of which is named Cullinan I ... The stone is mounted in the head of the Sovereign's Sceptre with Cross."
+  },
+  "Zimbabwe": {
+    "text": "Zimbabwe's Marange fields were the world's biggest diamond project by carats in 2013, though their stones average under $50 a carat.",
+    "source": "https://en.wikipedia.org/wiki/Marange_diamond_fields",
+    "evidence": "In terms of carats produced, the Marange field is the largest diamond-producing project in the world, estimated to have produced 16.9 million carats in 2013, or 13% of global rough diamond supply. ... average production at Marange is estimated at under $50 per carat."
+  },
+  "Namibia": {
+    "text": "Diamonds are Namibia's most valuable mined commodity, and mining is the biggest earner in its economy.",
+    "source": "https://en.wikipedia.org/wiki/Mining_in_Namibia",
+    "evidence": "Mining is the biggest contributor to Namibia's economy in terms of revenue. ... Diamond remained the most economically significant mineral commodity produced by the mining industry of Namibia."
+  },
+  "Lesotho": {
+    "text": "The Lesotho Promise, a 603-carat diamond found at the Letseng mine in 2006, was the largest find of the century at the time.",
+    "source": "https://en.wikipedia.org/wiki/Lesotho_Promise",
+    "evidence": "The Lesotho Promise, a 603 carat (121 g) diamond stone of exceptional colour was unearthed on 22 August 2006 at the Letseng diamond mine in the mountain kingdom of Lesotho. Announced on 4 October 2006, it was the largest reported find this century and the 15th largest diamond ever found."
+  },
+  "Sierra Leone": {
+    "text": "The 968.9-carat Star of Sierra Leone, found in 1972, is the largest gem-quality diamond ever recovered from a river or alluvial deposit.",
+    "source": "https://en.wikipedia.org/wiki/Star_of_Sierra_Leone",
+    "evidence": "The 968.9-carat (193.78 g) Star of Sierra Leone diamond was discovered on February 14, 1972 ... It has been described as the largest gem-quality diamond recovered from an alluvial deposit"
+  }
+}

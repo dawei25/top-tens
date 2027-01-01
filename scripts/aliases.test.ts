@@ -3635,6 +3635,71 @@ describe("aliases as built: what players type", () => {
       expect(read(id, guess)).toBe(want);
     });
   });
+
+  describe("Jan 1, third round (Jan 12 and 15, spares for Jan 18)", () => {
+    // What players type on the third round's lists, judged with the committed lexicon.
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it("population-2100: the UN's 2100 column, Egypt #10 over Brazil #11, no region rows", () => {
+      expect(built("population-2100").answers.map((e) => e.name)).toEqual([
+        "India", "China", "Nigeria", "Pakistan", "Democratic Republic of the Congo", "United States", "Ethiopia",
+        "Indonesia", "Tanzania", "Egypt",
+      ]);
+      expect(entry("population-2100", "Egypt")).toMatchObject({ rank: 10, value: "205,225,076" });
+      expect(entry("population-2100", "Brazil")).toMatchObject({ rank: 11, value: "184,547,593" });
+      // "Latin America and the Caribbean" came in by its link's text, as "Latin America", at #2.
+      for (const region of ["World", "Asia", "Africa", "Latin America", "Sub-Saharan Africa"]) {
+        expect(entry("population-2100", region), region).toBeUndefined();
+      }
+    });
+    it("diamond-countries: Kimberley Process 2024, Sierra Leone #10 over Tanzania #11; non-producers say none", () => {
+      expect(entry("diamond-countries", "Sierra Leone")).toMatchObject({ rank: 10, value: "573,983 carats" });
+      expect(entry("diamond-countries", "Tanzania")).toMatchObject({ rank: 11, value: "373,679 carats" });
+      expect(entry("diamond-countries", "Australia")?.value).toBe("none reported");
+      expect(entry("diamond-countries", "Republic of the Congo")?.rank).toBeGreaterThan(10);
+    });
+    it("oldest-populations: CIA 2024, San Marino #10 over three tied at #11; dependencies are free", () => {
+      expect(entry("oldest-populations", "Monaco")).toMatchObject({ rank: 1, value: "56.9 years" });
+      expect(entry("oldest-populations", "San Marino")).toMatchObject({ rank: 10, value: "46.1 years" });
+      for (const c of ["South Korea", "Latvia", "Romania"]) expect(entry("oldest-populations", c)).toMatchObject({ rank: 11 });
+      for (const d of ["Saint Pierre and Miquelon", "Hong Kong", "Puerto Rico", "Saint Helena, Ascension, and Tristan da Cunha"]) {
+        expect(entry("oldest-populations", d), d).toBeUndefined();
+      }
+    });
+    it("least-dense-countries: fewest people per km², Botswana #10 over Kazakhstan #11; dependencies are free", () => {
+      expect(built("least-dense-countries").lowerIsBetter).toBe(true);
+      expect(entry("least-dense-countries", "Mongolia")).toMatchObject({ rank: 1, value: "2.2 per km²" });
+      expect(entry("least-dense-countries", "Botswana")).toMatchObject({ rank: 10, value: "5.6 per km²" });
+      expect(entry("least-dense-countries", "Kazakhstan")).toMatchObject({ rank: 11, value: "7.6 per km²" });
+      for (const d of ["Greenland", "Falkland Islands", "Western Sahara", "United States Minor Outlying Islands"]) {
+        expect(entry("least-dense-countries", d), d).toBeUndefined();
+      }
+    });
+    it.each([
+      ["population-2100", "drc", "correct Democratic Republic of the Congo"],
+      ["population-2100", "congo", "choose Democratic Republic of the Congo | Republic of the Congo"],
+      ["population-2100", "usa", "correct United States"],
+      ["population-2100", "brazil", "near Brazil"],
+      ["population-2100", "latin america", "known"],
+      ["diamond-countries", "drc", "correct Democratic Republic of the Congo"],
+      ["diamond-countries", "congo", "choose Democratic Republic of the Congo | Republic of the Congo"],
+      ["diamond-countries", "india", "near India"],
+      ["diamond-countries", "belgium", "near Belgium"],
+      ["oldest-populations", "korea", "near South Korea"],
+      ["oldest-populations", "hong kong", "known"],
+      ["least-dense-countries", "greenland", "known"],
+      ["least-dense-countries", "russia", "near Russia"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {
