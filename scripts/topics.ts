@@ -1814,12 +1814,54 @@ export const TOPICS: Topic[] = [
     name: "Country",
     value: "Wins",
     metric: "Grand Prix wins",
+    // Refetched Jan 1 for the Jan 15 daily: the page's figures are "correct as of the 2026 Abu Dhabi Grand Prix", the
+    // season's last. Argentina (#10, 38) still leads Spain (#11, 36): Alonso's 32 and Sainz's 4; Italy (53, with
+    // Antonelli's 10) passed Australia (52) for #7.
+    dataAsOf: "the end of the 2026 season (Abu Dhabi Grand Prix)",
     noFigures: "every other country has no Grand Prix win",
     // The table lists every nationality that has won: Japan, China and Bahrain show it (list judge, Nov 20). Built at
     // the post-finale refresh (docs/REBUILD_QUEUE.md).
     unlistedValue: "none",
     universe: "countries",
     junkAliases: ["Swedish sin"],
+    // Redirects of ranks 11+ in the Nov 8 build, gone once the Wikipedia cache was lost (ranks 11+ only use cached
+    // redirects): their names in other languages and their usual misspellings.
+    aliases: {
+      Spain: [
+        "Kingdom of Spain", "Espanya", "Espana", "Reino de España", "Espainiako Erresuma", "Regne d'Espanha",
+        "Regne d'Espanya", "Espainia", "Spanish Kingdom", "Espagna", "Spaniens", "Espania", "Spein", "Reiaume d'Espanha",
+        "Espanha",
+      ],
+      "New Zealand": [
+        "NewZealand", "Niu Tireni", "Nu Tirani", "New zeeland", "New zeland", "New zelanad", "New Zaeland", "NEW Z", "N z",
+        "New Zealnd", "N. Zealand", "Kiwiland", "New Zealnad", "Mew Zealand", "New Xealand", "New Zealend", "Neo Zealand",
+        "Nova Zelandia", "Commonwealth of New Zealand", "Aotearoa-New Zealand", "New Zea land", "New zealad",
+      ],
+      Sweden: [
+        "Konungariket Sverige", "Sverige", "Sveden", "Kingdom of Sweden", "Schweden", "Zweden", "Ruotsi", "Swedish Kingdom",
+        "Ruoŧŧa", "Ruotti", "Svierik", "Swedne",
+      ],
+      "South Africa": [
+        "Zuid Africa", "Republic of South Africa", "Suid-Afrika", "Ningizimu Afrika", "Zuidafrika", "S. Africa",
+        "Zuid-Afrika", "Southafrica", "Suid Africa", "Mzansi", "Republiek van Suid-Afrika", "S Afr", "Republic South Africa",
+        "Iningizimu Afrika", "Mzantsi Afrika",
+      ],
+      Monaco: [
+        "Munegu", "Principality of Monaco", "Monocco", "Monacco", "Principauté de Monaco", "Principatu de Múnegu",
+        "Principat de Mónegue", "Mónegue", "Principato di Monaco", "Monako",
+      ],
+      Switzerland: [
+        "Suisse", "Schweiz", "Svizzera", "Confoederatio Helvetica", "Confederaziun Svizra", "Confederazione Svizzera",
+        "Confédération Suisse", "Schweizerische Eidgenossenschaft", "Confederation Helvetica", "Switserland", "Schwitzerland",
+        "Confœderatio Helvetica", "Suiza", "Confederatio Helvetica", "Svizra", "Swizterland", "Swizerland",
+        "Helvetic Confederation", "Švýcarsko", "Swissland", "Switzeland", "Svissland", "Die Schweiz", "Schweitz",
+        "Switzer land", "Swisserland", "Confederation of Switzerland", "Swisterland", "Schwiiz", "Sitzerland",
+      ],
+      Poland: [
+        "Republic of Poland", "Rzeczpospolita Polska", "Polska", "Ploand", "Polnd", "Lenkija", "Polija", "Poleand",
+        "Poleland", "Pole land", "Po land", "Polind", "Połska", "Pòlskô", "Poland Republic",
+      ],
+    },
   },
   {
     id: "premier-league-goals",

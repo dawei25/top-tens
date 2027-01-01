@@ -1764,8 +1764,8 @@ describe("aliases as built: what players type", () => {
   describe("Dec 6-13 audit", () => {
     // The coverage audit of the seven lists approved for Today's list on Dec 6-13, and their judges' fixes (Nov 20):
     // fair answers the game refused, a company suffix that scored, names written the wrong way, a rename that didn't
-    // take, and misses that read like near misses. f1-wins-by-country's fixes wait for its refresh after the Dec 6
-    // finale (docs/REBUILD_QUEUE.md).
+    // take, and misses that read like near misses. f1-wins-by-country's fixes were built at its refresh after the Dec 6
+    // finale (Jan 1, for its Jan 15 daily).
     const puzzleOf = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
     const read = (id: string, guess: string, lexicon: Lexicon = lex) => {
       const r = judgeGuess(guess, puzzleOf(id), new Set(), lexicon);
@@ -1868,6 +1868,35 @@ describe("aliases as built: what players type", () => {
     it("film-series: the X-Men fact names Deadpool, the Batman fact the Joker films", () => {
       expect(entry("film-series", "X-Men")?.fact?.text).toMatch(/Deadpool/);
       expect(entry("film-series", "Batman")?.fact?.text).toMatch(/Joker/);
+    });
+
+    it("f1-wins-by-country: refreshed after the 2026 finale, Argentina #10 over Spain #11, facts about F1", () => {
+      const p = puzzleOf("f1-wins-by-country");
+      // The Nov 8 build predated the season's last races: Verstappen had 73, Italy (with Antonelli) 52.
+      expect(p.source?.asOf >= "2026-12-06").toBe(true);
+      expect(p.source?.dataAsOf).toMatch(/2026 season/);
+      expect(entry("f1-wins-by-country", "Netherlands")).toMatchObject({ rank: 5, value: "76" });
+      expect(entry("f1-wins-by-country", "Argentina")).toMatchObject({ rank: 10, value: "38" });
+      expect(entry("f1-wins-by-country", "Spain")).toMatchObject({ rank: 11, value: "36" });
+      // A country with no win says so (unlistedValue), rather than reading like a near miss.
+      for (const c of ["Japan", "China", "Bahrain"]) expect(entry("f1-wins-by-country", c)?.value).toBe("none");
+      // The facts were general country trivia (re-judged Nov 20): each now names a driver's wins.
+      for (const e of p.answers) expect(e.fact?.text, e.name).toMatch(/\bwins?\b|\bwon\b/);
+      expect(entry("f1-wins-by-country", "Netherlands")?.fact?.text).toMatch(/Verstappen/);
+    });
+
+    it.each([
+      // Von Trips and Mass raced for West Germany; the common short forms of Australia.
+      ["f1-wins-by-country", "west germany", "correct Germany"],
+      ["f1-wins-by-country", "aus", "correct Australia"],
+      ["f1-wins-by-country", "oz", "correct Australia"],
+      // Ranks 11+ lost their redirects with the Wikipedia cache: restored as topic aliases.
+      ["f1-wins-by-country", "espana", "near Spain"],
+      ["f1-wins-by-country", "sverige", "near Sweden"],
+      ["f1-wins-by-country", "schweiz", "near Switzerland"],
+      ["f1-wins-by-country", "polska", "near Poland"],
+    ])("%s: %s -> %s (refresh)", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
     });
   });
 
