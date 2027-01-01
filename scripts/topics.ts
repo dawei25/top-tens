@@ -8578,7 +8578,6 @@ export const TOPICS: Topic[] = [
   // year order: Coimbra's 1290 above Valladolid's 1241, Siena "1357 (originally 1246-1252)" at #11).
   {
     id: "americas-population",
-    debut: true,
     category: "Geography",
     title: "Most populous countries in the Americas",
     noun: "countries",

@@ -1108,8 +1108,7 @@
   "id": "americas-population",
   "title": "Most populous countries in the Americas",
   "category": "Geography",
-  "blitz": true,
-  "debut": true
+  "blitz": true
  },
  {
   "id": "spain-cities",
