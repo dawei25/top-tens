@@ -1,13 +1,13 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { fnv, isSlipOf, type Lexicon } from "../src/game/junk";
 import { judgeGuess, normalize } from "../src/game/match";
 import type { Puzzle } from "../src/game/types";
 import { armedForce, bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, isEnglishWord, junkRedirect, mangledText, otherNamespace } from "./aliases";
-import { COUNTRY_FORMS } from "./intent";
-import { countryAliases, misspellings } from "./lexicon";
+import { COUNTRY_FORMS, INTENT } from "./intent";
+import { countryAliases, misspellings, NOT_PUZZLES } from "./lexicon";
 import { rankedBelowUnranked } from "./validate";
 import { ELEMENT_SYMBOLS, TOPICS, WORD_SYMBOLS } from "./topics";
 
@@ -3191,6 +3191,68 @@ describe("aliases as built: what players type", () => {
       ["india-states", "up", /^correct Uttar Pradesh$/],
     ])("%s: %s", (id, guess, want) => {
       expect(read(id, guess)).toMatch(want);
+    });
+  });
+
+  describe("missed guesses, Dec 25-29", () => {
+    // Typed by players, each found nothing. Patched into the built files (no rebuild) and kept in intent.ts.
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const BOTW = "The Legend of Zelda: Breath of the Wild";
+    const TOTK = "The Legend of Zelda: Tears of the Kingdom";
+    it.each([
+      ["switch-games", "legend of zelda botw", `correct ${BOTW}`],
+      ["switch-games", "the legend of zelda botw", `correct ${BOTW}`],
+      ["switch-games", "legend of zelda totk", `correct ${TOTK}`],
+      ["switch-games", "the legend of zelda totk", `correct ${TOTK}`],
+      ["switch-games", "loz botw", `correct ${BOTW}`],
+      // normalize() reads a lone "x" as the numeral: "x box" is "10 box", which only an alias spelt so meets.
+      ["consoles", "x box", "near Xbox"],
+      ["consoles", "x-box", "near Xbox"],
+      ["consoles", "original x box", "near Xbox"],
+      ["consoles", "x box 360", "correct Xbox 360"],
+      ["consoles", "x box one x", "near Xbox One"],
+      ["consoles", "x box series x", "near Xbox Series X/S"],
+      ["consoles", "x box series s", "near Xbox Series X/S"],
+      ["brands", "x box", "near Xbox"],
+      ["game-franchises", "loz", "near The Legend of Zelda"],
+      // Hollow Knight isn't ranked: its sequel says so, rather than nothing.
+      ["game-franchises", "silksong", "near Hollow Knight"],
+      ["game-franchises", "hollow knight silksong", "near Hollow Knight"],
+      ["media-franchises", "dcu", "near DC Extended Universe"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it("every Xbox in the bank is reached as \"X Box\"", () => {
+      const missed: string[] = [];
+      for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && !NOT_PUZZLES.has(f))) {
+        const p = JSON.parse(readFileSync(join(dir, file), "utf8")) as Puzzle;
+        for (const e of [...p.answers, ...(p.extras ?? [])]) {
+          if (!/^xbox\b/i.test(e.name)) continue;
+          const guess = e.name.replace(/^xbox/i, "X Box");
+          const r = judgeGuess(guess, p, new Set(), lex);
+          if (!("entry" in r) || r.entry.name !== e.name || ("corrected" in r && r.corrected)) missed.push(`${p.id}: ${guess}`);
+        }
+      }
+      expect(missed).toEqual([]);
+    });
+    it("intent.ts keeps them for the next rebuild", () => {
+      const has = (id: string, name: string, alias: string) => INTENT[id]?.same?.[name]?.includes(alias);
+      expect(has("switch-games", BOTW, "Legend of Zelda BOTW")).toBe(true);
+      expect(has("switch-games", TOTK, "Legend of Zelda TOTK")).toBe(true);
+      expect(has("consoles", "Xbox", "X Box")).toBe(true);
+      expect(has("consoles", "Xbox 360", "X Box 360")).toBe(true);
+      expect(has("consoles", "Xbox Series X/S", "X Box Series X")).toBe(true);
+      expect(has("brands", "Xbox", "X Box")).toBe(true);
+      expect(has("game-franchises", "The Legend of Zelda", "LoZ")).toBe(true);
+      expect(has("game-franchises", "Hollow Knight", "Silksong")).toBe(true);
+      expect(has("media-franchises", "DC Extended Universe", "DCU")).toBe(true);
     });
   });
 });
