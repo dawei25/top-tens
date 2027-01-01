@@ -1,0 +1,30 @@
+{
+  "id": "fortune500-states",
+  "judgedAt": "2027-01-01",
+  "decision": "fix-first",
+  "alsoBlitz": false,
+  "priority": 5,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 3, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["business", "geography", "united states", "companies"],
+  "audience": "anyone",
+  "summary": "A fresh, fair take on US states: Texas, California and New York are gimmes, Virginia and Minnesota are the surprises, and Washington missing out despite Amazon and Microsoft is the reveal people will talk about. The figures are right, but three facts are wrong or misleading for 2026 and need fixing first.",
+  "reasons": [
+    "Casual: 8/10 (Texas, California, New York, Illinois, Florida, Georgia, Pennsylvania, Ohio). Lives lost on Washington (fewer than 10), Massachusetts and New Jersey (#11, 15 each), Michigan (#14) and North Carolina (#15). Falling back on big states gets a casual player to 8, and par puts the crowd near 6. Fan: 10/10 in 13 guesses, lives lost on New Jersey, Massachusetts and Washington.",
+    "Not a weaker copy of us-states-population, though they share 8 answers. Players reason by companies here, not headcount. Virginia (#6: Boeing, RTX, Capital One) and Minnesota (#9: UnitedHealth, Target, 3M) are in, North Carolina and Michigan are out, and Washington (Amazon, Microsoft, Costco: 9) is the famous miss.",
+    "Figures are right. I counted Fortune's own 2026 list data (headquarters state for all 500): it matches the page for 15 of the 16 ranked states, Minnesota is 18 there against the page's 17 (rank unchanged). #10 Georgia (16) vs #11 Connecticut, Massachusetts and New Jersey (15) is cited to Fortune, with no citation-needed tags. The Illinois and Ohio tie shows as #4 and #5 at 29 each, like the in-list ties on 25 other lists, and order isn't scored.",
+    "Three facts are wrong or misleading for this list. Texas says it 'passed California in 2024', but California led in 2025 (58 to 54) and Texas took the lead back in 2026. Pennsylvania names U.S. Steel (Nippon Steel bought it in 2025, so it's off the 2026 list) and Heinz (Fortune counts Kraft Heinz for Chicago). Virginia opens with Amazon's HQ2, though Amazon counts for Washington, the list's famous miss.",
+    "The matcher is clean. Short forms and postal codes work (tx, cali, ny, il, va, pa, penn, minn, mn, ga, fla), common misspellings land, and 'west virginia' isn't Virginia. Cities (nyc, chicago, atlanta, seattle), DC, Puerto Rico, 'usa', 'state' and 'fortune 500' are free, and 'carolina' offers both Carolinas.",
+    "Scheduling: January is already heavy on US lists (state-income Dec 28, us-counties Jan 4, us-cities-1900 Jan 10, state-capitals proposed for Jan 17). Run this at least a week after the nearest US-state or US-places daily, so late January at the earliest. Keep it 3 or more weeks from any rerun of us-states-population or us-states-gdp (8 shared answers each), and a few days away from business lists (tech-companies Jan 9)."
+  ],
+  "fixes": [
+    "scripts/facts/fortune500-states.json, Texas: 'passed California in 2024' is wrong. California led Fortune's 2025 list (58 to 54), and Fortune's June 3, 2026 article says Texas took California's crown in 2026. Suggested fact: 'Texas took the lead back from California in 2026 with 57 Fortune 500 companies, among them ExxonMobil, Chevron and McKesson.' The current evidence supports it ('the lead was again designated as Texas in 2026'). Also fix the topics.ts comment that says 'passed California (56) in 2024'.",
+    "scripts/facts/fortune500-states.json, Pennsylvania: drop U.S. Steel (Nippon Steel bought it in June 2025, so it's not on the 2026 list; it was #278 in 2025) and Heinz (Fortune lists Kraft Heinz in Chicago, Illinois). Suggested fact: 'Pennsylvania's Fortune 500 includes Cencora and Comcast near Philadelphia, and PPG in Pittsburgh.' The same evidence supports it.",
+    "scripts/facts/fortune500-states.json, Virginia: replace the Amazon HQ2 lead, because Fortune counts Amazon for Washington, the famous miss. Use a company Fortune counts for Virginia, for example Boeing moving its headquarters from Chicago to Arlington in 2022 (from the Boeing article), and keep Capital One and Freddie Mac in McLean.",
+    "Optional, topics.ts prompt: 'home to' could say 'headquartered in' ('Name the 10 US states where the most Fortune 500 companies have their headquarters (2026 list)'). That makes plain that Delaware, where most of them are incorporated but only 2 are based, is a miss.",
+    "Optional, Minnesota: the page's table says 17, but Fortune's 2026 list data has 18 Minnesota headquarters (UnitedHealth, Target, U.S. Bancorp, Best Buy, CHS, 3M, General Mills, Ameriprise, Land O'Lakes, C.H. Robinson, Ecolab, Xcel Energy, Hormel, Thrivent, Securian, Solventum, Fastenal, APi Group). The rank doesn't change (#9, between 20 and 16), so either keep the page's figure or override it citing Fortune."
+  ]
+}

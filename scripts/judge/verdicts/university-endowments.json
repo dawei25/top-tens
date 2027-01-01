@@ -1,0 +1,48 @@
+{
+  "id": "university-endowments",
+  "judgedAt": "2027-01-01",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": {
+    "recognizability": 4,
+    "curve": 4,
+    "fairness": 3,
+    "data": 4,
+    "fun": 3,
+    "blitzDepth": 4
+  },
+  "casual": {
+    "found": 7,
+    "livesLost": 5,
+    "guesses": 13
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 2,
+    "guesses": 12
+  },
+  "blitzCasual": {
+    "scored": 20,
+    "named": 23
+  },
+  "difficulty": 3,
+  "tags": ["education", "universities", "money", "united states"],
+  "audience": "students and graduates; anyone who follows US colleges",
+  "summary": "Harvard, Yale, Stanford, Princeton, MIT and Columbia come fast. Then Notre Dame, Northwestern and Johns Hopkins beat Duke, Chicago, Cornell and Brown, which cost lives. Clean, current NACUBO data. Fix the Princeton prompt in a rebuild if there's time, and run it before the fiscal 2026 study comes out in February.",
+  "reasons": [
+    "Casual player, leaning American: 7 found, 5 lives lost (Cornell #14, Duke #12, Brown #20, Caltech #22, Chicago #16), out of lives on guess 13. A casual player outside the US finds 6: the big six, then Caltech, NYU, Cornell, Brown and Chicago cost lives, while Oxford, Berkeley and UCLA are free. Fan: 10/10 in 12 guesses, 2 lives lost (Duke, Chicago). That puts the crowd's average at about 5 to 5.5, on target.",
+    "'Private' is in both the title and the prompt, and public names are free and recognized: Michigan, Berkeley, UCLA, UVA, Ohio State, Penn State, University of Washington, Texas A&M, UT Austin, and Oxford too. The exceptions are 'texas', 'wisconsin' and 'university of california'. Each fills the box with a private school to confirm (TCU #34, Medical College of Wisconsin #50, USC #17), which costs a life if confirmed (see fixes).",
+    "The lives go on real near misses that show a rank and a figure: Duke at #12 is $1.4 billion behind #10, Cornell is #14. The surprise is the fun part: Notre Dame is #7, Columbia only #8, and Cornell, Dartmouth and Brown miss. But it's one idea (prestige isn't money), and a player outside the US can't reason past the big six, so it plays hard for them. Fun 3.",
+    "Data: the NACUBO fiscal 2025 table of private universities, cited and with no citation-needed tags. #10 Johns Hopkins has $13.73 billion and #11 WashU $13.30 billion, a 3% gap. This is NACUBO's current release until its fiscal 2026 study in mid-February 2027, and the prompt says fiscal 2025. All ten facts agree with their quoted evidence, and Harvard's $55.7 billion matches the figure the game shows.",
+    "The bank's first universities list, so no closer list to compare it with. It would be the week's second US list, with state-capitals on Sun Jan 17, and us-cities-1900 runs Sun Jan 10. Run it midweek (Wed 13 or Thu 14)."
+  ],
+  "fixes": [
+    "Drop the short alias 'Princeton' from Princeton Theological Seminary (#58): add it to this topic's junkAliases or stop the first-word short form here. Today, typing 'princeton' fills the box with Princeton University (#4) to confirm instead of counting it at once. Once Princeton is found, typing it again fills the box with the Seminary, which costs a life if confirmed. It's a one-topic rebuild: worth doing before the debut.",
+    "Matcher (src/game/match.ts, coordinator): the topic lists 'Texas' and 'Wisconsin' in knownNames, and its comment says this was meant to stop 'texas' offering TCU. It doesn't, because the whole-word match in judgeReading runs before the known-name check. So 'texas' still puts Texas Christian University (#34) in the box, 'wisconsin' Medical College of Wisconsin (#50), and 'university of california' USC (#17). Each costs a life if confirmed. A topic knownName typed whole should read as that name, free.",
+    "Aliases: add 'UChicago' and 'U Chicago' to University of Chicago (#16; today both are unrecognized, so they're free and score nothing in Blitz), 'U of Penn' to University of Pennsylvania, and 'Vandy' to Vanderbilt. Add 'St. Louis' to Washington University in St. Louis: today 'st louis' goes straight to Saint Louis University (#48), when most players mean WashU (#11), so both should be offered. Drop 'American' from American University (#85): it's a generic English word.",
+    "Princeton's fact says 'the largest endowment per student in the US', but the list page's own per-student table puts Princeton Theological Seminary first and Princeton University second. Write 'of any US university'.",
+    "REBUILD_QUEUE: refetch once NACUBO publishes its fiscal 2026 study (about mid-February 2027). The universities' own fiscal 2026 figures in their infoboxes already put WashU ($17.7 billion) above Northwestern ($17.3 billion), and Johns Hopkins ($19.1 billion) above Columbia ($17.9 billion). #10 and #11 will probably change, so the debut must run before that release.",
+    "Optional: name each university's city or state in its fact (the table has a State column). Players outside the US won't know where Notre Dame (Indiana), Northwestern (Evanston, Illinois) or Johns Hopkins (Baltimore) are."
+  ]
+}

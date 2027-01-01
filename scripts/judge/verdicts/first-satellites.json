@@ -1,0 +1,28 @@
+{
+  "id": "first-satellites",
+  "judgedAt": "2027-01-01",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 3,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 4, "fun": 3, "blitzDepth": 0 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 11 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["science", "space", "history"],
+  "audience": "space and history buffs",
+  "summary": "A clean space-race list, but too easy for a daily. The answers are the G7 plus the Soviet Union, China and Australia, so a casual player who types big countries finds 9. Fine for free play once China's fact is fixed.",
+  "reasons": [
+    "Casual 9/10 in 14 guesses. Seven gimmes come first (russia, usa, china, japan, france, uk, germany), then canada and italy. Lives went on India #13, Israel #23, North Korea #63, Iran #50 and Brazil #18. The crowd average comes out near 6.3, above the 5 to 6 target. Other orderings land between 7 (a player who types North Korea, Iran and South Korea early) and 10 (a player who just types big countries: 10/10, 2 lives). The fan got 10/10 in 11 guesses, one life on India.",
+    "You don't need to know anything about space. 8 of the 10 answers match countries-gdp, science-countries, olympic-medals and mcdonalds-countries, and 7 match diplomatic-missions (Jan 8). The surprises (Canada #4, Italy ahead of France, Australia ahead of Japan and China) are all in the order, and the score ignores order. The same week already has f1-wins-by-country and potato-countries (5 shared answers each).",
+    "The data passes the checks. All ten dates match the timeline's cited rows, with no tags. #10 China (24 Apr 1970) is four years clear of #11 Netherlands (30 Aug 1974). The prompt's \"launched on any country's rocket\" is clear, so losing lives on India and Israel is fair, and each miss shows its date (\"India is #13 (first satellite in orbit: 19 April 1975)\"). Dates read naturally as a timeline.",
+    "The matcher is clean. russia, ussr, cccp, america, britain, england, germany, deutschland, prc, nippon, oz and the usual typos all work. satellite, space, rocket, sputnik, nasa, esa, isro, europe and spacex give nothing away. East Germany, Yugoslavia and Cuba are free.",
+    "Skipping ESRO 2B is right: counting it would tie seven European countries at May 1968 and push out Japan and China. universeNamesOnly is also right. A country the timeline leaves out has no date to rank, and every country a player would try is on it (India, Israel, Iran, both Koreas, Brazil, Spain, UAE, Ukraine, Kazakhstan)."
+  ],
+  "fixes": [
+    "China's fact is false: \"At 173 kg it was heavier than any other country's first satellite.\" Saudi Arabia's Arabsat-1A (#18 on this list) had a launch mass of 1,170 kg (Arabsat-1A article), and later first communications satellites weigh more. Wikipedia's \"heavier than the first satellites of other countries\" means the ones before it. Rewrite as: Dong Fang Hong 1 broadcast the song \"The East is Red\" from orbit for 20 days (Dong Fang Hong I: \"The broadcast lasted for 20 days while in orbit.\"), or say it outweighed every earlier country's first satellite.",
+    "Tonga, the Philippines and Bermuda are ranked by the launch of a satellite that only became theirs later. That goes against the prompt (\"a satellite of their own\") and against the source, which puts each row at the ownership date. Rank them by April 2002, 1996 and April 2013 instead, and keep the launch in the note (\"launched in 1981 as an American satellite\"). Today the miss line contradicts itself: \"Tonga is #16 (first satellite in orbit: 21 February 1981, launched as an American satellite; Tonga's from April 2002).\"",
+    "Minor: the joint Singapore-Taiwan ST-1 (25 August 1998, SingTel and Chunghwa) gives Singapore its date but not Taiwan. Other joint firsts do count (Qatar, Bahrain, Armenia, Vatican City), so give Taiwan 25 August 1998 too (tied with Singapore at #38, not #39 on 27 January 1999).",
+    "Sent to free play, so remove debut: true from the first-satellites topic in scripts/topics.ts. Otherwise it waits out of random play for good."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "instant-noodles",
+  "judgedAt": "2027-01-01",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 4,
+  "scores": { "recognizability": 5, "curve": 3, "fairness": 4, "data": 5, "fun": 4, "blitzDepth": 5 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 0, "guesses": 10 },
+  "blitzCasual": { "scored": 23, "named": 26 },
+  "difficulty": 2,
+  "tags": ["food", "geography", "noodles"],
+  "audience": "anyone",
+  "summary": "The data is clean, current and fair, but it's too easy for Today's list. Instant noodles point at Asia, and sweeping Asia plus the US finds 9 of the 10. Nigeria is the only stretch. It makes an excellent Blitz.",
+  "reasons": [
+    "Casual, written before the replay: china, japan, korea, usa, thailand, vietnam, indonesia, taiwan, philippines, india, malaysia, singapore, uk, mexico. Found 9/10. All 5 lives went on Taiwan, Malaysia (#13), Singapore, the UK and Mexico (#15), and Nigeria was never found. Three other casual orders found 9, 9 and 6. The 6 spent its lives on Taiwan, Singapore, Malaysia, England and Canada before it reached the Philippines, Indonesia and India. The builder's run also found 9. Fan: 10/10 in 10 guesses, no lives lost. A casual 9 puts the crowd average near 6.3, over the 5 to 6 target.",
+    "It has rice-countries' problem (6 shared answers): the prompt points at Asia, and 8 of the 10 are Asian. It is still better than rice. The US at #6 and Nigeria at #10 (the Indomie factory fact) are the non-Asian turns, South Korea eats the most per person but is only ninth, and Taiwan, Singapore and Malaysia are fair traps that each show a figure.",
+    "Data: all 54 figures match WINA's current Global Demand table (updated Oct 7, 2026, which includes the Vietnam revision), to rounding. #10 Nigeria has 3,115 million and #11 Brazil 2,652 million. Both are on the page, cited to WINA, with no tag. The Wikipedia citation's 'Retrieved 13 March 2025' is stale on Wikipedia's side, because the 2025 column was added later. The game shows 'data as of 2025 (World Instant Noodles Association)' and '(servings in 2025)', which is correct. The one slip is the page's US figure: 5,227 million written as 5.22, not 5.23. It changes no rank.",
+    "WINA's 39 other markets (cited, from WINA's site) are acceptable. They come from the same table the page cites, with the same year and release, and all 39 match it to the million. The source line credits WINA, though a single miss doesn't say its figure is off the page. This is the first cited block that doesn't quote a Wikipedia article. The rule worth writing down: off-page figures only from the page's own cited source, same edition.",
+    "Matching is clean. korea, s korea, rok, viet nam, phillipines, filipino, thai, naija, prc, america and murica all work. England and Great Britain go to the UK, with a figure. Hong Kong is free, because WINA counts it with China, and China's fact says so. Noodle words, regions, cities and brands (indomie, maggi, nissin, top ramen, shin ramyun, mama, lucky me) are free. The exception is 'maruchan', which offers 'did you mean Morocco?'. Every top-10 fact matches its quoted evidence.",
+    "Category and variety: it's a consumption list, so it reads as Oddball, next to tea-per-capita, beer-per-capita and mcdonalds-countries. The bank's Business food lists are all production lists. It shares 6 answers with fish-countries (Today's list Jan 6) and 3 with potato-countries (Jan 13), which has the same countries-and-food feel. If it ever runs as a daily, keep it at least a week from potato and 10 days from fish. That means Jan 20 or later, not the week of Jan 11."
+  ],
+  "fixes": [
+    "scripts/topics.ts, instant-noodles: drop debut: true. It goes to free play, and otherwise it waits out of random play for good.",
+    "scripts/topics.ts, instant-noodles: change category from \"Business\" to \"Oddball\". It measures eating, like tea-per-capita, beer-per-capita and mcdonalds-countries (all Oddball). The Business food lists (coffee, wine, rice, fish) are about production.",
+    "scripts/topics.ts, instant-noodles (low priority): add knownNames: [\"Maruchan\"]. Typing it now offers \"did you mean Morocco?\", which would cost a life if accepted. The other big brands tested (Nissin, Indomie, Maggi, Top Ramen, Shin Ramyun, MAMA, Lucky Me, Samyang, Nongshim, Pot Noodle) are already free."
+  ]
+}
