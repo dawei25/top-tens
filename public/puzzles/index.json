@@ -1123,5 +1123,33 @@
   "category": "Science",
   "blitz": false,
   "debut": true
+ },
+ {
+  "id": "first-satellites",
+  "title": "First countries with a satellite in orbit",
+  "category": "Science",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "university-endowments",
+  "title": "US private universities with the biggest endowments",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "fortune500-states",
+  "title": "US states with the most Fortune 500 companies",
+  "category": "Business",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "instant-noodles",
+  "title": "Countries that eat the most instant noodles",
+  "category": "Business",
+  "blitz": true,
+  "debut": true
  }
 ]

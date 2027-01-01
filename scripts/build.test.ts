@@ -36,6 +36,7 @@ import {
   spellingVariants,
   textRow,
   yearsDaysValue,
+  dateValue,
 } from "./build";
 import { continentsOf, inRegion, UNIVERSES, whereIs } from "./gazetteer";
 import { COUNTRY_FORMS } from "./intent";
@@ -652,6 +653,23 @@ describe("yearsDaysValue", () => {
     expect(adams.display).toBe("61 years, 125 days");
     expect(yearsDaysValue("57 years, 1 day")!.display).toBe("57 years, 1 day");
     expect(yearsDaysValue("78")).toBeNull();
+  });
+});
+
+describe("dateValue", () => {
+  // Read as a plain number, "11 February 1970" is 11 and "24 April 1970" is 24: first-satellites (Jan 1) ranked its
+  // rows by the day of the month. Its table is not in date order either (Tonga's 1981 row comes after 2001's).
+  it("ranks a date to the day, either way round, and shows it as written", () => {
+    const [japan, china, netherlands] = ["11 February 1970", "24 April 1970", "30 August 1974"].map((t) => dateValue(t)!);
+    expect(japan.value).toBeLessThan(china.value);
+    expect(china.value).toBeLessThan(netherlands.value);
+    expect(dateValue("31 December 1969")!.value).toBeLessThan(dateValue("1 January 1970")!.value);
+    expect(dateValue("December 7, 1787")!.value).toBeLessThan(dateValue("December 12, 1787")!.value);
+    expect(japan.display).toBe("11 February 1970");
+    expect(dateValue("December 7, 1787")!.display).toBe("December 7, 1787");
+    expect(dateValue("13 October 2020 13:36")!.display).toBe("13 October 2020");
+    expect(dateValue("1970")).toBeNull();
+    expect(dateValue("11 Smarch 1970")).toBeNull();
   });
 });
 

@@ -1764,8 +1764,8 @@ describe("aliases as built: what players type", () => {
   describe("Dec 6-13 audit", () => {
     // The coverage audit of the seven lists approved for Today's list on Dec 6-13, and their judges' fixes (Nov 20):
     // fair answers the game refused, a company suffix that scored, names written the wrong way, a rename that didn't
-    // take, and misses that read like near misses. f1-wins-by-country's fixes wait for its refresh after the Dec 6
-    // finale (docs/REBUILD_QUEUE.md).
+    // take, and misses that read like near misses. f1-wins-by-country's fixes were built at its refresh after the Dec 6
+    // finale (Jan 1, for its Jan 15 daily).
     const puzzleOf = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
     const read = (id: string, guess: string, lexicon: Lexicon = lex) => {
       const r = judgeGuess(guess, puzzleOf(id), new Set(), lexicon);
@@ -1868,6 +1868,35 @@ describe("aliases as built: what players type", () => {
     it("film-series: the X-Men fact names Deadpool, the Batman fact the Joker films", () => {
       expect(entry("film-series", "X-Men")?.fact?.text).toMatch(/Deadpool/);
       expect(entry("film-series", "Batman")?.fact?.text).toMatch(/Joker/);
+    });
+
+    it("f1-wins-by-country: refreshed after the 2026 finale, Argentina #10 over Spain #11, facts about F1", () => {
+      const p = puzzleOf("f1-wins-by-country");
+      // The Nov 8 build predated the season's last races: Verstappen had 73, Italy (with Antonelli) 52.
+      expect(p.source?.asOf >= "2026-12-06").toBe(true);
+      expect(p.source?.dataAsOf).toMatch(/2026 season/);
+      expect(entry("f1-wins-by-country", "Netherlands")).toMatchObject({ rank: 5, value: "76" });
+      expect(entry("f1-wins-by-country", "Argentina")).toMatchObject({ rank: 10, value: "38" });
+      expect(entry("f1-wins-by-country", "Spain")).toMatchObject({ rank: 11, value: "36" });
+      // A country with no win says so (unlistedValue), rather than reading like a near miss.
+      for (const c of ["Japan", "China", "Bahrain"]) expect(entry("f1-wins-by-country", c)?.value).toBe("none");
+      // The facts were general country trivia (re-judged Nov 20): each now names a driver's wins.
+      for (const e of p.answers) expect(e.fact?.text, e.name).toMatch(/\bwins?\b|\bwon\b/);
+      expect(entry("f1-wins-by-country", "Netherlands")?.fact?.text).toMatch(/Verstappen/);
+    });
+
+    it.each([
+      // Von Trips and Mass raced for West Germany; the common short forms of Australia.
+      ["f1-wins-by-country", "west germany", "correct Germany"],
+      ["f1-wins-by-country", "aus", "correct Australia"],
+      ["f1-wins-by-country", "oz", "correct Australia"],
+      // Ranks 11+ lost their redirects with the Wikipedia cache: restored as topic aliases.
+      ["f1-wins-by-country", "espana", "near Spain"],
+      ["f1-wins-by-country", "sverige", "near Sweden"],
+      ["f1-wins-by-country", "schweiz", "near Switzerland"],
+      ["f1-wins-by-country", "polska", "near Poland"],
+    ])("%s: %s -> %s (refresh)", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
     });
   });
 
@@ -3485,6 +3514,87 @@ describe("aliases as built: what players type", () => {
         expect(text).not.toMatch(/, capital of the Canary Islands/);
       }
       expect(entry("Las Palmas")?.fact?.source).toBe("https://en.wikipedia.org/wiki/Canary_Islands");
+    });
+  });
+
+  describe("Jan 1, second round (week of Jan 11-17)", () => {
+    // What players type on the second round's lists, judged with the committed lexicon.
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it("first-satellites: ranked by date to the day, China #10 over the Netherlands #11", () => {
+      expect(built("first-satellites").answers.map((e) => `${e.name} ${e.value}`)).toEqual([
+        "Soviet Union 4 October 1957", "United States 1 February 1958", "United Kingdom 26 April 1962",
+        "Canada 29 September 1962", "Italy 15 December 1964", "France 26 November 1965", "Australia 29 November 1967",
+        "West Germany 8 November 1969", "Japan 11 February 1970", "China 24 April 1970",
+      ]);
+      expect(entry("first-satellites", "Netherlands")).toMatchObject({ rank: 11, value: "30 August 1974" });
+      // The table's out-of-order rows rank by their date: Tonga's 1981 row sits after Morocco's 2001 one.
+      expect(entry("first-satellites", "Tonga")?.rank).toBe(16);
+      // ESRO's joint satellite is none of its ten members': Belgium's first is its own, in 2001.
+      expect(entry("first-satellites", "Belgium")?.value).toBe("22 October 2001");
+      expect(entry("first-satellites", "Russia")).toBeUndefined();
+    });
+    it("instant-noodles: WINA 2025, Nigeria #10 over Brazil #11; WINA's other markets show their figure", () => {
+      expect(entry("instant-noodles", "Nigeria")).toMatchObject({ rank: 10, value: "3.12 billion servings" });
+      expect(entry("instant-noodles", "Brazil")).toMatchObject({ rank: 11, value: "2.65 billion servings" });
+      expect(entry("instant-noodles", "Taiwan")).toMatchObject({ rank: 0, value: "0.90 billion servings" });
+      expect(entry("instant-noodles", "Hong Kong")).toBeUndefined();
+    });
+    it("university-endowments: fiscal 2025, Johns Hopkins #10 over WashU #11; public universities are no answers", () => {
+      expect(entry("university-endowments", "Johns Hopkins University")).toMatchObject({ rank: 10, value: "$13.73 billion" });
+      expect(entry("university-endowments", "Washington University in St. Louis")).toMatchObject({ rank: 11, value: "$13.30 billion" });
+      expect(entry("university-endowments", "University of Michigan")).toBeUndefined();
+    });
+    it("fortune500-states: Fortune 2026, Georgia #10 over three states tied at #11, the rest fewer than 10", () => {
+      expect(entry("fortune500-states", "Texas")).toMatchObject({ rank: 1, value: "57 companies" });
+      expect(entry("fortune500-states", "Georgia")).toMatchObject({ rank: 10, value: "16 companies" });
+      for (const s of ["Connecticut", "Massachusetts", "New Jersey"]) expect(entry("fortune500-states", s)).toMatchObject({ rank: 11, value: "15 companies" });
+      expect(entry("fortune500-states", "Washington")).toMatchObject({ rank: 0, value: "fewer than 10" });
+    });
+    it.each([
+      // Sputnik's country is "russia" as players say it; West Germany's Azur is "germany"'s; ESA and Europe are free.
+      ["first-satellites", "russia", "correct Soviet Union"],
+      ["first-satellites", "ussr", "correct Soviet Union"],
+      ["first-satellites", "germany", "correct West Germany"],
+      ["first-satellites", "britain", "correct United Kingdom"],
+      ["first-satellites", "india", "near India"],
+      ["first-satellites", "north korea", "near North Korea"],
+      ["first-satellites", "esa", "unknown"],
+      // A country the timeline leaves out may have a first it doesn't list: free.
+      ["first-satellites", "iceland", "known"],
+      ["instant-noodles", "korea", "correct South Korea"],
+      ["instant-noodles", "usa", "correct United States"],
+      ["instant-noodles", "taiwan", "near Taiwan"],
+      ["instant-noodles", "hong kong", "known"],
+      // Short forms as people say them; a public university or a foreign one is free.
+      ["university-endowments", "harvard", "correct Harvard University"],
+      ["university-endowments", "mit", "correct Massachusetts Institute of Technology"],
+      ["university-endowments", "upenn", "correct University of Pennsylvania"],
+      ["university-endowments", "penn", "correct University of Pennsylvania"],
+      ["university-endowments", "notre dame", "correct University of Notre Dame"],
+      ["university-endowments", "johns hopkins", "correct Johns Hopkins University"],
+      ["university-endowments", "john hopkins", "correct Johns Hopkins University"],
+      ["university-endowments", "duke", "near Duke University"],
+      ["university-endowments", "brown", "near Brown University"],
+      ["university-endowments", "nyu", "near New York University"],
+      ["university-endowments", "berkeley", "known"],
+      ["university-endowments", "michigan", "known"],
+      ["university-endowments", "oxford", "known"],
+      // New York alone is no alias; as the first words of NYU's name it asks, free unless confirmed.
+      ["university-endowments", "new york", "near? New York University"],
+      ["university-endowments", "boston", "choose Boston College | Boston University"],
+      ["fortune500-states", "texas", "correct Texas"],
+      ["fortune500-states", "washington", "near Washington"],
+      ["fortune500-states", "massachusetts", "near Massachusetts"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
     });
   });
 });

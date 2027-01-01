@@ -1,0 +1,52 @@
+{
+  "China": {
+    "text": "Master Kong, founded in Tianjin in 1991 by brothers from Taiwan, sells about 43% of China's instant noodles. WINA counts Hong Kong with China.",
+    "source": "https://en.wikipedia.org/wiki/Master_Kong",
+    "evidence": "Master Kong reported a revenue and net profit of 62 and 3.3 billion yuan, respectively, accounting for 43.3% of instant noodle market. ... The company was founded in Tianjin by the Wei brothers from Changhua County, Taiwan in 1991."
+  },
+  "Indonesia": {
+    "text": "Indomie, from Indo for Indonesia and mie for noodles, had about 70% of the country's instant noodle market in 2010.",
+    "source": "https://en.wikipedia.org/wiki/Indomie",
+    "evidence": "Indomie's name is a portmanteau from Indo for \"Indonesia\" and mie, an older spelling of the Indonesian word for \"noodles\", mi. ... Indomie accounted for around 70 per cent of the instant noodle market in Indonesia in 2010."
+  },
+  "India": {
+    "text": "India banned Maggi noodles in June 2015 over lead tests, until the Bombay High Court struck the ban down that August.",
+    "source": "https://en.wikipedia.org/wiki/Instant_noodle",
+    "evidence": "On 5 June 2015, the Food Safety and Standards Authority of India banned all nine approved variants of Maggi instant noodles from India, terming them \"unsafe and hazardous\" for human consumption. On 13 August 2015, the nationwide ban was struck down by the Bombay High Court."
+  },
+  "Vietnam": {
+    "text": "Vietnam eats the second most instant noodles per person, after South Korea: 53.9 servings a year in 2018.",
+    "source": "https://en.wikipedia.org/wiki/Instant_noodle",
+    "evidence": "The top three per-capita consuming nations are South Korea (74.6 servings), Vietnam (53.9 servings), and Nepal (53 servings)."
+  },
+  "Japan": {
+    "text": "Momofuku Ando sold the first instant noodles, Chikin Ramen, in Japan in 1958. A Japanese poll in 2000 voted them the best Japanese invention of the 20th century.",
+    "source": "https://en.wikipedia.org/wiki/Instant_noodle",
+    "evidence": "They were first marketed on 25 August 1958 by Ando's company, Nissin, under the brand name Chikin Ramen. ... In a Japanese poll conducted in 2000, instant noodles were voted the best Japanese invention of the 20th century."
+  },
+  "United States": {
+    "text": "Cup Noodles began with Americans: in 1966 Momofuku Ando saw them break ramen into paper cups and pour boiling water over it.",
+    "source": "https://en.wikipedia.org/wiki/Instant_noodle",
+    "evidence": "In 1966, when Ando was in the United States promoting Chikin Ramen, he observed how Americans would divide up a ramen block, put it in a paper cup, and pour boiling water over it, inspiring him with the idea for his new product. In 1971, Nissin introduced Nissin Cup Noodles"
+  },
+  "Philippines": {
+    "text": "Lucky Me! noodles were the Philippines' most chosen consumer brand in 2014, bought by almost every Filipino household.",
+    "source": "https://en.wikipedia.org/wiki/Lucky_Me!",
+    "evidence": "Kantar Worldpanel cited Lucky Me! in their 2014 Brand Footprint Report as the most chosen and purchased consumer brand in the Philippines, reaching almost all Filipino households."
+  },
+  "Thailand": {
+    "text": "MAMA, whose maker sells over half of Thailand's instant noodles, started with one flavor: tom yum shrimp.",
+    "source": "https://en.wikipedia.org/wiki/Thai_President_Foods",
+    "evidence": "Thai President Foods is the largest instant noodle manufacturer in Thailand as of 2020, with a market share of over 50%. ... The first flavor of MAMA Noodles to come out is the Tom Yum Shrimp Flavour."
+  },
+  "South Korea": {
+    "text": "South Koreans eat the most instant noodles per person in the world: 74.6 servings a year in 2018.",
+    "source": "https://en.wikipedia.org/wiki/Instant_noodle",
+    "evidence": "The top three per-capita consuming nations are South Korea (74.6 servings), Vietnam (53.9 servings), and Nepal (53 servings)."
+  },
+  "Nigeria": {
+    "text": "Indonesia's Indomie opened a factory in Nigeria in 1995, the country's first instant noodle plant and the largest in Africa.",
+    "source": "https://en.wikipedia.org/wiki/Indomie",
+    "evidence": "1995: Indomie opened its first production factory in Nigeria under Dufil Prima Foods – the first instant noodles manufacturing plant of its kind in Nigeria and the largest in Africa."
+  }
+}

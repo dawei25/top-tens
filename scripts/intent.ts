@@ -1900,6 +1900,14 @@ export const INTENT: Record<string, Intent> = {
       British: ["England", "Scotland", "Northern Ireland"],
     },
   },
+  "first-satellites": {
+    same: {
+      // Sputnik's country is what "russia" means here, as players say it; Russia's own first (1992) is no row.
+      "Soviet Union": ["Russia", "Russian", "Russians", "Soviets"],
+      // Azur (1969) was West Germany's; reunited Germany has no first of its own.
+      "West Germany": ["Germany", "German", "Deutschland"],
+    },
+  },
   "nobel-countries": {
     same: {
       Germany: ["West Germany"],

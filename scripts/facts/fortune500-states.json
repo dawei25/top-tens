@@ -1,0 +1,52 @@
+{
+  "Texas": {
+    "text": "Texas passed California in 2024 to have the most Fortune 500 companies of any state, among them ExxonMobil, Chevron and McKesson.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Texas",
+    "evidence": "In 2024, Texas had the most Fortune 500 (F500) companies of any state with 53 in total; elevated to 57 F500 companies, the lead was again designated as Texas in 2026."
+  },
+  "California": {
+    "text": "California's Silicon Valley is home to Apple, Alphabet and Nvidia. Apple was the first company valued at over $1 trillion.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_California",
+    "evidence": "California's Silicon Valley is home to some of the world's most valuable technology companies, including Apple, Alphabet, and Nvidia. ... Apple Inc., headquartered in Cupertino and with over 164,000 employees worldwide, was the first company to be valued at over $1 trillion."
+  },
+  "New York": {
+    "text": "New York's biggest Fortune 500 companies in 2022 were JPMorgan Chase, Verizon, Citigroup, Pfizer and PepsiCo.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_New_York_(state)",
+    "evidence": "Largest Fortune 500 companies in New York (2022): 1 JPMorgan Chase, 2 Verizon Communications, 3 Citigroup, 4 Pfizer, 5 PepsiCo"
+  },
+  "Illinois": {
+    "text": "Beyond Chicago, Illinois's Fortune 500 companies include State Farm in Bloomington and John Deere in Moline.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Illinois",
+    "evidence": "Across the state, other Fortune 500 world headquarters based in Illinois include State Farm in Bloomington and John Deere in Moline."
+  },
+  "Ohio": {
+    "text": "Ohio's Fortune 500 companies include Cardinal Health, Kroger, Procter & Gamble, Progressive and Sherwin-Williams.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Ohio",
+    "evidence": "As of 2020, Ohio was ranked No. 5 in the nation for Fortune 500 companies, with 27, including Cardinal Health (#16), Marathon Petroleum (#22), Kroger (#23), Procter & Gamble (#50), Nationwide Insurance (#74), Progressive Insurance (#86), Sherwin-Williams (#180)"
+  },
+  "Virginia": {
+    "text": "Amazon opened its second headquarters in Arlington, Virginia, in 2023. Capital One and Freddie Mac are based in McLean.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Virginia",
+    "evidence": "Amazon chose Virginia and opened its 2nd headquarters in Arlington, Virginia in 2023. ... Freddie Mac ... is headquartered in McLean, Virginia ... Capital One is a Fortune 500 company ... headquartered in McLean, Virginia."
+  },
+  "Florida": {
+    "text": "Publix, the supermarket chain owned by its present and past employees and the Jenkins family, is based in Lakeland, Florida.",
+    "source": "https://en.wikipedia.org/wiki/Publix",
+    "evidence": "Publix Super Markets, Inc., doing business as Publix, is an employee-owned American supermarket chain headquartered in Lakeland, Florida. Founded in 1930 by George W. Jenkins, Publix is a private corporation that is wholly owned by present and past employees and members of the Jenkins family."
+  },
+  "Pennsylvania": {
+    "text": "Pennsylvania's Fortune 500 includes Cencora and Comcast near Philadelphia, and U.S. Steel, PPG and Heinz in Pittsburgh.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Pennsylvania",
+    "evidence": "including two that rank in the top 100, Cencora (formerly AmeriSource Bergen) in Conshohocken ... and Comcast in Philadelphia ... Pittsburgh is home to eight Fortune 500 companies, including U.S. Steel, PPG Industries, Heinz, and GE Transportation."
+  },
+  "Minnesota": {
+    "text": "UnitedHealth Group and Target are Minnesota's biggest Fortune 500 companies. Best Buy is also based in the Twin Cities.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Minnesota",
+    "evidence": "Minnesota headquartered 15 Fortune 500 companies in 2023, the largest of which were UnitedHealth Group (5th) and Target (33rd). ... Retail is represented by Target Corporation, Best Buy, and Supervalu, all headquartered in the Twin Cities."
+  },
+  "Georgia": {
+    "text": "Georgia's Fortune 500 companies include Home Depot, UPS, Coca-Cola and Delta Air Lines.",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Georgia_(U.S._state)",
+    "evidence": "There are many Fortune 500 companies with headquarters in Georgia, including Home Depot, UPS, Coca-Cola, TSYS, Delta Air Lines, Aflac, Southern Company, and Elevance Health."
+  }
+}

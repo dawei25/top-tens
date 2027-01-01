@@ -207,6 +207,11 @@ export interface Topic {
    */
   yearsDays?: boolean;
   /**
+   * The figure is a date, "4 October 1957" or "October 4, 1957": it ranks to the day (the earliest first with
+   * `lowerIsBetter`) and shows as written. Read as a number it would be the day of the month.
+   */
+  dates?: boolean;
+  /**
    * Divides the table's figures into the unit the list shows (`unit`): 1000 shows a column in thousands of TEU,
    * "51,506", as "51.5" with `unit` " million TEU". Overrides are in the table's unit.
    */
@@ -1809,12 +1814,54 @@ export const TOPICS: Topic[] = [
     name: "Country",
     value: "Wins",
     metric: "Grand Prix wins",
+    // Refetched Jan 1 for the Jan 15 daily: the page's figures are "correct as of the 2026 Abu Dhabi Grand Prix", the
+    // season's last. Argentina (#10, 38) still leads Spain (#11, 36): Alonso's 32 and Sainz's 4; Italy (53, with
+    // Antonelli's 10) passed Australia (52) for #7.
+    dataAsOf: "the end of the 2026 season (Abu Dhabi Grand Prix)",
     noFigures: "every other country has no Grand Prix win",
     // The table lists every nationality that has won: Japan, China and Bahrain show it (list judge, Nov 20). Built at
     // the post-finale refresh (docs/REBUILD_QUEUE.md).
     unlistedValue: "none",
     universe: "countries",
     junkAliases: ["Swedish sin"],
+    // Redirects of ranks 11+ in the Nov 8 build, gone once the Wikipedia cache was lost (ranks 11+ only use cached
+    // redirects): their names in other languages and their usual misspellings.
+    aliases: {
+      Spain: [
+        "Kingdom of Spain", "Espanya", "Espana", "Reino de España", "Espainiako Erresuma", "Regne d'Espanha",
+        "Regne d'Espanya", "Espainia", "Spanish Kingdom", "Espagna", "Spaniens", "Espania", "Spein", "Reiaume d'Espanha",
+        "Espanha",
+      ],
+      "New Zealand": [
+        "NewZealand", "Niu Tireni", "Nu Tirani", "New zeeland", "New zeland", "New zelanad", "New Zaeland", "NEW Z", "N z",
+        "New Zealnd", "N. Zealand", "Kiwiland", "New Zealnad", "Mew Zealand", "New Xealand", "New Zealend", "Neo Zealand",
+        "Nova Zelandia", "Commonwealth of New Zealand", "Aotearoa-New Zealand", "New Zea land", "New zealad",
+      ],
+      Sweden: [
+        "Konungariket Sverige", "Sverige", "Sveden", "Kingdom of Sweden", "Schweden", "Zweden", "Ruotsi", "Swedish Kingdom",
+        "Ruoŧŧa", "Ruotti", "Svierik", "Swedne",
+      ],
+      "South Africa": [
+        "Zuid Africa", "Republic of South Africa", "Suid-Afrika", "Ningizimu Afrika", "Zuidafrika", "S. Africa",
+        "Zuid-Afrika", "Southafrica", "Suid Africa", "Mzansi", "Republiek van Suid-Afrika", "S Afr", "Republic South Africa",
+        "Iningizimu Afrika", "Mzantsi Afrika",
+      ],
+      Monaco: [
+        "Munegu", "Principality of Monaco", "Monocco", "Monacco", "Principauté de Monaco", "Principatu de Múnegu",
+        "Principat de Mónegue", "Mónegue", "Principato di Monaco", "Monako",
+      ],
+      Switzerland: [
+        "Suisse", "Schweiz", "Svizzera", "Confoederatio Helvetica", "Confederaziun Svizra", "Confederazione Svizzera",
+        "Confédération Suisse", "Schweizerische Eidgenossenschaft", "Confederation Helvetica", "Switserland", "Schwitzerland",
+        "Confœderatio Helvetica", "Suiza", "Confederatio Helvetica", "Svizra", "Swizterland", "Swizerland",
+        "Helvetic Confederation", "Švýcarsko", "Swissland", "Switzeland", "Svissland", "Die Schweiz", "Schweitz",
+        "Switzer land", "Swisserland", "Confederation of Switzerland", "Swisterland", "Schwiiz", "Sitzerland",
+      ],
+      Poland: [
+        "Republic of Poland", "Rzeczpospolita Polska", "Polska", "Ploand", "Polnd", "Lenkija", "Polija", "Poleand",
+        "Poleland", "Pole land", "Po land", "Polind", "Połska", "Pòlskô", "Poland Republic",
+      ],
+    },
   },
   {
     id: "premier-league-goals",
@@ -8757,11 +8804,281 @@ export const TOPICS: Topic[] = [
       "Sulphur uses", "Burning sulphur",
     ],
   },
+  // Jan 1, second round: more candidates for the week of Jan 11, from Science, Business, Culture and Food. Dropped
+  // before building: the first countries to reach orbit on their own rocket (Timeline of first orbital launches by
+  // country: 14 ranked rows, and its #10 is Italy by Vega, an ESA rocket launched from French Guiana, ten months
+  // ahead of North Korea; the first satellites by country, on any rocket, is the better list), social platforms by
+  // monthly users (List of social platforms with at least 100 million active users mixes 2023 to 2025 figures from
+  // DataReportal estimates, company reports and Statista, and #9 LinkedIn's 930 million has no citation), programming
+  // languages (TIOBE index has no ranking table; no page measures popularity in one), the largest recorded music
+  // markets (IFPI's yearly top tens give no figures since 2018, and no #11), patents by country (List of countries by
+  // patents: China, the US, Japan, South Korea, Germany, India, France, the UK, Switzerland, Italy, nine of them on
+  // science-countries), R&D spending by country (the same big economies again), best-selling book series (Jack
+  // Reacher ties four series at #10 on 200 million), the Fortune Global 500 by country (a top 10 with no #11), the
+  // most livable and the most expensive cities (EIU and Mercer: top tens only) and best-selling girl groups (claimed
+  // sales: 2NE1's 66 million above TLC and Destiny's Child). Later in the round: Apple Stores by country (Apple Store's
+  // counts are uncited, its Ref column cites each country's latest opening, and the top ten is the big rich markets a
+  // casual player names nine of), unicorn startups by country (List of unicorn startup companies: the text says CB
+  // Insights, July 2024, the caption March 2026 counting former unicorns, a count CB Insights doesn't publish), the most
+  // valuable startups (Tether at #3, Canva's October 2024 valuation at #10), the Global Financial Centres Index (a
+  // composite rating a point apart: Zurich 749, San Francisco 748), coffeehouse chains (each count of its own date),
+  // meat eaten per person (FAO's 2020 column, a pull FAO revises), electric cars by country (a 2023 table with Europe
+  // and California as rows) and the Forbes Global 2000 by country (billionaire-countries' big economies again).
+  {
+    id: "first-satellites",
+    debut: true,
+    category: "Science",
+    title: "First countries with a satellite in orbit",
+    noun: "countries",
+    prompt: "Name the 10 countries that first had a satellite of their own in orbit (launched on any country's rocket)",
+    page: "Timeline of first artificial satellites by country",
+    // Each country's first satellite and its launch date, whoever's rocket carried it: Sputnik 1 (4 October 1957),
+    // then the US, the UK, Canada, Italy, France, Australia, West Germany, Japan, and China (#10, Dong Fang Hong I,
+    // 24 April 1970), four years ahead of the Netherlands (#11, 30 August 1974). The table is not in date order
+    // everywhere (Tonga's 1981 row comes after Morocco's 2001): rows rank by their date.
+    tables: [1],
+    name: "Country",
+    value: "Date (UTC)",
+    dates: true,
+    lowerIsBetter: true,
+    metric: "First satellite in orbit",
+    universe: "countries",
+    // The timeline is of firsts it has a date for; a country it leaves out may have one it doesn't list, so naming one
+    // is free rather than a miss that claims it has none.
+    universeNamesOnly: true,
+    // ESRO 2B, the ten member states' joint satellite (1968), is none of theirs alone: each has its own row. Russia's
+    // row is the successor state's first (Kosmos 2175, 1992): "russia" is the Soviet Union's Sputnik (intent.ts).
+    skip: ["10 European countries Belgium Denmark France Germany Italy Netherlands Spain Sweden Switzerland United Kingdom", "Russia"],
+    // Satellites the table dates by their launch for someone else, which came to the country later (its remarks).
+    notes: {
+      Tonga: "launched as an American satellite; Tonga's from April 2002",
+      Philippines: "launched for Indonesia; bought in orbit in 1996",
+      Bermuda: "launched as an American satellite; Bermuda's from April 2013",
+      Afghanistan: "leased to Afghanistan in January 2014",
+    },
+  },
+  {
+    id: "university-endowments",
+    debut: true,
+    category: "Culture",
+    title: "US private universities with the biggest endowments",
+    noun: "universities",
+    prompt: "Name the 10 private US universities with the biggest endowments (fiscal 2025)",
+    page: "List of colleges and universities in the United States by endowment",
+    // The NACUBO-Commonfund study's market values at the end of fiscal 2025, the private institutions' table (89
+    // rows, every one over $1 billion). Johns Hopkins (#10, $13.73 billion) leads Washington University in St. Louis
+    // (#11, $13.30 billion); Duke (#12) is next. Notre Dame (#7) is ahead of Columbia (#8). The study of fiscal 2026
+    // comes out in February 2027; the universities' own fiscal 2026 reports in their infoboxes already move Johns Hopkins
+    // ($19.1 billion) above Columbia ($17.9 billion) and Northwestern ($17.3 billion).
+    tables: [0],
+    name: "Institution",
+    value: "FY2025 endowment",
+    metric: "Endowment (end of fiscal 2025)",
+    unit: " billion",
+    dataAsOf: "fiscal 2025 (NACUBO-Commonfund Study of Endowments)",
+    // The public universities and systems have their own table: real names, free on a list of private ones (Michigan's
+    // $21.2 billion would be a costly miss it isn't).
+    knownOnly: [{ tables: [1], name: "Institution" }],
+    // The public ones as people say them, free like the rest: "texas" offered Texas Christian (#34) to confirm.
+    knownNames: [
+      "University of Texas", "UT Austin", "Texas", "Texas A&M", "University of California", "UC Berkeley", "Berkeley",
+      "UCLA", "UC San Diego", "UCSD", "UCSF", "University of Michigan", "Michigan", "UMich", "University of Virginia", "UVA",
+      "Virginia", "Ohio State", "Penn State", "UNC", "UNC Chapel Hill", "North Carolina", "Chapel Hill", "Minnesota",
+      "Pittsburgh", "Pitt", "Wisconsin", "Purdue", "Indiana University", "Georgia Tech", "University of Washington",
+      "Rutgers", "University of Florida", "Florida", "University of Illinois", "Illinois", "Michigan State",
+      "Texas Tech", "Virginia Tech", "Arizona State", "University of Arizona", "University of Georgia", "Georgia",
+      "Clemson", "Auburn", "Alabama", "LSU", "Florida State", "Iowa", "Iowa State", "Kansas", "Oregon", "Colorado",
+      "Utah", "Maryland", "Delaware", "Kentucky", "Tennessee", "Missouri", "Nebraska", "William & Mary",
+      "College of William & Mary", "West Point", "Naval Academy", "Oxford", "University of Oxford", "Cambridge",
+      "University of Cambridge", "McGill", "University of Toronto",
+    ],
+    // Names as people say them, not as the study files them.
+    rename: {
+      "The Trustees of Princeton University": "Princeton University",
+      "The University of Pennsylvania": "University of Pennsylvania",
+      "Columbia University in the City of New York": "Columbia University",
+      "The George Washington University": "George Washington University",
+      "The Rockefeller University": "Rockefeller University",
+    },
+    stripWords: [/^(the )?university of /i, /\s+(university|college)$/i],
+    aliases: {
+      "Harvard University": ["Harvard"],
+      "Yale University": ["Yale"],
+      "Stanford University": ["Stanford"],
+      "Princeton University": ["Princeton"],
+      "Massachusetts Institute of Technology": ["MIT", "M.I.T."],
+      "University of Pennsylvania": ["UPenn", "Penn", "U Penn"],
+      "University of Notre Dame": ["Notre Dame", "ND"],
+      "Columbia University": ["Columbia"],
+      "Northwestern University": ["Northwestern"],
+      "Johns Hopkins University": ["Johns Hopkins", "JHU", "Hopkins", "John Hopkins", "John Hopkins University"],
+      "Washington University in St. Louis": ["WashU", "Wash U", "WUSTL", "Washington University"],
+      "University of Southern California": ["USC"],
+      "New York University": ["NYU"],
+      "California Institute of Technology": ["Caltech", "Cal Tech"],
+      "Carnegie Mellon University": ["CMU", "Carnegie Mellon"],
+      "Boston University": ["BU"],
+      "Boston College": ["BC"],
+      "George Washington University": ["GWU", "George Washington"],
+      "Southern Methodist University": ["SMU"],
+      "Texas Christian University": ["TCU"],
+      "Case Western Reserve University": ["Case Western"],
+      "Rochester Institute of Technology": ["RIT"],
+      // Short forms that are also words or places, as everyone says these universities' names.
+      "Duke University": ["Duke"],
+      "Rice University": ["Rice"],
+      "Brown University": ["Brown"],
+      "Georgetown University": ["Georgetown"],
+      "Williams College": ["Williams"],
+      "Tufts University": ["Tufts"],
+    },
+    // Redirects to the top ten that are departments, libraries, publications, clubs, radio shows, buildings, mottos,
+    // nicknames for students and jokes; Princeton's old name, now another college's (The College of New Jersey);
+    // London's King's College; and New York, the city.
+    junkAliases: [
+      "Kremlin on the Charles", "New College, Cambridge, Massachusetts", "Harvard Geographic Society",
+      "New College, Cambridge, MA", "Harvard-Radcliffe TV", "Harvard University Concord Field Station", "The Harvard Gazette",
+      "Harvard University Gazette", "Harvard Computation Laboratory", "Bulldog Productions", "Undergraduate Organizing Committee",
+      "Yale Globalist", "Elis", "Yale Sustainability", "Yale College Democrats", "Yale Journal of Medicine & Law",
+      "Yale Italian Poetry", "Yale model un", "Yale model united nations", "Ymun", "Yale MUN", "Yale College Council",
+      "YaleNews", "Broad Recognition", "Yale psychology", "Yale Law & Technology", "Yale Law Tech", "Yale Law and Tech",
+      "Whitney Humanities Center", "Whitney Humanities Center Fellowship", "Yale Bulletin & Calendar", "CancelYale",
+      "Yale University Athletic Fields", "Stanford Marguerite Shuttle", "Stanford Roble Gym", "Stanford Marguerite",
+      "Stanford Hymn", "Arrillaga Alumni Center", "Stanford University Computer Science", "Stanford Symphony Orchestra",
+      "Sworakowski", "Stanford Challenge", "Stanford Marketing", "Stanford Magazine", "Gaieties", "Gaities",
+      "Stanford Cardinal Red", "Old nass", "Cannon Green", "Dei sub numine viget", "Nabrzeski Library", "Princeton&Princetown",
+      "Forrestal Research Center", "TigerTrends Magazine", "The Princeton Progressive", "The Princeton Progressive Nation",
+      "The Tiger", "College of New Jersey", "College of New Jersy", "MIT people", "AgeLab", "MIT ranking and reputation",
+      "MIT rankings and reputation", "Mit ranking", "MIT Rankings", "Ranking of mit", "Rankings of mit", "Rank of mit",
+      "MIT Engineering Systems Division", "MIT Corporation", "MITES", "MITEI", "Course IV", "MIT Energy Initiative",
+      "MIT Banjo Club", "Minority Introduction to Engineering and Science", "MIT DMSE", "MIT CAES",
+      "MIT Center of Advanced Engineering Study", "Center of Advanced Engineering Study", "CAES", "DMSE",
+      "Leges sine Moribus vanae", "UPenn Off The Beat", "University of Pennsylvania Libraries", "Yarnall Library of Theology",
+      "University of Pennsylvania library", "Penn Libraries", "Penn Debate Society", "The Quaker", "Golden Domer",
+      "Notre Dame Symphony Orchestra", "Notre Dame Magazine", "Notre Dame Club Coordination Council", "Grotto Network",
+      "FaithND", "Club Coordination Council", "Notre Dame CCC", "University of Notre Dame Folk Choir", "CMUNNY",
+      "John Jay Scholar", "John Jay Scholars", "University of Havana North", "Taiwan Focus", "Columbia lit journal",
+      "Columbia journal", "Columbia literary journal", "World Leaders Forum", "Kellett Fellowship", "Kent Hall",
+      "Columbia News", "Columbia University Forum", "Columbia Forum", "The Forum", "CUNYC",
+      "The People’s University for Palestine", "Vichy University", "King's college", "WNUR-FM", "WNUR 89.3 FM",
+      "Northwestern Debate Society", "WNUR Rock Show", "Weinberg College of Arts and Sciences", "Northwestern News Network",
+      "Northwestern News Report", "NNN Sports Night", "WNUR Jazz Show", "WNUR", "WNUR Sports", "Purple Haze", "3 Seconds...",
+      "Rutherford P. Haze", "Center for Language and Speech Processing", "CLSP", "Johns Hopkins Medical Institutions",
+      "Johns Hopkins University Libraries", "John Hopkins Medicine", "The JHU Gazette",
+      "Johns Hopkins University Bloomberg Center", "New York", "The Trustees of Princeton University",
+    ],
+  },
+  {
+    id: "fortune500-states",
+    debut: true,
+    category: "Business",
+    title: "US states with the most Fortune 500 companies",
+    noun: "US states",
+    prompt: "Name the 10 US states that are home to the most Fortune 500 companies (2026 list)",
+    page: "Fortune 500",
+    // Fortune's 2026 list by headquarters state, every state with ten or more: Texas (57) passed California (56) in 2024.
+    // Georgia (#10, 16) leads Connecticut, Massachusetts and New Jersey (#11, 15 each); Michigan (#14) is next.
+    tables: [1],
+    name: "State",
+    value: "Companies",
+    metric: "Fortune 500 companies based there (2026)",
+    unit: " companies",
+    dataAsOf: "2026 (Fortune 500)",
+    universe: "us-states",
+    skip: NOT_STATES,
+    junkAliases: STATE_JUNK,
+    // The table lists every state with ten or more: any other has fewer (Washington, home of Amazon and Microsoft).
+    unlistedValue: "fewer than 10",
+  },
+  {
+    id: "instant-noodles",
+    debut: true,
+    category: "Business",
+    title: "Countries that eat the most instant noodles",
+    noun: "countries",
+    prompt: "Name the 10 countries that eat the most instant noodles (servings in 2025)",
+    page: "Instant noodle",
+    // The World Instant Noodles Association's global demand table, its 15 biggest markets, 2025 column: as WINA gives
+    // it (Demand Rankings, published August 6, 2026, Vietnam revised October 7, 2026), to the ten million. China's
+    // row is WINA's "China/Hong Kong". Nigeria (#10, 3.12 billion) leads Brazil (#11, 2.65 billion); Russia (#12) is
+    // next. South Korea eats the most per person, but only ninth in all.
+    tables: [0],
+    name: "Country",
+    value: "2025",
+    metric: "Instant noodle servings eaten (2025)",
+    unit: " billion servings",
+    dataAsOf: "2025 (World Instant Noodles Association)",
+    universe: "countries",
+    // WINA counts Hong Kong with China: naming it is free, not a miss with no figure. So are places where nobody lives.
+    skip: [
+      "Hong Kong", "Antarctica", "Bouvet Island", "Heard Island and McDonald Islands", "French Southern Territories",
+      "South Georgia and the South Sandwich Islands", "U.S. Minor Outlying Islands",
+    ],
+    noFigures: "WINA gives 54 markets a 2025 figure; every other country has none",
+    // WINA lists Iran, with no 2025 figure ("difficulties in obtaining data").
+    notes: { Iran: "no 2025 figure from WINA" },
+    // Every other market WINA's table gives a 2025 figure for (Iran has none for 2025), as WINA gives it: a miss shows
+    // its figure with no rank.
+    cited: {
+      Egypt: wina("1.29", 1287),
+      Taiwan: wina("0.90", 902),
+      Myanmar: wina("0.84", 839),
+      "South Africa": wina("0.68", 676),
+      "Saudi Arabia": wina("0.58", 581),
+      Australia: wina("0.57", 569),
+      "United Kingdom": wina("0.55", 546),
+      Turkey: wina("0.49", 488),
+      Germany: wina("0.46", 455),
+      Cambodia: wina("0.45", 454),
+      Bangladesh: wina("0.41", 411),
+      Uzbekistan: wina("0.39", 390),
+      Poland: wina("0.37", 373),
+      Kazakhstan: wina("0.34", 340),
+      Guatemala: wina("0.31", 312),
+      Pakistan: wina("0.29", 287),
+      "Sri Lanka": wina("0.23", 233),
+      Canada: wina("0.20", 200),
+      Peru: wina("0.18", 176),
+      Kenya: wina("0.17", 167),
+      Ethiopia: wina("0.16", 157),
+      France: wina("0.15", 154),
+      "New Zealand": wina("0.12", 115),
+      Singapore: wina("0.11", 105),
+      Spain: wina("0.10", 96),
+      Netherlands: wina("0.09", 86),
+      Sweden: wina("0.08", 75),
+      Chile: wina("0.07", 73),
+      Colombia: wina("0.07", 72),
+      "Czech Republic": wina("0.07", 72),
+      Serbia: wina("0.06", 60),
+      Hungary: wina("0.06", 55),
+      Italy: wina("0.05", 53),
+      Argentina: wina("0.04", 40),
+      Denmark: wina("0.04", 35),
+      Belgium: wina("0.03", 26),
+      Finland: wina("0.02", 20),
+      "Costa Rica": wina("0.02", 16),
+      Switzerland: wina("0.02", 15),
+    },
+  },
 ];
 
 /** A table's figures replaced from one source, by the name the table gives (`overrides`). */
 function faoFigures(source: string, values: Record<string, string>): Record<string, { value: string; source: string }> {
   return Object.fromEntries(Object.entries(values).map(([name, value]) => [name, { value, source }]));
+}
+
+/**
+ * A 2025 figure from the World Instant Noodles Association's Demand Rankings (published August 6, 2026), for a market
+ * the page's table leaves out (`cited`): shown in billions as the table writes them, from WINA's millions.
+ */
+function wina(billions: string, millions: number): { value: string; n: number; aliases: string[]; source: string } {
+  return {
+    value: `${billions} billion servings`,
+    n: millions / 1000,
+    aliases: [],
+    source: `WINA Demand Rankings, 2025: ${millions.toLocaleString("en-US")} million servings (published August 6, 2026)`,
+  };
 }
 
 /** Table indexes from..to, inclusive. */

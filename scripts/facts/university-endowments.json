@@ -1,0 +1,52 @@
+{
+  "Harvard University": {
+    "text": "Founded in 1636, Harvard is the oldest institution of higher learning in the US, and its endowment makes it the wealthiest academic institution in the world.",
+    "source": "https://en.wikipedia.org/wiki/Harvard_University",
+    "evidence": "Founded in 1636, and named Harvard College in 1639 in honor of its first benefactor, Puritan clergyman John Harvard, it is the oldest institution of higher learning in the United States. ... Harvard's endowment, valued at $55.7 billion, makes it the wealthiest academic institution in the world."
+  },
+  "Yale University": {
+    "text": "Yale is named after Elihu Yale, who made a fortune in Madras and in 1718 gave the college nine bales of goods, sold for more than £560.",
+    "source": "https://en.wikipedia.org/wiki/Yale_University",
+    "evidence": "Yale, who had made a fortune in Madras while working for the East India Company as the first president of Fort St. George, donated nine bales of goods, which were sold for more than £560, a substantial sum of money. Cotton Mather suggested the school change its name to \"Yale College\"."
+  },
+  "Stanford University": {
+    "text": "Leland and Jane Stanford founded the university in 1885 in memory of their only child, Leland Jr., who died of typhoid at 15.",
+    "source": "https://en.wikipedia.org/wiki/Stanford_University",
+    "evidence": "It was founded in 1885 by railroad magnate Leland Stanford ... and his wife, Jane, in memory of their only child, Leland Stanford Jr., who died from typhoid at the age of 15."
+  },
+  "Princeton University": {
+    "text": "Princeton has the largest endowment per student in the US. In 1783 Congress met in its Nassau Hall, making Princeton the country's capital for four months.",
+    "source": "https://en.wikipedia.org/wiki/Princeton_University",
+    "evidence": "has an endowment of $42.3 billion, the largest endowment per student in the United States. ... During the summer and fall of 1783, the Continental Congress and Washington met in Nassau Hall, making Princeton the country's capital for four months"
+  },
+  "Massachusetts Institute of Technology": {
+    "text": "MIT's campus on the Charles River was paid for by an anonymous \"Mr. Smith\". In 1920 he turned out to be George Eastman, the founder of Kodak.",
+    "source": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology",
+    "evidence": "The neoclassical \"New Technology\" campus was designed by William W. Bosworth and had been funded largely by anonymous donations from a mysterious \"Mr. Smith\", starting in 1912. In January 1920, the donor was revealed to be the industrialist George Eastman, an inventor of film production methods and founder of Eastman Kodak."
+  },
+  "University of Pennsylvania": {
+    "text": "Benjamin Franklin's university opened America's first medical school in 1765 and the world's first business school, Wharton, in 1881.",
+    "source": "https://en.wikipedia.org/wiki/University_of_Pennsylvania",
+    "evidence": "Chartered in 1755 by its first president Benjamin Franklin ... The 1765 founding of the first medical school in America ... the Wharton School, the world's first collegiate business school, in 1881"
+  },
+  "University of Notre Dame": {
+    "text": "Under Father Theodore Hesburgh, president from 1952 to 1987, Notre Dame's endowment grew 40-fold, from $9 million to $350 million.",
+    "source": "https://en.wikipedia.org/wiki/University_of_Notre_Dame",
+    "evidence": "Theodore Hesburgh served as president for 35 years (1952–1987). ... the endowment by a factor of 40, from $9 million to $350 million"
+  },
+  "Columbia University": {
+    "text": "Columbia began in 1754 as King's College, by royal charter of George II. Alexander Hamilton was a student there during the Revolution.",
+    "source": "https://en.wikipedia.org/wiki/Columbia_University",
+    "evidence": "Established in 1754 as King's College by royal charter under George II of Great Britain ... In the charged political climate of the American Revolution, his chief opponent in discussions at the college was an undergraduate of the class of 1777, Alexander Hamilton."
+  },
+  "Northwestern University": {
+    "text": "To pay for its first building, Northwestern sold $100 \"perpetual scholarships\" that gave the buyer and his heirs free tuition.",
+    "source": "https://en.wikipedia.org/wiki/Northwestern_University",
+    "evidence": "The first building, Old College, opened on November 5, 1855. To raise funds for its construction, Northwestern sold $100 \"perpetual scholarships\" entitling the purchaser and his heirs to free tuition."
+  },
+  "Johns Hopkins University": {
+    "text": "Johns Hopkins left $7 million to found the university and its hospital, the largest gift in US history at the time. His first name came from his great-grandmother, Margaret Johns.",
+    "source": "https://en.wikipedia.org/wiki/Johns_Hopkins_University",
+    "evidence": "Hopkins's $7 million bequest ... to establish the university and the affiliated Johns Hopkins Hospital in Baltimore was the largest philanthropic gift in U.S. history up to that time. ... The first name of philanthropist Johns Hopkins comes from the surname of his great-grandmother, Margaret Johns"
+  }
+}
