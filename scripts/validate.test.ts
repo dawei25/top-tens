@@ -17,6 +17,7 @@ import {
   factIssues,
   factsWithoutPlace,
   figureShare,
+  figurelessCountries,
   invertedName,
   missingNicknames,
   NOUN_PLACE_FROM,
@@ -138,6 +139,36 @@ describe("validate: people and works lists with a short pool", () => {
     // views exist only for its top 10; tiktok-accounts was Nov 20's Blitz, too close to rebuild. film-directors (Dec 14,
     // 57) says why it is short in `fullPool` (coordinator, Dec 14).
     expect(short.sort()).toEqual(["athletes-earnings", "netflix-seasons", "tiktok-accounts"]);
+  });
+});
+
+describe("validate: countries with no figure on a list ranked through its table", () => {
+  // oldest-populations (list judge, Jan 1): Vatican City, on no row of the CIA table, cost a life as "outside the top
+  // 196", a claim the source never makes.
+  const countries = { universe: "countries" as const };
+  it("names them when the table ranks most of the universe", () => {
+    expect(figurelessCountries(puzzle({ ranked: 196, unranked: 2, values: 1 }), countries)).toHaveLength(1);
+    expect(figurelessCountries(puzzle({ ranked: 60, unranked: 20, values: 0 }), countries)).toHaveLength(20);
+  });
+  it("leaves a top N alone, and a list that says why or takes only its tables' countries", () => {
+    // A top 50 with 200 countries left out says nothing about them.
+    expect(figurelessCountries(puzzle({ ranked: 50, unranked: 200, values: 0 }), countries)).toEqual([]);
+    expect(figurelessCountries(puzzle({ ranked: 20, unranked: 3, values: 0 }), countries)).toEqual([]);
+    for (const topic of [
+      { ...countries, unlistedValue: "none" },
+      { ...countries, noFigures: "none has one" },
+      { ...countries, universeNamesOnly: true },
+      { universe: "us-states" as const },
+      undefined,
+    ]) {
+      expect(figurelessCountries(puzzle({ ranked: 196, unranked: 2, values: 0 }), topic)).toEqual([]);
+    }
+  });
+  it("passes the new lists of Jan 1", () => {
+    for (const id of ["oldest-populations", "population-2100"]) {
+      const p = JSON.parse(readFileSync(join(import.meta.dirname, "..", "public", "puzzles", `${id}.json`), "utf8"));
+      expect(figurelessCountries(p, TOPICS.find((t) => t.id === id)), id).toEqual([]);
+    }
   });
 });
 

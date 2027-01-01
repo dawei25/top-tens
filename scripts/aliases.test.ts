@@ -3682,6 +3682,11 @@ describe("aliases as built: what players type", () => {
       for (const d of ["Saint Pierre and Miquelon", "Hong Kong", "Puerto Rico", "Saint Helena, Ascension, and Tristan da Cunha"]) {
         expect(entry("oldest-populations", d), d).toBeUndefined();
       }
+      // Vatican City is on no row: it cost a life as "outside the top 196" (list judge, Jan 1).
+      expect(entry("oldest-populations", "Vatican City")).toBeUndefined();
+      expect(read("oldest-populations", "vatican")).not.toMatch(/^near/);
+      expect(read("oldest-populations", "holy see")).not.toMatch(/^near/);
+      expect(entry("oldest-populations", "Japan")?.fact?.text).toMatch(/statistics bureau/);
     });
     it("least-dense-countries: fewest people per km², Mauritania #10 over Kazakhstan #11; dependencies are free", () => {
       const p = built("least-dense-countries");

@@ -9049,10 +9049,17 @@ export const TOPICS: Topic[] = [
       "Latin America and the Caribbean", "Europe", "North Africa", "Western Asia", "North America", "South America",
       "Central America", "Central Asia", "Oceania", "Caribbean", "Oceania (excluding Australia and New Zealand)",
       "Latin America",
+      // Places the UN counts with another country or leaves out, uninhabited or nearly: with no figure they cost a
+      // life as outside the ranking (validate.ts `figurelessCountries`). Ascension and Tristan da Cunha are in Saint
+      // Helena's row.
+      "Ascension Island", "Tristan da Cunha", "Antarctica", "Aland", "Bouvet Island", "Cocos (Keeling) Islands",
+      "Christmas Island", "South Georgia and the South Sandwich Islands", "Heard Island and McDonald Islands",
+      "British Indian Ocean Territory", "Norfolk Island", "Pitcairn Islands", "Svalbard and Jan Mayen",
+      "French Southern Territories", "U.S. Minor Outlying Islands",
     ],
     rename: {
       "Republic of China": "Taiwan", Burma: "Myanmar", "Lao People's Democratic Republic": "Laos",
-      "Republic of Moldova": "Moldova",
+      "Republic of Moldova": "Moldova", "Saint Helena, Ascension and Tristan da Cunha": "Saint Helena",
     },
     // Every row's 2100 figure from the UN's current release, by the names the table gives.
     overrides: Object.fromEntries(
@@ -9181,8 +9188,11 @@ export const TOPICS: Topic[] = [
     unit: " years",
     dataAsOf: "2024 (CIA World Factbook estimates)",
     universe: "countries",
-    // And the table's own names for two of them, and the EU's row.
-    skip: [...DEPENDENCIES, "Saint Helena, Ascension, and Tristan da Cunha", "Cocos Islands", "European Union"],
+    // And the table's own names for two of them, and the EU's row. Vatican City has no figure on the table: it cost a
+    // life as "outside the top 196" (list judge, Jan 1), as life-expectancy-countries leaves it out.
+    skip: [
+      ...DEPENDENCIES, "Saint Helena, Ascension, and Tristan da Cunha", "Cocos Islands", "European Union", "Vatican City",
+    ],
   },
   {
     id: "least-dense-countries",
