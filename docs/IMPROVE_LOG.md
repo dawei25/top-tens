@@ -2,6 +2,39 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2027-01-01, weekly lineup (Jan 11-17), proposed
+
+- Supabase is back (the owner resumed it between Dec 25 and 27; a daily keep-alive now calls it). Since Dec 5: 0
+  notes, 0 ratings, 74 missed guesses from Dec 25-29. Fair misses fixed with aliases and guards: "legend of zelda
+  botw/totk", "x box" (a lone "x" normalizes to 10: queued as a contract change), "loz", "silksong", "dcu". films-gross
+  lacks Avengers: Doomsday (queued for its next rebuild).
+- The Wikipedia cache is gone (a fresh container since about Dec 28). film-directors was refetched from scratch for
+  Jan 5: the Russos #3 ($8.45 billion) past Nolan; Abrams' 9 redirect aliases, lost with the cache, restored as topic
+  aliases. Rebuilding any old list now needs the same check (REBUILD_QUEUE).
+- The bank held four approved, never-run dailies (potato-countries, anime-films, state-capitals, f1-wins-by-country).
+  Three rounds of builds made 11 lists: university-endowments, diamond-countries and population-2100 go this week;
+  spain-cities (from Jan 21), universe-elements (from Jan 23), oldest-populations and fortune500-states are spares;
+  americas-population, first-satellites, instant-noodles (each too easy, casual 9) and least-dense-countries (too hard)
+  went to free play. About 30 ideas dropped before building (no table, mixed years, top 10 only, ties at #10).
+- Lists that already ran with no recorded plays (life-expectancy-countries, car-models, broadway) can't run again:
+  real.test.ts runs Today's list once, past dailies are in the archive, and plays weren't recorded during the outage.
+  broadway's re-judge said daily-list against JUDGE.md's own example (Broadway shows are free play): overruled.
+- Fixes found by judges: population-2100 took every row from WPP 2024 (the page mixed the 2022 release in; Bangladesh
+  is #10); oldest-populations skips Vatican City, and validate.ts `figurelessCountries` warns on the class (19 lists,
+  queued); f1-wins-by-country refreshed after the finale (Italy past Australia; facts about F1); first-satellites'
+  false China fact; three uncomputed densities; fortune500-states' 2024 claim; spain-cities' Las Palmas fact.
+  CLAUDE.md data rules: a figure from outside Wikipedia only from the page's own cited source (that edition or its
+  current one).
+- Coverage audits: potato-countries, anime-films, state-capitals, f1-wins-by-country (about 535 guesses), then
+  population-2100, diamond-countries, university-endowments (about 480): arc names and Japanese titles, "jeff city",
+  old country names ("southern rhodesia", "south west africa"), university short forms. Open items queued (a title
+  with a trailing year, "kongo", "colombia" for Columbia, known names typed whole).
+- Fathom: 198 questions written, 117 kept by the judge (name-it is now the limit: 9 of 20 survived); the schedule runs
+  to Jan 21 (#68). Notes in docs/FATHOM.md.
+- Proposed: population-2100, diamond-countries, university-endowments, f1-wins-by-country, anime-films,
+  potato-countries, state-capitals. Doc sent with a push; Sunday Jan 3 18:00 HKT fallback set. Asked again whether he
+  wants to keep approving each week (five fallbacks in a row) and flagged that the bank is thin.
+
 ## 2026-12-27, weekly lineup (Jan 4-10), Sunday fallback
 
 - No answer from the owner by Sun Dec 27 18:00 HKT (the doc is unchanged, no comments, nothing in chat about the

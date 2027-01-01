@@ -53,6 +53,13 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
         Liechtenstein, Monaco, Vatican City), coldest-countries (Taiwan), immigrant-countries (Kosovo), rail-countries
         (Palestine, Kosovo). Pipeline: `skip` could ignore accents and commas (least-dense-countries needed the table's
         own spellings of six dependencies); it changes every list's skips, so with a bank-wide compare.
+      - **Coverage audit of the new lists (Jan 1), left open:** "kongo" (German, Dutch, Scandinavian spelling) is
+        unknown while "congo" offers both: add "Kongo" beside `["Congo", "Congolese"]` in build.ts `curated()` (it can't
+        go in COUNTRY_FORMS, one country per form). "bechuanaland" and "basutoland" for Botswana and Lesotho: held back
+        because the retrain made "botswana" and "lesotho" free on traded-currencies (Jan 1's daily); add them after
+        Jan 2 and check those readings. Matcher: "colombia" on university-endowments is blocked as a known country name
+        though it is one slip from Columbia; on a list with no country answers, a country one typo from an answer
+        could ask "did you mean".
       - **university-endowments:** NACUBO's fiscal 2026 study comes out mid-February 2027 and will likely change #10
         and #11 (WashU passes Northwestern on the universities' own figures): refetch before any rerun after that.
       - **universe-elements (before Jan 23):** show a labelled figure for the common misses from the page's "Most
