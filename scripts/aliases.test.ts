@@ -3441,6 +3441,33 @@ describe("aliases as built: what players type", () => {
       expect(has("broadway", "42nd Street", "Forty-Second Street")).toBe(true);
     });
   });
+
+  describe("list judge, spain-cities (Jan 1)", () => {
+    // Patched into the built file (no rebuild); topics.ts and the facts file keep them for the next one.
+    const built = (): Puzzle => JSON.parse(readFileSync(join(dir, "spain-cities.json"), "utf8"));
+    const topic = TOPICS.find((t) => t.id === "spain-cities")!;
+    const entry = (name: string) => [...built().answers, ...built().extras].find((e) => e.name === name);
+    it('"victoria" is Vitoria-Gasteiz (#17), not a Victoria elsewhere saying "Victoria isn\'t in Spain."', () => {
+      const r = judgeGuess("victoria", built(), new Set(), lex);
+      expect("entry" in r && r.entry.name).toBe("Vitoria-Gasteiz");
+      expect(entry("Victoria")).toBeUndefined();
+      expect(entry("City of Victoria")).toBeUndefined();
+      expect(topic.skip).toEqual(expect.arrayContaining(["Victoria", "City of Victoria"]));
+      expect(topic.aliases?.["Vitoria-Gasteiz"]).toContain("Victoria");
+    });
+    it("Las Palmas' bus company is no name of the city", () => {
+      expect(entry("Las Palmas")?.aliases).not.toContain("Guaguas Municipales");
+      expect(topic.junkAliases).toContain("Guaguas Municipales");
+    });
+    it("Las Palmas' fact says it shares the Canary Islands' capital with Santa Cruz de Tenerife", () => {
+      const facts = JSON.parse(readFileSync(join(import.meta.dirname, "facts", "spain-cities.json"), "utf8"));
+      for (const text of [entry("Las Palmas")?.fact?.text, facts["Las Palmas"].text]) {
+        expect(text).toMatch(/shared the Canary Islands' capital with Santa Cruz de Tenerife/);
+        expect(text).not.toMatch(/, capital of the Canary Islands/);
+      }
+      expect(entry("Las Palmas")?.fact?.source).toBe("https://en.wikipedia.org/wiki/Canary_Islands");
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {

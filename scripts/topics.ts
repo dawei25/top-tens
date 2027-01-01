@@ -8634,8 +8634,10 @@ export const TOPICS: Topic[] = [
       { page: "List of European cities by population within city limits", tables: [0], name: "City" },
       { page: "List of cities by international visitors", tables: [0, 1, 2, 3], name: "City" },
     ],
-    // Chile's capital: on a list of Spain's cities "santiago" means Santiago de Compostela, not a life.
-    skip: ["Santiago"],
+    // Chile's capital: on a list of Spain's cities "santiago" means Santiago de Compostela, not a life. Likewise
+    // "victoria" is Vitoria-Gasteiz (an alias below), not a Victoria elsewhere saying "Victoria isn't in Spain." (list
+    // judge, Jan 1).
+    skip: ["Santiago", "Victoria", "City of Victoria"],
     // The names people use. The table links "Las Palmas de Gran Canaria", a redirect with no redirects of its own.
     rename: { "Las Palmas de Gran Canaria": "Las Palmas", "Elche/Elx": "Elche", "Donostia/San Sebastián": "San Sebastián" },
     articles: { "Las Palmas": "Las Palmas" },
@@ -8650,7 +8652,7 @@ export const TOPICS: Topic[] = [
       Córdoba: ["Cordova"],
       "L'Hospitalet de Llobregat": ["L'Hospitalet", "Hospitalet", "Hospitalet de Llobregat"],
       Gijón: ["Xixón"],
-      "Vitoria-Gasteiz": ["Vitoria", "Gasteiz"],
+      "Vitoria-Gasteiz": ["Vitoria", "Gasteiz", "Victoria"],
       "A Coruña": ["La Coruña", "Coruña", "Corunna"],
       Elche: ["Elx"],
       Terrassa: ["Tarrasa"],
@@ -8690,6 +8692,8 @@ export const TOPICS: Topic[] = [
       "Capital of Catalonia", "Second city of Spain", "Club de Tenis Valencia", "Ruzafa", "Russafa", "Sevillian", "Sevici",
       "Sevillanos", "Sevillano", "Sevillan", "Pedregalego", "Empresa Malagueña de Transportes", "Malaga capital",
       "Malaga Institute of Technology", "Ayuntamiento de Málaga", "Banys Àrabs", "San Sebastián",
+      // Las Palmas' bus company (list judge, Jan 1).
+      "Guaguas Municipales",
     ],
     // Famous towns under the table's 78,787, islands, coasts, and the regions by their own names: real names, free.
     knownNames: [
