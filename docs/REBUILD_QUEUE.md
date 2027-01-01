@@ -152,7 +152,8 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
 
 - [ ] **Dec 6-13 audit (Nov 20): what's left for other rebuilds.** brands, gold-reserves, coldest-countries,
       nuclear-countries, elements-crust and film-series are rebuilt with their fixes (aliases.test.ts "Dec 6-13 audit").
-      - **f1-wins-by-country, at its post-finale refresh:** the source fixes are in, not built: "west germany"
+      - **f1-wins-by-country, at its post-finale refresh** (**done Jan 1**: rebuilt after the finale with all three,
+        facts rewritten about F1, `dataAsOf`; guards in "Dec 6-13 audit"): the source fixes are in, not built: "west germany"
         (intent.ts), "aus"/"oz" (COUNTRY_FORMS), and "none" for a country with no win (`unlistedValue`; Japan, China,
         Bahrain). A trial build had all three and the same top 10. Add their guards to "Dec 6-13 audit" when it is
         built; its facts rewrite and `dataAsOf` are in the item below.
@@ -175,7 +176,8 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
       words as aliases), about 16 junk aliases (a radio network, a training centre), and two common forms missing
       (a misspelt 49ers, a short Washington nickname). ballon-dor-countries: three junk aliases from the shared country
       list. Both, and f1-wins-by-country and tourism: top-10 facts are general country trivia, not about the topic.
-      f1-wins-by-country (still a daily list): refresh after the Dec 6 finale before it runs.
+      f1-wins-by-country (still a daily list): refresh after the Dec 6 finale before it runs. **Done Jan 1** (facts
+      about F1 too).
 - [ ] **Coordinator, src/game/state.ts:** a miss below a tie at the bottom of the ranked rows says "outside the top
       18" when 20 rows are ranked (super-bowl-wins: three teams tie at #18); it should count the ranked rows.
 
