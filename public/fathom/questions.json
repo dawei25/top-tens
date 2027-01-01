@@ -10049,6 +10049,329 @@
    "easy": false,
    "verified": false,
    "note": "Best answers Mexico, Bangladesh, Japan, DR Congo; try Japan, Mexico, Ethiopia, Philippines, Egypt. 1.19x from as many people as Japan (two best answers shared) and 1.37x from about 200 million: judge whether it reads as new."
+  },
+  {
+   "id": "pool-balls",
+   "kind": "culture",
+   "question": "How many balls are on the table at the start of a game of eight-ball pool?",
+   "unit": "balls",
+   "answer": 16,
+   "fact": "Seven solids, seven stripes and the black 8 ball, plus the white cue ball.",
+   "source": {
+    "title": "Eight-ball",
+    "url": "https://en.wikipedia.org/wiki/Eight-ball"
+   },
+   "easy": true
+  },
+  {
+   "id": "quidditch-team",
+   "kind": "culture",
+   "question": "How many players are on a Quidditch team in Harry Potter?",
+   "unit": "players",
+   "answer": 7,
+   "fact": "Three Chasers, two Beaters, a Keeper and a Seeker, all on broomsticks.",
+   "source": {
+    "title": "Quidditch",
+    "url": "https://en.wikipedia.org/wiki/Quidditch"
+   },
+   "easy": true
+  },
+  {
+   "id": "harry-potter-films",
+   "kind": "culture",
+   "question": "How many films were made from the Harry Potter books?",
+   "unit": "films",
+   "answer": 8,
+   "fact": "The seventh and last book was split into two films, shot back to back.",
+   "source": {
+    "title": "Harry Potter (film series)",
+    "url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)"
+   },
+   "easy": true
+  },
+  {
+   "id": "elvis-age-at-death",
+   "kind": "culture",
+   "question": "How old was Elvis Presley when he died?",
+   "unit": "years",
+   "answer": 42,
+   "fact": "Years of substance abuse and unhealthy eating had badly damaged his health; he died at Graceland, his home in Memphis.",
+   "source": {
+    "title": "Elvis Presley",
+    "url": "https://en.wikipedia.org/wiki/Elvis_Presley"
+   },
+   "easy": true
+  },
+  {
+   "id": "henry-viii-marriages",
+   "kind": "culture",
+   "question": "How many wives did Henry VIII have?",
+   "unit": "wives",
+   "answer": 6,
+   "fact": "His marriages led to his break with the Catholic Church and the founding of the Church of England.",
+   "source": {
+    "title": "Henry VIII",
+    "url": "https://en.wikipedia.org/wiki/Henry_VIII"
+   },
+   "easy": true
+  },
+  {
+   "id": "bohemian-rhapsody-length",
+   "kind": "culture",
+   "question": "How long is Queen's song Bohemian Rhapsody?",
+   "unit": "seconds",
+   "answer": 355,
+   "fact": "Record executives told the band it was far too long to ever be a hit.",
+   "source": {
+    "title": "Bohemian Rhapsody",
+    "url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+   },
+   "easy": true
+  },
+  {
+   "id": "brazil-world-cup-wins",
+   "kind": "sports",
+   "question": "How many titles have Brazil won at the men's football World Cup?",
+   "unit": "titles",
+   "answer": 5,
+   "fact": "That's more than any other country, and Brazil have qualified for every World Cup they entered.",
+   "source": {
+    "title": "Brazil national football team",
+    "url": "https://en.wikipedia.org/wiki/Brazil_national_football_team"
+   },
+   "easy": true
+  },
+  {
+   "id": "michael-jordan-titles",
+   "kind": "sports",
+   "question": "How many championships did Michael Jordan win in the NBA?",
+   "unit": "championships",
+   "answer": 6,
+   "fact": "He won all of them with the Chicago Bulls, over 15 seasons in the NBA.",
+   "source": {
+    "title": "Michael Jordan",
+    "url": "https://en.wikipedia.org/wiki/Michael_Jordan"
+   },
+   "easy": true
+  },
+  {
+   "id": "twenty20-balls",
+   "kind": "sports",
+   "question": "How many balls can each team face in a Twenty20 cricket match?",
+   "unit": "balls",
+   "answer": 120,
+   "fact": "Each side bats for at most 20 overs, and batters wait on a bench in view of the crowd instead of in a dressing room.",
+   "source": {
+    "title": "Twenty20",
+    "url": "https://en.wikipedia.org/wiki/Twenty20"
+   },
+   "easy": false
+  },
+  {
+   "id": "apollo-17-moon-stay",
+   "kind": "space",
+   "question": "How long did the last astronauts on the Moon spend on its surface?",
+   "unit": "hours",
+   "answer": 75,
+   "fact": "Apollo 17's Cernan and Schmitt made three moonwalks and drove a lunar rover, the longest stay of any Moon landing.",
+   "source": {
+    "title": "Apollo 17",
+    "url": "https://en.wikipedia.org/wiki/Apollo_17"
+   },
+   "easy": false
+  },
+  {
+   "id": "iss-length",
+   "kind": "space",
+   "question": "How long is the International Space Station, end to end?",
+   "unit": "metres",
+   "answer": 109,
+   "fact": "That's a yard short of an American football field, with about as much room inside as a Boeing 747.",
+   "source": {
+    "title": "International Space Station",
+    "url": "https://en.wikipedia.org/wiki/International_Space_Station"
+   },
+   "easy": false
+  },
+  {
+   "id": "biggest-wave-surfed",
+   "kind": "sports",
+   "question": "How tall was the biggest wave ever surfed?",
+   "unit": "metres",
+   "answer": 26.2,
+   "fact": "Sebastian Steudtner rode it off Nazaré, Portugal, in 2020.",
+   "source": {
+    "title": "Big wave surfing",
+    "url": "https://en.wikipedia.org/wiki/Big_wave_surfing"
+   },
+   "easy": false
+  },
+  {
+   "id": "daily-urine",
+   "kind": "body",
+   "question": "How much urine does an adult produce in a day?",
+   "unit": "litres",
+   "answer": 1.4,
+   "fact": "It usually comes out in 6 to 8 trips to the toilet, and anything from 0.6 to 2.6 L is normal.",
+   "source": {
+    "title": "Urine",
+    "url": "https://en.wikipedia.org/wiki/Urine"
+   },
+   "easy": false
+  },
+  {
+   "id": "us-smiths",
+   "kind": "lists",
+   "question": "How many people in the US have the surname Smith?",
+   "unit": "million people",
+   "answer": 2.369644,
+   "definition": "2020 census",
+   "fact": "It is the most common surname in the US, and the 100 most common cover 15.1% of Americans.",
+   "source": {
+    "title": "List of most common surnames in North American countries",
+    "url": "https://en.wikipedia.org/wiki/List_of_most_common_surnames_in_North_American_countries"
+   },
+   "easy": false
+  },
+  {
+   "id": "shearer-premier-league-goals",
+   "kind": "lists",
+   "question": "How many goals did Alan Shearer score in the Premier League, the record?",
+   "unit": "goals",
+   "answer": 260,
+   "fact": "He scored them for Blackburn Rovers and Newcastle United, who paid a world-record £15 million for him.",
+   "source": {
+    "title": "Alan Shearer",
+    "url": "https://en.wikipedia.org/wiki/Alan_Shearer"
+   },
+   "easy": false
+  },
+  {
+   "id": "barry-bonds-home-runs",
+   "kind": "lists",
+   "question": "How many home runs did Barry Bonds hit, the Major League Baseball record?",
+   "unit": "home runs",
+   "answer": 762,
+   "fact": "He also holds the record for a single season, 73.",
+   "source": {
+    "title": "Barry Bonds",
+    "url": "https://en.wikipedia.org/wiki/Barry_Bonds"
+   },
+   "easy": false
+  },
+  {
+   "id": "wembley-seats",
+   "kind": "landmarks",
+   "question": "How many seats does Wembley Stadium have?",
+   "unit": "seats",
+   "answer": 90000,
+   "fact": "It is the biggest stadium in the UK and second in Europe, behind Barcelona's Camp Nou.",
+   "source": {
+    "title": "Wembley Stadium",
+    "url": "https://en.wikipedia.org/wiki/Wembley_Stadium"
+   },
+   "easy": true
+  },
+  {
+   "id": "central-park-visitors",
+   "kind": "landmarks",
+   "question": "How many people visit New York's Central Park in a year?",
+   "unit": "million people",
+   "answer": 42,
+   "definition": "2016 estimate",
+   "fact": "It is the most visited urban park in the US, yet only the sixth-largest park in New York City.",
+   "source": {
+    "title": "Central Park",
+    "url": "https://en.wikipedia.org/wiki/Central_Park"
+   },
+   "easy": false
+  },
+  {
+   "id": "starbucks-stores",
+   "kind": "food",
+   "question": "How many stores does Starbucks have worldwide?",
+   "unit": "stores",
+   "answer": 41607,
+   "definition": "September 2026",
+   "fact": "18,176 of them are in North America, and the company employs about 306,000 people.",
+   "source": {
+    "title": "Starbucks",
+    "url": "https://en.wikipedia.org/wiki/Starbucks"
+   },
+   "easy": false
+  },
+  {
+   "id": "us-caesarean-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of births in the US are by caesarean section?",
+   "unit": "percent",
+   "answer": 32,
+   "definition": "2017",
+   "fact": "Health bodies once saw 10 to 15% as ideal, and more than 45 countries have rates below 7.5%.",
+   "source": {
+    "title": "Caesarean section",
+    "url": "https://en.wikipedia.org/wiki/Caesarean_section"
+   },
+   "easy": false
+  },
+  {
+   "id": "hormuz-oil-share",
+   "kind": "places",
+   "round": "percent",
+   "question": "How much of the world's seaborne oil trade passes through the Strait of Hormuz?",
+   "unit": "percent",
+   "answer": 25,
+   "definition": "2023 to 2025",
+   "fact": "It is the Persian Gulf's only sea passage to the open ocean, and a fifth of the world's liquefied natural gas goes through it too.",
+   "source": {
+    "title": "Strait of Hormuz",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
+   },
+   "easy": false
+  },
+  {
+   "id": "california-almond-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's almonds come from California?",
+   "unit": "percent",
+   "answer": 80,
+   "fact": "Almond orchards need so much water that California's almond growing may not be sustainable.",
+   "source": {
+    "title": "Almond",
+    "url": "https://en.wikipedia.org/wiki/Almond"
+   },
+   "easy": false
+  },
+  {
+   "id": "preterm-birth-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of babies worldwide are born premature?",
+   "unit": "percent",
+   "answer": 10,
+   "definition": "2020",
+   "fact": "About 13.4 million babies were born early that year, with national rates from 4% to 16%.",
+   "source": {
+    "title": "Preterm birth",
+    "url": "https://en.wikipedia.org/wiki/Preterm_birth"
+   },
+   "easy": false
+  },
+  {
+   "id": "taiga-land-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "How much of Earth's land is covered by taiga, the northern conifer forest?",
+   "unit": "percent",
+   "answer": 11.5,
+   "fact": "Only deserts and dry shrubland cover more, and the biggest stretches are in Russia and Canada.",
+   "source": {
+    "title": "Taiga",
+    "url": "https://en.wikipedia.org/wiki/Taiga"
+   },
+   "easy": false
   }
  ]
 }
