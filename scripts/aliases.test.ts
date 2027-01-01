@@ -3330,6 +3330,25 @@ describe("aliases as built: what players type", () => {
     ])("%s: %s -> %s", (id, guess, want) => {
       expect(read(id, guess)).toBe(want);
     });
+    it.each([
+      // With the Jan 1 retrain: Spain's regions (lexicon.ts SUBDIVISIONS) and the list's known towns are real names, free,
+      // never corrected into a city ("region of murcia" is no Murcia); Silksong, an alias on game-franchises, is a known
+      // game on switch-games.
+      ["spain-cities", "andalusia", "known"],
+      ["spain-cities", "castilla la mancha", "known"],
+      ["spain-cities", "region of murcia", "known"],
+      ["spain-cities", "euskadi", "known"],
+      ["spain-cities", "segovia", "known"],
+      ["switch-games", "silksong", "known"],
+      // A name of a Spanish city with its country put europe-cities' Guadalajara (Mexico's, elsewhere) in the box:
+      // "Guadalajara, Spain" is no alias, so the lexicon doesn't know it and the comma reading stays off.
+      ["europe-cities", "guadalajara, spain", "unknown"],
+      // Wrong corrections the retrain ended: a Spanish city is no country.
+      ["ballon-dor-countries", "gerona", "known"],
+      ["asia-population", "soria", "known"],
+    ])("%s: %s -> %s (retrained lexicon)", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
   });
 });
 
