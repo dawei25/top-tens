@@ -1,0 +1,55 @@
+{
+  "id": "oldest-populations",
+  "judgedAt": "2027-01-01",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": {
+    "recognizability": 5,
+    "curve": 4,
+    "fairness": 3,
+    "data": 3,
+    "fun": 3,
+    "blitzDepth": 5
+  },
+  "casual": {
+    "found": 7,
+    "livesLost": 5,
+    "guesses": 12
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 1,
+    "guesses": 12
+  },
+  "blitzCasual": {
+    "scored": 32,
+    "named": 33
+  },
+  "difficulty": 3,
+  "tags": [
+    "geography",
+    "population",
+    "ageing"
+  ],
+  "audience": "anyone",
+  "summary": "A good daily about ageing. Japan, Italy and Germany come fast, then southern Europe and Monaco, with Andorra, San Marino and Slovenia as the stretch. It needs one fix first: typing 'vatican', a natural guess here, costs a life and says Vatican City is outside the top 196.",
+  "reasons": [
+    "Casual 7 (Japan, Italy, Germany, Monaco, Greece, Spain, Portugal; lives lost on South Korea #11, China #46, Sweden #41, Finland #28, Switzerland #23). Another honest order also lands 7, or 6 if it includes 'vatican'. The crowd estimate averages about 5.5, inside the 5-6 target. The fan gets 10/10 in 12 guesses and loses one life on Bulgaria (#14).",
+    "The Vatican trap: the CIA table has no median age for Vatican City, but the countries universe makes it an accepted answer. 'vatican' and 'holy see' both cost a life and read 'Vatican City is outside the top 196. Lost a life.', which says it's younger than every ranked country. It's one of the first jokes anyone makes on an ageing list (old cardinals), and no source backs that claim.",
+    "The data otherwise holds. The title says countries and the measure, and the prompt names the CIA and 2024. The figures are the Factbook's last (CIA ended it on Dec 31, 2025), the whole table is cited, nothing is tagged citation needed, and #10 San Marino (46.1) clears South Korea, Latvia and Romania (45.5). Dependencies are free: Hong Kong (47.2), Puerto Rico (46.1) and Saint Pierre and Miquelon (51.2) cost nothing.",
+    "UN check: the page's only UN table is the 2019 revision, which leaves out microstates. Its countries-only top 10 shares 7 with this one: Lithuania, Bulgaria and Croatia take the microstates' places. I couldn't reach the current UN release on Wikipedia. Eurostat and national figures also put Bulgaria and Croatia higher than the CIA does. Because the prompt names the CIA, a player who guesses them gets a near miss with a figure (#14, 45.1). That's fair.",
+    "Six of the ten (Monaco, Japan, Andorra, Italy, Spain, San Marino) were also on life-expectancy-countries (daily Nov 29). It's not a weaker copy: it asks a different question, with other traps (South Korea is an answer there and the #11 trap here). But it reuses the microstates trick, so Jan 18 or later, seven weeks on, is right, and never near happiest-countries. Nine of the ten are European, so don't put it beside another Europe-heavy day."
+  ],
+  "fixes": [
+    "scripts/topics.ts, oldest-populations: add \"Vatican City\" to `skip`, as life-expectancy-countries does (\"Vatican City has no figure anywhere\"), so 'vatican' and 'holy see' are free. Then rebuild this topic and rerun validate.ts. Guard for the class, recorded in docs/IMPROVE.md: validate.ts warns when a countries-universe member with no figure is an accepted answer on a list ranked through the whole table, because the game will say it is 'outside the top N', a claim the source never makes.",
+    "Coordinator, not a rebuild (repeats the life-expectancy judge's Nov 13 note, still open): 'hong kong' reads 'Hong Kong isn't in this ranking. No life lost.', yet it's on the CIA table at 47.2, ahead of six of the top 10. Puerto Rico (46.1, level with #10) and Saint Pierre and Miquelon (51.2, above everything but Monaco) get the same line. Making them free is right. On a countries-only list, the line for a territory the list leaves out should say so: 'Hong Kong isn't a country here.'",
+    "Optional wording, no rebuild of figures: San Marino's fact puts 'mostly in Italy, the US, France and Argentina' after 'residents at home'. Write it 'About 13,000 Sammarinese live abroad, mostly in Italy, the US, France and Argentina, against 34,000 at home.' Japan's 'the highest share of 38 countries compared' reads oddly beside Monaco's 36%. Say whose comparison it is (Japan's statistics bureau, 2025). The facts also repeat two shapes: Germany and Greece both give births and deaths per 1,000, and Italy and Spain both give 'fertility one of the lowest in the world'. Vary one of each pair if the pages give something else.",
+    "Keep `debut`: after the Vatican fix it qualifies as a daily-list (casual 7, data 4)."
+  ],
+  "recheck": {
+    "at": "2027-01-01",
+    "note": "Coordinator, Jan 1: the fix is in. Vatican City is skipped (\"vatican\" and \"holy see\" free), and validate.ts warns on the class (figurelessCountries). Jan 18 or later, away from another Europe-heavy day; keeps its debut.",
+    "decision": "daily-list (the fix-first item is done)"
+  }
+}

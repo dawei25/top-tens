@@ -1,0 +1,28 @@
+{
+  "id": "least-dense-countries",
+  "judgedAt": "2027-01-01",
+  "decision": "free-play",
+  "alsoBlitz": false,
+  "priority": 3,
+  "scores": { "recognizability": 4, "curve": 3, "fairness": 3, "data": 3, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 5, "livesLost": 5, "guesses": 12 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 14 },
+  "blitzCasual": null,
+  "difficulty": 4,
+  "tags": ["geography", "countries", "population"],
+  "audience": "geography fans",
+  "summary": "A good idea that plays too hard for a daily: players get Canada, Australia, Mongolia and Iceland, then lose their lives on Russia, Norway and the Sahara. Free play, with three figures to fix.",
+  "reasons": [
+    "The casual player found 5 (a second casual run found 4), so the crowd averages about 4.7. After the four easy ones, the answers are Namibia, Libya, Botswana, Mauritania, Suriname and Guyana, and few casual players think of them.",
+    "Good near misses (Russia #12, Kazakhstan #11) and strong reveals (Suriname and Guyana are emptier than Canada). But the Nordics, the Sahara states and Saudi Arabia each cost a life too, and casual players run out of lives on them fast.",
+    "The page's Density column contradicts its own population and area for Namibia, Canada and #10 Botswana. The top 10 itself holds: Mauritania has 5.0, far ahead of Kazakhstan's 7.6.",
+    "Not a repeat of population-density: no shared answers (that list is microstates), and it has only run as a Blitz. Dependencies, Western Sahara included, are free, which is sensible."
+  ],
+  "fixes": [
+    "Drop `debut: true`: as free play it would otherwise be held out of random play for good.",
+    "The page's Density column was not recomputed for three top-10 rows. Set overrides from each row's own figures: Namibia 3.7 (3,030,131 / 823,290 km², shown 3.3), Botswana 4.4 (2,521,139 / 566,730 km², shown 5.6) and Canada 4.4 (39,742,430 / 9,093,507 km² of land per Canada's article; shown 4.5, and the row's 9,984,670 km² includes lakes, which gives 4.0). The new order: Mongolia, Australia, Namibia, Iceland, Suriname, Libya, Guyana, Canada, Botswana, Mauritania (#10, 5.0). #11 Kazakhstan (7.6) and the set of ten stay the same.",
+    "Six dependencies or parts of countries still cost a life because the table spells them in ways DEPENDENCIES misses: Saint Helena, Ascension and Tristan da Cunha (#16, no comma), Åland (#30, with its diacritic; typing \"land\" offers it), Cocos Islands (#58), Easter Island (#63, part of Chile), Akrotiri and Dhekelia (#86), Saint Barthélemy (#194). Add them to skip, or make skip matching ignore diacritics and commas. The ranks below them then move up (Norway #18 becomes #17).",
+    "Set `dataAsOf` (e.g. \"2024, mostly UN estimates\"). Right now the game says \"as of January 1, 2027\". The caption is tagged [as of?], the lead cites UN World Population Prospects, and the rows match the UN's 2024 estimates, except Russia, which uses its 2021 census.",
+    "Suriname's and Guyana's facts don't say where they are, and they are the two answers players can least place. Add \"on South America's north coast\"."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "population-2100",
+  "judgedAt": "2027-01-01",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 6,
+  "scores": {
+    "recognizability": 5,
+    "curve": 4,
+    "fairness": 3,
+    "data": 2,
+    "fun": 4,
+    "blitzDepth": 5
+  },
+  "casual": {
+    "found": 8,
+    "livesLost": 5,
+    "guesses": 13
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 1,
+    "guesses": 11
+  },
+  "blitzCasual": {
+    "scored": 37,
+    "named": 37
+  },
+  "difficulty": 2,
+  "tags": [
+    "geography",
+    "population",
+    "countries"
+  ],
+  "audience": "anyone",
+  "summary": "A good daily idea: you work out who grows and who shrinks, and the names are all famous. The numbers are stale, though. The page is mostly the UN's 2022 release, and in the current 2024 release Bangladesh is #10 and Egypt #11, so today a right answer costs a life. Fix the figures and facts first.",
+  "reasons": [
+    "Casual, written before the replay: india, china, usa, nigeria, indonesia, brazil, pakistan, bangladesh, russia, egypt, ethiopia, south africa, mexico (kenya, congo never played). 8/10 found, all 5 lives gone (Brazil #11, Bangladesh #13, Russia #21, South Africa #31, Mexico #19). A player who ignores the year and types the present-day list finds 6. Casual 8 puts the crowd average near 6, at the top of the target. The fixed data gives the same 8, with Bangladesh scoring and Egypt costing a life.",
+    "Fan: india, china, pakistan, nigeria, dr congo, usa, ethiopia, indonesia, bangladesh, egypt, tanzania. 10/10, 1 life lost, and that life was Bangladesh, which the UN's current release ranks #10.",
+    "The prompt is clear ('the UN projects', '2100'), and the twist is fair: you can reason from growth (Africa and Pakistan grow, China halves, Brazil, Russia, Mexico and Japan shrink). The present-day big countries are the traps, and each shows a rank and a figure. Tanzania is the stretch answer that makes sense once revealed.",
+    "Data: the page's 'UN Forecast 2024' table is mostly World Population Prospects 2022 (its UN citation was retrieved 2023-12-12, before the 2024 release came out), with a few rows edited to WPP 2024. Only 19 of 222 rows match WPP 2024. China's row mixes the two releases: 2024 and 2050 from 2022, the 2100 figure of 633M from 2024. Checked against WPP 2024 medium (Our World in Data, updated 2024-07-12, next update 2027-07-12), and Wikipedia's Human population projections page agrees: Pakistan #3 ahead of Nigeria, Bangladesh #10 (208.6M), Egypt #11 (201.9M), Brazil #12 (163.4M). The Philippines' 180M shown at #12 is really 114M (#19).",
+    "Overlap: as built, 6 of 10 are on countries-population (the first daily, Oct 20); after the fix it's 7 (Bangladesh comes in). The list adds DR Congo, Ethiopia and Tanzania and drops Brazil, Russia and Mexico, and that swap is the game. It shares 5 answers with potato-countries, so run it as far from potato as the week allows, and not in the same week as oldest-populations (another demographics debut). Blitz adds nothing over countries-population: every country scores in both."
+  ],
+  "fixes": [
+    "population-2100: take the 2100 column from the UN's current release, WPP 2024 medium variant, for every row via `overrides` (the way immigrant-countries and potato-countries did it). Source: Our World in Data, population-with-un-projections, year 2100 (UN World Population Prospects 2024, medium). Only 19 of the page's 222 rows match it now, so take the whole column, not just the top. Top 10: India 1,505,251,749; China 633,368,105; Pakistan 511,000,613; Nigeria 476,747,779; DR Congo 430,709,450; United States 421,278,889; Ethiopia 367,289,600; Indonesia 295,511,063; Tanzania 262,834,719; Bangladesh 208,596,514. Then #11 Egypt 201,895,187, #12 Brazil 163,364,063, Angola 150,045,577, Sudan 136,890,755, Mexico 130,248,835, Afghanistan 130,216,736, Russia 126,386,520, Uganda 120,835,188, Philippines 114,221,913, Yemen 110,035,631. Niger drops from 167M to 90,819,273. Update the topics.ts comment (Bangladesh #10 leads Egypt #11 by 6.7M) and rebuild population-2100 only.",
+    "scripts/facts/population-2100.json: rewrite every fact from WPP 2024. The page's 2024 and 2050 columns are WPP 2022 projections too. Nigeria's fact is wrong after the fix: it says Nigeria becomes third, but it is #4 behind Pakistan. Its 'about 340 million this century' doesn't fit 2000 or 2024 either. Use 233M in 2024 to 477M in 2100. The rest: Pakistan 251M to 511M, passing Nigeria; US 345M to 421M; Ethiopia 132M to 367M, nearly tripling; Tanzania 69M to 263M, nearly quadrupling; DR Congo 109M to 431M; India peaks at 1.70 billion around 2061, then 1.51 billion in 2100; Indonesia 321M in 2050 (peak 323M around 2058), then 296M; China 1.42 billion in 2024 to 633M, losing more than half. Add a fact for the new #10, Bangladesh: 174M in 2024, peaking at about 226M around 2071, 209M in 2100. Egypt's fact, with Brazil at 218M to 185M, goes.",
+    "After the rebuild, re-judge briefly (casual should stay at about 8). If it isn't fixed and rechecked before the Jan 12 or 15 slot, hold it. It keeps its debut flag: fix-first, not free play."
+  ],
+  "recheck": {
+    "at": "2027-01-01",
+    "note": "Coordinator, Jan 1: the fix is in. Every row takes WPP 2024 medium variant (Our World in Data), all ten facts rewritten: Bangladesh #10 (208.6M), Egypt #11 (201.9M), Pakistan #3. The judge's casual guesses find 8. Away from potato-countries (5 shared answers).",
+    "decision": "daily-list (the fix-first item is done)"
+  }
+}

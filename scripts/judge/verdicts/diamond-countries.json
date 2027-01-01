@@ -1,0 +1,27 @@
+{
+  "id": "diamond-countries",
+  "judgedAt": "2027-01-01",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 7,
+  "scores": { "recognizability": 4, "curve": 5, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 0 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": null,
+  "difficulty": 3,
+  "tags": ["business", "geography", "mining"],
+  "audience": "anyone",
+  "summary": "A fresh country list with a good shape: South Africa, Russia, Sierra Leone and Congo come easily, Botswana, Canada and Angola with some thought, and Namibia and Lesotho are there to find out. The data matches the Kimberley Process 2024 report to the carat.",
+  "reasons": [
+    "Casual found 8 (South Africa, Sierra Leone, Congo picked as DR Congo from the offered choice, Russia, Botswana, Canada, Angola, Zimbabwe) and ran out on Australia, India, Brazil, Nigeria and Ghana. A casual who goes only by reputation found 6. Expect 6 to 8, a crowd average of about 5.1 to 6.0.",
+    "Curve: four gimmes, four that come with thought, and Namibia and Lesotho as stretches that feel fair once revealed. South Africa at only #6, Canada at #4 and Russia at #1 are the surprises.",
+    "Fairness 3: past producers (Australia, India, Brazil) and guessing other African countries burn lives fast, but Tanzania #11 and Ghana #12 are real near misses and every ranked miss shows its carats. Belgium and Israel are trading hubs, and since the prompt says 'mined', losing a life on them is fair.",
+    "Data checks pass: every row from #1 to #13 matches the KP's 2024 Annual Global Summary (current copy dated Oct 14, 2026) exactly. Sierra Leone (573,983) vs Tanzania (373,679) is cited, with no citation-needed tag. Ranking by value gives the same ten (Sierra Leone $103M, Tanzania $53M), so reading the list by value changes only the order. The page's wrong USD-per-carat column is not shown anywhere.",
+    "Matching is clean: 'congo' offers both Congos, 'drc', 'zaire' and 'rsa' work, and 'diamond', 'africa', 'antwerp' and 'de beers' give nothing away. Some country aliases are junk Wikipedia redirects (Zimbabwe's 'Zimbabwean cultural practices', Botswana's 'Botswana Independence'), but they are harmless.",
+    "Nothing in the bank is like it: oil-production shares only Russia and Canada. It shares Russia with potato-countries and nothing with f1-wins-by-country. Prefer Tue Jan 12: on Fri Jan 15 it would come the day after potato-countries, which has the same 'countries that produce X' format."
+  ],
+  "fixes": [
+    "Australia's miss reads 'Australia is outside the top 23 (rough diamonds mined: none reported). Lost a life.' It is correct (KP 2024: 0.00 carats), but for the player most likely to guess it, it sounds like missing data. Add notes: { Australia: 'none since the Argyle mine closed in 2020' }, sourced from the Argyle diamond mine article ('Mining operations ceased in November 2020'; it was 'at times the largest diamond producer in the world by volume (14 million carats in 2018)'). Make sure the note takes priority over unlistedValue. This is polish, not a blocker.",
+    "India (#23, 419 carats) and Venezuela (#22, 800 carats) take their figures from the page's MineralsUK (BGS) citation, which gives no year, while the KP 2024 summary reports 0.00 carats for both. Their miss lines show them as 2024 Kimberley Process output. Either label them (a note such as 'BGS estimate') or treat them as KP zeros ('none reported'). Both cost a life either way, and #10/#11 are unaffected. Low priority."
+  ]
+}
