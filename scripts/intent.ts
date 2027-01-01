@@ -269,6 +269,14 @@ const BASE_COUNTRY_FORMS: string[][] = [
   ["Saint Barthélemy", "St Barthélemy", "St. Barts", "St. Barths", "St. Barth"],
   ["Belize", "British Honduras"],
   ["Dominican Republic", "Dominican Rep."],
+  // Coverage audit, Jan 11 new lists (diamond-countries, population-2100): "zim" and "pak" are how people shorten
+  // Zimbabwe and Pakistan; the colonial names of two diamond countries, each the same land as today's country, as
+  // British Honduras is Belize's. Rhodesia alone stays a former state of its own (lexicon.ts), free. Not Bechuanaland
+  // or Basutoland yet: a line for Botswana or Lesotho makes the retrained lexicon read "botswana" and "lesotho" as free
+  // country names on traded-currencies (Jan 1's daily), where they asked for the pula and the loti.
+  ["Zimbabwe", "Zim", "Southern Rhodesia"],
+  ["Namibia", "South West Africa"],
+  ["Pakistan", "Pak"],
   // The usual misspellings (coverage audit, Nov 8). Each is a real name somewhere else ("Columbia" the river and
   // the university, Roy Lichtenstein) or an alias on another list, so the matcher won't correct it as a typo: on a
   // country list it is that country. "Brasil" is how Brazil writes itself.
@@ -1913,6 +1921,15 @@ export const INTENT: Record<string, Intent> = {
       // Princeton is the university: Princeton Theological Seminary (#58) took the short form too, so "princeton" asked
       // before counting, and once Princeton was found offered the Seminary for a life (list judge, Jan 1).
       "Princeton University": ["Princeton"],
+      // Coverage audit, Jan 11 new lists: each found nothing. Harvard and Yale Colleges are the undergraduate schools.
+      // Not "Colombia" for Columbia: the lexicon would store it as a slip of "Columbia", a life on the city lists.
+      "Harvard University": ["Harvard College"],
+      "Yale University": ["Yale College"],
+      "University of Chicago": ["U of Chicago"],
+      "Washington University in St. Louis": ["Washington U"],
+      "University of Southern California": ["Southern Cal"],
+      "George Washington University": ["GW"],
+      "Case Western Reserve University": ["CWRU"],
     },
   },
   "nobel-countries": {
