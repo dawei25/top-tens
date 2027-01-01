@@ -9370,7 +9370,7 @@
     "title": "Battle of Hastings",
     "url": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
    },
-   "easy": false
+   "easy": true
   },
   {
    "id": "magna-carta-sealed",
@@ -9454,7 +9454,7 @@
     "title": "Great Fire of London",
     "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
    },
-   "easy": false
+   "easy": true
   },
   {
    "id": "newton-principia",
@@ -9524,7 +9524,7 @@
     "title": "Storming of the Bastille",
     "url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"
    },
-   "easy": false
+   "easy": true
   },
   {
    "id": "pride-and-prejudice-published",
@@ -9776,7 +9776,7 @@
     "title": "1966 FIFA World Cup",
     "url": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup"
    },
-   "easy": false
+   "easy": true
   },
   {
    "id": "titanic-wreck-found",
@@ -10642,7 +10642,7 @@
    "question": "How many Nokia 3310s were sold?",
    "unit": "million phones",
    "answer": 126,
-   "fact": "It is one of the most successful phones ever made, with a cult following for being almost indestructible.",
+   "fact": "It is one of the most successful phones ever made, with a cult following for its durability and long battery life.",
    "source": {
     "title": "Nokia 3310",
     "url": "https://en.wikipedia.org/wiki/Nokia_3310"
@@ -10912,7 +10912,7 @@
    "question": "How many vehicles cross the Golden Gate Bridge each day?",
    "unit": "vehicles",
    "answer": 112000,
-   "fact": "Drivers heading into San Francisco pay a toll of about $10.",
+   "fact": "Drivers pay a toll of $10.50, or $10.25 with an electronic FasTrak tag.",
    "source": {
     "title": "Golden Gate Bridge",
     "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
@@ -11066,7 +11066,7 @@
    "unit": "percent",
    "answer": 49.3,
    "definition": "top 10 million sites, December 2025",
-   "fact": "It was 55.5% in 2023, while only about 26% of internet users speak English.",
+   "fact": "It was 55.5% in 2023, while about 26% of internet users spoke English in 2020.",
    "source": {
     "title": "Languages used on the Internet",
     "url": "https://en.wikipedia.org/wiki/Languages_used_on_the_Internet"
@@ -11396,6 +11396,154 @@
    "source": {
     "title": "Slinky",
     "url": "https://en.wikipedia.org/wiki/Slinky"
+   },
+   "easy": false
+  },
+  {
+   "id": "chessboard-squares",
+   "kind": "culture",
+   "question": "How many squares are there on a chessboard?",
+   "unit": "squares",
+   "answer": 64,
+   "fact": "They alternate light and dark, and each player's near right-hand corner square is always a light one.",
+   "source": {
+    "title": "Chessboard",
+    "url": "https://en.wikipedia.org/wiki/Chessboard"
+   },
+   "easy": true
+  },
+  {
+   "id": "pregnancy-weeks",
+   "kind": "body",
+   "question": "How long does a human pregnancy last, counted from the last period?",
+   "unit": "weeks",
+   "answer": 40,
+   "fact": "That's just over nine months, and about 38 weeks after conception.",
+   "source": {
+    "title": "Pregnancy",
+    "url": "https://en.wikipedia.org/wiki/Pregnancy"
+   },
+   "easy": true
+  },
+  {
+   "id": "rugby-union-players",
+   "kind": "sports",
+   "question": "How many players does each team have on the pitch in rugby union?",
+   "unit": "players",
+   "answer": 15,
+   "fact": "They split into eight forwards and seven backs, two more forwards than in rugby league.",
+   "source": {
+    "title": "Rugby union",
+    "url": "https://en.wikipedia.org/wiki/Rugby_union"
+   },
+   "easy": true
+  },
+  {
+   "id": "nba-game-minutes",
+   "kind": "sports",
+   "question": "How long is an NBA basketball game, not counting stoppages?",
+   "unit": "minutes",
+   "answer": 48,
+   "fact": "It's four quarters of 12 minutes; international games under FIBA rules play quarters of 10.",
+   "source": {
+    "title": "Basketball",
+    "url": "https://en.wikipedia.org/wiki/Basketball"
+   },
+   "easy": true
+  },
+  {
+   "id": "declaration-signers",
+   "kind": "culture",
+   "question": "How many delegates signed the US Declaration of Independence?",
+   "unit": "delegates",
+   "answer": 56,
+   "fact": "Congress ordered that every one of its members should sign the engrossed parchment copy.",
+   "source": {
+    "title": "United States Declaration of Independence",
+    "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+   },
+   "easy": false
+  },
+  {
+   "id": "great-exhibition-visitors",
+   "kind": "culture",
+   "question": "How many people visited the Great Exhibition in London's Crystal Palace?",
+   "unit": "million people",
+   "answer": 6,
+   "fact": "That was a third of the population of England and Wales at the time, and Queen Victoria herself went 37 times.",
+   "source": {
+    "title": "Great Exhibition",
+    "url": "https://en.wikipedia.org/wiki/Great_Exhibition"
+   },
+   "easy": false
+  },
+  {
+   "id": "name-us-state-as-big-as-florida",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-area",
+   "target": 170312,
+   "question": "Name a US state with about the same area as Florida",
+   "definition": "total area, lakes and coastal water included",
+   "except": [
+    "Florida"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Florida is on this list, so it is the except. Best answers Wisconsin, Missouri, Oklahoma, North Dakota (21 good answers). 1.28x from as big as England and 1.43x from as the UK, no best answer shared. A country question with Florida as its yardstick exists (same yardstick, another list, as with the UK): judge whether it reads as new."
+  },
+  {
+   "id": "nfl-teams",
+   "kind": "sports",
+   "question": "How many teams play in the NFL, American football's top league?",
+   "unit": "teams",
+   "answer": 32,
+   "fact": "They are split evenly into two conferences, the AFC and the NFC, whose champions meet in the Super Bowl.",
+   "source": {
+    "title": "National Football League",
+    "url": "https://en.wikipedia.org/wiki/National_Football_League"
+   },
+   "easy": true
+  },
+  {
+   "id": "general-relativity-published",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Albert Einstein publish his general theory of relativity?",
+   "unit": "year",
+   "answer": 1915,
+   "fact": "It describes gravity as the bending of space and time, and it is still the accepted theory of gravity.",
+   "source": {
+    "title": "General relativity",
+    "url": "https://en.wikipedia.org/wiki/General_relativity"
+   },
+   "easy": false
+  },
+  {
+   "id": "prohibition-ends",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did Prohibition, the US ban on alcohol, end?",
+   "unit": "year",
+   "answer": 1933,
+   "fact": "The ban had lasted about 13 years before a new amendment to the Constitution repealed it.",
+   "source": {
+    "title": "Prohibition in the United States",
+    "url": "https://en.wikipedia.org/wiki/Prohibition_in_the_United_States"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-mcdonalds",
+   "kind": "food",
+   "round": "year",
+   "question": "When did Richard and Maurice McDonald open their first McDonald's restaurant?",
+   "unit": "year",
+   "answer": 1940,
+   "fact": "It opened in San Bernardino, California, years before Ray Kroc turned the name into a worldwide chain.",
+   "source": {
+    "title": "McDonald's",
+    "url": "https://en.wikipedia.org/wiki/McDonald's"
    },
    "easy": false
   }
