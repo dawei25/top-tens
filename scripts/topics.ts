@@ -9152,6 +9152,16 @@ export const TOPICS: Topic[] = [
     ],
     // The two Congos by their full names: the table's "Congo" is the Republic, not the DR Congo (#5).
     rename: { "DR Congo": "Democratic Republic of the Congo", Congo: "Republic of the Congo" },
+    // India's 419 carats and Venezuela's 800 come from the page's MineralsUK citation, which gives no year; the
+    // Kimberley Process reports 0.00 for both in 2024 (list judge, Jan 1): none reported, as the rest of the column.
+    overrides: {
+      India: { value: "–", source: "Kimberley Process 2024: 0.00 carats (the row's figure is an undated MineralsUK one)" },
+      Venezuela: { value: "–", source: "Kimberley Process 2024: 0.00 carats (the row's figure is an undated MineralsUK one)" },
+    },
+    // The player most likely to guess Australia knows Argyle: "Mining operations ceased in November 2020" (Argyle
+    // diamond mine), after years as "the largest diamond producer in the world by volume". Shown in place of "none
+    // reported".
+    notes: { Australia: "none since the Argyle mine closed in 2020" },
   },
   {
     id: "oldest-populations",

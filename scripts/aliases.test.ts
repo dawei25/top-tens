@@ -3668,7 +3668,11 @@ describe("aliases as built: what players type", () => {
     it("diamond-countries: Kimberley Process 2024, Sierra Leone #10 over Tanzania #11; non-producers say none", () => {
       expect(entry("diamond-countries", "Sierra Leone")).toMatchObject({ rank: 10, value: "573,983 carats" });
       expect(entry("diamond-countries", "Tanzania")).toMatchObject({ rank: 11, value: "373,679 carats" });
-      expect(entry("diamond-countries", "Australia")?.value).toBe("none reported");
+      // Australia's line read like missing data to the player who knows Argyle (list judge, Jan 1).
+      expect(entry("diamond-countries", "Australia")?.value).toBe("none since the Argyle mine closed in 2020");
+      // India's and Venezuela's figures were undated MineralsUK ones; the Kimberley Process has 0.00 for both in 2024.
+      for (const c of ["India", "Venezuela"]) expect(entry("diamond-countries", c)).toMatchObject({ rank: 0, value: "none reported" });
+      expect(entry("diamond-countries", "Belgium")?.value).toBe("none reported");
       expect(entry("diamond-countries", "Republic of the Congo")?.rank).toBeGreaterThan(10);
     });
     it("oldest-populations: CIA 2024, San Marino #10 over three tied at #11; dependencies are free", () => {
