@@ -1,0 +1,28 @@
+{
+  "id": "spain-cities",
+  "judgedAt": "2027-01-01",
+  "decision": "daily-list",
+  "alsoBlitz": true,
+  "priority": 6,
+  "scores": { "recognizability": 4, "curve": 4, "fairness": 3, "data": 4, "fun": 4, "blitzDepth": 4 },
+  "casual": { "found": 6, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 13 },
+  "blitzCasual": { "scored": 16, "named": 20 },
+  "difficulty": 3,
+  "tags": ["geography", "cities", "europe", "spain"],
+  "audience": "anyone, travelers most",
+  "summary": "Madrid, Barcelona, Valencia and Seville come fast. Malaga, Zaragoza, Alicante and Palma take some thought. The famous tourist towns cost lives: Bilbao #11, Cordoba #12, Granada #20, San Sebastian #35, Toledo #85. A hard day, but a fair one.",
+  "reasons": [
+    "Casual found 6 (Madrid, Barcelona, Valencia, Seville, Malaga, Zaragoza) and lost all five lives on Bilbao #11, Granada #20, Toledo #85, San Sebastian #35 and Cordoba #12. Ibiza and Mallorca were free. A US-leaning casual who types Pamplona and Toledo early finds 5; a UK holiday player (Alicante, Palma, Benidorm) finds 9. The crowd average comes out near 5.1, the low end of the target.",
+    "Every miss shows its INE figure, and Bilbao at #11 is the near miss players will remember. Zaragoza edging Seville (699,007 to 688,714), Murcia at #7 and Las Palmas at #9 give the reveal something to argue about.",
+    "The data is clean: the INE annual census for 1 January 2025, cited on the page, with no citation-needed tags. Alicante leads Bilbao by 14,611 (4%) and the gap has grown every year, so a newer INE release won't flip #10 and #11. 'The municipality itself' in the prompt takes care of Bilbao's big metro area. Every fact names the city's autonomous community.",
+    "Matching works: sevilla, saragossa, alacant, valencia with its accent, donostia, palma de mallorca and las palmas de gran canaria all match, and typos get a 'did you mean'. Spain, catalonia, andalusia, canary islands, tenerife, mallorca, ibiza, real madrid and barca are free. 'santiago' is Compostela (#66). 'guadalajara' is Spain's Guadalajara (#76, 92,798), and Mexico's isn't in the pool, so there's no clash. Lisbon, Porto and Gibraltar say they aren't in Spain.",
+    "Scheduling: this is the third 'Largest cities in X' list in a month. Run it no earlier than Thu Jan 21, two weeks after italy-cities (Jan 7) and four after germany-cities (Dec 24), and keep it clear of us-cities-1900 (Jan 10)."
+  ],
+  "fixes": [
+    "The Las Palmas fact says 'capital of the Canary Islands', but the capital is shared with Santa Cruz de Tenerife (Canary Islands article: 'with the capital shared between the cities of Santa Cruz de Tenerife and Las Palmas de Gran Canaria'). Suggested text: 'Las Palmas, on Gran Canaria, shares the Canary Islands' capital with Santa Cruz de Tenerife and lies about 150 km off Africa.' Source: https://en.wikipedia.org/wiki/Canary_Islands. This doesn't block the run.",
+    "Drop the junk alias 'Guaguas Municipales' from Las Palmas. It's the city's bus company, not a name for the city.",
+    "On this list 'victoria' reads as the elsewhere Victoria and says 'Victoria isn't in Spain.', but a player typing it means Vitoria-Gasteiz (#17). It costs a life either way, but the message is wrong. Read it as Vitoria-Gasteiz here, the local reading first as santiago and guadalajara already do, or drop the elsewhere 'Victoria' and 'City of Victoria' from this list.",
+    "Optional, the coordinator's call (match.ts), and it would lift the casual to about 7: 'mallorca', 'majorca' and 'gran canaria' say 'isn't an answer', though 'Palma de Mallorca' and 'Las Palmas de Gran Canaria' contain them. Offering Palma or Las Palmas as a 'did you mean' would reward partial knowledge. Don't add them as aliases."
+  ]
+}

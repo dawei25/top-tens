@@ -1,16 +1,16 @@
 {
   "id": "broadway",
-  "judgedAt": "2026-10-30",
-  "decision": "daily-list",
-  "alsoBlitz": false,
-  "priority": 7,
+  "judgedAt": "2027-01-01",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 5,
   "scores": {
-    "recognizability": 5,
+    "recognizability": 4,
     "curve": 4,
     "fairness": 3,
     "data": 4,
     "fun": 4,
-    "blitzDepth": 0
+    "blitzDepth": 4
   },
   "casual": {
     "found": 8,
@@ -19,23 +19,28 @@
   },
   "fan": {
     "found": 10,
-    "livesLost": 3,
-    "guesses": 13
+    "livesLost": 2,
+    "guesses": 12
   },
-  "blitzCasual": null,
-  "summary": "Famous shows a casual player mostly knows, with Hamilton at #16 and Oh! Calcutta! at #8 as the talking points. Lives run out fast because so many hits sit just outside the top 10.",
+  "blitzCasual": {
+    "scored": 19,
+    "named": 22
+  },
+  "summary": "Coordinator, Jan 1: free play, overruling the judge's daily-list. docs/JUDGE.md names Broadway shows as failing the daily recognizability bar, and Today's list runs once (it ran Nov 2). Judge: On target and can run as built on Jan 12: a casual player finds 8 (Phantom, Lion King, Wicked, Cats, Chicago, Les Mis, Mamma Mia, Book of Mormon) before Hamilton, Rent, Grease, Hairspray and Aladdin use up the lives. The live page keeps the same top 10, order and #10 vs #11.",
   "reasons": [
-    "8 of the top 10 are household names (Phantom, Chicago, Lion King, Wicked, Cats, Les Mis, Mamma Mia, Book of Mormon)",
-    "A Chorus Line is gettable with thought, Oh! Calcutta! is a fair stretch and a good reveal",
-    "Hamilton, Rent, Grease, Hairspray, Beauty and the Beast and Aladdin all cost a life; each shows its rank (#11 to #25), so they feel like near misses, but a casual player burns all 5 lives",
-    "Counts look current for October 2026 and the order matches what a theatre fan would expect; no tie at #10/#11",
-    "Usual spellings all matched: phantom, les mis, les miserable, mama mia, momma mia, chorus line, oh calcutta, mormon",
-    "Not Blitz-ready: no answers carry a stat yet"
+    "Casual (14 written, 13 played) found 8 and lost all 5 lives on Hamilton (#16), Rent (#12), Grease (#18), Hairspray (#25) and Aladdin (#14). A second, less theatre-minded casual found 7 (Frozen and West Side Story were free; Moulin Rouge! and Dear Evan Hansen cost lives). The par model puts the crowd average near 5.9, about 5.4 after the half-answer real players run under it.",
+    "Fan found 10/10 in 12 guesses, losing lives only on Beauty and the Beast (#11) and Jersey Boys (#13). A Chorus Line is the fair stretch and Oh! Calcutta! (a nude revue with sketches by Beckett and Lennon) the good reveal.",
+    "JUDGE.md names Broadway shows as a free-play example, but this top 10 is the most famous musicals, not a deep cut: 8 are names a non-fan knows, several from films. The same example named national parks, which the owner liked as a daily (players averaged 5.7 over 3 plays).",
+    "Fairness is the weak spot: every famous musical outside the top 10 costs a life, and the casual runs out every time. Each miss shows its rank and count, so they read as near misses, and famous shows under 1,000 performances (Frozen, Mean Girls, Sweeney Todd, Rocky Horror) are free.",
+    "Data (live page, totals through Dec 27, 2026): the top 10 and its order are unchanged, and #10 Mamma Mia! (5,758) and #11 Beauty and the Beast (5,462) are both closed, so #10 vs #11 can't move. The four running top-10 shows read 71 to 73 low today and about 90 low by Jan 12 (0.8 to 1.5%), under the shown 'data as of October 25, 2026'. Only ranks 11+ moved: Aladdin #14 to #13, Hamilton #16 to #15, Cursed Child #23 to #22, Hadestown #28 to #27, MJ #41 to #40.",
+    "Every figure from #1 to #19 is cited, none tagged; the ten facts agree with their evidence and quote no counts. Chicago's and Oh! Calcutta!'s counts are their 1996 and 1976 revival runs (the page counts productions); adding every production of a title gives the same ten.",
+    "Matching is clean: phantom, les mis, les miserable, mama mia, momma mia, chorus line, oh calcutta, mormon and wiked all land; 'broadway', 'disney', 'andrew lloyd webber' and 'sondheim' hand over nothing, and 'lion', 'opera' or 'chicago bulls' only ask 'did you mean'.",
+    "Variety: anime-films four days later is film, not stage, and shares no answers; two Entertainment days four days apart already ran (Dec 25, Dec 29). Blitz: a casual names about 22 shows in 90 seconds and 19 score."
   ],
   "fixes": [
-    "Drop song and character redirects used as aliases; they are not names of the show and some are common words: Phantom (Masquerade, Hannibal, Think of Me, Angel of Music, Prima Donna, Il muto, Wishing You Were Somehow Here Again), Chicago (Mr. Cellophane, We Both Reached for the Gun), Lion King (The Morning Report, Chow Down, One by One), Wicked (Thank Goodness, Wonderful, A Sentimental Man, What Is This Feeling?, Dancing Through Life, I'm Not That Girl, Dear Old Shiz, No One Mourns the Wicked, Angel Reda), Cats (Cassandra, Coricopat, Griddlebone, Heaviside Layer), Les Mis (Red and Black), A Chorus Line (Mother, Tits and Ass, At The Ballet, Gimme the Ball, The Music and the Mirror), Book of Mormon (Hello!, You and Me, Elder Price, Elder Cunningham and the other song titles), Mamma Mia! (Kalokairi). A redirect into a section anchor of the show article is a good signal for this.",
-    "Drop production-specific aliases: 'Chicago The Musical Bangalore' and 'Phantom — The Las Vegas Spectacular'.",
-    "Drop 'Hello!' as an alias of Hello, Dolly! (#22); it is shared with Book of Mormon and is not a name for either show."
+    "No refetch needed before Jan 12. Refetch if it runs after about Mar 20, 2027, when The Book of Mormon (5,866 on Dec 27, about 8 a week) passes Oh! Calcutta! (5,959) and #8 and #9 swap. A refetch also moves Aladdin to #13 and Hamilton to #15 (the most-typed miss) and adds Oh, Mary! (1,027, now free). A cold-cache rebuild loses little: Hamilton has no alias and matches by name ('hamilton the musical', 'hamliton' too); of the ranks 11+ aliases only 'Six the Musical' and 'MJ' stop matching (free, not wrong), and 'carole king', 'spiderman', 'cursed child' and 'harry potter' still match without them.",
+    "Drop 'Spooky Mormon Hell Dream' as an alias of The Book of Mormon: it is a song from the show, like the titles already in junkAliases.",
+    "Optional, at the next rebuild: say in Chicago's and Oh! Calcutta!'s reveals that the count is the 1996 revival (the 1975 original ran 936 more) and the 1976 revival (the 1969 original ran 1,314 more)."
   ],
   "difficulty": 2,
   "tags": [
@@ -43,5 +48,5 @@
     "theater",
     "musicals"
   ],
-  "audience": "theater fans and anyone"
+  "audience": "anyone who knows a few musicals"
 }
