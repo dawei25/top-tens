@@ -31,6 +31,15 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
       of 22 EGOTs" still read so in their articles). The empty cache cost #11 Abrams his 9 redirect aliases; they are
       back as topic aliases, and no other entry lost one. Francis Lawrence #13 rose to $4.37 billion.
 
+- [ ] **The Wikipedia cache is gone (Jan 1): a rebuild from it loses ranks 11+ aliases.** The container that held
+      `.cache/wiki` was replaced around Dec 28, and ranks 11+ only read redirects already in the cache. Any list rebuilt
+      now from an empty cache drops the redirect aliases of its ranks 11 and beyond (film-directors lost Abrams' 9; the
+      data agent put them back as topic aliases). Before rebuilding an existing list, compare its old and new built
+      files' aliases below #10 and restore what dropped, or rebuild the cache first with a slow full run
+      (`npm run build:puzzles`, one fetcher at a time, about 10 minutes per 400 requests).
+- [ ] **films-gross: Avengers: Doomsday** (missed guesses, Dec 25-29). Released Dec 18, 2026 and at $1.25 billion by
+      Dec 24, it isn't in the built list. Refetch the page and rebuild films-gross alone when it next runs (compare ranks
+      11+ aliases, above), and check the top 10 against #11.
 - [ ] **Lexicon: a misspelling redirect isn't a name of its own** (coordinator, Dec 25; needs a lexicon retrain and a
       bank-wide compare). us-cities-1900 carries Wikipedia's redirect "Cincinatti", so the retrained lexicon made it a
       known name, and on world-series-wins "cincinatti", "cincinati" and "cinncinnati" stopped offering the Cincinnati
@@ -236,6 +245,10 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
 - [ ] **`normalize()` and leading "A"** (contract change, needs a full rebuild): "A-Rod" normalizes to "rod"
       because the leading article is dropped, so that alias also catches "rod". Only drop "a" when a word follows it
       with a space, or keep hyphenated forms whole.
+      **Also a lone "x"** (missed guesses, Dec 25-29): it normalizes to the numeral 10, so "x box" doesn't meet
+      "Xbox". Each Xbox carries an "X Box" alias for now, which makes "x box" the original Xbox (#21 on consoles, a life)
+      while "xbox" offers all four. Proposal: keep a lone "x" as a letter when it is the first word ("x box"), and as
+      10 after another word ("Final Fantasy X").
 
 - [ ] **europe-population, from Nov 4:** rebuild so it gets `region` and the out-of-region penalty like the other
       regional lists (it was today's daily on Nov 3, so it was only hand-patched then).
