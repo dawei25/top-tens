@@ -1,0 +1,52 @@
+{
+  "Madrid": {
+    "text": "Madrid, capital of Spain and of the Community of Madrid, is the EU's second-largest city, after Berlin.",
+    "source": "https://en.wikipedia.org/wiki/Madrid",
+    "evidence": "Madrid is the second-largest city in the European Union (EU), after Berlin ... The capital city of both Spain and the surrounding autonomous community of Madrid"
+  },
+  "Barcelona": {
+    "text": "Barcelona, capital of Catalonia, was twice briefly part of France: in the 17th century and under Napoleon.",
+    "source": "https://en.wikipedia.org/wiki/Barcelona",
+    "evidence": "It is the capital and largest city of the autonomous community of Catalonia ... Barcelona became the centre of Catalan separatism, briefly becoming part of France during the 17th century Reapers' War and again from 1812 to 1814 under Napoleon."
+  },
+  "Valencia": {
+    "text": "Paella was born in Valencia, capital of the Valencian Community, where a water court from Moorish times still sits every Thursday at noon.",
+    "source": "https://en.wikipedia.org/wiki/Valencia",
+    "evidence": "the capital and largest city of the Valencian Community ... The paella, a simmered rice dish with meat (usually chicken or rabbit) or seafood, was born in Valencia. ... The Tribunal de les Aigües (Water Court), a court dating from Moorish times that hears and mediates in matters relating to irrigation water, sits at noon every Thursday"
+  },
+  "Zaragoza": {
+    "text": "More than half of Aragon's people live in Zaragoza, its capital.",
+    "source": "https://en.wikipedia.org/wiki/Zaragoza",
+    "evidence": "the capital city of the autonomous community of Aragon ... The municipality is home to more than 50% of the Aragonese population."
+  },
+  "Seville": {
+    "text": "Seville, capital of Andalusia, has Spain's only river port, about 80 km from the Atlantic.",
+    "source": "https://en.wikipedia.org/wiki/Seville",
+    "evidence": "the capital and largest city of the autonomous community of Andalusia ... The Port of Seville, located about 80 kilometres (50 miles) from the Atlantic Ocean, is the only river harbour in Spain."
+  },
+  "Málaga": {
+    "text": "Málaga, on Andalusia's Costa del Sol, was founded by the Phoenicians around 770 BC.",
+    "source": "https://en.wikipedia.org/wiki/M%C3%A1laga",
+    "evidence": "the capital of the province of Málaga, in the autonomous community of Andalusia ... It lies in Southern Iberia on the Costa del Sol ... it was founded about 770 BC by the Phoenicians from Tyre as Malaka."
+  },
+  "Murcia": {
+    "text": "Murcia, capital of the Region of Murcia, is called \"Europe's orchard\" for its fruit, vegetables and flowers.",
+    "source": "https://en.wikipedia.org/wiki/Murcia",
+    "evidence": "the capital and most populous city of the autonomous community of the Region of Murcia ... is called \"Europe's orchard\" due to its long agricultural tradition and its fruit, vegetable, and flower production and exports."
+  },
+  "Palma": {
+    "text": "Palma, capital of the Balearic Islands on Mallorca, also takes in the Cabrera Archipelago, well away from the city.",
+    "source": "https://en.wikipedia.org/wiki/Palma_de_Mallorca",
+    "evidence": "Palma, also known as Palma de Mallorca, is the capital and largest city of the autonomous community of the Balearic Islands in Spain. It is situated on the south coast of Mallorca ... The Cabrera Archipelago, though widely separated from Palma proper, is part of the municipality."
+  },
+  "Las Palmas": {
+    "text": "Las Palmas, capital of the Canary Islands, lies about 150 km off Africa and averages 21.2 °C over the year.",
+    "source": "https://en.wikipedia.org/wiki/Las_Palmas",
+    "evidence": "the capital and largest city of the autonomous community of the Canary Islands in Spain ... about 150 km (93 mi; 81 nmi) west of the African coast in the Atlantic Ocean ... It has an average annual temperature of 21.2 °C (70.2 °F)."
+  },
+  "Alicante": {
+    "text": "Alicante's name goes back to the Greek Leuké, \"white\". It is the Valencian Community's second city.",
+    "source": "https://en.wikipedia.org/wiki/Alicante",
+    "evidence": "it is the 2nd-largest city in the Valencian Community (after Valencia) ... The name of the city echoes the Arabic name Laqant ... which in turn reflects the Latin Lucentum and Greek root Leuké (or Leuka), meaning 'white'."
+  }
+}

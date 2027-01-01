@@ -45,8 +45,9 @@ function capitalPlaces(): Place[] {
 
 export type Continent = "Africa" | "Antarctica" | "Asia" | "Europe" | "North America" | "Oceania" | "South America";
 /**
- * Where a regional list's answers are: a continent ("Europe") or one country ("China"). Its universe and its other
- * pages' tables add answers from there; their places outside it are `elsewhere` entries (build.ts).
+ * Where a regional list's answers are: a continent ("Europe"), continents players name as one (`CONTINENT_GROUPS`:
+ * "the Americas") or one country ("China"). Its universe and its other pages' tables add answers from there; their
+ * places outside it are `elsewhere` entries (build.ts).
  */
 export type Region = Continent | (string & {});
 
@@ -119,6 +120,17 @@ const CONTINENTS = new Set<string>(["Africa", "Antarctica", "Asia", "Europe", "N
 export const isContinent = (region: Region): region is Continent => CONTINENTS.has(region);
 
 /**
+ * Regions made of whole continents, by the name players give them (the puzzle says it: "Japan isn't in the
+ * Americas."). countries-list puts Central America and the Caribbean in North America.
+ */
+const CONTINENT_GROUPS: Record<string, Continent[]> = { "the Americas": ["North America", "South America"] };
+
+/** The continents a region spans: itself for a continent, its members for a group; undefined for a country. */
+export function continentsOf(region: Region): Continent[] | undefined {
+  return isContinent(region) ? [region] : CONTINENT_GROUPS[region];
+}
+
+/**
  * Where a country is, for a regional list: "inside" the region, "outside" it (Japan for Europe: a guess costs a
  * life and says "Japan isn't in Europe."), or "unsure": a transcontinental country (Russia, Turkey, Egypt,
  * Kazakhstan, Azerbaijan, Georgia) reaching the region that the source page leaves out (`listed`: the countries its
@@ -130,9 +142,11 @@ export type Where = "inside" | "outside" | "unsure";
 export function whereIs(country: string, region: Region, listed: ReadonlySet<string> = new Set()): Where | undefined {
   const c = countryOf(country);
   if (!c) return undefined;
-  if (!isContinent(region)) return c.name === (countryOf(region)?.name ?? region) ? "inside" : "outside";
-  if (!c.continents.includes(region)) return "outside";
-  return c.continents.length === 1 || listed.has(c.name) ? "inside" : "unsure";
+  const within = continentsOf(region);
+  if (!within) return c.name === (countryOf(region)?.name ?? region) ? "inside" : "outside";
+  const inside = c.continents.filter((k) => within.includes(k));
+  if (!inside.length) return "outside";
+  return inside.length === c.continents.length || listed.has(c.name) ? "inside" : "unsure";
 }
 
 /** Whether a country is inside a region (see whereIs); undefined for a name that is no known country. */
@@ -243,6 +257,13 @@ export const DIVISIONS = {
     "Abruzzo", "Aosta Valley", "Apulia", "Basilicata", "Calabria", "Campania", "Emilia-Romagna", "Friuli-Venezia Giulia",
     "Lazio", "Liguria", "Lombardy", "Marche", "Molise", "Piedmont", "Sardinia", "Sicily", "Trentino-Alto Adige/Südtirol",
     "Trentino-Alto Adige", "South Tyrol", "Tuscany", "Umbria", "Veneto",
+  ],
+  // The 17 autonomous communities and the two autonomous cities, with the short forms English uses. Not "Madrid",
+  // "Murcia" or "Valencia" alone: those are the cities.
+  Spain: [
+    "Andalusia", "Aragon", "Asturias", "Principality of Asturias", "Balearic Islands", "Basque Country", "Canary Islands",
+    "Cantabria", "Castile and León", "Castilla–La Mancha", "Castilla-La Mancha", "Catalonia", "Community of Madrid",
+    "Extremadura", "Galicia", "La Rioja", "Navarre", "Region of Murcia", "Valencian Community", "Ceuta", "Melilla",
   ],
 } satisfies Record<string, string[]>;
 

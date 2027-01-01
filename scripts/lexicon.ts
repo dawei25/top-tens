@@ -42,6 +42,8 @@ const SUBDIVISIONS = [
   ...DIVISIONS.Germany.filter((s) => !["Berlin", "Hamburg", "Bremen"].includes(s)),
   // Italy's regions ("veneto" is no Venice, "lazio" no Latina on italy-cities)
   ...DIVISIONS.Italy,
+  // Spain's autonomous communities, for spain-cities ("castilla-la mancha" is no city of its own)
+  ...DIVISIONS.Spain,
   // United Kingdom
   "England", "Scotland", "Wales", "Northern Ireland",
   // Former countries and historic lands ("prussia" was corrected to Russia on a country list)

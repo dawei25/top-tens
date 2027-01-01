@@ -37,7 +37,7 @@ import {
   textRow,
   yearsDaysValue,
 } from "./build";
-import { inRegion, UNIVERSES, whereIs } from "./gazetteer";
+import { continentsOf, inRegion, UNIVERSES, whereIs } from "./gazetteer";
 import { COUNTRY_FORMS } from "./intent";
 import { readValue } from "./values";
 
@@ -91,6 +91,20 @@ describe("regional lists", () => {
     expect(whereIs("Egypt", "Europe")).toBe("outside");
     expect(whereIs("Turkey", "Africa")).toBe("outside");
     expect(whereIs("Atlantis", "Europe")).toBeUndefined();
+  });
+
+  it("read the Americas as North and South America together (americas-population, Jan 1)", () => {
+    // Read as a country's name, "the Americas" put every country outside: the US would have been "elsewhere".
+    expect(continentsOf("the Americas")).toEqual(["North America", "South America"]);
+    expect(continentsOf("Europe")).toEqual(["Europe"]);
+    expect(continentsOf("Spain")).toBeUndefined();
+    for (const c of ["United States", "Mexico", "Guatemala", "Jamaica", "Brazil", "Falkland Islands", "Greenland"]) {
+      expect(whereIs(c, "the Americas"), c).toBe("inside");
+    }
+    for (const c of ["Japan", "Spain", "Portugal", "Nigeria", "Denmark"]) expect(whereIs(c, "the Americas"), c).toBe("outside");
+    // A one-country region is still that country.
+    expect(whereIs("Spain", "Spain")).toBe("inside");
+    expect(whereIs("Portugal", "Spain")).toBe("outside");
   });
 
   it("look up the bare name of a place whose table links it with a qualifier", () => {

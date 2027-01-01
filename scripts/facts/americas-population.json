@@ -1,0 +1,52 @@
+{
+  "United States": {
+    "text": "The United States has by far the world's largest immigrant population.",
+    "source": "https://en.wikipedia.org/wiki/United_States",
+    "evidence": "America's immigrant population is by far the world's largest in absolute terms."
+  },
+  "Brazil": {
+    "text": "More people of Lebanese descent live in Brazil, 7 to 10 million, than in Lebanon itself.",
+    "source": "https://en.wikipedia.org/wiki/Brazil",
+    "evidence": "According to Brazil's Ministry of Foreign Affairs, Brazil is home to a Lebanese diaspora of 7-10 million, surpassing the population of Lebanese individuals residing in Lebanon."
+  },
+  "Mexico": {
+    "text": "Mexico has more native Spanish speakers than any other country.",
+    "source": "https://en.wikipedia.org/wiki/Mexico",
+    "evidence": "With a population around 131 million as of 2025, Mexico is the tenth-most populous country in the world and is home to the largest number of native Spanish speakers."
+  },
+  "Colombia": {
+    "text": "In 1938 under a third of Colombians lived in towns and cities. By 2014, 76% did.",
+    "source": "https://en.wikipedia.org/wiki/Colombia",
+    "evidence": "The urban population increased from 31% of the total in 1938 to nearly 60% in 1973, and by 2014 the figure stood at 76%."
+  },
+  "Argentina": {
+    "text": "Argentina's Jewish community is the largest in Latin America and the seventh-largest in the world.",
+    "source": "https://en.wikipedia.org/wiki/Argentina",
+    "evidence": "Argentina is home to both one of the largest Muslim and largest Jewish communities in Latin America, the latter being the seventh most populous in the world."
+  },
+  "Canada": {
+    "text": "Only India has more Sikhs than Canada.",
+    "source": "https://en.wikipedia.org/wiki/Canada",
+    "evidence": "Canada has the second-largest national Sikh population, behind India."
+  },
+  "Peru": {
+    "text": "Quechua, the language of the Inca Empire, is still an official language of Peru where it predominates.",
+    "source": "https://en.wikipedia.org/wiki/Peru",
+    "evidence": "The official language of the empire was Quechua, although hundreds of local languages and dialects were spoken. ... According to the Peruvian Constitution of 1993, Peru's official languages are Spanish and, in areas where they predominate, Quechua and other Indigenous languages."
+  },
+  "Venezuela": {
+    "text": "After Spanish, the most spoken language in Venezuela is Chinese, with about 400,000 speakers.",
+    "source": "https://en.wikipedia.org/wiki/Venezuela",
+    "evidence": "Chinese (400,000), Portuguese (254,000), and Italian (200,000) are the most-spoken languages after Spanish."
+  },
+  "Chile": {
+    "text": "Four in ten Chileans live in Greater Santiago.",
+    "source": "https://en.wikipedia.org/wiki/Chile",
+    "evidence": "About 85% of the country's population lives in urban areas, with 40% living in Greater Santiago."
+  },
+  "Guatemala": {
+    "text": "Guatemala is Central America's most populous country, and 21 Mayan languages are spoken there.",
+    "source": "https://en.wikipedia.org/wiki/Guatemala",
+    "evidence": "Guatemala is the most populous country in Central America ... Twenty-one Mayan languages are spoken, especially in rural areas, as well as two non-Mayan Indigenous languages"
+  }
+}

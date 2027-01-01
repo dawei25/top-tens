@@ -3255,6 +3255,82 @@ describe("aliases as built: what players type", () => {
       expect(has("media-franchises", "DC Extended Universe", "DCU")).toBe(true);
     });
   });
+
+  describe("Jan 1 candidates (week of Jan 11-17)", () => {
+    // What players type on the new lists, judged with the committed lexicon.
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it("americas-population: Guatemala #10 over Ecuador #11 (UN, mid-2023), a country elsewhere says so", () => {
+      expect(entry("americas-population", "Guatemala")).toMatchObject({ rank: 10, value: "18,124,838" });
+      expect(entry("americas-population", "Ecuador")).toMatchObject({ rank: 11, value: "17,980,083" });
+      expect(built("americas-population").region).toBe("the Americas");
+      expect(entry("americas-population", "Japan")?.elsewhere).toBe(true);
+      expect(entry("americas-population", "Mexico")?.elsewhere).toBeUndefined();
+    });
+    it("spain-cities: Alicante #10 over Bilbao #11 (INE, 1 January 2025)", () => {
+      expect(entry("spain-cities", "Alicante")).toMatchObject({ rank: 10, value: "365,586" });
+      expect(entry("spain-cities", "Bilbao")).toMatchObject({ rank: 11, value: "350,975" });
+      expect(built("spain-cities").region).toBe("Spain");
+      expect(entry("spain-cities", "Lisbon")?.elsewhere).toBe(true);
+    });
+    it("universe-elements: every element is an answer, the top 10 as the Milky Way table gives it", () => {
+      expect(built("universe-elements").answers.map((e) => `${e.name} ${e.value}`)).toEqual([
+        "Hydrogen 73.97%", "Helium 24.02%", "Oxygen 1.04%", "Carbon 0.46%", "Neon 0.134%", "Iron 0.109%", "Nitrogen 0.096%",
+        "Silicon 0.065%", "Magnesium 0.058%", "Sulfur 0.044%",
+      ]);
+      expect(built("universe-elements").answers.length + built("universe-elements").extras.length).toBe(118);
+    });
+    it.each([
+      // Short and former names; a country outside the Americas costs a life and says so.
+      ["americas-population", "usa", "correct United States"],
+      ["americas-population", "america", "correct United States"],
+      ["americas-population", "columbia", "correct Colombia"],
+      ["americas-population", "ecuador", "near Ecuador"],
+      ["americas-population", "bonaire", "near Caribbean Netherlands"],
+      ["americas-population", "falklands", "near Falkland Islands"],
+      ["americas-population", "british guiana", "near Guyana"],
+      ["americas-population", "japan", "near Japan"],
+      ["americas-population", "spain", "near Spain"],
+      // Spanish, Catalan, Basque and Galician names; Santiago is Santiago de Compostela, not Chile's capital; a city
+      // abroad is elsewhere ("Lisbon isn't in Spain.").
+      ["spain-cities", "sevilla", "correct Seville"],
+      ["spain-cities", "saragossa", "correct Zaragoza"],
+      ["spain-cities", "palma de mallorca", "correct Palma"],
+      ["spain-cities", "las palmas de gran canaria", "correct Las Palmas"],
+      ["spain-cities", "alacant", "correct Alicante"],
+      ["spain-cities", "bilbo", "near Bilbao"],
+      ["spain-cities", "donostia", "near San Sebastián"],
+      ["spain-cities", "san sebastian", "near San Sebastián"],
+      ["spain-cities", "la coruna", "near A Coruña"],
+      ["spain-cities", "vitoria", "near Vitoria-Gasteiz"],
+      ["spain-cities", "hospitalet", "near L'Hospitalet de Llobregat"],
+      ["spain-cities", "santiago", "near Santiago de Compostela"],
+      ["spain-cities", "guadalajara", "near Guadalajara"],
+      ["spain-cities", "lisbon", "near Lisbon"],
+      ["spain-cities", "gibraltar", "near Gibraltar"],
+      ["spain-cities", "mexico city", "near Mexico City"],
+      // An island or a region typed alone is no city.
+      ["spain-cities", "mallorca", "known"],
+      ["spain-cities", "tenerife", "known"],
+      // Symbols of two letters, the other spellings; a word symbol stays a word.
+      ["universe-elements", "fe", "correct Iron"],
+      ["universe-elements", "mg", "correct Magnesium"],
+      ["universe-elements", "sulphur", "correct Sulfur"],
+      ["universe-elements", "aluminum", "near Aluminium"],
+      ["universe-elements", "argon", "near Argon"],
+      ["universe-elements", "ar", "near Argon"],
+      ["universe-elements", "oganesson", "near Oganesson"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {

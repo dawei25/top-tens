@@ -1103,5 +1103,26 @@
   "title": "Most populous states of India",
   "category": "Geography",
   "blitz": true
+ },
+ {
+  "id": "americas-population",
+  "title": "Most populous countries in the Americas",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "spain-cities",
+  "title": "Largest cities in Spain",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "universe-elements",
+  "title": "Most common elements in the Milky Way",
+  "category": "Science",
+  "blitz": false,
+  "debut": true
  }
 ]
