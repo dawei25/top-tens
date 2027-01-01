@@ -11057,6 +11057,177 @@
     "url": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time"
    },
    "easy": false
+  },
+  {
+   "id": "english-websites-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of the world's top websites are written in English?",
+   "unit": "percent",
+   "answer": 49.3,
+   "definition": "top 10 million sites, December 2025",
+   "fact": "It was 55.5% in 2023, while only about 26% of internet users speak English.",
+   "source": {
+    "title": "Languages used on the Internet",
+    "url": "https://en.wikipedia.org/wiki/Languages_used_on_the_Internet"
+   },
+   "easy": false
+  },
+  {
+   "id": "airline-seats-filled",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "What share of airline seats worldwide were filled by passengers in 2015?",
+   "unit": "percent",
+   "answer": 79.7,
+   "fact": "An airline can fill every seat by slashing its prices, but then the flight may lose money.",
+   "source": {
+    "title": "Passenger load factor",
+    "url": "https://en.wikipedia.org/wiki/Passenger_load_factor"
+   },
+   "easy": false
+  },
+  {
+   "id": "species-described-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "What share of Earth's species of animals, plants and fungi have been described?",
+   "unit": "percent",
+   "answer": 14,
+   "definition": "by 2011",
+   "fact": "The best estimate puts the total at 8 to 8.7 million species, most of them still unnamed.",
+   "source": {
+    "title": "Species",
+    "url": "https://en.wikipedia.org/wiki/Species"
+   },
+   "easy": false
+  },
+  {
+   "id": "deja-vu-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of people say they have had déjà vu at least once?",
+   "unit": "percent",
+   "answer": 66.67,
+   "fact": "It can also be a sign of the aura that comes before an epileptic seizure.",
+   "source": {
+    "title": "Déjà vu",
+    "url": "https://en.wikipedia.org/wiki/D%C3%A9j%C3%A0_vu"
+   },
+   "easy": false
+  },
+  {
+   "id": "world-obesity-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of the world's adults were obese in 2024?",
+   "unit": "percent",
+   "answer": 16.2,
+   "fact": "That's up from 12.1% in 2012, and at least 30% of the world's people get too little exercise.",
+   "source": {
+    "title": "Obesity",
+    "url": "https://en.wikipedia.org/wiki/Obesity"
+   },
+   "easy": false
+  },
+  {
+   "id": "lucid-dream-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of people have had a lucid dream, knowing they were dreaming?",
+   "unit": "percent",
+   "answer": 55,
+   "fact": "About 23% of those who have had one say it happens at least once a month.",
+   "source": {
+    "title": "Lucid dream",
+    "url": "https://en.wikipedia.org/wiki/Lucid_dream"
+   },
+   "easy": false
+  },
+  {
+   "id": "imaginary-friend-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of 7-year-olds have had an imaginary friend?",
+   "unit": "percent",
+   "answer": 65,
+   "fact": "Psychologists see them as a normal part of growing up, a way for children to practise getting on with others.",
+   "source": {
+    "title": "Imaginary friend",
+    "url": "https://en.wikipedia.org/wiki/Imaginary_friend"
+   },
+   "easy": false
+  },
+  {
+   "id": "troposphere-mass-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "How much of the atmosphere's mass is in its lowest layer, where weather happens?",
+   "unit": "percent",
+   "answer": 80,
+   "fact": "That layer, the troposphere, also holds 99% of the water vapour in the air.",
+   "source": {
+    "title": "Troposphere",
+    "url": "https://en.wikipedia.org/wiki/Troposphere"
+   },
+   "easy": false
+  },
+  {
+   "id": "o-positive-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of the world's people have blood type O positive?",
+   "unit": "percent",
+   "answer": 38.4,
+   "fact": "A positive comes next at 27.3%, and AB negative is the rarest of all.",
+   "source": {
+    "title": "Blood type distribution by country",
+    "url": "https://en.wikipedia.org/wiki/Blood_type_distribution_by_country"
+   },
+   "easy": false
+  },
+  {
+   "id": "mandarin-native-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of the world's people speak Mandarin Chinese as their first language?",
+   "unit": "percent",
+   "answer": 12.3,
+   "fact": "Spanish comes second with 6.0%, and English third with 5.1%.",
+   "source": {
+    "title": "List of languages by number of native speakers",
+    "url": "https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers"
+   },
+   "easy": false
+  },
+  {
+   "id": "us-cheese-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's cheese is made in the United States?",
+   "unit": "percent",
+   "answer": 28,
+   "definition": "from cow's milk, 2022",
+   "fact": "Germany, France, Italy and the Netherlands come next, out of 22.6 million tonnes in all.",
+   "source": {
+    "title": "Cheese",
+    "url": "https://en.wikipedia.org/wiki/Cheese"
+   },
+   "easy": false
+  },
+  {
+   "id": "giraffe-weight",
+   "kind": "animals",
+   "question": "How heavy is an adult male giraffe?",
+   "unit": "kilograms",
+   "answer": 1192,
+   "definition": "average",
+   "fact": "Females average 828 kg, and the tallest giraffes stand 5.7 m.",
+   "source": {
+    "title": "Giraffe",
+    "url": "https://en.wikipedia.org/wiki/Giraffe"
+   },
+   "easy": false
   }
  ]
 }
