@@ -11228,6 +11228,176 @@
     "url": "https://en.wikipedia.org/wiki/Giraffe"
    },
    "easy": false
+  },
+  {
+   "id": "queen-live-aid-set",
+   "kind": "culture",
+   "question": "How long was Queen's famous set at Live Aid?",
+   "unit": "minutes",
+   "answer": 21,
+   "fact": "A poll of more than 60 artists later voted it the greatest live performance in the history of rock.",
+   "source": {
+    "title": "Live Aid",
+    "url": "https://en.wikipedia.org/wiki/Live_Aid"
+   },
+   "easy": false
+  },
+  {
+   "id": "go-board-points",
+   "kind": "culture",
+   "question": "How many points are there on a standard board for the game Go?",
+   "unit": "points",
+   "answer": 361,
+   "fact": "A full set has one more black stone than white, because Black moves first.",
+   "source": {
+    "title": "Go (game)",
+    "url": "https://en.wikipedia.org/wiki/Go_(game)"
+   },
+   "easy": false
+  },
+  {
+   "id": "holdem-starting-hands",
+   "kind": "culture",
+   "question": "How many starting hands of two cards are possible in Texas hold'em poker?",
+   "unit": "starting hands",
+   "answer": 1326,
+   "fact": "Only 169 of them play differently, since no suit beats another.",
+   "source": {
+    "title": "Texas hold 'em",
+    "url": "https://en.wikipedia.org/wiki/Texas_hold_'em"
+   },
+   "easy": false
+  },
+  {
+   "id": "europe-population",
+   "kind": "places",
+   "question": "How many people live in Europe?",
+   "unit": "million people",
+   "answer": 745,
+   "definition": "2021",
+   "fact": "That's about 10% of the world, and Russia alone holds 15% of Europe's people.",
+   "source": {
+    "title": "Europe",
+    "url": "https://en.wikipedia.org/wiki/Europe"
+   },
+   "easy": false
+  },
+  {
+   "id": "beatles-us-number-ones",
+   "kind": "culture",
+   "question": "How many singles did the Beatles take to No. 1 in the US, the record?",
+   "unit": "singles",
+   "answer": 20,
+   "fact": "They also hold the record for the most No. 1 albums on the US chart, 19.",
+   "source": {
+    "title": "The Beatles",
+    "url": "https://en.wikipedia.org/wiki/The_Beatles"
+   },
+   "easy": false
+  },
+  {
+   "id": "thriller-weeks-at-number-one",
+   "kind": "culture",
+   "question": "How many weeks did Michael Jackson's Thriller spend at No. 1 on the US album chart?",
+   "unit": "weeks",
+   "answer": 37,
+   "fact": "It was the best-selling album in the US two years running, a first, and has spent over 700 weeks on the chart.",
+   "source": {
+    "title": "Thriller (album)",
+    "url": "https://en.wikipedia.org/wiki/Thriller_(album)"
+   },
+   "easy": false
+  },
+  {
+   "id": "star-wars-budget",
+   "kind": "culture",
+   "question": "How much did the first Star Wars film cost to make?",
+   "unit": "million dollars",
+   "answer": 11,
+   "fact": "The cast and crew expected a flop, yet it took $775.4 million at the box office.",
+   "source": {
+    "title": "Star Wars (film)",
+    "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+   },
+   "easy": false
+  },
+  {
+   "id": "lunar-rover-speed",
+   "kind": "space",
+   "question": "How fast has anyone driven on the Moon?",
+   "unit": "kilometres per hour",
+   "answer": 18,
+   "fact": "Eugene Cernan set the unofficial record in Apollo 17's rover, which was designed for about 13 km/h.",
+   "source": {
+    "title": "Lunar Roving Vehicle",
+    "url": "https://en.wikipedia.org/wiki/Lunar_Roving_Vehicle"
+   },
+   "easy": false
+  },
+  {
+   "id": "nyc-marathon-finishers",
+   "kind": "sports",
+   "question": "How many runners finished the 2025 New York City Marathon?",
+   "unit": "runners",
+   "answer": 59135,
+   "fact": "It is the largest marathon in the world, and about two million people line the course.",
+   "source": {
+    "title": "New York City Marathon",
+    "url": "https://en.wikipedia.org/wiki/New_York_City_Marathon"
+   },
+   "easy": false
+  },
+  {
+   "id": "malala-nobel-age",
+   "kind": "culture",
+   "question": "How old was Malala Yousafzai when she won the Nobel Peace Prize, the youngest ever?",
+   "unit": "years",
+   "answer": 17,
+   "fact": "She shared the prize with Kailash Satyarthi of India, both campaigners for children's education.",
+   "source": {
+    "title": "Malala Yousafzai",
+    "url": "https://en.wikipedia.org/wiki/Malala_Yousafzai"
+   },
+   "easy": false
+  },
+  {
+   "id": "last-harry-potter-first-day",
+   "kind": "culture",
+   "question": "How many copies did the last Harry Potter book sell in the UK in its first 24 hours?",
+   "unit": "million copies",
+   "answer": 2.7,
+   "fact": "In the United States it sold 8.3 million in the same 24 hours.",
+   "source": {
+    "title": "Harry Potter",
+    "url": "https://en.wikipedia.org/wiki/Harry_Potter"
+   },
+   "easy": false
+  },
+  {
+   "id": "pentagon-staff",
+   "kind": "landmarks",
+   "question": "How many staff, military and civilian, work in the Pentagon?",
+   "unit": "staff",
+   "answer": 23000,
+   "fact": "About 3,000 more people work there in support jobs, along 28 km of corridors.",
+   "source": {
+    "title": "The Pentagon",
+    "url": "https://en.wikipedia.org/wiki/The_Pentagon"
+   },
+   "easy": false
+  },
+  {
+   "id": "slinky-sales",
+   "kind": "everyday",
+   "question": "How many Slinkys were sold in the toy's first 60 years?",
+   "unit": "million slinkys",
+   "answer": 300,
+   "fact": "The first 400 sold out in 90 minutes at a Philadelphia department store.",
+   "source": {
+    "title": "Slinky",
+    "url": "https://en.wikipedia.org/wiki/Slinky"
+   },
+   "easy": false
   }
  ]
 }
