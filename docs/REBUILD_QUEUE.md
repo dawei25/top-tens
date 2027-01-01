@@ -19,10 +19,17 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
       billion) as before, and no fact quotes a total. Doomsday is still in cinemas ($1.253 billion by Dec 24 per its
       article), so the Russos pass Nolan once the page catches up: refetch the page (drop its `.cache/wiki` file) and
       rebuild film-directors alone just before its day to show that.
-- [ ] **film-directors: refetch and rebuild on the Jan 1 run** (coordinator, Dec 25). Proposed for Tue Jan 5. The
+- [x] **film-directors: refetch and rebuild on the Jan 1 run** (coordinator, Dec 25). Proposed for Tue Jan 5. The
       weekly run of Fri Jan 1 drops `.cache/wiki`'s file for "List of highest-grossing film directors", rebuilds
       film-directors alone, re-checks #3 and #4 (the Russos and Nolan) and #10 against #11, and commits. Not later than
       Jan 3 (never today's or tomorrow's daily). If its day moves, do it two days or more before the new day.
+      **Rebuilt Jan 1** (data agent, 19 requests, from an empty cache): the Russos are #3 ($8,451,542,569, Doomsday
+      counted) and Nolan #4 ($8,071,643,679); the page still leaves out The Mandalorian and Grogu (Favreau $4,336,018,074,
+      #14 there; the film's article still says $345.8 million), so the override keeps Favreau #10 ($4,681,818,074) over
+      Abrams #11 ($4,637,580,337). Top 10: Spielberg, Cameron, Russos, Nolan, Jackson, Bay, Yates, Scott, Burton,
+      Favreau. No fact quotes a rank or a box-office total (Cameron's "three films over $2 billion" and Spielberg's "one
+      of 22 EGOTs" still read so in their articles). The empty cache cost #11 Abrams his 9 redirect aliases; they are
+      back as topic aliases, and no other entry lost one. Francis Lawrence #13 rose to $4.37 billion.
 
 - [ ] **Lexicon: a misspelling redirect isn't a name of its own** (coordinator, Dec 25; needs a lexicon retrain and a
       bank-wide compare). us-cities-1900 carries Wikipedia's redirect "Cincinatti", so the retrained lexicon made it a

@@ -1,13 +1,13 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { fnv, isSlipOf, type Lexicon } from "../src/game/junk";
 import { judgeGuess, normalize } from "../src/game/match";
 import type { Puzzle } from "../src/game/types";
 import { armedForce, bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, isEnglishWord, junkRedirect, mangledText, otherNamespace } from "./aliases";
-import { COUNTRY_FORMS } from "./intent";
-import { countryAliases, misspellings } from "./lexicon";
+import { COUNTRY_FORMS, INTENT } from "./intent";
+import { countryAliases, misspellings, NOT_PUZZLES } from "./lexicon";
 import { rankedBelowUnranked } from "./validate";
 import { ELEMENT_SYMBOLS, TOPICS, WORD_SYMBOLS } from "./topics";
 
@@ -3191,6 +3191,163 @@ describe("aliases as built: what players type", () => {
       ["india-states", "up", /^correct Uttar Pradesh$/],
     ])("%s: %s", (id, guess, want) => {
       expect(read(id, guess)).toMatch(want);
+    });
+  });
+
+  describe("missed guesses, Dec 25-29", () => {
+    // Typed by players, each found nothing. Patched into the built files (no rebuild) and kept in intent.ts.
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const BOTW = "The Legend of Zelda: Breath of the Wild";
+    const TOTK = "The Legend of Zelda: Tears of the Kingdom";
+    it.each([
+      ["switch-games", "legend of zelda botw", `correct ${BOTW}`],
+      ["switch-games", "the legend of zelda botw", `correct ${BOTW}`],
+      ["switch-games", "legend of zelda totk", `correct ${TOTK}`],
+      ["switch-games", "the legend of zelda totk", `correct ${TOTK}`],
+      ["switch-games", "loz botw", `correct ${BOTW}`],
+      // normalize() reads a lone "x" as the numeral: "x box" is "10 box", which only an alias spelt so meets.
+      ["consoles", "x box", "near Xbox"],
+      ["consoles", "x-box", "near Xbox"],
+      ["consoles", "original x box", "near Xbox"],
+      ["consoles", "x box 360", "correct Xbox 360"],
+      ["consoles", "x box one x", "near Xbox One"],
+      ["consoles", "x box series x", "near Xbox Series X/S"],
+      ["consoles", "x box series s", "near Xbox Series X/S"],
+      ["brands", "x box", "near Xbox"],
+      ["game-franchises", "loz", "near The Legend of Zelda"],
+      // Hollow Knight isn't ranked: its sequel says so, rather than nothing.
+      ["game-franchises", "silksong", "near Hollow Knight"],
+      ["game-franchises", "hollow knight silksong", "near Hollow Knight"],
+      ["media-franchises", "dcu", "near DC Extended Universe"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it("every Xbox in the bank is reached as \"X Box\"", () => {
+      const missed: string[] = [];
+      for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && !NOT_PUZZLES.has(f))) {
+        const p = JSON.parse(readFileSync(join(dir, file), "utf8")) as Puzzle;
+        for (const e of [...p.answers, ...(p.extras ?? [])]) {
+          if (!/^xbox\b/i.test(e.name)) continue;
+          const guess = e.name.replace(/^xbox/i, "X Box");
+          const r = judgeGuess(guess, p, new Set(), lex);
+          if (!("entry" in r) || r.entry.name !== e.name || ("corrected" in r && r.corrected)) missed.push(`${p.id}: ${guess}`);
+        }
+      }
+      expect(missed).toEqual([]);
+    });
+    it("intent.ts keeps them for the next rebuild", () => {
+      const has = (id: string, name: string, alias: string) => INTENT[id]?.same?.[name]?.includes(alias);
+      expect(has("switch-games", BOTW, "Legend of Zelda BOTW")).toBe(true);
+      expect(has("switch-games", TOTK, "Legend of Zelda TOTK")).toBe(true);
+      expect(has("consoles", "Xbox", "X Box")).toBe(true);
+      expect(has("consoles", "Xbox 360", "X Box 360")).toBe(true);
+      expect(has("consoles", "Xbox Series X/S", "X Box Series X")).toBe(true);
+      expect(has("brands", "Xbox", "X Box")).toBe(true);
+      expect(has("game-franchises", "The Legend of Zelda", "LoZ")).toBe(true);
+      expect(has("game-franchises", "Hollow Knight", "Silksong")).toBe(true);
+      expect(has("media-franchises", "DC Extended Universe", "DCU")).toBe(true);
+    });
+  });
+
+  describe("Jan 1 candidates (week of Jan 11-17)", () => {
+    // What players type on the new lists, judged with the committed lexicon.
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
+    it("americas-population: Guatemala #10 over Ecuador #11 (UN, mid-2023), a country elsewhere says so", () => {
+      expect(entry("americas-population", "Guatemala")).toMatchObject({ rank: 10, value: "18,124,838" });
+      expect(entry("americas-population", "Ecuador")).toMatchObject({ rank: 11, value: "17,980,083" });
+      expect(built("americas-population").region).toBe("the Americas");
+      expect(entry("americas-population", "Japan")?.elsewhere).toBe(true);
+      expect(entry("americas-population", "Mexico")?.elsewhere).toBeUndefined();
+    });
+    it("spain-cities: Alicante #10 over Bilbao #11 (INE, 1 January 2025)", () => {
+      expect(entry("spain-cities", "Alicante")).toMatchObject({ rank: 10, value: "365,586" });
+      expect(entry("spain-cities", "Bilbao")).toMatchObject({ rank: 11, value: "350,975" });
+      expect(built("spain-cities").region).toBe("Spain");
+      expect(entry("spain-cities", "Lisbon")?.elsewhere).toBe(true);
+    });
+    it("universe-elements: every element is an answer, the top 10 as the Milky Way table gives it", () => {
+      expect(built("universe-elements").answers.map((e) => `${e.name} ${e.value}`)).toEqual([
+        "Hydrogen 73.97%", "Helium 24.02%", "Oxygen 1.04%", "Carbon 0.46%", "Neon 0.134%", "Iron 0.109%", "Nitrogen 0.096%",
+        "Silicon 0.065%", "Magnesium 0.058%", "Sulfur 0.044%",
+      ]);
+      expect(built("universe-elements").answers.length + built("universe-elements").extras.length).toBe(118);
+    });
+    it.each([
+      // Short and former names; a country outside the Americas costs a life and says so.
+      ["americas-population", "usa", "correct United States"],
+      ["americas-population", "america", "correct United States"],
+      ["americas-population", "columbia", "correct Colombia"],
+      ["americas-population", "ecuador", "near Ecuador"],
+      ["americas-population", "bonaire", "near Caribbean Netherlands"],
+      ["americas-population", "falklands", "near Falkland Islands"],
+      ["americas-population", "british guiana", "near Guyana"],
+      ["americas-population", "japan", "near Japan"],
+      ["americas-population", "spain", "near Spain"],
+      // Spanish, Catalan, Basque and Galician names; Santiago is Santiago de Compostela, not Chile's capital; a city
+      // abroad is elsewhere ("Lisbon isn't in Spain.").
+      ["spain-cities", "sevilla", "correct Seville"],
+      ["spain-cities", "saragossa", "correct Zaragoza"],
+      ["spain-cities", "palma de mallorca", "correct Palma"],
+      ["spain-cities", "las palmas de gran canaria", "correct Las Palmas"],
+      ["spain-cities", "alacant", "correct Alicante"],
+      ["spain-cities", "bilbo", "near Bilbao"],
+      ["spain-cities", "donostia", "near San Sebastián"],
+      ["spain-cities", "san sebastian", "near San Sebastián"],
+      ["spain-cities", "la coruna", "near A Coruña"],
+      ["spain-cities", "vitoria", "near Vitoria-Gasteiz"],
+      ["spain-cities", "hospitalet", "near L'Hospitalet de Llobregat"],
+      ["spain-cities", "santiago", "near Santiago de Compostela"],
+      ["spain-cities", "guadalajara", "near Guadalajara"],
+      ["spain-cities", "lisbon", "near Lisbon"],
+      ["spain-cities", "gibraltar", "near Gibraltar"],
+      ["spain-cities", "mexico city", "near Mexico City"],
+      // An island or a region typed alone is no city.
+      ["spain-cities", "mallorca", "known"],
+      ["spain-cities", "tenerife", "known"],
+      // Symbols of two letters, the other spellings; a word symbol stays a word.
+      ["universe-elements", "fe", "correct Iron"],
+      ["universe-elements", "mg", "correct Magnesium"],
+      ["universe-elements", "sulphur", "correct Sulfur"],
+      ["universe-elements", "aluminum", "near Aluminium"],
+      ["universe-elements", "argon", "near Argon"],
+      ["universe-elements", "ar", "near Argon"],
+      ["universe-elements", "oganesson", "near Oganesson"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it.each([
+      // With the Jan 1 retrain: Spain's regions (lexicon.ts SUBDIVISIONS) and the list's known towns are real names, free,
+      // never corrected into a city ("region of murcia" is no Murcia); Silksong, an alias on game-franchises, is a known
+      // game on switch-games.
+      ["spain-cities", "andalusia", "known"],
+      ["spain-cities", "castilla la mancha", "known"],
+      ["spain-cities", "region of murcia", "known"],
+      ["spain-cities", "euskadi", "known"],
+      ["spain-cities", "segovia", "known"],
+      ["switch-games", "silksong", "known"],
+      // A name of a Spanish city with its country put europe-cities' Guadalajara (Mexico's, elsewhere) in the box:
+      // "Guadalajara, Spain" is no alias, so the lexicon doesn't know it and the comma reading stays off.
+      ["europe-cities", "guadalajara, spain", "unknown"],
+      // Wrong corrections the retrain ended: a Spanish city is no country.
+      ["ballon-dor-countries", "gerona", "known"],
+      ["asia-population", "soria", "known"],
+    ])("%s: %s -> %s (retrained lexicon)", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
     });
   });
 });

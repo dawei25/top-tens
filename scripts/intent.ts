@@ -848,10 +848,15 @@ export const INTENT: Record<string, Intent> = {
   consoles: {
     same: {
       "Nintendo 3DS": ["3DS", "New Nintendo 3DS", "New 3DS", "3DS XL", "Nintendo 2DS", "2DS"],
-      "Xbox Series X/S": ["Xbox Series X", "Xbox Series S", "Xbox Series X and Series S", "Series X", "Series S", "XSX"],
+      // Missed guesses, Dec 25-29: "x box" found nothing. normalize() reads a lone "x" as the numeral ("10 box"), so
+      // "X Box" matches only an alias spelt that way; each Xbox gets one.
+      "Xbox Series X/S": [
+        "Xbox Series X", "Xbox Series S", "Xbox Series X and Series S", "Series X", "Series S", "XSX", "X Box Series X",
+        "X Box Series S", "X Box Series X/S",
+      ],
       // Missed guesses, Nov 18: "xbox1" found nothing (the page's redirects aren't read below #10, and normalize()
       // only spells a number word as a digit when it stands alone). The short forms fans write, and its models.
-      "Xbox One": ["Xbox1", "XB1", "Xbone", "X Box One", "Xbox One S", "Xbox One X"],
+      "Xbox One": ["Xbox1", "XB1", "Xbone", "X Box One", "Xbox One S", "Xbox One X", "X Box One S", "X Box One X"],
       "Nintendo Switch 2": ["Switch 2"],
       "Quest 2": ["Meta Quest 2", "Oculus Quest 2"],
       "Sega Mark III/Master System": ["Master System", "Sega Master System"],
@@ -865,8 +870,8 @@ export const INTENT: Record<string, Intent> = {
       "Nintendo Switch": ["Switch"],
       "Game Boy": ["Gameboy", "Game Boy Color", "GBC", "Gameboy Color"],
       Wii: ["Nintendo Wii"],
-      "Xbox 360": ["X360", "360"],
-      Xbox: ["Original Xbox", "Xbox Original"],
+      "Xbox 360": ["X360", "360", "X Box 360"],
+      Xbox: ["Original Xbox", "Xbox Original", "X Box", "Original X Box"],
       "PlayStation Vita": ["PS Vita", "PSV"],
       "Family Computer/Nintendo Entertainment System": ["NES", "Famicom", "Nintendo Entertainment System"],
       "Super Famicom/Super Nintendo Entertainment System": ["SNES", "Super Nintendo", "Super Famicom"],
@@ -876,6 +881,16 @@ export const INTENT: Record<string, Intent> = {
       // "Mega Drive" alone is Sega's console, not the Brazil-only Tectoy row.
       "Mega Drive/Genesis": ["Sega Genesis", "Genesis", "Sega Mega Drive", "Mega Drive"],
       "Nintendo GameCube": ["GameCube"],
+    },
+  },
+  // The same gap as consoles' Xbox (missed guesses, Dec 25-29): "x box" reads as "10 box".
+  brands: { same: { Xbox: ["X Box"] } },
+  "switch-games": {
+    // Missed guesses, Dec 25-29: "legend of zelda botw" found nothing ("zelda botw" works). The series' full name, or
+    // its short form, with the game's.
+    same: {
+      "The Legend of Zelda: Breath of the Wild": ["Legend of Zelda BOTW", "LoZ BOTW"],
+      "The Legend of Zelda: Tears of the Kingdom": ["Legend of Zelda TOTK", "LoZ TOTK"],
     },
   },
   books: {
@@ -1217,7 +1232,8 @@ export const INTENT: Record<string, Intent> = {
       Mario: ["Mario Kart", "Mario Party", "Super Mario", "Super Mario Bros", "Super Mario Bros."],
       "Teenage Mutant Ninja Turtles": ["TMNT", "Ninja Turtles"],
       Peanuts: ["Charlie Brown", "Charlie Brown and Snoopy"],
-      "DC Extended Universe": ["DCEU", "DC", "DC Universe"],
+      // "dcu" found nothing (missed guesses, Dec 25-29).
+      "DC Extended Universe": ["DCEU", "DC", "DC Universe", "DCU"],
       Pokémon: ["Pikachu"],
       "Hello Kitty": ["Sanrio"],
     },
@@ -1315,7 +1331,9 @@ export const INTENT: Record<string, Intent> = {
       "League of Legends": ["LoL"],
       "The Sims": ["Sims 4", "The Sims 4", "Sims"],
       // Near misses (Nov 17): their games and the names fans use (each found nothing, or said it isn't in the ranking).
-      "The Legend of Zelda": ["Breath of the Wild", "Tears of the Kingdom", "Ocarina of Time", "Zelda: Breath of the Wild"],
+      "The Legend of Zelda": ["Breath of the Wild", "Tears of the Kingdom", "Ocarina of Time", "Zelda: Breath of the Wild", "LoZ"],
+      // Missed guesses, Dec 25-29: "loz" and "silksong" found nothing. Hollow Knight isn't ranked; its sequel is its.
+      "Hollow Knight": ["Silksong", "Hollow Knight: Silksong"],
       "Marvel's Spider-Man": ["Spiderman", "Spider-Man"],
       "Tomb Raider": ["Lara Croft"],
       "Need for Speed": ["NFS"],

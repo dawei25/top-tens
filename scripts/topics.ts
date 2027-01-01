@@ -7395,6 +7395,9 @@ export const TOPICS: Topic[] = [
     // 24 per its article), so they pass Nolan once the page catches up: a refetch and rebuild before its day shows it.
     // #10 and #11 are unchanged (Favreau $4.68 billion, Abrams $4.64 billion); Francis Lawrence (Sunrise on the
     // Reaping) rose to #13 at $4.35 billion.
+    // Refetched and rebuilt Jan 1 for its day (Jan 5): the Russos pass Nolan, #3 at $8,451,542,569 against his
+    // $8,071,643,679. The page still leaves out The Mandalorian and Grogu (Favreau #14 there at $4,336,018,074; its
+    // article still says $345.8 million), so the override keeps him #10 over Abrams; the rest of the ten is the same.
     tables: [0],
     name: "Name",
     value: "Worldwide box office",
@@ -7422,6 +7425,12 @@ export const TOPICS: Topic[] = [
       "James Cameron": ["Jim Cameron"],
       // As it sounds (coverage audit, Dec 14).
       "Jon Favreau": ["Favro", "Jon Favro"],
+      // His redirects, as the Dec 25 build had them: #11 reads redirects from the cache only, and the Jan 1 rebuild
+      // started from an empty one.
+      "J. J. Abrams": [
+        "JJ Abrams", "Jeffrey J. Abrams", "Jeffrey Abrams", "Jeffrey Jacob Abrams", "Jeffrey Jacob \"J.J.\" Abrams",
+        "Jeffrey Jacob \"J. J.\" Abrams", "Jeff Abrams", "JayJay Abrams", "Jay-Jay Abrams",
+      ],
     },
     // Redirects that name a relative, a company, a film or book, or a song.
     junkAliases: [
@@ -8558,6 +8567,191 @@ export const TOPICS: Topic[] = [
       "Eastern Madhya Pradesh", "Gujarat Division", "Western Gujarat", "Eastern Gujarat", "East Gujarat", "West Gujarat",
       "Western Rajasthan", "West Rajasthan", "Eastern Rajasthan", "East Rajasthan", "South Rajasthan",
       "Southern Rajasthan", "North Rajasthan", "Northern Rajasthan", "Western Bengal",
+    ],
+  },
+  // Jan 1: candidates for the week of Jan 11. Dropped before building: airlines by passengers (List of largest
+  // airlines ranks airline groups, not airlines, in a top 10 with no #11 and "Sources: citation needed"; it leaves out
+  // China Southern, Air China and China Eastern, which carried 140.6 to 164.7 million in 2024 by List of largest
+  // airlines in Asia, more than its #6 Lufthansa Group's 131 million, and the regional pages count passengers
+  // differently: Southwest 140 million there, 175.5 million on the North American page) and the oldest universities
+  // (List of oldest universities in continuous operation gives founding years as ranges and "originally" dates, not in
+  // year order: Coimbra's 1290 above Valladolid's 1241, Siena "1357 (originally 1246-1252)" at #11).
+  {
+    id: "americas-population",
+    debut: true,
+    category: "Geography",
+    title: "Most populous countries in the Americas",
+    noun: "countries",
+    prompt: "Name the 10 most populous countries in the Americas (North, Central and South America and the Caribbean)",
+    page: "List of countries by population (United Nations)",
+    // The UN's estimates for 1 July 2023 (World Population Prospects, 2024 revision), the rows the table puts in the
+    // Americas. Guatemala (#10, 18,124,838) leads Ecuador (#11, 17,980,083) by 144,755; Bolivia (#12) is next. The
+    // territories the table lists rank among the countries, as on europe-population (Puerto Rico #23).
+    tables: [0],
+    name: "Country or territory",
+    value: "Population (1 July 2023)",
+    metric: "Population (UN, mid-2023)",
+    dataAsOf: "2023 (UN World Population Prospects 2024)",
+    where: { col: "UN continental region", match: /^Americas$/ },
+    universe: "countries",
+    region: "the Americas",
+    // The islands the UN counts as one row (the universe's "Bonaire" would be an answer of its own, with no figure),
+    // and short and former names of ranks 11+, which get no redirects.
+    aliases: {
+      "Caribbean Netherlands": ["Bonaire", "Bonaire, Sint Eustatius and Saba", "BES islands"],
+      "Falkland Islands": ["Falklands", "Malvinas", "Islas Malvinas"],
+      Guyana: ["British Guiana"],
+      Suriname: ["Dutch Guiana"],
+      "U.S. Virgin Islands": ["USVI"],
+      "British Virgin Islands": ["BVI"],
+      "Turks and Caicos Islands": ["Turks and Caicos"],
+    },
+  },
+  {
+    id: "spain-cities",
+    debut: true,
+    category: "Geography",
+    title: "Largest cities in Spain",
+    noun: "cities",
+    placesIn: "Spain",
+    prompt: "Name the 10 most populous cities in Spain (the municipality itself, 2025 figures)",
+    page: "List of cities in Spain by population",
+    // The 100 most populous municipalities, by INE's annual census for 1 January 2025. Alicante (#10, 365,586) leads
+    // Bilbao (#11, 350,975) by 14,611; Córdoba (#12) is next. Zaragoza (#4, 699,007) is ahead of Seville (#5, 688,714).
+    tables: [0],
+    name: "Municipality",
+    value: "Population",
+    metric: "Population (1 January 2025)",
+    dataAsOf: "1 January 2025 (INE)",
+    // Spain's cities are answers; Lisbon or Buenos Aires costs a life as "Lisbon isn't in Spain.". The world's big
+    // cities and capitals, not CITIES' national tables (US, India, China, Brazil, Canada): the US and Canadian ones
+    // link most cities as "City, State", a page read each for the namesake check, all for cities far from Spain.
+    region: "Spain",
+    universe: "capitals",
+    also: [
+      { page: "List of largest cities", tables: [0], name: "City" },
+      { page: "List of national capitals by population", tables: [0], name: "Capital" },
+      { page: "List of European cities by population within city limits", tables: [0], name: "City" },
+      { page: "List of cities by international visitors", tables: [0, 1, 2, 3], name: "City" },
+    ],
+    // Chile's capital: on a list of Spain's cities "santiago" means Santiago de Compostela, not a life.
+    skip: ["Santiago"],
+    // The names people use. The table links "Las Palmas de Gran Canaria", a redirect with no redirects of its own.
+    rename: { "Las Palmas de Gran Canaria": "Las Palmas", "Elche/Elx": "Elche", "Donostia/San Sebastián": "San Sebastián" },
+    articles: { "Las Palmas": "Las Palmas" },
+    // Ranks 11+ get no redirects: their names in Spanish, Catalan, Basque, Galician and English, and the short forms
+    // of the long ones.
+    aliases: {
+      Seville: ["Sevilla"],
+      Zaragoza: ["Saragossa"],
+      "Las Palmas": ["Las Palmas de Gran Canaria", "Las Palmas de Gran Canarias"],
+      Alicante: ["Alacant"],
+      Bilbao: ["Bilbo"],
+      Córdoba: ["Cordova"],
+      "L'Hospitalet de Llobregat": ["L'Hospitalet", "Hospitalet", "Hospitalet de Llobregat"],
+      Gijón: ["Xixón"],
+      "Vitoria-Gasteiz": ["Vitoria", "Gasteiz"],
+      "A Coruña": ["La Coruña", "Coruña", "Corunna"],
+      Elche: ["Elx"],
+      Terrassa: ["Tarrasa"],
+      Oviedo: ["Uviéu"],
+      "Jerez de la Frontera": ["Jerez"],
+      "Santa Cruz de Tenerife": ["Santa Cruz"],
+      Pamplona: ["Iruña", "Iruñea"],
+      "Alcalá de Henares": ["Alcalá"],
+      "San Sebastián": ["Donostia", "Donostia-San Sebastián"],
+      "Castellón de la Plana": ["Castellón", "Castelló", "Castelló de la Plana"],
+      "San Cristóbal de La Laguna": ["La Laguna"],
+      Lleida: ["Lérida"],
+      "Torrejón de Ardoz": ["Torrejón"],
+      "Santa Coloma de Gramenet": ["Santa Coloma"],
+      Girona: ["Gerona"],
+      Ourense: ["Orense"],
+      "Rivas-Vaciamadrid": ["Rivas"],
+      Barakaldo: ["Baracaldo"],
+      "Santiago de Compostela": ["Santiago", "Compostela"],
+      "Las Rozas de Madrid": ["Las Rozas"],
+      "Sant Cugat del Vallès": ["Sant Cugat", "San Cugat del Vallés"],
+      "San Sebastián de los Reyes": ["Sanse"],
+      "Cornellà de Llobregat": ["Cornellà"],
+      Torrent: ["Torrente"],
+      "Chiclana de la Frontera": ["Chiclana"],
+      "El Puerto de Santa María": ["El Puerto", "Puerto de Santa María"],
+      "Pozuelo de Alarcón": ["Pozuelo"],
+      "Talavera de la Reina": ["Talavera"],
+      "Sant Boi de Llobregat": ["Sant Boi"],
+      "Roquetas de Mar": ["Roquetas"],
+    },
+    // Redirects that name a district, a club, a company, a building, the people, or describe the city; San
+    // Sebastián de los Reyes' short form, which is San Sebastián's name; and "Guadalajara, Spain": known to the lexicon,
+    // it put europe-cities' Guadalajara (Mexico's, elsewhere) in the box for "guadalajara, spain" (matcher `kindLead`).
+    junkAliases: [
+      "Guadalajara, Spain", "Immigration to Madrid", "Madrileña", "Madrileño", "Madrilenian", "Capital of Spain", "Madrid capital", "Barcelonan",
+      "Capital of Catalonia", "Second city of Spain", "Club de Tenis Valencia", "Ruzafa", "Russafa", "Sevillian", "Sevici",
+      "Sevillanos", "Sevillano", "Sevillan", "Pedregalego", "Empresa Malagueña de Transportes", "Malaga capital",
+      "Malaga Institute of Technology", "Ayuntamiento de Málaga", "Banys Àrabs", "San Sebastián",
+    ],
+    // Famous towns under the table's 78,787, islands, coasts, and the regions by their own names: real names, free.
+    knownNames: [
+      "Segovia", "Ávila", "Cuenca", "Ronda", "Sitges", "Ibiza", "Eivissa", "Benidorm", "Figueres", "Nerja", "Tarifa",
+      "Teruel", "Soria", "Zamora", "Palencia", "Huesca", "Mérida", "Úbeda", "Baeza", "Cadaqués", "Lloret de Mar",
+      "Salou", "Peñíscola", "Altea", "Jávea", "Xàbia", "Dénia", "Calpe", "Calp", "Torremolinos", "Magaluf", "Sóller",
+      "Mahón", "Maó", "Ciutadella", "Guernica", "Gernika", "Aranjuez", "El Escorial", "Puerto Banús", "Tenerife",
+      "Gran Canaria", "Lanzarote", "Fuerteventura", "La Gomera", "El Hierro", "Mallorca", "Majorca", "Menorca",
+      "Minorca", "Formentera", "Costa del Sol", "Costa Brava", "Costa Blanca", "Andalucía", "Cataluña", "Catalunya",
+      "Euskadi", "País Vasco", "Comunidad Valenciana", "Comunitat Valenciana", "Castilla y León", "Aragón", "Navarra",
+      "Illes Balears", "Islas Baleares", "Islas Canarias", "Comunidad de Madrid", "Región de Murcia", "Castile",
+      "Castilla",
+    ],
+  },
+  {
+    id: "universe-elements",
+    debut: true,
+    category: "Science",
+    title: "Most common elements in the Milky Way",
+    noun: "elements",
+    prompt: "Name the 10 chemical elements that make up the most of our galaxy, the Milky Way (by mass)",
+    page: "Abundance of the chemical elements",
+    // The page's table of the ten most common elements in the Milky Way by mass, estimated spectroscopically (Ken
+    // Croswell, Alchemy of the Heavens, 1996): hydrogen 73.97% and helium 24.02%, then oxygen, carbon, neon, iron,
+    // nitrogen, silicon, magnesium and sulfur (#10, 0.044%). It stops at ten, and no other table measures the galaxy:
+    // every other element is an answer with no figure.
+    tables: [0],
+    name: "Element",
+    value: "Mass fraction",
+    metric: "Share of the Milky Way by mass",
+    unit: "%",
+    dataAsOf: "1996 (Croswell, Alchemy of the Heavens)",
+    also: [{ page: "List of chemical elements", tables: [0], name: 2, aliasCols: [1] }],
+    noFigures: "the source gives the ten most common only; the page's other tables measure the Solar System's isotopes",
+    aliases: withSymbols({
+      Sulfur: ["Sulphur"],
+      Phosphorus: ["Phosphorous"],
+      Aluminium: ["Aluminum"],
+      Caesium: ["Cesium"],
+    }),
+    // Symbols that are words, and redirects that are no name for the element: uses, compounds, forms, codes, formulas
+    // and phrases (as on body-elements).
+    junkAliases: [
+      ...WORD_SYMBOLS, "Compressed Gaseous Hydrogen", "E949", "Hydrogen position in periodic table", "Dihydro",
+      "Hydrogen, 1H", "Hydrogen applications", "Hydrogen uses", "E939", "Solid Helium", "Balloon grade helium",
+      "Superfluid helium", "Inhaling Helium", "ATC code V03AN03", "ATCvet code QV03AN03", "Helium shortage", "Helium voice",
+      "Helium speech", "2He", "Helium applications", "Helium uses", "E948", "Active oxygen", "Oxygen rings", "Pure oxygen",
+      "ATC code V03AN01", "ATCvet code QV03AN01", "Oxygen partial pressure", "Oxygen, 8O", "Medical oxygen",
+      "Oxygen applications", "Oxygen uses", "O=O", "Carbonous", "Carbonic", "Carbon gas", "Carbon applications",
+      "Carbon uses", "Solar neon", "Liquid neon", "10Ne", "Neon applications", "Neon uses", "Ferric compounds",
+      "Iron production", "26Fe", "Iron manufacturing", "Iron uses", "Iron applications", "Steel and iron manufacturing",
+      "Elements heavier than iron", "Heavier than iron", "Nitrogenous", "E941", "Industrial nitrogen", "ATC code V03AN04",
+      "ATCvet code QV03AN04", "S2 2S2 2P3", "Nitrogenation", "N≡N", "Organic nitrogen", "Nitrogenous compound",
+      "Atmospheric nitrogen", "Diazyne", "Polynitrogen", "Nitrogen applications", "Nitrogen uses", "Zillifone",
+      "Silicon crystalization", "Metallurgical grade silicon", "Semiconducting silicon", "Refined silicon",
+      "Biological silicon", "Silicon production", "Silicon Age", "Silicon alloys", "14Si", "Silicon applications",
+      "Silicon uses", "Magnesium ribbon", "Mg2+", "Magnesium salts", "12Mg", "Magnesium processing",
+      "Magnesium applications", "Magnesium uses", "Mg II", "Sulfuric", "Sulfur-bearing", "Sulfurous compound",
+      "Sulphurous", "Sulphuric", "Sulfurous", "Liquid sulphur", "Wettable sulphur", "Native sulfur", "ATC code D10AB02",
+      "ATCvet code QD10AB02", "Beta-sulphur", "Beta-sulfur", "Purified sulfur", "Precipitated sulfur", "Colloidal sulfur",
+      "Sublimed sulfur", "Sulfur soap", "Sulfur mining", "Sulfur applications", "Sulfur uses", "Sulphur applications",
+      "Sulphur uses", "Burning sulphur",
     ],
   },
 ];

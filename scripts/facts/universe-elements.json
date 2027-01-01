@@ -1,0 +1,52 @@
+{
+  "Hydrogen": {
+    "text": "Hydrogen means \"water-former\": Henry Cavendish found that it makes water when it burns.",
+    "source": "https://en.wikipedia.org/wiki/Hydrogen",
+    "evidence": "Henry Cavendish, in 1766–1781, identified hydrogen gas as a distinct substance and discovered its property of producing water when burned: this is the origin of hydrogen's name, which means 'water-former'"
+  },
+  "Helium": {
+    "text": "Helium was found in sunlight, during a solar eclipse in 1868, before anyone found it on Earth. It is named after the Sun.",
+    "source": "https://en.wikipedia.org/wiki/Helium",
+    "evidence": "Helium was first detected as an unknown, yellow spectral line signature in sunlight during a solar eclipse in 1868 ... He concluded that it was caused by an element in the Sun unknown on Earth. Lockyer named the element helium, from the Greek word for the Sun, ἥλιος (helios)."
+  },
+  "Oxygen": {
+    "text": "Lavoisier named oxygen \"acid-maker\" because he wrongly believed every acid contains it.",
+    "source": "https://en.wikipedia.org/wiki/Oxygen",
+    "evidence": "Lavoisier renamed \"vital air\" to oxygène in 1777 from the Greek roots oxys (ὀξύς; \"acid\", literally 'sharp', from the taste of acids) and -genēs (-γενής; \"producer\", literally 'begetter') because he mistakenly believed that oxygen was a constituent of all acids."
+  },
+  "Carbon": {
+    "text": "Most scholars think all the carbon in the Solar System and the Milky Way comes from dying stars.",
+    "source": "https://en.wikipedia.org/wiki/Carbon",
+    "evidence": "It is the opinion of most scholars that all the carbon in the Solar System and the Milky Way comes from dying stars."
+  },
+  "Neon": {
+    "text": "Neon's name, the Greek for \"new\", was suggested by the son of William Ramsay, who discovered it in 1898.",
+    "source": "https://en.wikipedia.org/wiki/Neon",
+    "evidence": "Neon was discovered in 1898 by the British chemists Sir William Ramsay (1852–1916) and Morris Travers (1872–1961) in London. ... This gas, identified in June, was named \"neon\", the Greek analogue of the Latin novum ('new') suggested by Ramsay's son."
+  },
+  "Iron": {
+    "text": "Tutankhamun was buried with a dagger made of iron from a meteorite.",
+    "source": "https://en.wikipedia.org/wiki/Iron",
+    "evidence": "For example, a dagger made of meteoric iron was found in the tomb of Tutankhamun, containing similar proportions of iron, cobalt, and nickel to a meteorite discovered in the area"
+  },
+  "Nitrogen": {
+    "text": "Nitrogen covers much of the surface of Pluto and of moons such as Triton.",
+    "source": "https://en.wikipedia.org/wiki/Nitrogen",
+    "evidence": "It forms a significant dynamic surface coverage on Pluto and outer moons of the Solar System such as Triton."
+  },
+  "Silicon": {
+    "text": "Silicon burning is the last stage of fusion in a massive star, just before it collapses and explodes as a supernova.",
+    "source": "https://en.wikipedia.org/wiki/Silicon",
+    "evidence": "The fusion of Si with alpha particles by photodisintegration rearrangement in stars is known as the silicon-burning process; it is the last stage of stellar nucleosynthesis before the rapid collapse and violent explosion of the star in question in a type II supernova."
+  },
+  "Magnesium": {
+    "text": "Magnesium is made in large, ageing stars, which scatter it into space when they explode as supernovas.",
+    "source": "https://en.wikipedia.org/wiki/Magnesium",
+    "evidence": "In the cosmos, magnesium is produced in large, aging stars by the sequential addition of three helium nuclei to a carbon nucleus. When such stars explode as supernovas, much of the magnesium is expelled into the interstellar medium"
+  },
+  "Sulfur": {
+    "text": "In July 2024 the Curiosity rover found pure sulfur on Mars by accident, when it crushed a rock full of sulfur crystals.",
+    "source": "https://en.wikipedia.org/wiki/Sulfur",
+    "evidence": "In July 2024, elemental sulfur was accidentally discovered to exist on Mars after the Curiosity rover drove over and crushed a rock, revealing sulfur crystals inside it."
+  }
+}

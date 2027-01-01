@@ -28,7 +28,7 @@ import {
   bareWord, blockedAlias, companySuffix, COUNTRY_JUNK, countryJunk, gluedAlias, isEnglishWord, junkRedirect, mangledForms, otherNamespace,
   placeholderName,
 } from "./aliases";
-import { citysCountries, countryOf, DIVISIONS, isContinent, MAJOR_CITIES, UNIVERSES, whereIs, type Where } from "./gazetteer";
+import { citysCountries, continentsOf, countryOf, DIVISIONS, isContinent, MAJOR_CITIES, UNIVERSES, whereIs, type Where } from "./gazetteer";
 import { parseValue } from "./build";
 import { KNOWN_DIR, NOT_PUZZLES } from "./lexicon";
 import { ELEMENT_SYMBOLS, TOPICS, type Topic } from "./topics";
@@ -763,7 +763,7 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   // A regional list's places outside its region cost a life and say so: "Japan isn't in Europe." (owner, cycle 7).
   const named = undeclaredRegion(topic);
   if (named) err(`the title names ${named}, but the topic has no \`region\`: its places outside it would pass for answers`);
-  if (topic?.region && !isContinent(topic.region) && !countryOf(topic.region)) err(`region "${topic.region}" is no continent or country`);
+  if (topic?.region && !continentsOf(topic.region) && !countryOf(topic.region)) err(`region "${topic.region}" is no continent or country`);
   for (const m of elsewhereErrors(p, topic)) err(m);
   const regionRequired = (p.source?.asOf ?? "") >= REGION_REQUIRED_FROM;
   for (const m of regionGaps(p, topic)) (regionRequired ? err : warn)(m);
