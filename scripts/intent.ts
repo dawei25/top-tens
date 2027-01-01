@@ -191,7 +191,8 @@ const BASE_COUNTRY_FORMS: string[][] = [
   ["China", "PRC", "People's Republic of China", "Mainland China", "Zhongguo"],
   // "aus" and "oz" found nothing (builder's fan run on life expectancy, Nov 13).
   ["Australia", "Aussie", "Aussies", "Aus", "Oz"],
-  ["Switzerland", "Swiss", "Swiss Confederation"],
+  // "helvetia", its Latin name (the CH on its cars and coins), found nothing (coverage audit, Jan 11 lists).
+  ["Switzerland", "Swiss", "Swiss Confederation", "Helvetia"],
   // "lux" found nothing on life-expectancy-countries (coverage audit, Nov 13); happiest-countries had it alone.
   ["Luxembourg", "Lux"],
   // "hindustan" was offered as Honduras on languages-countries (coverage audit, Nov 20).
@@ -262,6 +263,12 @@ const BASE_COUNTRY_FORMS: string[][] = [
   ],
   ["Saint Lucia", "St Lucia", "St. Lucia"],
   ["Antigua and Barbuda", "Antigua"],
+  // Coverage audit, Jan 11 lists (americas-population): the names people use for these found nothing. St. Barts is
+  // what everyone calls Saint Barthélemy; British Honduras is Belize's old name, as British Guiana is Guyana's; "Dominican
+  // Rep." is how tables shorten the country.
+  ["Saint Barthélemy", "St Barthélemy", "St. Barts", "St. Barths", "St. Barth"],
+  ["Belize", "British Honduras"],
+  ["Dominican Republic", "Dominican Rep."],
   // The usual misspellings (coverage audit, Nov 8). Each is a real name somewhere else ("Columbia" the river and
   // the university, Roy Lichtenstein) or an alias on another list, so the matcher won't correct it as a typo: on a
   // country list it is that country. "Brasil" is how Brazil writes itself.
@@ -272,6 +279,9 @@ const BASE_COUNTRY_FORMS: string[][] = [
   ["Kazakhstan", "Kazakstan"],
   ["Libya", "Lybia"],
   ["Brazil", "Brasil"],
+  // "hati" said Haiti (#13 on americas-population) isn't in the ranking: it is a moon of Saturn (coverage audit, Jan 11
+  // lists). Two letters from Mali, so the lexicon won't spread it (`countryAliases`); each list gets it at its build.
+  ["Haiti", "Hati"],
 ];
 
 export const COUNTRY_FORMS: string[][] = [
@@ -1580,14 +1590,19 @@ export const INTENT: Record<string, Intent> = {
   },
   broadway: {
     same: {
-      "The Phantom of the Opera": ["Phantom"],
+      // Fans' initials ("poto", "tlk", "bom", "deh" found nothing or said it isn't in the ranking: coverage audit, Jan
+      // 11 lists), and the street spelt out.
+      "The Phantom of the Opera": ["Phantom", "POTO"],
       Chicago: ["Chicago the Musical"],
+      "The Lion King": ["TLK"],
       "Les Misérables": ["Les Mis", "Les Miz"],
       "Mamma Mia!": ["Mama Mia"],
-      "The Book of Mormon": ["Book of Mormon musical"],
+      "The Book of Mormon": ["Book of Mormon musical", "BoM"],
       // Coverage audit, Nov 8: "mj" and "six the musical" found nothing.
       "MJ the Musical": ["MJ", "MJ Musical"],
       Six: ["Six the Musical"],
+      "Dear Evan Hansen": ["DEH"],
+      "42nd Street": ["42nd St.", "Forty-Second Street"],
     },
   },
   manga: {
@@ -1703,7 +1718,8 @@ export const INTENT: Record<string, Intent> = {
       // "cutlass" was corrected to the C-Class.
       "Oldsmobile Cutlass Supreme": ["Cutlass", "Oldsmobile Cutlass", "Cutlass Supreme"],
       // Cells that glue several names of one line ("Nissan Sunny/Sentra/Pulsar/Almera"), one name each.
-      "Nissan Sunny": ["Nissan Sentra", "Sentra", "Nissan Pulsar", "Nissan Almera", "Almera"],
+      // And its first name ("datsun sunny" found nothing: coverage audit, Jan 11 lists).
+      "Nissan Sunny": ["Nissan Sentra", "Sentra", "Nissan Pulsar", "Nissan Almera", "Almera", "Datsun Sunny"],
       "Land Rover Series": ["Land Rover Defender"],
       // The Soviet name of the line ("zhiguli" said it isn't in the ranking).
       "Lada Riva": ["VAZ-2105", "VAZ-2104", "VAZ-2107", "Lada 2105", "Lada 2107", "Zhiguli", "Lada Zhiguli", "Lada Classic"],
@@ -1714,7 +1730,8 @@ export const INTENT: Record<string, Intent> = {
       "Ford F-Series": ["Ford pickup", "Ford pickup truck", "Ford truck", "Super Duty", "Ford Super Duty", "F-350", "F-450"],
       "Volkswagen Golf": ["GTI", "Golf R32"],
       "Honda Civic": ["Civic Type R", "Honda Civic Type R"],
-      "Toyota Corolla": ["AE86", "Corolla Levin", "Toyota Corolla Levin"],
+      // "corolla hybrid" found nothing where the Camry's and Accord's hybrids land (coverage audit, Jan 11 lists).
+      "Toyota Corolla": ["AE86", "Corolla Levin", "Toyota Corolla Levin", "Corolla Hybrid", "Toyota Corolla Hybrid"],
       "Opel Corsa": ["Vauxhall Corsa", "Corsa"],
       "Volvo 200 Series": ["Volvo 240", "Volvo 200", "Volvo 260"],
       "Mazda Familia": ["Mazda 323", "323", "Mazda Protegé", "Mazda Protege"],
@@ -1730,7 +1747,11 @@ export const INTENT: Record<string, Intent> = {
       "Toyota Yaris": ["Toyota Vitz", "Vitz"],
       "Mitsubishi Lancer": ["Lancer Evolution", "Lancer Evo", "Mitsubishi Lancer Evolution"],
       Mini: ["Austin Mini", "Morris Mini", "Classic Mini", "Mini Cooper S"],
+      // Coverage audit, Jan 11 lists: the Jetta's European names ("vw bora" found nothing).
+      "Volkswagen Jetta": ["VW Bora", "Volkswagen Bora", "VW Vento", "Volkswagen Vento"],
     },
+    // "chevy" said it isn't in the ranking while "chevrolet" offers the four (coverage audit, Jan 11 lists).
+    groups: { Chevy: ["Chevrolet Impala", "Chevrolet Silverado", "Chevrolet Corvette", "Chevrolet Camaro"] },
   },
   "spotify-artists": {
     same: {
@@ -2196,4 +2217,54 @@ export const INTENT: Record<string, Intent> = {
     // Von Trips and Mass raced for West Germany; the table counts their wins as Germany's (list judge, Nov 20).
     same: { Germany: ["West Germany"] },
   },
+  // Coverage audit, Jan 11 lists: what players and fans type that found nothing, said it isn't in the ranking, or
+  // asked "did you mean" for a name the film goes by.
+  "anime-films": {
+    same: {
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle": ["Infinity Castle Part 1", "Demon Slayer: Infinity Castle Part 1"],
+      // The TV cut of the film.
+      "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train": ["Mugen Train Arc"],
+      "Chainsaw Man – The Movie: Reze Arc": ["Chainsaw Man: Reze Arc"],
+      // normalize() reads a lone "x" as 10: "spy x family" meets only an alias spelt so.
+      "Spy x Family Code: White": ["Spy x Family"],
+      "Jujutsu Kaisen 0": ["Jujutsu Kaisen Zero", "Jujutsu Kaisen"],
+      "Pokémon: The First Movie": ["Pokémon: Mewtwo Strikes Back"],
+      "Dragon Ball Z: Battle of Gods": ["DBZ: Battle of Gods"],
+      "Dragon Ball Z: Resurrection 'F'": ["DBZ: Resurrection F"],
+      "Dragon Ball Super: Broly": ["DBS: Broly"],
+      "Dragon Ball Super: Super Hero": ["DBS: Super Hero"],
+      // Ghibli's Japanese titles, and the names fans use (the top 10 have theirs from redirects; these rank below).
+      "Castle in the Sky": ["Laputa", "Laputa: Castle in the Sky", "Tenkū no Shiro Laputa"],
+      "Kiki's Delivery Service": ["Kiki", "Majo no Takkyūbin"],
+      "Grave of the Fireflies": ["Hotaru no Haka"],
+      "Porco Rosso": ["Kurenai no Buta"],
+      "Nausicaä of the Valley of the Wind": ["Nausicaä", "Kaze no Tani no Naushika"],
+      "Sword Art Online the Movie: Ordinal Scale": ["SAO: Ordinal Scale", "Sword Art Online: Ordinal Scale"],
+    },
+    groups: {
+      DBZ: ["Dragon Ball Z: Battle of Gods", "Dragon Ball Z: Resurrection 'F'"],
+      DBS: ["Dragon Ball Super: Broly", "Dragon Ball Super: Super Hero"],
+      // Detective Conan's US title: the game offers the films "conan" does, the four highest-grossing.
+      "Case Closed": [
+        "Detective Conan: One-eyed Flashback", "Detective Conan: The Million-dollar Pentagram",
+        "Detective Conan: The Fist of Blue Sapphire", "Detective Conan: Black Iron Submarine",
+      ],
+    },
+  },
+  "universe-elements": {
+    // An isotope is its element: the page's table of the Solar System's commonest nuclides names them so.
+    same: {
+      Hydrogen: ["Deuterium", "Protium", "Tritium", "Hydrogen-1", "Hydrogen-2"],
+      Helium: ["Helium-4", "Helium-3"],
+      Oxygen: ["Oxygen-16"],
+      Carbon: ["Carbon-12", "Carbon-13"],
+      Neon: ["Neon-20"],
+      Iron: ["Iron-56"],
+      Nitrogen: ["Nitrogen-14"],
+      Silicon: ["Silicon-28"],
+      Magnesium: ["Magnesium-24"],
+      Sulfur: ["Sulfur-32", "Sulphur-32"],
+    },
+  },
+  "state-capitals": { same: { "Jefferson City": ["Jeff City"] } },
 };
