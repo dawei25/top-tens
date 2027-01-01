@@ -1128,8 +1128,7 @@
   "id": "first-satellites",
   "title": "First countries with a satellite in orbit",
   "category": "Science",
-  "blitz": false,
-  "debut": true
+  "blitz": false
  },
  {
   "id": "university-endowments",
@@ -1146,10 +1145,37 @@
   "debut": true
  },
  {
-  "id": "instant-noodles",
-  "title": "Countries that eat the most instant noodles",
-  "category": "Business",
+  "id": "population-2100",
+  "title": "Most populous countries in 2100 (UN projection)",
+  "category": "Geography",
   "blitz": true,
   "debut": true
+ },
+ {
+  "id": "diamond-countries",
+  "title": "Countries that mine the most diamonds",
+  "category": "Business",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "oldest-populations",
+  "title": "Countries with the oldest populations (median age)",
+  "category": "Geography",
+  "blitz": true,
+  "debut": true
+ },
+ {
+  "id": "least-dense-countries",
+  "title": "Most sparsely populated countries",
+  "category": "Geography",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "instant-noodles",
+  "title": "Countries that eat the most instant noodles",
+  "category": "Oddball",
+  "blitz": true
  }
 ]

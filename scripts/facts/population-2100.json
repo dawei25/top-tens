@@ -1,0 +1,52 @@
+{
+  "India": {
+    "text": "India is projected to grow to 1.67 billion people by 2050, then shrink to 1.53 billion by 2100, still the most of any country.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "India | 2024: 1,441,719,852 | 2030: 1,514,994,080 | 2050: 1,670,490,596 | 2100: 1,529,850,119"
+  },
+  "China": {
+    "text": "China is projected to lose about half its people this century: 1.43 billion in 2024, 633 million in 2100.",
+    "source": "https://en.wikipedia.org/wiki/Projections_of_population_growth",
+    "evidence": "For example, the UN projects that Nigeria will gain about 340 million people, about the present population of the US, to become the third most populous country, and China will lose about half of its population. (The list's table: China 1,425,178,782 in 2024, 633,368,108 in 2100.)"
+  },
+  "Nigeria": {
+    "text": "Nigeria is projected to gain about 340 million people this century, about the present population of the US, and become the third most populous country.",
+    "source": "https://en.wikipedia.org/wiki/Projections_of_population_growth",
+    "evidence": "For example, the UN projects that Nigeria will gain about 340 million people, about the present population of the US, to become the third most populous country, and China will lose about half of its population."
+  },
+  "Pakistan": {
+    "text": "Pakistan's population is projected to double this century, from 245 million in 2024 to 487 million in 2100.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "Pakistan | 2024: 245,209,815 | 2030: 274,029,836 | 2050: 367,808,468 | 2100: 487,017,405"
+  },
+  "Democratic Republic of the Congo": {
+    "text": "DR Congo is projected to quadruple, from 106 million people in 2024 to 432 million in 2100.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "Democratic Republic of the Congo | 2024: 105,625,114 | 2030: 127,582,053 | 2050: 217,494,003 | 2100: 432,378,400"
+  },
+  "United States": {
+    "text": "The US is projected to keep growing, from 342 million people in 2024 to 394 million in 2100, while China halves.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "United States | 2024: 341,814,420 | 2030: 352,162,301 | 2050: 375,391,963 | 2100: 394,041,155; China | 2024: 1,425,178,782 | 2030: 1,415,605,906 | 2050: 1,312,636,325 | 2100: 633,368,108"
+  },
+  "Ethiopia": {
+    "text": "Ethiopia is projected to grow from 130 million people in 2024 to 324 million in 2100, more than doubling.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "Ethiopia | 2024: 129,719,719 | 2030: 149,296,378 | 2050: 214,812,309 | 2100: 323,741,600"
+  },
+  "Indonesia": {
+    "text": "Indonesia is projected to reach 317 million people by 2050, then fall back to 297 million by 2100.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "Indonesia | 2024: 279,798,049 | 2030: 292,150,100 | 2050: 317,225,213 | 2100: 296,623,475"
+  },
+  "Tanzania": {
+    "text": "Tanzania is projected to more than triple, from 69 million people in 2024 to 245 million in 2100.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "Tanzania | 2024: 69,419,073 | 2030: 81,885,304 | 2050: 129,931,520 | 2100: 244,819,886"
+  },
+  "Egypt": {
+    "text": "Egypt is projected to grow from 114 million people in 2024 to 205 million in 2100, passing Brazil, which shrinks from 218 million to 185 million.",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_future_population_(United_Nations,_medium_fertility_variant)",
+    "evidence": "Egypt | 2024: 114,484,252 | 2030: 125,151,725 | 2050: 160,339,889 | 2100: 205,225,076; Brazil | 2024: 217,637,297 | 2030: 223,908,968 | 2050: 230,885,725 | 2100: 184,547,593"
+  }
+}

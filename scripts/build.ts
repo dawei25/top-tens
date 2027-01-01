@@ -188,18 +188,29 @@ const MONTHS = ["january", "february", "march", "april", "may", "june", "july", 
 /**
  * A date, "4 October 1957" or "October 4, 1957" (`dates`), as its year plus the days gone by as a fraction of a year
  * (366, so a year's last day stays below the next year): it ranks to the day and shows as written. A cell with
- * a time ("13 October 2020 13:36") shows its date alone.
+ * a time ("13 October 2020 13:36") shows its date alone. A month with no day ("April 2002") ranks at the 15th, a
+ * year alone ("1996") at 1 July: the middle of what the source says, shown as it says it (first-satellites' Tonga,
+ * whose satellite became Tonga's in April 2002, list judge Jan 1).
  */
 export function dateValue(text: string): { value: number; display: string } | null {
-  const m =
+  const full =
     text.match(/\b(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})\b/) ?? text.match(/\b([A-Z][a-z]+)\s+(\d{1,2}),\s+(\d{4})\b/);
-  if (!m) return null;
-  const dayFirst = /^\d/.test(m[1]);
-  const [day, monthName, year] = dayFirst ? [Number(m[1]), m[2], Number(m[3])] : [Number(m[2]), m[1], Number(m[3])];
-  const month = MONTHS.indexOf(monthName.toLowerCase());
+  const monthOnly = full ? null : text.match(/\b([A-Z][a-z]+)\s+(\d{4})\b/);
+  const yearOnly = full || monthOnly ? null : text.match(/^\s*(\d{4})\s*$/);
+  let day: number, month: number, year: number, shown: string;
+  if (full) {
+    const dayFirst = /^\d/.test(full[1]);
+    const monthName = dayFirst ? full[2] : full[1];
+    [day, month, year] = [Number(dayFirst ? full[1] : full[2]), MONTHS.indexOf(monthName.toLowerCase()), Number(full[3])];
+    shown = full[0];
+  } else if (monthOnly) {
+    [day, month, year, shown] = [15, MONTHS.indexOf(monthOnly[1].toLowerCase()), Number(monthOnly[2]), monthOnly[0]];
+  } else if (yearOnly) {
+    [day, month, year, shown] = [1, 6, Number(yearOnly[1]), yearOnly[1]];
+  } else return null;
   if (month < 0 || day < 1 || day > 31) return null;
   const days = (Date.UTC(year, month, day) - Date.UTC(year, 0, 1)) / 86_400_000;
-  return { value: year + days / 366, display: m[0].replace(/\s+/g, " ") };
+  return { value: year + days / 366, display: shown.replace(/\s+/g, " ") };
 }
 
 /** A low and a high figure as one range: "400–600 million", "500 million–1 billion", "600 million" if they agree. */

@@ -8826,7 +8826,7 @@ export const TOPICS: Topic[] = [
   // and California as rows) and the Forbes Global 2000 by country (billionaire-countries' big economies again).
   {
     id: "first-satellites",
-    debut: true,
+    // Free play, not a daily (list judge, Jan 1): the answers are the big countries anyone types, casual 9 of 10.
     category: "Science",
     title: "First countries with a satellite in orbit",
     noun: "countries",
@@ -8849,11 +8849,22 @@ export const TOPICS: Topic[] = [
     // ESRO 2B, the ten member states' joint satellite (1968), is none of theirs alone: each has its own row. Russia's
     // row is the successor state's first (Kosmos 2175, 1992): "russia" is the Soviet Union's Sputnik (intent.ts).
     skip: ["10 European countries Belgium Denmark France Germany Italy Netherlands Spain Sweden Switzerland United Kingdom", "Russia"],
-    // Satellites the table dates by their launch for someone else, which came to the country later (its remarks).
+    // Satellites launched for someone else that became the country's later: the table dates them by their launch but
+    // places them by when they changed hands, as their remarks say, and so does the list (judge, Jan 1: "Tonga is #16,
+    // 21 February 1981 ... Tonga's from April 2002" contradicted itself). Both Philippine rows (Agila 1, bought in orbit
+    // in 1996; Agila 2, 1997) take 1996. Taiwan shares ST-1 (25 August 1998, SingTel and Chunghwa Telecom), which the
+    // table gives Singapore; joint firsts count for both elsewhere (Qatar, Bahrain, Armenia, Vatican City).
+    overrides: {
+      Tonga: { value: "April 2002", source: "the row's remark: transferred ownership to Tonga in April 2002" },
+      Philippines: { value: "1996", source: "the row's remark: acquired while in orbit by Mabuhay in 1996" },
+      Bermuda: { value: "April 2013", source: "the row's remark: transferred in April 2013 to Bermuda" },
+      Taiwan: { value: "25 August 1998", source: "the Singapore-Taiwan row: ST-1, operated by SingTel and Chunghwa" },
+    },
     notes: {
-      Tonga: "launched as an American satellite; Tonga's from April 2002",
-      Philippines: "launched for Indonesia; bought in orbit in 1996",
-      Bermuda: "launched as an American satellite; Bermuda's from April 2013",
+      Tonga: "launched in 1981 as an American satellite",
+      Philippines: "launched in 1987 for Indonesia, bought in orbit",
+      Bermuda: "launched in 2000 as an American satellite",
+      Taiwan: "ST-1, shared with Singapore",
       Afghanistan: "leased to Afghanistan in January 2014",
     },
   },
@@ -8907,12 +8918,16 @@ export const TOPICS: Topic[] = [
       "Stanford University": ["Stanford"],
       "Princeton University": ["Princeton"],
       "Massachusetts Institute of Technology": ["MIT", "M.I.T."],
-      "University of Pennsylvania": ["UPenn", "Penn", "U Penn"],
+      "University of Pennsylvania": ["UPenn", "Penn", "U Penn", "U of Penn"],
       "University of Notre Dame": ["Notre Dame", "ND"],
       "Columbia University": ["Columbia"],
       "Northwestern University": ["Northwestern"],
       "Johns Hopkins University": ["Johns Hopkins", "JHU", "Hopkins", "John Hopkins", "John Hopkins University"],
-      "Washington University in St. Louis": ["WashU", "Wash U", "WUSTL", "Washington University"],
+      // "st louis" is WashU as often as Saint Louis University (#48): both are offered (list judge, Jan 1).
+      "Washington University in St. Louis": ["WashU", "Wash U", "WUSTL", "Washington University", "St. Louis", "Saint Louis"],
+      "Saint Louis University": ["St. Louis", "St. Louis University", "SLU"],
+      "University of Chicago": ["UChicago", "U Chicago"],
+      "Vanderbilt University": ["Vandy"],
       "University of Southern California": ["USC"],
       "New York University": ["NYU"],
       "California Institute of Technology": ["Caltech", "Cal Tech"],
@@ -8966,6 +8981,8 @@ export const TOPICS: Topic[] = [
       "Rutherford P. Haze", "Center for Language and Speech Processing", "CLSP", "Johns Hopkins Medical Institutions",
       "Johns Hopkins University Libraries", "John Hopkins Medicine", "The JHU Gazette",
       "Johns Hopkins University Bloomberg Center", "New York", "The Trustees of Princeton University",
+      // American University's short form is a plain word (list judge, Jan 1).
+      "American",
     ],
   },
   {
@@ -8974,9 +8991,10 @@ export const TOPICS: Topic[] = [
     category: "Business",
     title: "US states with the most Fortune 500 companies",
     noun: "US states",
-    prompt: "Name the 10 US states that are home to the most Fortune 500 companies (2026 list)",
+    prompt: "Name the 10 US states where the most Fortune 500 companies have their headquarters (2026 list)",
     page: "Fortune 500",
-    // Fortune's 2026 list by headquarters state, every state with ten or more: Texas (57) passed California (56) in 2024.
+    // Fortune's 2026 list by headquarters state, every state with ten or more: Texas (57) took the lead back from
+    // California (56), which led the 2025 list 58 to 54. Headquarters, not incorporation: Delaware is a miss.
     // Georgia (#10, 16) leads Connecticut, Massachusetts and New Jersey (#11, 15 each); Michigan (#14) is next.
     tables: [1],
     name: "State",
@@ -8990,10 +9008,134 @@ export const TOPICS: Topic[] = [
     // The table lists every state with ten or more: any other has fewer (Washington, home of Amazon and Microsoft).
     unlistedValue: "fewer than 10",
   },
+  // Jan 1, third round: Today's lists for Tue Jan 12 and Fri Jan 15, and spares for the week of Jan 18 (Science,
+  // Business, History, Politics or Geography beyond cities; not US-centric). The round before failed on "too easy":
+  // top tens of the big famous countries anyone types. These want knowledge of the topic, with real surprises.
+  // Dropped before building: exclusive economic zones (the ranking cites a 2017 map blog and disagrees with the page's
+  // own country tables, Australia 8.5 or 8.1 million km²; the sourced table ranks "total maritime extent"), legislatures
+  // by seats (the page is tagged out of date since 2023, India's lower house 824), women in parliament (a 20-row table,
+  // #10 Andorra 46.4% over South Africa 46.35%, and too hard), arms exporters and importers (SIPRI top tens only), ship
+  // registries (a top ten), remittances received (World Bank 2023 figures retrieved April 2024; Egypt's 2024 jump
+  // would reach the top ten), foreign-exchange reserves (dates from October 2024 to November 2026, gold valued
+  // differently), government debt to GDP (IMF 2026: Sudan, Singapore, Bahrain, Maldives and Libya in the top ten, a
+  // casual player finds five), R&D as a share of GDP (the World Bank column has no Taiwan, the OECD one no
+  // Switzerland), natural gas reserves (four sources disagree: the US 17.7 or 9.1 trillion m³), uranium reserves (2019),
+  // lowest fertility rates (territories and Vatican City's 1.0 in the top ten) and the most populous countries in 1900
+  // (empires with their colonies, and the big countries again).
   {
-    id: "instant-noodles",
+    id: "population-2100",
+    debut: true,
+    category: "Geography",
+    title: "Most populous countries in 2100 (UN projection)",
+    noun: "countries",
+    prompt: "Name the 10 countries the UN projects will have the most people in 2100",
+    page: "List of countries by future population (United Nations, medium fertility variant)",
+    // World Population Prospects 2024, medium variant, the 2100 column. India (1.53 billion) stays first; China falls
+    // to 633 million; Nigeria, Pakistan, DR Congo, Ethiopia, Tanzania and Egypt rise. Egypt (#10, 205,225,076) leads
+    // Brazil (#11, 184,547,593); the Philippines (#12) and Bangladesh (#13) are next.
+    tables: [0],
+    name: "Country (or dependent territory)",
+    value: "2100",
+    metric: "Projected population in 2100 (UN, medium variant)",
+    dataAsOf: "2024 (UN World Population Prospects, medium variant)",
+    universe: "countries",
+    // The table's regions and the world.
+    skip: [
+      "World", "Asia", "Africa", "Sub-Saharan Africa", "Central Asia and South Asia", "South Asia",
+      "East Asia and Southeast Asia", "North Africa and Western Asia", "East Asia", "Southeast Asia",
+      "Latin America and the Caribbean", "Europe", "North Africa", "Western Asia", "North America", "South America",
+      "Central America", "Central Asia", "Oceania", "Caribbean", "Oceania (excluding Australia and New Zealand)",
+      "Latin America",
+    ],
+    rename: {
+      "Republic of China": "Taiwan", Burma: "Myanmar", "Lao People's Democratic Republic": "Laos",
+      "Republic of Moldova": "Moldova",
+    },
+  },
+  {
+    id: "diamond-countries",
     debut: true,
     category: "Business",
+    title: "Countries that mine the most diamonds",
+    noun: "countries",
+    prompt: "Name the 10 countries that mined the most diamonds in 2024 (by carats)",
+    page: "List of countries by diamond production",
+    // The Kimberley Process's 2024 statistics, rough diamonds by carats: Russia (37.3 million), then Botswana, Angola,
+    // Canada and DR Congo. Sierra Leone (#10, 573,983) leads Tanzania (#11, 373,679); Ghana (#12) is next. The table's
+    // "USD per carat" column is not used (Namibia's 25.42 is its value over carats wrong by a factor of 16).
+    tables: [0],
+    name: "Country",
+    value: "Carats",
+    metric: "Rough diamonds mined (2024, carats)",
+    unit: " carats",
+    dataAsOf: "2024 (Kimberley Process)",
+    universe: "countries",
+    // The Kimberley Process covers every producer: a country it lists nothing for mined none it certified (Australia,
+    // since the Argyle mine closed in 2020).
+    unlistedValue: "none reported",
+    skip: [
+      "Antarctica", "Bouvet Island", "Heard Island and McDonald Islands", "French Southern Territories",
+      "South Georgia and the South Sandwich Islands", "U.S. Minor Outlying Islands",
+    ],
+    // The two Congos by their full names: the table's "Congo" is the Republic, not the DR Congo (#5).
+    rename: { "DR Congo": "Democratic Republic of the Congo", Congo: "Republic of the Congo" },
+  },
+  {
+    id: "oldest-populations",
+    debut: true,
+    category: "Geography",
+    title: "Countries with the oldest populations (median age)",
+    noun: "countries",
+    prompt: "Name the 10 countries whose people have the highest median age (CIA estimates, 2024)",
+    page: "List of countries by median age",
+    // The CIA World Factbook's 2024 estimates, countries only: Monaco (56.9) and Japan (49.9) lead; San Marino (#10,
+    // 46.1) leads South Korea, Latvia and Romania (#11, 45.5 each). Dependencies are free: Saint Pierre and Miquelon
+    // (51.2), Saint Barthélemy, Hong Kong and Puerto Rico would sit in the top ten.
+    tables: [0],
+    name: "Country/Territory",
+    value: "2024 median",
+    metric: "Median age (2024 estimate)",
+    unit: " years",
+    dataAsOf: "2024 (CIA World Factbook estimates)",
+    universe: "countries",
+    // And the table's own names for two of them, and the EU's row.
+    skip: [...DEPENDENCIES, "Saint Helena, Ascension, and Tristan da Cunha", "Cocos Islands", "European Union"],
+  },
+  {
+    id: "least-dense-countries",
+    debut: true,
+    category: "Geography",
+    title: "Most sparsely populated countries",
+    noun: "countries",
+    prompt: "Name the 10 countries with the fewest people per km² of land",
+    page: "List of countries and dependencies by population density",
+    // population-density's page from the other end, countries only: Mongolia (2.2 people per km²), then Namibia,
+    // Australia and Iceland. Botswana (#10, 5.6) is ahead of Kazakhstan (#11, 7.6); Russia (#12, 8.6) is next.
+    // Dependencies are free: Greenland (0.26), the Falklands, Svalbard and the uninhabited islands would fill the top.
+    tables: [0],
+    name: "Location",
+    value: "Density",
+    metric: "People per km² of land",
+    unit: " per km²",
+    lowerIsBetter: true,
+    universe: "countries",
+    skip: [
+      ...DEPENDENCIES, "World", "Svalbard", "Jan Mayen", "French Southern and Antarctic Lands", "Saba", "Sint Eustatius",
+      "United States Minor Outlying Islands",
+    ],
+    junkAliases: [
+      "France–Monaco border", "Monaco–France border", "Fort-Hercule", "Monegasque culture", "Monegasque geography",
+      "HUB in a Singapore context", "Vatican City culture", "Vatican City cuisine", "Vatican citizenship",
+      // Holidays, a language, an anniversary and regions, not names of the top ten.
+      "Suriname holidays", "Holidays Suriname", "Suriname holiday", "Holiday Suriname", "Surinamese holidays",
+      "Surinamese English", "Botswana Independence", "Batswanan independence", "Mongolia Proper", "Mongol Proper",
+      "Hmongolia", "Mrt.",
+    ],
+  },
+  {
+    id: "instant-noodles",
+    // Free play, not a daily (list judge, Jan 1: casual 9 of 10); Oddball, a list of eating like tea and beer per capita.
+    category: "Oddball",
     title: "Countries that eat the most instant noodles",
     noun: "countries",
     prompt: "Name the 10 countries that eat the most instant noodles (servings in 2025)",
@@ -9017,6 +9159,8 @@ export const TOPICS: Topic[] = [
     noFigures: "WINA gives 54 markets a 2025 figure; every other country has none",
     // WINA lists Iran, with no 2025 figure ("difficulties in obtaining data").
     notes: { Iran: "no 2025 figure from WINA" },
+    // A brand, free: "maruchan" offered Morocco to confirm (list judge, Jan 1).
+    knownNames: ["Maruchan"],
     // Every other market WINA's table gives a 2025 figure for (Iran has none for 2025), as WINA gives it: a miss shows
     // its figure with no rank.
     cited: {

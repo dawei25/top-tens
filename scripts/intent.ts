@@ -1908,6 +1908,13 @@ export const INTENT: Record<string, Intent> = {
       "West Germany": ["Germany", "German", "Deutschland"],
     },
   },
+  "university-endowments": {
+    same: {
+      // Princeton is the university: Princeton Theological Seminary (#58) took the short form too, so "princeton" asked
+      // before counting, and once Princeton was found offered the Seminary for a life (list judge, Jan 1).
+      "Princeton University": ["Princeton"],
+    },
+  },
   "nobel-countries": {
     same: {
       Germany: ["West Germany"],

@@ -668,8 +668,23 @@ describe("dateValue", () => {
     expect(japan.display).toBe("11 February 1970");
     expect(dateValue("December 7, 1787")!.display).toBe("December 7, 1787");
     expect(dateValue("13 October 2020 13:36")!.display).toBe("13 October 2020");
-    expect(dateValue("1970")).toBeNull();
     expect(dateValue("11 Smarch 1970")).toBeNull();
+    expect(dateValue("Smarch 1970")).toBeNull();
+  });
+
+  // List judge, Jan 1: Tonga's satellite was launched in 1981 as an American one and became Tonga's in April 2002; the
+  // source gives no day. A month ranks at its middle, a year at its middle, and each shows as the source writes it.
+  it("ranks a month or a year with no day at its middle, shown as written", () => {
+    const tonga = dateValue("April 2002")!;
+    expect(tonga.display).toBe("April 2002");
+    expect(tonga.value).toBeGreaterThan(dateValue("10 December 2001")!.value);
+    expect(tonga.value).toBeLessThan(dateValue("28 November 2002")!.value);
+    expect(dateValue("April 2013")!.value).toBeLessThan(dateValue("26 April 2013")!.value);
+    expect(dateValue("April 2013")!.value).toBeGreaterThan(dateValue("14 April 2013")!.value);
+    const philippines = dateValue("1996")!;
+    expect(philippines.display).toBe("1996");
+    expect(philippines.value).toBeGreaterThan(dateValue("13 January 1996")!.value);
+    expect(philippines.value).toBeLessThan(dateValue("20 May 1997")!.value);
   });
 });
 
