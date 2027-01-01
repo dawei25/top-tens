@@ -1,15 +1,35 @@
 {
   "id": "fortune500-states",
   "judgedAt": "2027-01-01",
-  "decision": "fix-first",
+  "decision": "daily-list",
   "alsoBlitz": false,
   "priority": 5,
-  "scores": { "recognizability": 5, "curve": 4, "fairness": 4, "data": 3, "fun": 4, "blitzDepth": 0 },
-  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
-  "fan": { "found": 10, "livesLost": 3, "guesses": 13 },
+  "scores": {
+    "recognizability": 5,
+    "curve": 4,
+    "fairness": 4,
+    "data": 3,
+    "fun": 4,
+    "blitzDepth": 0
+  },
+  "casual": {
+    "found": 8,
+    "livesLost": 5,
+    "guesses": 13
+  },
+  "fan": {
+    "found": 10,
+    "livesLost": 3,
+    "guesses": 13
+  },
   "blitzCasual": null,
   "difficulty": 2,
-  "tags": ["business", "geography", "united states", "companies"],
+  "tags": [
+    "business",
+    "geography",
+    "united states",
+    "companies"
+  ],
   "audience": "anyone",
   "summary": "A fresh, fair take on US states: Texas, California and New York are gimmes, Virginia and Minnesota are the surprises, and Washington missing out despite Amazon and Microsoft is the reveal people will talk about. The figures are right, but three facts are wrong or misleading for 2026 and need fixing first.",
   "reasons": [
@@ -26,5 +46,10 @@
     "scripts/facts/fortune500-states.json, Virginia: replace the Amazon HQ2 lead, because Fortune counts Amazon for Washington, the famous miss. Use a company Fortune counts for Virginia, for example Boeing moving its headquarters from Chicago to Arlington in 2022 (from the Boeing article), and keep Capital One and Freddie Mac in McLean.",
     "Optional, topics.ts prompt: 'home to' could say 'headquartered in' ('Name the 10 US states where the most Fortune 500 companies have their headquarters (2026 list)'). That makes plain that Delaware, where most of them are incorporated but only 2 are based, is a miss.",
     "Optional, Minnesota: the page's table says 17, but Fortune's 2026 list data has 18 Minnesota headquarters (UnitedHealth, Target, U.S. Bancorp, Best Buy, CHS, 3M, General Mills, Ameriprise, Land O'Lakes, C.H. Robinson, Ecolab, Xcel Energy, Hormel, Thrivent, Securian, Solventum, Fastenal, APi Group). The rank doesn't change (#9, between 20 and 16), so either keep the page's figure or override it citing Fortune."
-  ]
+  ],
+  "recheck": {
+    "at": "2027-01-01",
+    "note": "Coordinator, Jan 1: the three fact fixes are in (Texas took the lead back in 2026; Pennsylvania lists Cencora, Comcast and PPG; Virginia opens with Boeing in Arlington), and the prompt says headquarters. As the judge said, a daily-list after the fix, late January at the earliest, a week from the nearest US-state or US-places daily.",
+    "decision": "daily-list (the fix-first item is done)"
+  }
 }
