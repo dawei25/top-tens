@@ -1,0 +1,27 @@
+{
+  "id": "americas-population",
+  "judgedAt": "2027-01-01",
+  "decision": "free-play",
+  "alsoBlitz": true,
+  "priority": 3,
+  "scores": { "recognizability": 5, "curve": 2, "fairness": 4, "data": 5, "fun": 3, "blitzDepth": 5 },
+  "casual": { "found": 9, "livesLost": 5, "guesses": 14 },
+  "fan": { "found": 10, "livesLost": 1, "guesses": 11 },
+  "blitzCasual": { "scored": 22, "named": 22 },
+  "difficulty": 1,
+  "tags": ["geography", "population", "americas"],
+  "audience": "anyone",
+  "summary": "Clean and correct, but too easy for Today's list: the first nine countries anyone names are the first nine answers, so a casual player finds 9 and the whole game is Guatemala. A strong Blitz.",
+  "reasons": [
+    "Three honest casual orders all found 9/10 (crowd average near 6.3, above the 5 to 6 target). US, Brazil, Mexico, Canada, Argentina and Colombia are gimmes, Peru, Chile and Venezuela follow, and only Guatemala (#10) takes thought. Cuba #15, Ecuador #11, Bolivia #12, Haiti #13 and Jamaica #24 use up the lives. The fan found 10/10, losing one life on Ecuador.",
+    "Data is clean. Every figure matches the Wikipedia table (UN WPP 2024, 1 July 2023), with no citation-needed tags. Our World in Data still carries WPP 2024 with the same numbers (next update Feb 2027), so Guatemala 18,124,838 over Ecuador 17,980,083 (by 144,755) stands. Each fact matches its quote.",
+    "Matching is solid: usa, us, america, the states, columbia, brasil, venezuala, guatamala and chilie all work. Capitals and region words are free, countries outside cost a life with the 'isn't in the Americas' line, and 'virgin islands' offers both.",
+    "Ranking territories reads right. None can reach the top 10, the prompt says countries, and a player who types Puerto Rico (#23) or Greenland (#44) sees a real figure, which is a fair lesson. The title matches what is ranked, since all ten answers are sovereign countries.",
+    "It is not weaker than europe, asia or africa-population (same format), but spanish-countries shares 8 of its top 10. As a Blitz, all 22 names a casual player typed scored."
+  ],
+  "fixes": [
+    "Sent to free play: remove debut: true from americas-population in scripts/topics.ts, or it waits out of random play for good.",
+    "Matcher (coordinator, every country list): 'chili' says it isn't an answer for this list, while Fathom's name check offers Chile for the same slip. Offer 'did you mean Chile?' on lists too, so a player who spells it that way doesn't conclude Chile is off the list.",
+    "Low priority: 'south georgia' and 'bouvet island' cost a life as 'isn't in the Americas', but UN M49 (the source's own regions) puts both in South America. Make them free."
+  ]
+}

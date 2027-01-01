@@ -1,0 +1,30 @@
+{
+  "id": "universe-elements",
+  "judgedAt": "2027-01-01",
+  "decision": "daily-list",
+  "alsoBlitz": false,
+  "priority": 4,
+  "scores": { "recognizability": 5, "curve": 4, "fairness": 3, "data": 4, "fun": 3, "blitzDepth": 0 },
+  "casual": { "found": 8, "livesLost": 5, "guesses": 13 },
+  "fan": { "found": 10, "livesLost": 2, "guesses": 12 },
+  "blitzCasual": null,
+  "difficulty": 2,
+  "tags": ["science", "chemistry", "space"],
+  "audience": "curious players",
+  "summary": "Ten elements everyone knows, with a space twist: hydrogen and helium are gimmes, neon at #5 is the surprise, and the rock and body elements are the traps. Good enough for a daily, but misses show no number and it is the third element list, so run it late January at the earliest.",
+  "reasons": [
+    "Casual (guesses written before checking): hydrogen, helium, oxygen, carbon, nitrogen, iron, lithium, silicon, calcium, neon, sodium, aluminum, gold. Found 8 and lost all 5 lives on lithium, calcium, sodium, aluminium and gold. Other casual players land between 6 (one who tries gold, silver and the vitamin-label minerals) and 9 or 10 (one who remembers the crust and body lists). Crowd average about 5.9.",
+    "Fan gets 10/10 in 12 guesses and loses lives on nickel and argon. Curve: four gimmes (H, He, O, C), three you get with some thought (N, Fe, Si), and three stretches (Ne, Mg, S) that feel fair once you see them.",
+    "Fairness 3. The prompt is clear and the traps are fair ones: elements from rocks and the body, and lithium as the next light element. But every miss only says \"isn't in the top 10\", so a player who burns five lives learns nothing until the reveal. Of the three element lists, this one teaches least on a miss. Making the other elements free would not fix it: with 118 elements, a player could just type down the periodic table.",
+    "Data is sound. The table cites Croswell (1996) and the page has no citation-needed tags. The page's own Solar System table and modern solar figures give the same ten, and the next element (argon, about 0.01%) has roughly a quarter of sulfur's share, so there is no doubt about #10. Counting atoms instead of mass gives the same ten, so \"common\" against \"by mass\" traps nobody. Each fact matches its evidence.",
+    "Replay: Fe, Si, Mg and Ne work, and so do sulphur, aluminum and common misspellings. A compound offers its element and asks you to confirm. Galaxy, star, sun, water, air, the Big Bang and fictional elements are free.",
+    "The Milky Way framing is clear. The prompt says \"our galaxy, the Milky Way\", and a player who reads it as \"the universe\" gets the same ten.",
+    "Closest lists: 5 of the 10 are top-10 answers on elements-crust (Dec 7) and 5 on body-elements (Dec 26). Only helium and neon are new. It is not the weaker list, because the Earth and body elements become the traps, but it is the same format a third time. Run it at least four weeks after body-elements (Jan 23 or later) rather than Jan 14, with no other Science list within a week of it."
+  ],
+  "fixes": [
+    "Recommended, not blocking. Give the most common misses a labelled figure from the page's own \"Most abundant nuclides in the Solar System\" table. Aluminium and sodium have one stable isotope each, so aluminium-27 (58 ppm) and sodium-23 (33 ppm) are the whole element: \"0.0058% of the Solar System by mass\" and \"0.0033%\". Calcium-40 (60 ppm, about 97% of calcium) and argon-36 (77 ppm, most of the Sun's argon) can show \"about 0.006%\" and \"about 0.008%\", labelled as the Solar System figure. The topic's noFigures reason (\"the page's other tables measure the Solar System's isotopes\") misses that two of them are whole elements. Set beside sulfur's 0.044%, these tell a player who guessed calcium that they were about seven times short.",
+    "Coordinator's call (src/components/copy.ts). On noFigures lists, have the miss line say why there is no number, e.g. \"Argon isn't in the top 10 (the source ranks only ten). Lost a life.\" The ballon-dor-countries verdict asked for the same thing.",
+    "Optional. Hydrogen's fact repeats both earlier element dailies: \"water-former\" (elements-crust) and Cavendish (body-elements). Swap it for a line from the Hydrogen article about stars or the Big Bang, to suit this list.",
+    "Optional. \"nickle\", a common misspelling, says it isn't an answer for this list. On elements-crust it is corrected to Nickel. Add \"Nickle\" to Nickel's aliases here."
+  ]
+}

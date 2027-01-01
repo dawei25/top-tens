@@ -3350,6 +3350,143 @@ describe("aliases as built: what players type", () => {
       expect(read(id, guess)).toBe(want);
     });
   });
+
+  describe("coverage audit, Jan 11 lists", () => {
+    // Blind guesses, a casual player's and a fan's, on the week's candidates: each of these found nothing, said the
+    // answer isn't in the ranking, or asked "did you mean". Patched into the built files (no rebuild) and kept in
+    // intent.ts (COUNTRY_FORMS for the country names).
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    const IC = "Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle";
+    const CONAN = [
+      "Detective Conan: Black Iron Submarine", "Detective Conan: One-eyed Flashback", "Detective Conan: The Fist of Blue Sapphire",
+      "Detective Conan: The Million-dollar Pentagram",
+    ];
+    it.each([
+      // "hati" is a moon of Saturn, so it was never read as a slip of Haiti (#13): "Hati isn't in this ranking."
+      ["americas-population", "hati", "near Haiti"],
+      ["americas-population", "dominican rep", "near Dominican Republic"],
+      ["americas-population", "st barts", "near Saint Barthélemy"],
+      ["americas-population", "st barths", "near Saint Barthélemy"],
+      ["americas-population", "british honduras", "near Belize"],
+      ["life-expectancy-countries", "helvetia", "correct Switzerland"],
+      ["potato-countries", "helvetia", "near Switzerland"],
+      // f1-wins-by-country was built on Nov 8, before these forms: "aus" said Australia (#7) isn't in the ranking.
+      ["f1-wins-by-country", "aus", "correct Australia"],
+      ["f1-wins-by-country", "oz", "correct Australia"],
+      ["f1-wins-by-country", "west germany", "correct Germany"],
+      ["anime-films", "infinity castle part 1", `correct ${IC}`],
+      ["anime-films", "demon slayer infinity castle part 1", `correct ${IC}`],
+      ["anime-films", "mugen train arc", "correct Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train"],
+      ["anime-films", "chainsaw man reze arc", "near Chainsaw Man – The Movie: Reze Arc"],
+      // normalize() reads a lone "x" as 10: "spy x family" meets only an alias spelt so.
+      ["anime-films", "spy x family", "near Spy x Family Code: White"],
+      ["anime-films", "jujutsu kaisen zero", "near Jujutsu Kaisen 0"],
+      ["anime-films", "pokemon mewtwo strikes back", "near Pokémon: The First Movie"],
+      ["anime-films", "dbz", "choose Dragon Ball Z: Battle of Gods | Dragon Ball Z: Resurrection 'F'"],
+      ["anime-films", "dbs", "choose Dragon Ball Super: Broly | Dragon Ball Super: Super Hero"],
+      ["anime-films", "dbs broly", "near Dragon Ball Super: Broly"],
+      ["anime-films", "dbz battle of gods", "near Dragon Ball Z: Battle of Gods"],
+      ["anime-films", "laputa", "near Castle in the Sky"],
+      ["anime-films", "kiki", "near Kiki's Delivery Service"],
+      ["anime-films", "hotaru no haka", "near Grave of the Fireflies"],
+      ["anime-films", "nausicaa", "near Nausicaä of the Valley of the Wind"],
+      ["anime-films", "sao ordinal scale", "near Sword Art Online the Movie: Ordinal Scale"],
+      // Detective Conan's US title offers what "conan" does.
+      ["anime-films", "case closed", `choose ${CONAN.join(" | ")}`],
+      ["anime-films", "conan", `choose ${CONAN.join(" | ")}`],
+      ["universe-elements", "deuterium", "correct Hydrogen"],
+      ["universe-elements", "helium-4", "correct Helium"],
+      ["universe-elements", "carbon-12", "correct Carbon"],
+      ["universe-elements", "iron-56", "correct Iron"],
+      ["car-models", "corolla hybrid", "correct Toyota Corolla"],
+      ["car-models", "datsun sunny", "near Nissan Sunny"],
+      ["car-models", "vw bora", "near Volkswagen Jetta"],
+      ["car-models", "chevy", "choose Chevrolet Camaro | Chevrolet Corvette | Chevrolet Impala | Chevrolet Silverado"],
+      ["state-capitals", "jeff city", "near Jefferson City"],
+      ["broadway", "poto", "correct The Phantom of the Opera"],
+      ["broadway", "tlk", "correct The Lion King"],
+      ["broadway", "bom", "correct The Book of Mormon"],
+      ["broadway", "deh", "near Dear Evan Hansen"],
+      ["broadway", "42nd st", "near 42nd Street"],
+      ["broadway", "forty-second street", "near 42nd Street"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it("intent.ts keeps them for the next rebuild", () => {
+      const has = (id: string, name: string, alias: string) => INTENT[id]?.same?.[name]?.includes(alias);
+      const group = (id: string, alias: string) => INTENT[id]?.groups?.[alias]?.length;
+      const form = (country: string, alias: string) => COUNTRY_FORMS.some((f) => f[0] === country && f.includes(alias));
+      expect(form("Haiti", "Hati")).toBe(true);
+      expect(form("Dominican Republic", "Dominican Rep.")).toBe(true);
+      expect(form("Saint Barthélemy", "St. Barts")).toBe(true);
+      expect(form("Belize", "British Honduras")).toBe(true);
+      expect(form("Switzerland", "Helvetia")).toBe(true);
+      expect(has("anime-films", IC, "Infinity Castle Part 1")).toBe(true);
+      expect(has("anime-films", "Spy x Family Code: White", "Spy x Family")).toBe(true);
+      expect(has("anime-films", "Castle in the Sky", "Laputa")).toBe(true);
+      expect(group("anime-films", "Case Closed")).toBe(4);
+      expect(group("anime-films", "DBZ")).toBe(2);
+      expect(has("universe-elements", "Hydrogen", "Deuterium")).toBe(true);
+      expect(has("car-models", "Toyota Corolla", "Corolla Hybrid")).toBe(true);
+      expect(group("car-models", "Chevy")).toBe(4);
+      expect(has("state-capitals", "Jefferson City", "Jeff City")).toBe(true);
+      expect(has("broadway", "The Phantom of the Opera", "POTO")).toBe(true);
+      expect(has("broadway", "42nd Street", "Forty-Second Street")).toBe(true);
+    });
+    it.each([
+      // With the retrain (Jan 1, second): the new forms find their country on lists that don't carry them yet, to
+      // confirm; "hati" as a stored slip of Haiti.
+      ["countries-population", "helvetia", "near? Switzerland"],
+      ["countries-population", "british honduras", "near? Belize"],
+      ["countries-population", "dominican rep", "near? Dominican Republic"],
+      ["countries-population", "st barts", "near? Saint Barthélemy"],
+      ["countries-population", "hati", "near? Haiti"],
+      // What strayCountries named, each the reading the country's usual name has there.
+      ["populous-islands", "haiti", "correct Hispaniola"],
+      ["populous-islands", "hati", "correct? Hispaniola"],
+      ["populous-islands", "dominican rep", "correct? Hispaniola"],
+      ["stock-exchanges", "switzerland", "near? SIX Swiss Exchange"],
+      ["stock-exchanges", "helvetia", "near? SIX Swiss Exchange"],
+      // spain-cities' bus company is no name now.
+      ["spain-cities", "guaguas municipales", "unknown"],
+    ])("%s: %s -> %s (retrained lexicon)", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+  });
+
+  describe("list judge, spain-cities (Jan 1)", () => {
+    // Patched into the built file (no rebuild); topics.ts and the facts file keep them for the next one.
+    const built = (): Puzzle => JSON.parse(readFileSync(join(dir, "spain-cities.json"), "utf8"));
+    const topic = TOPICS.find((t) => t.id === "spain-cities")!;
+    const entry = (name: string) => [...built().answers, ...built().extras].find((e) => e.name === name);
+    it('"victoria" is Vitoria-Gasteiz (#17), not a Victoria elsewhere saying "Victoria isn\'t in Spain."', () => {
+      const r = judgeGuess("victoria", built(), new Set(), lex);
+      expect("entry" in r && r.entry.name).toBe("Vitoria-Gasteiz");
+      expect(entry("Victoria")).toBeUndefined();
+      expect(entry("City of Victoria")).toBeUndefined();
+      expect(topic.skip).toEqual(expect.arrayContaining(["Victoria", "City of Victoria"]));
+      expect(topic.aliases?.["Vitoria-Gasteiz"]).toContain("Victoria");
+    });
+    it("Las Palmas' bus company is no name of the city", () => {
+      expect(entry("Las Palmas")?.aliases).not.toContain("Guaguas Municipales");
+      expect(topic.junkAliases).toContain("Guaguas Municipales");
+    });
+    it("Las Palmas' fact says it shares the Canary Islands' capital with Santa Cruz de Tenerife", () => {
+      const facts = JSON.parse(readFileSync(join(import.meta.dirname, "facts", "spain-cities.json"), "utf8"));
+      for (const text of [entry("Las Palmas")?.fact?.text, facts["Las Palmas"].text]) {
+        expect(text).toMatch(/shared the Canary Islands' capital with Santa Cruz de Tenerife/);
+        expect(text).not.toMatch(/, capital of the Canary Islands/);
+      }
+      expect(entry("Las Palmas")?.fact?.source).toBe("https://en.wikipedia.org/wiki/Canary_Islands");
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {
