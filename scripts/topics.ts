@@ -9186,26 +9186,38 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "least-dense-countries",
-    debut: true,
+    // Free play, not a daily (list judge, Jan 1: casual about 5, too hard).
     category: "Geography",
     title: "Most sparsely populated countries",
     noun: "countries",
     prompt: "Name the 10 countries with the fewest people per km² of land",
     page: "List of countries and dependencies by population density",
-    // population-density's page from the other end, countries only: Mongolia (2.2 people per km²), then Namibia,
-    // Australia and Iceland. Botswana (#10, 5.6) is ahead of Kazakhstan (#11, 7.6); Russia (#12, 8.6) is next.
+    // population-density's page from the other end, countries only: Mongolia (2.2 people per km²), then Australia,
+    // Namibia and Iceland. Mauritania (#10, 5.0) is ahead of Kazakhstan (#11, 7.6); Russia (#12, 8.6) is next.
     // Dependencies are free: Greenland (0.26), the Falklands, Svalbard and the uninhabited islands would fill the top.
+    // The rows match the UN's 2024 estimates, except Russia's 2021 census; the caption is tagged "[as of?]".
     tables: [0],
     name: "Location",
     value: "Density",
     metric: "People per km² of land",
     unit: " per km²",
+    dataAsOf: "2024, mostly UN estimates",
     lowerIsBetter: true,
     universe: "countries",
+    // Dependencies and parts of countries by the table's own spellings, which DEPENDENCIES misses (list judge, Jan 1:
+    // each cost a life; "land" offered Åland).
     skip: [
       ...DEPENDENCIES, "World", "Svalbard", "Jan Mayen", "French Southern and Antarctic Lands", "Saba", "Sint Eustatius",
-      "United States Minor Outlying Islands",
+      "United States Minor Outlying Islands", "Saint Helena, Ascension and Tristan da Cunha", "Åland", "Cocos Islands",
+      "Easter Island", "Akrotiri and Dhekelia", "Saint Barthélemy",
     ],
+    // Density cells the page didn't recompute (list judge, Jan 1): each is the row's own population over its land area,
+    // Canada's on its article's land area (the row's 9,984,670 km² counts its lakes).
+    overrides: {
+      Namibia: { value: "3.7", source: "the row's 3,030,131 people over 823,290 km²" },
+      Botswana: { value: "4.4", source: "the row's 2,521,139 people over 566,730 km²" },
+      Canada: { value: "4.4", source: "the row's 39,742,430 people over 9,093,507 km² of land (Canada's article)" },
+    },
     junkAliases: [
       "France–Monaco border", "Monaco–France border", "Fort-Hercule", "Monegasque culture", "Monegasque geography",
       "HUB in a Singapore context", "Vatican City culture", "Vatican City cuisine", "Vatican citizenship",

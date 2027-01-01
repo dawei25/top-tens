@@ -3683,14 +3683,26 @@ describe("aliases as built: what players type", () => {
         expect(entry("oldest-populations", d), d).toBeUndefined();
       }
     });
-    it("least-dense-countries: fewest people per km², Botswana #10 over Kazakhstan #11; dependencies are free", () => {
-      expect(built("least-dense-countries").lowerIsBetter).toBe(true);
+    it("least-dense-countries: fewest people per km², Mauritania #10 over Kazakhstan #11; dependencies are free", () => {
+      const p = built("least-dense-countries");
+      expect(p.lowerIsBetter).toBe(true);
+      expect(p.debut).toBeUndefined();
+      expect(p.source?.dataAsOf).toMatch(/2024/);
       expect(entry("least-dense-countries", "Mongolia")).toMatchObject({ rank: 1, value: "2.2 per km²" });
-      expect(entry("least-dense-countries", "Botswana")).toMatchObject({ rank: 10, value: "5.6 per km²" });
+      // Density cells the page didn't recompute (list judge, Jan 1): Namibia showed 3.3, Botswana 5.6, Canada 4.5.
+      expect(entry("least-dense-countries", "Namibia")?.value).toBe("3.7 per km²");
+      expect(entry("least-dense-countries", "Botswana")?.value).toBe("4.4 per km²");
+      expect(entry("least-dense-countries", "Canada")?.value).toBe("4.4 per km²");
+      expect(entry("least-dense-countries", "Mauritania")).toMatchObject({ rank: 10, value: "5.0 per km²" });
       expect(entry("least-dense-countries", "Kazakhstan")).toMatchObject({ rank: 11, value: "7.6 per km²" });
-      for (const d of ["Greenland", "Falkland Islands", "Western Sahara", "United States Minor Outlying Islands"]) {
+      for (const d of [
+        "Greenland", "Falkland Islands", "Western Sahara", "United States Minor Outlying Islands",
+        "Saint Helena, Ascension and Tristan da Cunha", "Åland", "Cocos Islands", "Easter Island", "Akrotiri and Dhekelia",
+        "Saint Barthélemy",
+      ]) {
         expect(entry("least-dense-countries", d), d).toBeUndefined();
       }
+      for (const c of ["Suriname", "Guyana"]) expect(entry("least-dense-countries", c)?.fact?.text, c).toMatch(/South America/);
     });
     it.each([
       ["population-2100", "drc", "correct Democratic Republic of the Congo"],
