@@ -8866,6 +8866,1189 @@
    ],
    "easy": false,
    "verified": true
+  },
+  {
+   "id": "average-adult-weight",
+   "kind": "body",
+   "question": "How much does the average adult in the world weigh?",
+   "unit": "kilograms",
+   "answer": 62,
+   "definition": "adults, a 2012 study",
+   "fact": "North American adults averaged 80.7 kg and Asian adults 57.7 kg.",
+   "source": {
+    "title": "Human body weight",
+    "url": "https://en.wikipedia.org/wiki/Human_body_weight"
+   },
+   "easy": true
+  },
+  {
+   "id": "shortest-adult",
+   "kind": "body",
+   "question": "How tall was Chandra Bahadur Dangi, the shortest adult ever recorded?",
+   "unit": "centimetres",
+   "answer": 54.6,
+   "fact": "Three of his five brothers were also under 1.22 m tall, while his sisters were of average height.",
+   "source": {
+    "title": "Chandra Bahadur Dangi",
+    "url": "https://en.wikipedia.org/wiki/Chandra_Bahadur_Dangi"
+   },
+   "easy": false
+  },
+  {
+   "id": "longest-hiccups",
+   "kind": "body",
+   "question": "How long did the longest attack of hiccups on record last?",
+   "unit": "years",
+   "answer": 68,
+   "fact": "Charles Osborne of the US hiccupped an estimated 430 million times before it stopped.",
+   "source": {
+    "title": "Hiccup",
+    "url": "https://en.wikipedia.org/wiki/Hiccup"
+   },
+   "easy": false
+  },
+  {
+   "id": "births-per-year",
+   "kind": "places",
+   "question": "How many babies are born in the world each year?",
+   "unit": "million babies",
+   "answer": 132,
+   "definition": "2024",
+   "fact": "About 63 million people die each year, so births still outnumber deaths about two to one.",
+   "source": {
+    "title": "World population",
+    "url": "https://en.wikipedia.org/wiki/World_population"
+   },
+   "easy": false
+  },
+  {
+   "id": "paris-city-population",
+   "kind": "places",
+   "question": "What is the population of the City of Paris?",
+   "unit": "million people",
+   "answer": 2.10265,
+   "definition": "within its city limits, 2023",
+   "fact": "The city lost about five percent of its people in the ten years to 2023, which its mayor welcomed as room for green spaces.",
+   "source": {
+    "title": "Paris",
+    "url": "https://en.wikipedia.org/wiki/Paris"
+   },
+   "easy": false
+  },
+  {
+   "id": "marathon-world-record",
+   "kind": "sports",
+   "question": "What is the men's marathon world record time?",
+   "unit": "minutes",
+   "answer": 120.58,
+   "fact": "Kelvin Kiptum ran it at the Chicago Marathon in October 2023, just 35 seconds outside two hours.",
+   "source": {
+    "title": "Marathon world record progression",
+    "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression"
+   },
+   "easy": true
+  },
+  {
+   "id": "javelin-world-record",
+   "kind": "sports",
+   "question": "How far is the men's javelin world record?",
+   "unit": "metres",
+   "answer": 98.48,
+   "fact": "Jan Železný's throw has stood for three decades; the javelin was redesigned after Uwe Hohn threw the old one 104.80 m.",
+   "source": {
+    "title": "Javelin throw",
+    "url": "https://en.wikipedia.org/wiki/Javelin_throw"
+   },
+   "easy": false
+  },
+  {
+   "id": "rubiks-cube-stickers",
+   "kind": "culture",
+   "question": "How many stickers cover a classic Rubik's Cube?",
+   "unit": "stickers",
+   "answer": 54,
+   "fact": "Each of its six faces has nine, in white, red, blue, orange, green and yellow.",
+   "source": {
+    "title": "Rubik's Cube",
+    "url": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
+   },
+   "easy": true
+  },
+  {
+   "id": "tetris-shapes",
+   "kind": "culture",
+   "question": "How many shapes of falling block does Tetris have?",
+   "unit": "shapes",
+   "answer": 7,
+   "fact": "Each is made of four squares and named after the letter it looks most like, such as I, O and T.",
+   "source": {
+    "title": "Tetromino",
+    "url": "https://en.wikipedia.org/wiki/Tetromino"
+   },
+   "easy": true
+  },
+  {
+   "id": "france-tourists",
+   "kind": "lists",
+   "question": "How many tourists from abroad visited France in 2024?",
+   "unit": "million tourists",
+   "answer": 102,
+   "fact": "That made France the most visited country in the world, ahead of Spain with 93.8 million.",
+   "source": {
+    "title": "World Tourism rankings",
+    "url": "https://en.wikipedia.org/wiki/World_Tourism_rankings"
+   },
+   "easy": false
+  },
+  {
+   "id": "finland-coffee",
+   "kind": "food",
+   "question": "How much coffee does the average Finn get through in a year?",
+   "unit": "kilograms",
+   "answer": 12,
+   "fact": "Finns drink the most coffee per person in the world, ahead of Norway with 9.9 kg.",
+   "source": {
+    "title": "Coffee",
+    "url": "https://en.wikipedia.org/wiki/Coffee"
+   },
+   "easy": false
+  },
+  {
+   "id": "dog-lifespan",
+   "kind": "animals",
+   "question": "How long does a typical dog live?",
+   "unit": "years",
+   "answer": 12.7,
+   "definition": "median lifespan",
+   "fact": "It varies widely by breed, and obese dogs live about a year and a half less than dogs of a healthy weight.",
+   "source": {
+    "title": "Dog",
+    "url": "https://en.wikipedia.org/wiki/Dog"
+   },
+   "easy": true
+  },
+  {
+   "id": "first-pokemon-count",
+   "kind": "culture",
+   "question": "How many species could you catch in Pokémon Red and Blue, the first games?",
+   "unit": "species",
+   "answer": 151,
+   "fact": "To catch them all, players had to trade with the other version over a Game Link Cable.",
+   "source": {
+    "title": "Pokémon Red and Blue",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red_and_Blue"
+   },
+   "easy": true
+  },
+  {
+   "id": "vw-beetles-built",
+   "kind": "everyday",
+   "question": "How many of the original Volkswagen Beetles were built?",
+   "unit": "million cars",
+   "answer": 21.529464,
+   "fact": "Its production ran for 65 years, the longest of any single generation of car.",
+   "source": {
+    "title": "Volkswagen Beetle",
+    "url": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-hard-drive",
+   "kind": "science",
+   "question": "How many megabytes could the first computer hard disk drive store?",
+   "unit": "megabytes",
+   "answer": 3.75,
+   "fact": "IBM's 350 stored it on fifty spinning disks, each 61 cm across.",
+   "source": {
+    "title": "IBM 350",
+    "url": "https://en.wikipedia.org/wiki/IBM_350"
+   },
+   "easy": false
+  },
+  {
+   "id": "siberia-population",
+   "kind": "places",
+   "question": "How many people live in Siberia?",
+   "unit": "million people",
+   "answer": 36.8,
+   "fact": "Siberia covers about three quarters of Russia, but only about a quarter of Russia's people live there.",
+   "source": {
+    "title": "Siberia",
+    "url": "https://en.wikipedia.org/wiki/Siberia"
+   },
+   "easy": false
+  },
+  {
+   "id": "us-tornadoes",
+   "kind": "nature",
+   "question": "How many tornadoes does the United States get in a typical year?",
+   "unit": "tornadoes",
+   "answer": 1200,
+   "fact": "That's the most of any country by far, with Canada a distant second.",
+   "source": {
+    "title": "Tornado",
+    "url": "https://en.wikipedia.org/wiki/Tornado"
+   },
+   "easy": false
+  },
+  {
+   "id": "speed-skiing-record",
+   "kind": "sports",
+   "question": "How fast has anyone gone on skis?",
+   "unit": "kilometres per hour",
+   "answer": 255.5,
+   "fact": "Simon Billy of France set the speed skiing record in 2023; the first official record was 143 km/h.",
+   "source": {
+    "title": "Speed skiing",
+    "url": "https://en.wikipedia.org/wiki/Speed_skiing"
+   },
+   "easy": false
+  },
+  {
+   "id": "fastest-cricket-ball",
+   "kind": "sports",
+   "question": "How fast is the fastest ball ever bowled in international cricket?",
+   "unit": "kilometres per hour",
+   "answer": 161.3,
+   "fact": "Pakistan's Shoaib Akhtar bowled it, and only three bowlers have ever passed 100 miles per hour.",
+   "source": {
+    "title": "Shoaib Akhtar",
+    "url": "https://en.wikipedia.org/wiki/Shoaib_Akhtar"
+   },
+   "easy": false
+  },
+  {
+   "id": "swiss-chocolate",
+   "kind": "food",
+   "question": "How much chocolate does the average Swiss person eat in a year?",
+   "unit": "kilograms",
+   "answer": 11.6,
+   "fact": "That's the most in the world, up from about 1 kg a year at the start of the 20th century.",
+   "source": {
+    "title": "Swiss chocolate",
+    "url": "https://en.wikipedia.org/wiki/Swiss_chocolate"
+   },
+   "easy": false
+  },
+  {
+   "id": "nyc-subway-stations",
+   "kind": "places",
+   "question": "How many stations does the New York City Subway have?",
+   "unit": "stations",
+   "answer": 472,
+   "fact": "That's among the most of any metro, though it is 423 if linked stations count as one.",
+   "source": {
+    "title": "New York City Subway",
+    "url": "https://en.wikipedia.org/wiki/New_York_City_Subway"
+   },
+   "easy": false
+  },
+  {
+   "id": "biggest-cruise-ship",
+   "kind": "everyday",
+   "question": "How many passengers can Icon of the Seas, the biggest cruise ship, carry?",
+   "unit": "passengers",
+   "answer": 7600,
+   "definition": "at maximum capacity",
+   "fact": "It has 20 decks and seven swimming pools, and a crew of 2,350 looks after them.",
+   "source": {
+    "title": "Icon of the Seas",
+    "url": "https://en.wikipedia.org/wiki/Icon_of_the_Seas"
+   },
+   "easy": false
+  },
+  {
+   "id": "uk-lotto-odds",
+   "kind": "everyday",
+   "question": "How many tickets would it take to be sure of the UK Lotto jackpot?",
+   "unit": "million tickets",
+   "answer": 45.057474,
+   "definition": "one line of numbers each",
+   "fact": "The odds of a jackpot are 1 in 45,057,474, and EuroMillions is about three times longer, at 1 in 139,838,160.",
+   "source": {
+    "title": "National Lottery (United Kingdom)",
+    "url": "https://en.wikipedia.org/wiki/National_Lottery_(United_Kingdom)"
+   },
+   "easy": false
+  },
+  {
+   "id": "lactose-intolerance-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of adults worldwide have trouble digesting milk sugar?",
+   "unit": "percent",
+   "answer": 65,
+   "fact": "Most mammals lose the ability after weaning, and among people of East Asian descent the share is about 90%.",
+   "source": {
+    "title": "Lactose intolerance",
+    "url": "https://en.wikipedia.org/wiki/Lactose_intolerance"
+   },
+   "easy": false
+  },
+  {
+   "id": "letter-e-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of the letters in English text are the letter E?",
+   "unit": "percent",
+   "answer": 12.7,
+   "fact": "E is the most common letter, and the eight most common letters make up about 65% of all letters used.",
+   "source": {
+    "title": "Letter frequency",
+    "url": "https://en.wikipedia.org/wiki/Letter_frequency"
+   },
+   "easy": false
+  },
+  {
+   "id": "madagascar-vanilla-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's vanilla does Madagascar grow?",
+   "unit": "percent",
+   "answer": 42,
+   "definition": "2023",
+   "fact": "Indonesia grows a quarter, and the whole world's harvest was just 7,433 tonnes of raw vanilla.",
+   "source": {
+    "title": "Vanilla",
+    "url": "https://en.wikipedia.org/wiki/Vanilla"
+   },
+   "easy": false
+  },
+  {
+   "id": "turkey-hazelnut-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's hazelnuts does Turkey grow?",
+   "unit": "percent",
+   "answer": 57.7,
+   "definition": "2023",
+   "fact": "Italy and the United States are the next biggest growers, out of 1.13 million tonnes in all.",
+   "source": {
+    "title": "Hazelnut",
+    "url": "https://en.wikipedia.org/wiki/Hazelnut"
+   },
+   "easy": false
+  },
+  {
+   "id": "spain-olive-oil-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's olive oil comes from Spain?",
+   "unit": "percent",
+   "answer": 52,
+   "definition": "2023",
+   "fact": "Three quarters of Spain's olive oil comes from Andalusia, and Jaén province alone makes 70% of it.",
+   "source": {
+    "title": "Olive oil",
+    "url": "https://en.wikipedia.org/wiki/Olive_oil"
+   },
+   "easy": false
+  },
+  {
+   "id": "coal-electricity-share",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the world's electricity was made from coal in 2024?",
+   "unit": "percent",
+   "answer": 34,
+   "fact": "Gas came next with 22%, and wind and solar together made 15%.",
+   "source": {
+    "title": "Electricity generation",
+    "url": "https://en.wikipedia.org/wiki/Electricity_generation"
+   },
+   "easy": false
+  },
+  {
+   "id": "bat-share-of-mammals",
+   "kind": "animals",
+   "round": "percent",
+   "question": "What share of all mammal species are bats?",
+   "unit": "percent",
+   "answer": 20,
+   "fact": "Only rodents are a bigger group of mammals, and well over a thousand species of bat are known.",
+   "source": {
+    "title": "Bat",
+    "url": "https://en.wikipedia.org/wiki/Bat"
+   },
+   "easy": false
+  },
+  {
+   "id": "gold-jewellery-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "How much of the world's newly mined gold goes into jewellery?",
+   "unit": "percent",
+   "answer": 50,
+   "fact": "About 40% goes into investment and only about 10% into industry.",
+   "source": {
+    "title": "Gold",
+    "url": "https://en.wikipedia.org/wiki/Gold"
+   },
+   "easy": false
+  },
+  {
+   "id": "sea-trade-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "How much of international trade is carried by sea?",
+   "unit": "percent",
+   "answer": 80,
+   "fact": "That's the UN trade body's figure for 2020, and ships make 2% to 3% of the world's greenhouse gas emissions.",
+   "source": {
+    "title": "Maritime transport",
+    "url": "https://en.wikipedia.org/wiki/Maritime_transport"
+   },
+   "easy": false
+  },
+  {
+   "id": "cavendish-banana-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's bananas are Cavendish, the supermarket kind?",
+   "unit": "percent",
+   "answer": 47,
+   "definition": "at the turn of the century",
+   "fact": "It makes up about 99% of the bananas exported to rich countries, and Panama disease could wipe it out.",
+   "source": {
+    "title": "Cavendish banana",
+    "url": "https://en.wikipedia.org/wiki/Cavendish_banana"
+   },
+   "easy": false
+  },
+  {
+   "id": "mantle-volume-share",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the Earth's volume is its mantle, the rock between crust and core?",
+   "unit": "percent",
+   "answer": 84,
+   "fact": "The mantle is about 2,900 km thick and holds 67% of Earth's mass.",
+   "source": {
+    "title": "Mantle (geology)",
+    "url": "https://en.wikipedia.org/wiki/Mantle_(geology)"
+   },
+   "easy": false
+  },
+  {
+   "id": "antarctic-fresh-water-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "How much of all the fresh water on Earth is in the Antarctic ice sheet?",
+   "unit": "percent",
+   "answer": 61,
+   "fact": "The ice covers 98% of the continent and is over 2 km thick on average.",
+   "source": {
+    "title": "Antarctic ice sheet",
+    "url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
+   },
+   "easy": false
+  },
+  {
+   "id": "flew-in-2018-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "What share of the world's people took a flight in 2018?",
+   "unit": "percent",
+   "answer": 11,
+   "fact": "By the same estimate, no more than 4% of people flew abroad.",
+   "source": {
+    "title": "Aviation",
+    "url": "https://en.wikipedia.org/wiki/Aviation"
+   },
+   "easy": false
+  },
+  {
+   "id": "battle-of-hastings",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the Battle of Hastings fought?",
+   "unit": "year",
+   "answer": 1066,
+   "fact": "William of Normandy's victory over King Harold began the Norman Conquest of England.",
+   "source": {
+    "title": "Battle of Hastings",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
+   },
+   "easy": false
+  },
+  {
+   "id": "magna-carta-sealed",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did King John seal Magna Carta?",
+   "unit": "year",
+   "answer": 1215,
+   "fact": "He sealed it at Runnymede to make peace with rebel barons, but neither side stood by it.",
+   "source": {
+    "title": "Magna Carta",
+    "url": "https://en.wikipedia.org/wiki/Magna_Carta"
+   },
+   "easy": false
+  },
+  {
+   "id": "columbus-reaches-americas",
+   "kind": "places",
+   "round": "year",
+   "question": "When did Christopher Columbus first sail to the Americas?",
+   "unit": "year",
+   "answer": 1492,
+   "fact": "He was looking for a westward route to Asia, which is why the Caribbean islands are still called the West Indies.",
+   "source": {
+    "title": "Voyages of Christopher Columbus",
+    "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+   },
+   "easy": true
+  },
+  {
+   "id": "michelangelo-david-unveiled",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was Michelangelo's statue of David unveiled in Florence?",
+   "unit": "year",
+   "answer": 1504,
+   "fact": "He carved the 5.17 m marble figure in about three years, the first colossal marble statue since ancient times.",
+   "source": {
+    "title": "David (Michelangelo)",
+    "url": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+   },
+   "easy": false
+  },
+  {
+   "id": "shakespeare-dies",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did William Shakespeare die?",
+   "unit": "year",
+   "answer": 1616,
+   "fact": "He died in Stratford-upon-Avon, where he was born, on 23 April, the date traditionally kept as his birthday.",
+   "source": {
+    "title": "William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+   },
+   "easy": false
+  },
+  {
+   "id": "mayflower-voyage",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did the Mayflower carry the Pilgrims to America?",
+   "unit": "year",
+   "answer": 1620,
+   "fact": "The Pilgrims landed at Cape Cod in November, and only about half of them survived the first winter.",
+   "source": {
+    "title": "Mayflower",
+    "url": "https://en.wikipedia.org/wiki/Mayflower"
+   },
+   "easy": false
+  },
+  {
+   "id": "great-fire-of-london",
+   "kind": "places",
+   "round": "year",
+   "question": "When did the Great Fire of London happen?",
+   "unit": "year",
+   "answer": 1666,
+   "fact": "It started in a bakery in Pudding Lane and burned for four days, gutting the medieval City inside the old Roman wall.",
+   "source": {
+    "title": "Great Fire of London",
+    "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+   },
+   "easy": false
+  },
+  {
+   "id": "newton-principia",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Isaac Newton publish the Principia, with his laws of motion and gravity?",
+   "unit": "year",
+   "answer": 1687,
+   "fact": "The book also used his law of universal gravitation to explain the tides and the paths of comets.",
+   "source": {
+    "title": "Philosophiæ Naturalis Principia Mathematica",
+    "url": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
+   },
+   "easy": false
+  },
+  {
+   "id": "cook-reaches-australia",
+   "kind": "places",
+   "round": "year",
+   "question": "When did James Cook's expedition reach the east coast of Australia?",
+   "unit": "year",
+   "answer": 1770,
+   "fact": "His crew were the first known Europeans there, after six months charting the coast of New Zealand.",
+   "source": {
+    "title": "First voyage of James Cook",
+    "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"
+   },
+   "easy": false
+  },
+  {
+   "id": "boston-tea-party",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did the Boston Tea Party take place?",
+   "unit": "year",
+   "answer": 1773,
+   "fact": "The protest against a British tax on tea helped lead to the American Revolutionary War, which broke out sixteen months later.",
+   "source": {
+    "title": "Boston Tea Party",
+    "url": "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+   },
+   "easy": false
+  },
+  {
+   "id": "us-declaration-of-independence",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the US Declaration of Independence adopted?",
+   "unit": "year",
+   "answer": 1776,
+   "fact": "Congress adopted it on 4 July in Philadelphia, the day Americans still celebrate.",
+   "source": {
+    "title": "United States Declaration of Independence",
+    "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+   },
+   "easy": true
+  },
+  {
+   "id": "storming-of-the-bastille",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did revolutionaries storm the Bastille in Paris?",
+   "unit": "year",
+   "answer": 1789,
+   "fact": "The French still mark the day, 14 July, as their national holiday.",
+   "source": {
+    "title": "Storming of the Bastille",
+    "url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"
+   },
+   "easy": false
+  },
+  {
+   "id": "pride-and-prejudice-published",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was Jane Austen's Pride and Prejudice published?",
+   "unit": "year",
+   "answer": 1813,
+   "fact": "She wrote its first draft, called First Impressions, at 21, and sold the rights for £110.",
+   "source": {
+    "title": "Pride and Prejudice",
+    "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+   },
+   "easy": false
+  },
+  {
+   "id": "battle-of-waterloo",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the Battle of Waterloo fought?",
+   "unit": "year",
+   "answer": 1815,
+   "fact": "It was Napoleon's last battle, lost to armies led by Wellington and the Prussian Blücher.",
+   "source": {
+    "title": "Battle of Waterloo",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "easy": false
+  },
+  {
+   "id": "great-exhibition",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the Great Exhibition, the first world's fair, held in London?",
+   "unit": "year",
+   "answer": 1851,
+   "fact": "Darwin, Dickens and Karl Marx all visited, and it showed off the first public flush toilets.",
+   "source": {
+    "title": "Great Exhibition",
+    "url": "https://en.wikipedia.org/wiki/Great_Exhibition"
+   },
+   "easy": false
+  },
+  {
+   "id": "alaska-purchase",
+   "kind": "places",
+   "round": "year",
+   "question": "When did the United States buy Alaska from Russia?",
+   "unit": "year",
+   "answer": 1867,
+   "fact": "It paid $7.22 million, about $136 million in today's money.",
+   "source": {
+    "title": "Alaska Purchase",
+    "url": "https://en.wikipedia.org/wiki/Alaska_Purchase"
+   },
+   "easy": false
+  },
+  {
+   "id": "first-sherlock-holmes-story",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did Sherlock Holmes first appear in print?",
+   "unit": "year",
+   "answer": 1887,
+   "fact": "Arthur Conan Doyle introduced Holmes and Dr Watson in the novel A Study in Scarlet.",
+   "source": {
+    "title": "A Study in Scarlet",
+    "url": "https://en.wikipedia.org/wiki/A_Study_in_Scarlet"
+   },
+   "easy": false
+  },
+  {
+   "id": "new-zealand-women-vote",
+   "kind": "places",
+   "round": "year",
+   "question": "When did New Zealand become the first country to give all women the vote?",
+   "unit": "year",
+   "answer": 1893,
+   "fact": "Kate Sheppard led the campaign, and women voted for the first time in that November's election.",
+   "source": {
+    "title": "Women's suffrage in New Zealand",
+    "url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Zealand"
+   },
+   "easy": false
+  },
+  {
+   "id": "dracula-published",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was Bram Stoker's Dracula published?",
+   "unit": "year",
+   "answer": 1897,
+   "fact": "The story is told entirely through letters, diary entries and newspaper articles.",
+   "source": {
+    "title": "Dracula",
+    "url": "https://en.wikipedia.org/wiki/Dracula"
+   },
+   "easy": false
+  },
+  {
+   "id": "san-francisco-earthquake",
+   "kind": "nature",
+   "round": "year",
+   "question": "When did the great San Francisco earthquake strike?",
+   "unit": "year",
+   "answer": 1906,
+   "fact": "The magnitude 7.9 quake shook the coast from Eureka in the north to the Salinas Valley in the south.",
+   "source": {
+    "title": "1906 San Francisco earthquake",
+    "url": "https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake"
+   },
+   "easy": false
+  },
+  {
+   "id": "bleriot-channel-flight",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Louis Blériot make the first flight across the English Channel?",
+   "unit": "year",
+   "answer": 1909,
+   "fact": "The flight won him a prize offered by the Daily Mail newspaper and made him world-famous.",
+   "source": {
+    "title": "Louis Blériot",
+    "url": "https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot"
+   },
+   "easy": false
+  },
+  {
+   "id": "world-war-one-begins",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did World War I begin?",
+   "unit": "year",
+   "answer": 1914,
+   "fact": "It followed the assassination of Franz Ferdinand, heir to the throne of Austria-Hungary.",
+   "source": {
+    "title": "World War I",
+    "url": "https://en.wikipedia.org/wiki/World_War_I"
+   },
+   "easy": true
+  },
+  {
+   "id": "great-gatsby-published",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was F. Scott Fitzgerald's The Great Gatsby published?",
+   "unit": "year",
+   "answer": 1925,
+   "fact": "The novel is set in the Jazz Age on Long Island, near New York City.",
+   "source": {
+    "title": "The Great Gatsby",
+    "url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
+   },
+   "easy": false
+  },
+  {
+   "id": "sydney-harbour-bridge-opens",
+   "kind": "landmarks",
+   "round": "year",
+   "question": "When did the Sydney Harbour Bridge open?",
+   "unit": "year",
+   "answer": 1932,
+   "fact": "Nicknamed the Coathanger, it was designed and built by Dorman Long of Middlesbrough, in England.",
+   "source": {
+    "title": "Sydney Harbour Bridge",
+    "url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+   },
+   "easy": false
+  },
+  {
+   "id": "monopoly-first-sold",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did Parker Brothers first sell Monopoly?",
+   "unit": "year",
+   "answer": 1935,
+   "fact": "The original board used the streets of Atlantic City, New Jersey.",
+   "source": {
+    "title": "Monopoly (game)",
+    "url": "https://en.wikipedia.org/wiki/Monopoly_(game)"
+   },
+   "easy": false
+  },
+  {
+   "id": "wizard-of-oz-film",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did the film The Wizard of Oz, starring Judy Garland, come out?",
+   "unit": "year",
+   "answer": 1939,
+   "fact": "It was celebrated for its early Technicolor, yet it made no profit until it was re-released a decade later.",
+   "source": {
+    "title": "The Wizard of Oz (1939 film)",
+    "url": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz_(1939_film)"
+   },
+   "easy": false
+  },
+  {
+   "id": "world-war-two-ends",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did World War II end?",
+   "unit": "year",
+   "answer": 1945,
+   "fact": "Nearly all of the world's countries were drawn into it over six years of fighting.",
+   "source": {
+    "title": "World War II",
+    "url": "https://en.wikipedia.org/wiki/World_War_II"
+   },
+   "easy": true
+  },
+  {
+   "id": "transistor-invented",
+   "kind": "science",
+   "round": "year",
+   "question": "When was the transistor, the switch at the heart of every computer chip, invented?",
+   "unit": "year",
+   "answer": 1947,
+   "fact": "Bardeen, Brattain and Shockley built the first working one at Bell Labs and shared a Nobel Prize for it.",
+   "source": {
+    "title": "Transistor",
+    "url": "https://en.wikipedia.org/wiki/Transistor"
+   },
+   "easy": false
+  },
+  {
+   "id": "spider-man-debut",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did Spider-Man first appear in a comic book?",
+   "unit": "year",
+   "answer": 1962,
+   "fact": "Stan Lee and Steve Ditko created him for the comic Amazing Fantasy #15.",
+   "source": {
+    "title": "Spider-Man",
+    "url": "https://en.wikipedia.org/wiki/Spider-Man"
+   },
+   "easy": false
+  },
+  {
+   "id": "england-win-world-cup",
+   "kind": "sports",
+   "round": "year",
+   "question": "When did England win the men's football World Cup?",
+   "unit": "year",
+   "answer": 1966,
+   "fact": "Geoff Hurst scored a hat-trick as England beat West Germany 4-2 after extra time, at home.",
+   "source": {
+    "title": "1966 FIFA World Cup",
+    "url": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup"
+   },
+   "easy": false
+  },
+  {
+   "id": "titanic-wreck-found",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the wreck of the Titanic found?",
+   "unit": "year",
+   "answer": 1985,
+   "fact": "It lies about 3,800 m down off Newfoundland, broken into two main pieces.",
+   "source": {
+    "title": "Wreck of the Titanic",
+    "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"
+   },
+   "easy": false
+  },
+  {
+   "id": "fall-of-constantinople",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did the Ottomans capture Constantinople, today's Istanbul?",
+   "unit": "year",
+   "answer": 1453,
+   "fact": "Sultan Mehmed II took the city after a 53-day siege and made it his capital.",
+   "source": {
+    "title": "Fall of Constantinople",
+    "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+   },
+   "easy": false
+  },
+  {
+   "id": "name-country-as-many-people-as-munich",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 2275000,
+   "question": "Name a country with about as many people as Munich",
+   "definition": "Munich's whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Munich's figure on cities-population (2,275,000). Best answers Albania, Moldova, Slovenia, Gambia; try Slovenia, Latvia, North Macedonia, Lithuania, Jamaica. Nearest list question: as many people as Hawaii, 1.59x. Fixture list has exactly 3 good answers."
+  },
+  {
+   "id": "name-country-as-many-people-as-pennsylvania",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 13059432,
+   "question": "Name a country with about as many people as Pennsylvania",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Pennsylvania's figure on us-states-population. Best answers Benin, Burundi, Tunisia, Belgium; try Belgium, Cuba, Bolivia, Greece, Sweden, Portugal, Czechia. Nearest: about 10 million people, 1.31x."
+  },
+  {
+   "id": "name-country-as-many-people-as-moscow",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 19100000,
+   "question": "Name a country with about as many people as Moscow",
+   "definition": "Moscow's whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Moscow's figure on cities-population (19,100,000). Best answers Romania, Senegal, Guatemala, Ecuador; try Netherlands, Chile, Kazakhstan, Romania, Syria. Nearest: as many people as Australia, 1.46x. City as Zimbabwe (16.2M) is 1.18x: check the two don't read as mirrors."
+  },
+  {
+   "id": "name-country-as-many-people-as-south-africa",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 63522380,
+   "question": "Name a country with about as many people as South Africa",
+   "except": [
+    "South Africa"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Best answers Italy, France, United Kingdom, Tanzania. Nearest: as many people as Germany, 1.31x, one best answer shared (check it reads as a new question)."
+  },
+  {
+   "id": "name-us-state-as-many-people-as-luxembourg",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 690959,
+   "question": "Name a US state with about as many people as Luxembourg",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Luxembourg's figure on countries-population. Five good answers: Alaska, Vermont, North Dakota, Wyoming, South Dakota. Nearest: about 1 million people, 1.45x."
+  },
+  {
+   "id": "name-us-state-as-many-people-as-lisbon",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 2650000,
+   "question": "Name a US state with about as many people as Lisbon",
+   "definition": "Lisbon's whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Lisbon's figure on cities-population (2,650,000). Best answers Mississippi, Kansas, Arkansas, Iowa. Nearest: as many people as Rome, 1.30x, one best answer shared; as Copenhagen 1.45x."
+  },
+  {
+   "id": "name-us-state-as-many-people-as-denmark",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 6038638,
+   "question": "Name a US state with about as many people as Denmark",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Denmark's figure on countries-population. Best answers Colorado, Wisconsin, Minnesota, Maryland. Sits between about 5 million (1.21x) and as Hong Kong (1.24x), no best answer shared."
+  },
+  {
+   "id": "name-us-state-as-big-as-belgium",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-area",
+   "target": 30528,
+   "question": "Name a US state with about the same area as Belgium",
+   "definition": "total area, lakes and coastal water included",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Belgium's figure on countries-area. Best answers Maryland, Hawaii, Massachusetts, Vermont. Nearest: as big as Wales, 1.44x, two best answers shared."
+  },
+  {
+   "id": "name-us-state-as-big-as-italy",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-area",
+   "target": 302068,
+   "question": "Name a US state with about the same area as Italy",
+   "definition": "total area, lakes and coastal water included",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Italy's figure on countries-area. Best answers Arizona, New Mexico, Nevada, Colorado. Close to as big as Germany (1.18x, two best answers shared) and as the UK (1.23x): judge whether it reads as new. A country question with Italy's area exists too."
+  },
+  {
+   "id": "name-country-as-dense-as-france",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 122,
+   "question": "Name a country about as densely populated as France",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "France"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Best answers Sierra Leone, Azerbaijan, Poland, Ethiopia; try Poland, Turkey, Portugal, Austria, Hungary, Egypt. Between about 100 per km2 (1.22x) and as dense as China (1.24x)."
+  },
+  {
+   "id": "name-country-as-dense-as-germany",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 242,
+   "question": "Name a country about as densely populated as Germany",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Germany"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Best answers São Tomé and Príncipe, Dominican Republic, Uganda, Liechtenstein; try the UK, Italy, Switzerland, Nigeria, Pakistan, North Korea. Between as dense as Italy (1.20x) and about 300 per km2 (1.24x)."
+  },
+  {
+   "id": "name-country-as-dense-as-brazil",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 25,
+   "question": "Name a country about as densely populated as Brazil",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Brazil"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Best answers Sweden, Sudan, Peru, Chile; try New Zealand, Finland, Algeria, Sweden. Between about 30 per km2 (1.20x) and as dense as Argentina (1.47x)."
+  },
+  {
+   "id": "name-country-as-dense-as-colombia",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 48,
+   "question": "Name a country about as densely populated as Colombia",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Colombia"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Best answers DR Congo, Montenegro, Djibouti, Lithuania; try South Africa, Iran, Morocco, the US. Between as dense as the US (1.30x) and as Mexico (1.40x)."
+  },
+  {
+   "id": "name-country-as-dense-as-greece",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 78,
+   "question": "Name a country about as densely populated as Greece",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Greece"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Best answers Guinea-Bissau, Samoa, Tunisia, Tanzania; try Ireland, Spain, Cuba, Kenya. 1.16x from as dense as Mexico (no best answer shared) and 1.28x from about 100 per km2: judge whether it reads as new."
+  },
+  {
+   "id": "name-city-as-many-people-as-oregon",
+   "kind": "places",
+   "round": "name",
+   "list": "cities-population",
+   "target": 4273586,
+   "question": "Name a city with about as many people as Oregon",
+   "definition": "its whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Oregon's figure on us-states-population. Best answers Medan, Lucknow, Faisalabad, Dakar; try Berlin, Sydney, Barcelona, Montreal, Seattle, Naples, Athens. Nearest: as many people as New Zealand, 1.25x. Fixture list has 4 good answers."
+  },
+  {
+   "id": "name-city-as-many-people-as-florida",
+   "kind": "places",
+   "round": "name",
+   "list": "cities-population",
+   "target": 23462518,
+   "question": "Name a city with about as many people as Florida",
+   "definition": "its whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Florida's figure on us-states-population. Best answers Dhaka, Cairo, São Paulo, New York City. 1.17x from about 20 million people (no best answer shared) and 1.35x from as Texas: judge whether it reads as new."
+  },
+  {
+   "id": "name-country-as-big-as-texas",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-area",
+   "target": 695662,
+   "question": "Name a country with about the same area as Texas",
+   "definition": "Texas's total area, water included",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Texas's figure on us-states-area. Best answers Myanmar, Afghanistan, South Sudan, France (France counts its overseas regions here: 643,801). 1.13x from as big as Turkey, no best answer shared: judge whether it reads as new."
+  },
+  {
+   "id": "name-us-state-as-many-people-as-dublin",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 1570000,
+   "question": "Name a US state with about as many people as Dublin",
+   "definition": "Dublin's whole built-up area, 2026",
+   "easy": false,
+   "verified": false,
+   "note": "Target is Dublin's figure on cities-population (1,570,000). Best answers Hawaii, New Hampshire, Maine, West Virginia. 1.17x from as many people as Copenhagen (one best answer shared) and 1.57x from about 1 million: judge whether it reads as new."
+  },
+  {
+   "id": "name-country-as-many-people-as-russia",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 146028325,
+   "question": "Name a country with about as many people as Russia",
+   "except": [
+    "Russia"
+   ],
+   "easy": false,
+   "verified": false,
+   "note": "Best answers Mexico, Bangladesh, Japan, DR Congo; try Japan, Mexico, Ethiopia, Philippines, Egypt. 1.19x from as many people as Japan (two best answers shared) and 1.37x from about 200 million: judge whether it reads as new."
   }
  ]
 }
