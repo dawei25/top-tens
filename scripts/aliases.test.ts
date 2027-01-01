@@ -3772,6 +3772,21 @@ describe("aliases as built: what players type", () => {
       expect(has("university-endowments", "George Washington University", "GW")).toBe(true);
       expect(has("university-endowments", "Case Western Reserve University", "CWRU")).toBe(true);
     });
+    it.each([
+      // With the retrain: the new forms find their country on lists that don't carry them yet, to confirm.
+      ["countries-population", "zim", "near? Zimbabwe"],
+      ["countries-population", "pak", "correct? Pakistan"],
+      ["countries-population", "south west africa", "near? Namibia"],
+      ["countries-population", "southern rhodesia", "near? Zimbabwe"],
+      // Rhodesia alone stays a former state, free; Bái's "Pak" is still Bái.
+      ["countries-population", "rhodesia", "known"],
+      ["chinese-surnames", "pak", "near Bái"],
+      // Unchanged on traded-currencies (Jan 1's daily): a COUNTRY_FORMS line for Botswana or Lesotho made these free.
+      ["traded-currencies", "botswana", "near? Botswana pula"],
+      ["traded-currencies", "lesotho", "near? Lesotho loti"],
+    ])("%s: %s -> %s (retrained lexicon)", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
   });
 });
 
