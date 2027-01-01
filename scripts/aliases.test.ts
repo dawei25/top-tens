@@ -3647,13 +3647,19 @@ describe("aliases as built: what players type", () => {
       return r.known ? "known" : r.vague ? "vague" : "unknown";
     };
     const entry = (id: string, name: string) => [...built(id).answers, ...built(id).extras].find((e) => e.name === name);
-    it("population-2100: the UN's 2100 column, Egypt #10 over Brazil #11, no region rows", () => {
+    it("population-2100: WPP 2024 for every row, Pakistan #3, Bangladesh #10 over Egypt #11, no region rows", () => {
+      // The page's "UN Forecast 2024" table was mostly WPP 2022 (list judge, Jan 1): Egypt showed as #10 and Bangladesh
+      // as #13, so a right answer cost a life; Nigeria sat third.
       expect(built("population-2100").answers.map((e) => e.name)).toEqual([
-        "India", "China", "Nigeria", "Pakistan", "Democratic Republic of the Congo", "United States", "Ethiopia",
-        "Indonesia", "Tanzania", "Egypt",
+        "India", "China", "Pakistan", "Nigeria", "Democratic Republic of the Congo", "United States", "Ethiopia",
+        "Indonesia", "Tanzania", "Bangladesh",
       ]);
-      expect(entry("population-2100", "Egypt")).toMatchObject({ rank: 10, value: "205,225,076" });
-      expect(entry("population-2100", "Brazil")).toMatchObject({ rank: 11, value: "184,547,593" });
+      expect(entry("population-2100", "Pakistan")).toMatchObject({ rank: 3, value: "511,000,613" });
+      expect(entry("population-2100", "Bangladesh")).toMatchObject({ rank: 10, value: "208,596,514" });
+      expect(entry("population-2100", "Egypt")).toMatchObject({ rank: 11, value: "201,895,187" });
+      expect(entry("population-2100", "Philippines")).toMatchObject({ rank: 19, value: "114,221,913" });
+      expect(built("population-2100").source?.dataAsOf).toMatch(/Prospects 2024/);
+      expect(entry("population-2100", "Nigeria")?.fact?.text).not.toMatch(/third/);
       // "Latin America and the Caribbean" came in by its link's text, as "Latin America", at #2.
       for (const region of ["World", "Asia", "Africa", "Latin America", "Sub-Saharan Africa"]) {
         expect(entry("population-2100", region), region).toBeUndefined();
@@ -3662,7 +3668,11 @@ describe("aliases as built: what players type", () => {
     it("diamond-countries: Kimberley Process 2024, Sierra Leone #10 over Tanzania #11; non-producers say none", () => {
       expect(entry("diamond-countries", "Sierra Leone")).toMatchObject({ rank: 10, value: "573,983 carats" });
       expect(entry("diamond-countries", "Tanzania")).toMatchObject({ rank: 11, value: "373,679 carats" });
-      expect(entry("diamond-countries", "Australia")?.value).toBe("none reported");
+      // Australia's line read like missing data to the player who knows Argyle (list judge, Jan 1).
+      expect(entry("diamond-countries", "Australia")?.value).toBe("none since the Argyle mine closed in 2020");
+      // India's and Venezuela's figures were undated MineralsUK ones; the Kimberley Process has 0.00 for both in 2024.
+      for (const c of ["India", "Venezuela"]) expect(entry("diamond-countries", c)).toMatchObject({ rank: 0, value: "none reported" });
+      expect(entry("diamond-countries", "Belgium")?.value).toBe("none reported");
       expect(entry("diamond-countries", "Republic of the Congo")?.rank).toBeGreaterThan(10);
     });
     it("oldest-populations: CIA 2024, San Marino #10 over three tied at #11; dependencies are free", () => {
@@ -3672,15 +3682,32 @@ describe("aliases as built: what players type", () => {
       for (const d of ["Saint Pierre and Miquelon", "Hong Kong", "Puerto Rico", "Saint Helena, Ascension, and Tristan da Cunha"]) {
         expect(entry("oldest-populations", d), d).toBeUndefined();
       }
+      // Vatican City is on no row: it cost a life as "outside the top 196" (list judge, Jan 1).
+      expect(entry("oldest-populations", "Vatican City")).toBeUndefined();
+      expect(read("oldest-populations", "vatican")).not.toMatch(/^near/);
+      expect(read("oldest-populations", "holy see")).not.toMatch(/^near/);
+      expect(entry("oldest-populations", "Japan")?.fact?.text).toMatch(/statistics bureau/);
     });
-    it("least-dense-countries: fewest people per km², Botswana #10 over Kazakhstan #11; dependencies are free", () => {
-      expect(built("least-dense-countries").lowerIsBetter).toBe(true);
+    it("least-dense-countries: fewest people per km², Mauritania #10 over Kazakhstan #11; dependencies are free", () => {
+      const p = built("least-dense-countries");
+      expect(p.lowerIsBetter).toBe(true);
+      expect(p.debut).toBeUndefined();
+      expect(p.source?.dataAsOf).toMatch(/2024/);
       expect(entry("least-dense-countries", "Mongolia")).toMatchObject({ rank: 1, value: "2.2 per km²" });
-      expect(entry("least-dense-countries", "Botswana")).toMatchObject({ rank: 10, value: "5.6 per km²" });
+      // Density cells the page didn't recompute (list judge, Jan 1): Namibia showed 3.3, Botswana 5.6, Canada 4.5.
+      expect(entry("least-dense-countries", "Namibia")?.value).toBe("3.7 per km²");
+      expect(entry("least-dense-countries", "Botswana")?.value).toBe("4.4 per km²");
+      expect(entry("least-dense-countries", "Canada")?.value).toBe("4.4 per km²");
+      expect(entry("least-dense-countries", "Mauritania")).toMatchObject({ rank: 10, value: "5.0 per km²" });
       expect(entry("least-dense-countries", "Kazakhstan")).toMatchObject({ rank: 11, value: "7.6 per km²" });
-      for (const d of ["Greenland", "Falkland Islands", "Western Sahara", "United States Minor Outlying Islands"]) {
+      for (const d of [
+        "Greenland", "Falkland Islands", "Western Sahara", "United States Minor Outlying Islands",
+        "Saint Helena, Ascension and Tristan da Cunha", "Åland", "Cocos Islands", "Easter Island", "Akrotiri and Dhekelia",
+        "Saint Barthélemy",
+      ]) {
         expect(entry("least-dense-countries", d), d).toBeUndefined();
       }
+      for (const c of ["Suriname", "Guyana"]) expect(entry("least-dense-countries", c)?.fact?.text, c).toMatch(/South America/);
     });
     it.each([
       ["population-2100", "drc", "correct Democratic Republic of the Congo"],

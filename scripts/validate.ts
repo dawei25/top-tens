@@ -113,6 +113,25 @@ export function figureShare(p: Pick<Puzzle, "answers" | "extras">): { ranked: nu
   };
 }
 
+/**
+ * Countries with no figure that are accepted answers on a list ranked through its whole table: a player who names one
+ * loses a life and is told it is "outside the top N", a claim the source never makes (oldest-populations' Vatican
+ * City, "outside the top 196": list judge, Jan 1). A table ranks through its universe when it has more than
+ * SHORT_RANKING ranked rows and at least three for each figureless country; a top 50 with 200 countries left out
+ * says nothing about them, and its misses read as what they are. A list that says why (`noFigures`, `unlistedValue`,
+ * a note on the entry) or takes only its tables' countries (`universeNamesOnly`) is fine.
+ */
+export function figurelessCountries(
+  p: Pick<Puzzle, "answers" | "extras">,
+  topic?: Pick<Topic, "universe" | "universeNamesOnly" | "noFigures" | "unlistedValue">,
+): string[] {
+  if (!topic || topic.universeNamesOnly || topic.noFigures || topic.unlistedValue) return [];
+  if (![topic.universe ?? []].flat().includes("countries")) return [];
+  const { ranked } = figureShare(p);
+  const figureless = p.extras.filter((e) => e.rank === 0 && !e.elsewhere && !e.value?.trim()).map((e) => e.name);
+  return ranked > SHORT_RANKING && figureless.length * 3 <= ranked ? figureless : [];
+}
+
 /** Problems with one fact: an em dash, no text, no source URL. */
 export function factIssues(where: string, fact: { text?: string; source?: string }): string[] {
   const out: string[] = [];
@@ -594,6 +613,16 @@ export function checkPuzzle(p: Puzzle, file: string, topic: Topic | undefined = 
   if (nowhere.length) warn(`${nowhere.length} top-10 fact(s) don't say where the place is (\`placesIn: "${topic!.placesIn}"\`): ${nowhere.join(", ")}`);
   if (!topic?.placesIn && PLACES_NOUN.test(topic?.noun ?? p.noun ?? "")) {
     warn(`"${topic?.noun ?? p.noun}" are places: set \`placesIn\` in topics.ts, so the facts are checked for where each one is`);
+  }
+
+  // A long ranking with countries that have no figure: each costs a life as "outside the top N".
+  const figureless = figurelessCountries(p, topic);
+  if (figureless.length) {
+    warn(
+      `${figureless.length} countr${figureless.length === 1 ? "y" : "ies"} with no figure cost a life as "outside the ` +
+        `ranking" on a list ranked through its table: skip them, or say why (\`unlistedValue\`, \`notes\`): ` +
+        figureless.slice(0, 8).join(", ") + (figureless.length > 8 ? ", ..." : ""),
+    );
   }
 
   // A short ranking: most real guesses are unranked, and a miss with no figure tells the player nothing.

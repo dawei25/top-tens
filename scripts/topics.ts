@@ -9030,14 +9030,17 @@ export const TOPICS: Topic[] = [
     noun: "countries",
     prompt: "Name the 10 countries the UN projects will have the most people in 2100",
     page: "List of countries by future population (United Nations, medium fertility variant)",
-    // World Population Prospects 2024, medium variant, the 2100 column. India (1.53 billion) stays first; China falls
-    // to 633 million; Nigeria, Pakistan, DR Congo, Ethiopia, Tanzania and Egypt rise. Egypt (#10, 205,225,076) leads
-    // Brazil (#11, 184,547,593); the Philippines (#12) and Bangladesh (#13) are next.
+    // World Population Prospects 2024, medium variant, for 2100. The page's table, titled "UN Forecast 2024", is mostly
+    // the 2022 release (its citation was retrieved in December 2023): 19 of 222 rows matched WPP 2024, and China's row
+    // mixed the two (list judge, Jan 1: Bangladesh, #10 in 2024, cost a life; Egypt, #11, scored). So every row takes
+    // its 2100 figure from WPP 2024, as Our World in Data gives it (population-with-un-projections, updated July 12,
+    // 2024; next update July 2027). India (1.51 billion) stays first, China falls to 633 million, Pakistan passes
+    // Nigeria; Bangladesh (#10, 208,596,514) leads Egypt (#11, 201,895,187) by 6.7 million; Brazil (#12) is next.
     tables: [0],
     name: "Country (or dependent territory)",
     value: "2100",
     metric: "Projected population in 2100 (UN, medium variant)",
-    dataAsOf: "2024 (UN World Population Prospects, medium variant)",
+    dataAsOf: "2024 (UN World Population Prospects 2024, medium variant)",
     universe: "countries",
     // The table's regions and the world.
     skip: [
@@ -9046,11 +9049,88 @@ export const TOPICS: Topic[] = [
       "Latin America and the Caribbean", "Europe", "North Africa", "Western Asia", "North America", "South America",
       "Central America", "Central Asia", "Oceania", "Caribbean", "Oceania (excluding Australia and New Zealand)",
       "Latin America",
+      // Places the UN counts with another country or leaves out, uninhabited or nearly: with no figure they cost a
+      // life as outside the ranking (validate.ts `figurelessCountries`). Ascension and Tristan da Cunha are in Saint
+      // Helena's row.
+      "Ascension Island", "Tristan da Cunha", "Antarctica", "Aland", "Bouvet Island", "Cocos (Keeling) Islands",
+      "Christmas Island", "South Georgia and the South Sandwich Islands", "Heard Island and McDonald Islands",
+      "British Indian Ocean Territory", "Norfolk Island", "Pitcairn Islands", "Svalbard and Jan Mayen",
+      "French Southern Territories", "U.S. Minor Outlying Islands",
     ],
     rename: {
       "Republic of China": "Taiwan", Burma: "Myanmar", "Lao People's Democratic Republic": "Laos",
-      "Republic of Moldova": "Moldova",
+      "Republic of Moldova": "Moldova", "Saint Helena, Ascension and Tristan da Cunha": "Saint Helena",
     },
+    // Every row's 2100 figure from the UN's current release, by the names the table gives.
+    overrides: Object.fromEntries(
+      Object.entries({
+        Afghanistan: "130,216,736", Albania: "1,184,999", Algeria: "64,487,526", "American Samoa": "32,316",
+        Andorra: "47,241", Angola: "150,045,577", Anguilla: "9,329", "Antigua and Barbuda": "67,996",
+        Argentina: "38,255,992", Armenia: "1,692,198", Aruba: "75,189", Australia: "43,143,685", Austria: "7,399,337",
+        Azerbaijan: "10,021,317", Bahamas: "384,960", Bangladesh: "208,596,514", Barbados: "194,711",
+        Bahrain: "3,090,323", Belize: "447,380", Belarus: "4,350,961", Belgium: "11,060,849", Benin: "39,587,567",
+        Bermuda: "35,691", Bolivia: "17,760,559", Bonaire: "27,880", Bulgaria: "3,531,199",
+        "Bosnia and Herzegovina": "1,366,473", Botswana: "3,836,826", Brazil: "163,364,063",
+        "British Virgin Islands": "27,912", Brunei: "464,806", "Burkina Faso": "49,854,237", Burundi: "37,873,955",
+        Bhutan: "690,432", "United Kingdom": "74,305,411", Hungary: "7,460,740",
+        "United States Virgin Islands": "61,981", Gabon: "6,903,323", Haiti: "15,151,089", Guyana: "888,954",
+        Gambia: "5,703,045", Ghana: "67,547,749", Guadeloupe: "244,466", Guatemala: "25,912,090",
+        "Guinea-Bissau": "4,665,487", Guinea: "32,007,045", Germany: "70,899,865", Guernsey: "52,923",
+        Gibraltar: "49,281", Honduras: "17,029,975", Palestine: "11,482,182", Grenada: "73,906", Greenland: "37,248",
+        Greece: "6,275,570", Georgia: "2,969,400", Guam: "205,505", Denmark: "5,863,205", Jersey: "99,818",
+        Djibouti: "1,841,537", Dominica: "49,137", "Dominican Republic": "11,674,908", Egypt: "201,895,187",
+        "Western Sahara": "831,294", Israel: "19,747,045", India: "1,505,251,749", Indonesia: "295,511,063",
+        Jordan: "21,322,922", Iraq: "100,649,053", Iran: "80,045,296", Ireland: "5,286,118", Iceland: "362,584",
+        Spain: "33,127,484", Italy: "35,376,820", "North Korea": "19,512,148", "Cape Verde": "416,947",
+        Kazakhstan: "33,672,176", "Cayman Islands": "118,033", Cambodia: "22,738,860", Cameroon: "88,875,686",
+        Canada: "53,612,233", Qatar: "7,272,258", Kenya: "104,195,498", Cyprus: "1,275,356", Kiribati: "222,652",
+        "Hong Kong": "2,080,294", Macau: "331,174", China: "633,368,105", Colombia: "47,080,758",
+        Comoros: "1,911,042", "Democratic Republic of the Congo": "430,709,450",
+        "Republic of the Congo": "20,025,639", Kosovo: "1,094,725", "Costa Rica": "3,776,476",
+        "Ivory Coast": "104,042,818", Cuba: "5,577,282", Kuwait: "9,602,012", Kyrgyzstan: "11,729,826",
+        "Curaçao": "120,466", "Lao People's Democratic Republic": "9,256,282", Latvia: "925,371",
+        Lesotho: "3,259,301", Liberia: "12,665,398", Lebanon: "7,192,594", Libya: "9,783,570", Lithuania: "1,208,673",
+        Liechtenstein: "43,613", Luxembourg: "747,988", Mauritius: "581,719", Mauritania: "17,118,471",
+        Madagascar: "85,341,145", Mayotte: "1,375,550", Malawi: "59,141,254", Malaysia: "44,026,124",
+        Mali: "79,354,050", Maldives: "474,920", Malta: "359,935", Morocco: "37,884,372", Martinique: "209,810",
+        "Marshall Islands": "23,826", Mexico: "130,248,835", Mozambique: "104,346,536",
+        "Republic of Moldova": "1,487,721", Monaco: "47,509", Mongolia: "5,519,346", Montserrat: "2,799",
+        Burma: "49,658,883", Namibia: "5,897,943", Nauru: "20,684", Nepal: "31,831,439", Niger: "90,819,273",
+        Nigeria: "476,747,779", Netherlands: "17,507,514", Nicaragua: "8,611,726", Niue: "2,406",
+        "New Zealand": "5,812,289", "New Caledonia": "337,224", Norway: "5,413,617",
+        "United Arab Emirates": "26,134,296", Oman: "12,095,002", "Isle of Man": "58,077", "Cook Islands": "7,922",
+        "Wallis and Futuna": "6,896", Pakistan: "511,000,613", Palau: "11,144", Panama: "5,904,928",
+        "Papua New Guinea": "18,640,539", Paraguay: "9,047,993", Peru: "38,163,321", Poland: "19,329,843",
+        Portugal: "8,753,989", "Puerto Rico": "995,622", "South Korea": "21,848,795", "Réunion": "852,215",
+        Russia: "126,386,520", Rwanda: "32,779,350", Romania: "10,768,185", "United States": "421,278,889",
+        "El Salvador": "5,073,225", Samoa: "383,564", "San Marino": "31,183", "São Tomé and Príncipe": "534,018",
+        "Saint Lucia": "108,220", "Saudi Arabia": "71,006,695",
+        "Saint Helena, Ascension and Tristan da Cunha": "2,654", "Saint Barthélemy": "9,252",
+        "Saint Vincent and the Grenadines": "64,240", "Saint Martin": "20,028", "Vatican City": "1,363",
+        "North Macedonia": "863,000", "Northern Mariana Islands": "41,633", Seychelles: "115,975",
+        Senegal: "47,014,189", "Saint Kitts and Nevis": "30,258", "Saint Pierre and Miquelon": "2,032",
+        Serbia: "3,701,503", Singapore: "4,163,015", "Sint Maarten": "42,299", Syria: "43,686,650",
+        Slovakia: "3,427,219", Slovenia: "1,632,032", "Solomon Islands": "1,849,206", Somalia: "67,364,025",
+        Sudan: "136,890,755", Suriname: "709,001", "Sierra Leone": "15,934,260", Tajikistan: "20,201,577",
+        Thailand: "45,555,066", "Republic of China": "10,016,994", Tanzania: "262,834,719",
+        "Timor-Leste": "1,972,927", Togo: "23,640,030", Tokelau: "4,385", Tonga: "117,879",
+        "Trinidad and Tobago": "898,357", Tuvalu: "12,290", Tunisia: "10,652,235",
+        "Turks and Caicos Islands": "38,687", Turkmenistan: "9,946,599", Turkey: "65,338,458", Uganda: "120,835,188",
+        Uzbekistan: "74,350,004", Ukraine: "15,197,403", Uruguay: "2,245,889", "Faroe Islands": "63,272",
+        "Federated States of Micronesia": "128,155", Fiji: "879,377", Philippines: "114,221,913",
+        Finland: "4,601,057", "Falkland Islands": "2,266", France: "68,484,560", "French Guiana": "775,240",
+        "French Polynesia": "186,869", Croatia: "2,141,436", "Central African Republic": "18,779,151",
+        Chad: "69,546,606", Montenegro: "326,019", "Czech Republic": "8,228,074", Chile: "13,430,615",
+        Switzerland: "9,126,130", Sweden: "11,366,899", "Sri Lanka": "21,249,404", Ecuador: "19,092,166",
+        "Equatorial Guinea": "5,003,220", Eritrea: "8,444,383", Eswatini: "1,340,878", Estonia: "825,509",
+        Ethiopia: "367,289,600", "South Africa": "94,314,443", "South Sudan": "23,840,778", Japan: "76,845,989",
+        Jamaica: "1,066,769", Vanuatu: "875,476", Venezuela: "28,280,554", Vietnam: "91,705,113",
+        Yemen: "110,035,631", Zambia: "64,473,919", Zimbabwe: "37,166,574",
+      }).map(([name, value]) => [
+        name,
+        { value, source: "UN World Population Prospects 2024, medium variant, 2100 (Our World in Data, population-with-un-projections)" },
+      ]),
+    ),
   },
   {
     id: "diamond-countries",
@@ -9079,6 +9159,16 @@ export const TOPICS: Topic[] = [
     ],
     // The two Congos by their full names: the table's "Congo" is the Republic, not the DR Congo (#5).
     rename: { "DR Congo": "Democratic Republic of the Congo", Congo: "Republic of the Congo" },
+    // India's 419 carats and Venezuela's 800 come from the page's MineralsUK citation, which gives no year; the
+    // Kimberley Process reports 0.00 for both in 2024 (list judge, Jan 1): none reported, as the rest of the column.
+    overrides: {
+      India: { value: "–", source: "Kimberley Process 2024: 0.00 carats (the row's figure is an undated MineralsUK one)" },
+      Venezuela: { value: "–", source: "Kimberley Process 2024: 0.00 carats (the row's figure is an undated MineralsUK one)" },
+    },
+    // The player most likely to guess Australia knows Argyle: "Mining operations ceased in November 2020" (Argyle
+    // diamond mine), after years as "the largest diamond producer in the world by volume". Shown in place of "none
+    // reported".
+    notes: { Australia: "none since the Argyle mine closed in 2020" },
   },
   {
     id: "oldest-populations",
@@ -9098,31 +9188,46 @@ export const TOPICS: Topic[] = [
     unit: " years",
     dataAsOf: "2024 (CIA World Factbook estimates)",
     universe: "countries",
-    // And the table's own names for two of them, and the EU's row.
-    skip: [...DEPENDENCIES, "Saint Helena, Ascension, and Tristan da Cunha", "Cocos Islands", "European Union"],
+    // And the table's own names for two of them, and the EU's row. Vatican City has no figure on the table: it cost a
+    // life as "outside the top 196" (list judge, Jan 1), as life-expectancy-countries leaves it out.
+    skip: [
+      ...DEPENDENCIES, "Saint Helena, Ascension, and Tristan da Cunha", "Cocos Islands", "European Union", "Vatican City",
+    ],
   },
   {
     id: "least-dense-countries",
-    debut: true,
+    // Free play, not a daily (list judge, Jan 1: casual about 5, too hard).
     category: "Geography",
     title: "Most sparsely populated countries",
     noun: "countries",
     prompt: "Name the 10 countries with the fewest people per km² of land",
     page: "List of countries and dependencies by population density",
-    // population-density's page from the other end, countries only: Mongolia (2.2 people per km²), then Namibia,
-    // Australia and Iceland. Botswana (#10, 5.6) is ahead of Kazakhstan (#11, 7.6); Russia (#12, 8.6) is next.
+    // population-density's page from the other end, countries only: Mongolia (2.2 people per km²), then Australia,
+    // Namibia and Iceland. Mauritania (#10, 5.0) is ahead of Kazakhstan (#11, 7.6); Russia (#12, 8.6) is next.
     // Dependencies are free: Greenland (0.26), the Falklands, Svalbard and the uninhabited islands would fill the top.
+    // The rows match the UN's 2024 estimates, except Russia's 2021 census; the caption is tagged "[as of?]".
     tables: [0],
     name: "Location",
     value: "Density",
     metric: "People per km² of land",
     unit: " per km²",
+    dataAsOf: "2024, mostly UN estimates",
     lowerIsBetter: true,
     universe: "countries",
+    // Dependencies and parts of countries by the table's own spellings, which DEPENDENCIES misses (list judge, Jan 1:
+    // each cost a life; "land" offered Åland).
     skip: [
       ...DEPENDENCIES, "World", "Svalbard", "Jan Mayen", "French Southern and Antarctic Lands", "Saba", "Sint Eustatius",
-      "United States Minor Outlying Islands",
+      "United States Minor Outlying Islands", "Saint Helena, Ascension and Tristan da Cunha", "Åland", "Cocos Islands",
+      "Easter Island", "Akrotiri and Dhekelia", "Saint Barthélemy",
     ],
+    // Density cells the page didn't recompute (list judge, Jan 1): each is the row's own population over its land area,
+    // Canada's on its article's land area (the row's 9,984,670 km² counts its lakes).
+    overrides: {
+      Namibia: { value: "3.7", source: "the row's 3,030,131 people over 823,290 km²" },
+      Botswana: { value: "4.4", source: "the row's 2,521,139 people over 566,730 km²" },
+      Canada: { value: "4.4", source: "the row's 39,742,430 people over 9,093,507 km² of land (Canada's article)" },
+    },
     junkAliases: [
       "France–Monaco border", "Monaco–France border", "Fort-Hercule", "Monegasque culture", "Monegasque geography",
       "HUB in a Singapore context", "Vatican City culture", "Vatican City cuisine", "Vatican citizenship",

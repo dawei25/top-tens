@@ -1169,8 +1169,7 @@
   "id": "least-dense-countries",
   "title": "Most sparsely populated countries",
   "category": "Geography",
-  "blitz": false,
-  "debut": true
+  "blitz": false
  },
  {
   "id": "instant-noodles",
