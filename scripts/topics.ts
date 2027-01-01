@@ -8917,6 +8917,28 @@ export const TOPICS: Topic[] = [
     ],
   },
   {
+    id: "fortune500-states",
+    debut: true,
+    category: "Business",
+    title: "US states with the most Fortune 500 companies",
+    noun: "US states",
+    prompt: "Name the 10 US states that are home to the most Fortune 500 companies (2026 list)",
+    page: "Fortune 500",
+    // Fortune's 2026 list by headquarters state, every state with ten or more: Texas (57) passed California (56) in 2024.
+    // Georgia (#10, 16) leads Connecticut, Massachusetts and New Jersey (#11, 15 each); Michigan (#14) is next.
+    tables: [1],
+    name: "State",
+    value: "Companies",
+    metric: "Fortune 500 companies based there (2026)",
+    unit: " companies",
+    dataAsOf: "2026 (Fortune 500)",
+    universe: "us-states",
+    skip: NOT_STATES,
+    junkAliases: STATE_JUNK,
+    // The table lists every state with ten or more: any other has fewer (Washington, home of Amazon and Microsoft).
+    unlistedValue: "fewer than 10",
+  },
+  {
     id: "instant-noodles",
     debut: true,
     category: "Business",
