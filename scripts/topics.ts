@@ -8813,7 +8813,14 @@ export const TOPICS: Topic[] = [
   // science-countries), R&D spending by country (the same big economies again), best-selling book series (Jack
   // Reacher ties four series at #10 on 200 million), the Fortune Global 500 by country (a top 10 with no #11), the
   // most livable and the most expensive cities (EIU and Mercer: top tens only) and best-selling girl groups (claimed
-  // sales: 2NE1's 66 million above TLC and Destiny's Child).
+  // sales: 2NE1's 66 million above TLC and Destiny's Child). Later in the round: Apple Stores by country (Apple Store's
+  // counts are uncited, its Ref column cites each country's latest opening, and the top ten is the big rich markets a
+  // casual player names nine of), unicorn startups by country (List of unicorn startup companies: the text says CB
+  // Insights, July 2024, the caption March 2026 counting former unicorns, a count CB Insights doesn't publish), the most
+  // valuable startups (Tether at #3, Canva's October 2024 valuation at #10), the Global Financial Centres Index (a
+  // composite rating a point apart: Zurich 749, San Francisco 748), coffeehouse chains (each count of its own date),
+  // meat eaten per person (FAO's 2020 column, a pull FAO revises), electric cars by country (a 2023 table with Europe
+  // and California as rows) and the Forbes Global 2000 by country (billionaire-countries' big economies again).
   {
     id: "first-satellites",
     debut: true,
