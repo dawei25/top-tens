@@ -7395,6 +7395,9 @@ export const TOPICS: Topic[] = [
     // 24 per its article), so they pass Nolan once the page catches up: a refetch and rebuild before its day shows it.
     // #10 and #11 are unchanged (Favreau $4.68 billion, Abrams $4.64 billion); Francis Lawrence (Sunrise on the
     // Reaping) rose to #13 at $4.35 billion.
+    // Refetched and rebuilt Jan 1 for its day (Jan 5): the Russos pass Nolan, #3 at $8,451,542,569 against his
+    // $8,071,643,679. The page still leaves out The Mandalorian and Grogu (Favreau #14 there at $4,336,018,074; its
+    // article still says $345.8 million), so the override keeps him #10 over Abrams; the rest of the ten is the same.
     tables: [0],
     name: "Name",
     value: "Worldwide box office",
@@ -7422,6 +7425,12 @@ export const TOPICS: Topic[] = [
       "James Cameron": ["Jim Cameron"],
       // As it sounds (coverage audit, Dec 14).
       "Jon Favreau": ["Favro", "Jon Favro"],
+      // His redirects, as the Dec 25 build had them: #11 reads redirects from the cache only, and the Jan 1 rebuild
+      // started from an empty one.
+      "J. J. Abrams": [
+        "JJ Abrams", "Jeffrey J. Abrams", "Jeffrey Abrams", "Jeffrey Jacob Abrams", "Jeffrey Jacob \"J.J.\" Abrams",
+        "Jeffrey Jacob \"J. J.\" Abrams", "Jeff Abrams", "JayJay Abrams", "Jay-Jay Abrams",
+      ],
     },
     // Redirects that name a relative, a company, a film or book, or a song.
     junkAliases: [
