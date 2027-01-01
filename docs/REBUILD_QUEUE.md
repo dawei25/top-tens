@@ -45,7 +45,16 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
         Upon a Time; a make's short form ("vw") could read as the make when the make has more than 4 entries; "chili"
         on a country list could offer Chile as Fathom does; "okla city"; on spain-cities "mallorca" and "gran canaria"
         could offer Palma and Las Palmas (not as aliases); "X, country" goes outside the region (`kindLead`, europe-cities'
-        "guadalajara" is Mexico's).
+        "guadalajara" is Mexico's); a known name typed whole ("texas", "wisconsin" on university-endowments) should
+        stay free instead of offering a private school that contains the word (TCU); a territory left off a
+        countries-only list could say "Hong Kong isn't a country here." (open since the Nov 13 life-expectancy judge).
+      - **`figurelessCountries` (validate.ts warning, Jan 1) flags 19 lists:** mostly uninhabited or counted-elsewhere
+        dependencies. The closest to the Vatican bug, fix at each list's next rebuild: countries-exports (North Korea,
+        Liechtenstein, Monaco, Vatican City), coldest-countries (Taiwan), immigrant-countries (Kosovo), rail-countries
+        (Palestine, Kosovo). Pipeline: `skip` could ignore accents and commas (least-dense-countries needed the table's
+        own spellings of six dependencies); it changes every list's skips, so with a bank-wide compare.
+      - **university-endowments:** NACUBO's fiscal 2026 study comes out mid-February 2027 and will likely change #10
+        and #11 (WashU passes Northwestern on the universities' own figures): refetch before any rerun after that.
       - **universe-elements (before Jan 23):** show a labelled figure for the common misses from the page's "Most
         abundant nuclides in the Solar System" table (aluminium 58 ppm and sodium 33 ppm are single-isotope, so whole
         elements; calcium-40 and argon-36 as "about"); a hydrogen fact about stars or the Big Bang (it repeats the
