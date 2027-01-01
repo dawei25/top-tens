@@ -1133,6 +1133,13 @@
   "debut": true
  },
  {
+  "id": "university-endowments",
+  "title": "US private universities with the biggest endowments",
+  "category": "Culture",
+  "blitz": true,
+  "debut": true
+ },
+ {
   "id": "instant-noodles",
   "title": "Countries that eat the most instant noodles",
   "category": "Business",
