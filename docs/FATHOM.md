@@ -557,3 +557,24 @@ the number questions, `verified: false` and a `note` on the name-it ones.
   its list's others. Reword a real near-copy; the rest can be ignored.
 - A dry run of `freshDay` from Dec 14 with all of them covers 16 days; with a fifth dropped at random, 13 or 14. The
   easy openers and the year rounds run out first, as on Nov 17.
+
+## Notes from the Jan 1 bank expansion
+
+198 questions written (99 estimates, 39 percents, 40 years, 20 name-it); the judge kept 101, fixed 16 and dropped 81.
+The schedule now runs to Jan 21 (#68).
+
+- **Name-it is now the limit**: no old name-it questions are left, so each day needs a new one, and only 9 of 20
+  survived (11 near-copies within about 1.25x of an existing target). Write twice as many name-it as days wanted,
+  each from a yardstick that no question already sits near.
+- Record pages change: the marathon record was Kiptum's 2:00:35 in a stale table row and is Sawe's 1:59:30 (April
+  2026) in the text. Check the page's text, not only its table, for any record.
+- An answer that is a common number (100, 135, 140, 160, 500, 600, 1,000, 1,500) clashes with other questions' facts,
+  which `check.ts` reads as a give-away. Prefer questions whose answer isn't a round number.
+- Every year from 1989 to 2017 is already an answer or in some question's text. Free years after 1900 on Jan 1: 1917,
+  1918, 1919, 1924, 1934, 1942, 1943, 1951 and 1983.
+- `check.ts` reads "times" as a unit, so a question can't ask "How many times..."; name a noun unit ("titles").
+- The judge dropped what only one country's players can reason about: British openers (Hastings, the Great Fire,
+  1966, the 50p coin, the Grand National, pubs) and American ones (Barry Bonds, NFL teams). Wembley and the Super Bowl
+  ad stayed: any stadium, and the ads' fame, give a way in.
+- Templates wear out: of five production shares, three takeover prices, five athletics records and two weeks-at-No.-1,
+  the judge kept one or two of each. Culture is at 128 of the 130 `check.ts` allows.
