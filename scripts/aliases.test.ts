@@ -3535,8 +3535,8 @@ describe("aliases as built: what players type", () => {
         "West Germany 8 November 1969", "Japan 11 February 1970", "China 24 April 1970",
       ]);
       expect(entry("first-satellites", "Netherlands")).toMatchObject({ rank: 11, value: "30 August 1974" });
-      // The table's out-of-order rows rank by their date: Tonga's 1981 row sits after Morocco's 2001 one.
-      expect(entry("first-satellites", "Tonga")?.rank).toBe(16);
+      // The table's out-of-order rows rank by their date: Belgium's 2001 row sits after Norway's 1997 one.
+      expect(entry("first-satellites", "Belgium")?.rank).toBeGreaterThan(entry("first-satellites", "Norway")!.rank);
       // ESRO's joint satellite is none of its ten members': Belgium's first is its own, in 2001.
       expect(entry("first-satellites", "Belgium")?.value).toBe("22 October 2001");
       expect(entry("first-satellites", "Russia")).toBeUndefined();
@@ -3557,6 +3557,40 @@ describe("aliases as built: what players type", () => {
       expect(entry("fortune500-states", "Georgia")).toMatchObject({ rank: 10, value: "16 companies" });
       for (const s of ["Connecticut", "Massachusetts", "New Jersey"]) expect(entry("fortune500-states", s)).toMatchObject({ rank: 11, value: "15 companies" });
       expect(entry("fortune500-states", "Washington")).toMatchObject({ rank: 0, value: "fewer than 10" });
+    });
+    it("the judges' fixes (Jan 1): ownership dates, a true China fact, free play, the Princeton and St. Louis readings", () => {
+      // first-satellites: free play (casual 9 of 10). A satellite launched for someone else counts from when it became
+      // the country's, as the table places it; the miss line said "#16, 21 February 1981 ... Tonga's from April 2002".
+      expect(built("first-satellites").debut).toBeUndefined();
+      expect(entry("first-satellites", "Tonga")?.value).toBe("April 2002 (launched in 1981 as an American satellite)");
+      expect(entry("first-satellites", "Philippines")?.value).toMatch(/^1996 /);
+      expect(entry("first-satellites", "Bermuda")?.value).toMatch(/^April 2013 /);
+      expect(entry("first-satellites", "Tonga")!.rank).toBeGreaterThan(entry("first-satellites", "Morocco")!.rank);
+      expect(entry("first-satellites", "Tonga")!.rank).toBeLessThan(entry("first-satellites", "Algeria")!.rank);
+      // Taiwan shares ST-1 with Singapore, as Qatar, Bahrain and Armenia share theirs.
+      expect(entry("first-satellites", "Taiwan")?.value).toMatch(/^25 August 1998/);
+      expect(entry("first-satellites", "Taiwan")?.rank).toBe(entry("first-satellites", "Singapore")?.rank);
+      // Saudi Arabia's Arabsat-1A weighed 1,170 kg: China's was only heavier than the earlier firsts.
+      expect(entry("first-satellites", "China")?.fact?.text).not.toMatch(/any other country/);
+      expect(entry("first-satellites", "China")?.fact?.text).toMatch(/20 days/);
+      // instant-noodles: free play, and Oddball, a list of eating like tea and beer per capita; a brand is free.
+      expect(built("instant-noodles").debut).toBeUndefined();
+      expect(read("instant-noodles", "maruchan")).toBe("known");
+      // university-endowments: Princeton is the university, once and after; "st louis" offers WashU and SLU.
+      expect(read("university-endowments", "princeton")).toBe("correct Princeton University");
+      const found = judgeGuess("princeton", built("university-endowments"), new Set([4]), lex);
+      expect(found.kind).toBe("duplicate");
+      expect(entry("university-endowments", "Princeton Theological Seminary")?.aliases).not.toContain("Princeton");
+      expect(read("university-endowments", "st louis")).toBe("choose Saint Louis University | Washington University in St. Louis");
+      expect(entry("university-endowments", "American University")?.aliases).not.toContain("American");
+      expect(entry("university-endowments", "Princeton University")?.fact?.text).toMatch(/of any US university/);
+      // fortune500-states: California led the 2025 list; Fortune counts Amazon for Washington, U.S. Steel is gone
+      // (Nippon Steel, 2025) and Kraft Heinz is Chicago's.
+      expect(built("fortune500-states").prompt).toMatch(/headquarters/);
+      expect(entry("fortune500-states", "Texas")?.fact?.text).toMatch(/back from California in 2026/);
+      expect(entry("fortune500-states", "Texas")?.fact?.text).not.toMatch(/2024/);
+      expect(entry("fortune500-states", "Pennsylvania")?.fact?.text).not.toMatch(/U\.S\. Steel|Heinz/);
+      expect(entry("fortune500-states", "Virginia")?.fact?.text).not.toMatch(/Amazon/);
     });
     it.each([
       // Sputnik's country is "russia" as players say it; West Germany's Azur is "germany"'s; ESA and Europe are free.
@@ -3590,6 +3624,10 @@ describe("aliases as built: what players type", () => {
       // New York alone is no alias; as the first words of NYU's name it asks, free unless confirmed.
       ["university-endowments", "new york", "near? New York University"],
       ["university-endowments", "boston", "choose Boston College | Boston University"],
+      ["university-endowments", "uchicago", "near University of Chicago"],
+      ["university-endowments", "u chicago", "near University of Chicago"],
+      ["university-endowments", "u of penn", "correct University of Pennsylvania"],
+      ["university-endowments", "vandy", "near Vanderbilt University"],
       ["fortune500-states", "texas", "correct Texas"],
       ["fortune500-states", "washington", "near Washington"],
       ["fortune500-states", "massachusetts", "near Massachusetts"],

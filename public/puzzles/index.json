@@ -1128,8 +1128,7 @@
   "id": "first-satellites",
   "title": "First countries with a satellite in orbit",
   "category": "Science",
-  "blitz": false,
-  "debut": true
+  "blitz": false
  },
  {
   "id": "university-endowments",
@@ -1148,8 +1147,7 @@
  {
   "id": "instant-noodles",
   "title": "Countries that eat the most instant noodles",
-  "category": "Business",
-  "blitz": true,
-  "debut": true
+  "category": "Oddball",
+  "blitz": true
  }
 ]

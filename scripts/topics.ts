@@ -8826,7 +8826,7 @@ export const TOPICS: Topic[] = [
   // and California as rows) and the Forbes Global 2000 by country (billionaire-countries' big economies again).
   {
     id: "first-satellites",
-    debut: true,
+    // Free play, not a daily (list judge, Jan 1): the answers are the big countries anyone types, casual 9 of 10.
     category: "Science",
     title: "First countries with a satellite in orbit",
     noun: "countries",
@@ -8849,11 +8849,22 @@ export const TOPICS: Topic[] = [
     // ESRO 2B, the ten member states' joint satellite (1968), is none of theirs alone: each has its own row. Russia's
     // row is the successor state's first (Kosmos 2175, 1992): "russia" is the Soviet Union's Sputnik (intent.ts).
     skip: ["10 European countries Belgium Denmark France Germany Italy Netherlands Spain Sweden Switzerland United Kingdom", "Russia"],
-    // Satellites the table dates by their launch for someone else, which came to the country later (its remarks).
+    // Satellites launched for someone else that became the country's later: the table dates them by their launch but
+    // places them by when they changed hands, as their remarks say, and so does the list (judge, Jan 1: "Tonga is #16,
+    // 21 February 1981 ... Tonga's from April 2002" contradicted itself). Both Philippine rows (Agila 1, bought in orbit
+    // in 1996; Agila 2, 1997) take 1996. Taiwan shares ST-1 (25 August 1998, SingTel and Chunghwa Telecom), which the
+    // table gives Singapore; joint firsts count for both elsewhere (Qatar, Bahrain, Armenia, Vatican City).
+    overrides: {
+      Tonga: { value: "April 2002", source: "the row's remark: transferred ownership to Tonga in April 2002" },
+      Philippines: { value: "1996", source: "the row's remark: acquired while in orbit by Mabuhay in 1996" },
+      Bermuda: { value: "April 2013", source: "the row's remark: transferred in April 2013 to Bermuda" },
+      Taiwan: { value: "25 August 1998", source: "the Singapore-Taiwan row: ST-1, operated by SingTel and Chunghwa" },
+    },
     notes: {
-      Tonga: "launched as an American satellite; Tonga's from April 2002",
-      Philippines: "launched for Indonesia; bought in orbit in 1996",
-      Bermuda: "launched as an American satellite; Bermuda's from April 2013",
+      Tonga: "launched in 1981 as an American satellite",
+      Philippines: "launched in 1987 for Indonesia, bought in orbit",
+      Bermuda: "launched in 2000 as an American satellite",
+      Taiwan: "ST-1, shared with Singapore",
       Afghanistan: "leased to Afghanistan in January 2014",
     },
   },
@@ -8907,12 +8918,16 @@ export const TOPICS: Topic[] = [
       "Stanford University": ["Stanford"],
       "Princeton University": ["Princeton"],
       "Massachusetts Institute of Technology": ["MIT", "M.I.T."],
-      "University of Pennsylvania": ["UPenn", "Penn", "U Penn"],
+      "University of Pennsylvania": ["UPenn", "Penn", "U Penn", "U of Penn"],
       "University of Notre Dame": ["Notre Dame", "ND"],
       "Columbia University": ["Columbia"],
       "Northwestern University": ["Northwestern"],
       "Johns Hopkins University": ["Johns Hopkins", "JHU", "Hopkins", "John Hopkins", "John Hopkins University"],
-      "Washington University in St. Louis": ["WashU", "Wash U", "WUSTL", "Washington University"],
+      // "st louis" is WashU as often as Saint Louis University (#48): both are offered (list judge, Jan 1).
+      "Washington University in St. Louis": ["WashU", "Wash U", "WUSTL", "Washington University", "St. Louis", "Saint Louis"],
+      "Saint Louis University": ["St. Louis", "St. Louis University", "SLU"],
+      "University of Chicago": ["UChicago", "U Chicago"],
+      "Vanderbilt University": ["Vandy"],
       "University of Southern California": ["USC"],
       "New York University": ["NYU"],
       "California Institute of Technology": ["Caltech", "Cal Tech"],
@@ -8966,6 +8981,8 @@ export const TOPICS: Topic[] = [
       "Rutherford P. Haze", "Center for Language and Speech Processing", "CLSP", "Johns Hopkins Medical Institutions",
       "Johns Hopkins University Libraries", "John Hopkins Medicine", "The JHU Gazette",
       "Johns Hopkins University Bloomberg Center", "New York", "The Trustees of Princeton University",
+      // American University's short form is a plain word (list judge, Jan 1).
+      "American",
     ],
   },
   {
@@ -8974,9 +8991,10 @@ export const TOPICS: Topic[] = [
     category: "Business",
     title: "US states with the most Fortune 500 companies",
     noun: "US states",
-    prompt: "Name the 10 US states that are home to the most Fortune 500 companies (2026 list)",
+    prompt: "Name the 10 US states where the most Fortune 500 companies have their headquarters (2026 list)",
     page: "Fortune 500",
-    // Fortune's 2026 list by headquarters state, every state with ten or more: Texas (57) passed California (56) in 2024.
+    // Fortune's 2026 list by headquarters state, every state with ten or more: Texas (57) took the lead back from
+    // California (56), which led the 2025 list 58 to 54. Headquarters, not incorporation: Delaware is a miss.
     // Georgia (#10, 16) leads Connecticut, Massachusetts and New Jersey (#11, 15 each); Michigan (#14) is next.
     tables: [1],
     name: "State",
@@ -8992,8 +9010,8 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "instant-noodles",
-    debut: true,
-    category: "Business",
+    // Free play, not a daily (list judge, Jan 1: casual 9 of 10); Oddball, a list of eating like tea and beer per capita.
+    category: "Oddball",
     title: "Countries that eat the most instant noodles",
     noun: "countries",
     prompt: "Name the 10 countries that eat the most instant noodles (servings in 2025)",
@@ -9017,6 +9035,8 @@ export const TOPICS: Topic[] = [
     noFigures: "WINA gives 54 markets a 2025 figure; every other country has none",
     // WINA lists Iran, with no 2025 figure ("difficulties in obtaining data").
     notes: { Iran: "no 2025 figure from WINA" },
+    // A brand, free: "maruchan" offered Morocco to confirm (list judge, Jan 1).
+    knownNames: ["Maruchan"],
     // Every other market WINA's table gives a 2025 figure for (Iran has none for 2025), as WINA gives it: a miss shows
     // its figure with no rank.
     cited: {
