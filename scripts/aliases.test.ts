@@ -3727,6 +3727,52 @@ describe("aliases as built: what players type", () => {
       expect(read(id, guess)).toBe(want);
     });
   });
+
+  describe("coverage audit, Jan 11 new lists", () => {
+    // Blind guesses, a casual player's and a fan's, on population-2100, diamond-countries and university-endowments:
+    // each of these found nothing or said the answer isn't on the list. Patched into the built files (no rebuild) and
+    // kept in intent.ts (COUNTRY_FORMS for the country names).
+    const built = (id: string): Puzzle => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8"));
+    const read = (id: string, guess: string) => {
+      const r = judgeGuess(guess, built(id), new Set(), lex);
+      if ("entry" in r) return `${r.kind}${"corrected" in r && r.corrected ? "?" : ""} ${r.entry.name}`;
+      if (r.kind === "typo") return `choose ${r.suggestions.join(" | ")}`;
+      if (r.kind !== "unknown") return r.kind;
+      return r.known ? "known" : r.vague ? "vague" : "unknown";
+    };
+    it.each([
+      ["university-endowments", "harvard college", "correct Harvard University"],
+      ["university-endowments", "yale college", "correct Yale University"],
+      ["university-endowments", "u of chicago", "near University of Chicago"],
+      ["university-endowments", "washington u", "near Washington University in St. Louis"],
+      ["university-endowments", "southern cal", "near University of Southern California"],
+      ["university-endowments", "gw", "near George Washington University"],
+      ["university-endowments", "cwru", "near Case Western Reserve University"],
+      // Zimbabwe's everyday short form; the colonial names of two of the top ten, as British Honduras is Belize's.
+      ["diamond-countries", "zim", "correct Zimbabwe"],
+      ["diamond-countries", "southern rhodesia", "correct Zimbabwe"],
+      ["diamond-countries", "south west africa", "correct Namibia"],
+      ["population-2100", "pak", "correct Pakistan"],
+      ["population-2100", "zim", "near Zimbabwe"],
+    ])("%s: %s -> %s", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
+    it("intent.ts keeps them for the next rebuild", () => {
+      const has = (id: string, name: string, alias: string) => INTENT[id]?.same?.[name]?.includes(alias);
+      const form = (country: string, alias: string) => COUNTRY_FORMS.some((f) => f[0] === country && f.includes(alias));
+      expect(form("Zimbabwe", "Zim")).toBe(true);
+      expect(form("Zimbabwe", "Southern Rhodesia")).toBe(true);
+      expect(form("Namibia", "South West Africa")).toBe(true);
+      expect(form("Pakistan", "Pak")).toBe(true);
+      expect(has("university-endowments", "Harvard University", "Harvard College")).toBe(true);
+      expect(has("university-endowments", "Yale University", "Yale College")).toBe(true);
+      expect(has("university-endowments", "University of Chicago", "U of Chicago")).toBe(true);
+      expect(has("university-endowments", "Washington University in St. Louis", "Washington U")).toBe(true);
+      expect(has("university-endowments", "University of Southern California", "Southern Cal")).toBe(true);
+      expect(has("university-endowments", "George Washington University", "GW")).toBe(true);
+      expect(has("university-endowments", "Case Western Reserve University", "CWRU")).toBe(true);
+    });
+  });
 });
 
 describe("the pipeline's hand-written tables", () => {
