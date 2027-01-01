@@ -119,7 +119,9 @@ use redirects already in the cache.
   "Don't Bother Me, I Can't Cope", "islands" is not Ireland). Aliases must not undo that: no generic English words
   as aliases.
 - Every top-10 answer needs a fun fact (`scripts/facts/<id>.json`, with a source), and misses should show a number:
-  when the ranked table stops early, unranked answers take dated figures from the page's other tables.
+  when the ranked table stops early, unranked answers take dated figures from the page's other tables. A figure no
+  Wikipedia page gives comes only from the source the page itself cites, in the same edition (instant-noodles took
+  WINA's other markets from the WINA table the page cites, Jan 1); otherwise the answer shows no figure.
 - Famous names count (owner, Nov 18: Frida Kahlo was not an answer on painters). A short people or works list takes
   famous names from other articles: ranked by a figure Wikipedia states (quoted, checked at build), or free and said
   plainly when there is none. A figure shown as someone's best ("priciest painting sold") must be their record per
