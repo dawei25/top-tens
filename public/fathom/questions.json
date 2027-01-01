@@ -8866,6 +8866,1700 @@
    ],
    "easy": false,
    "verified": true
+  },
+  {
+   "id": "average-adult-weight",
+   "kind": "body",
+   "question": "How much does the average adult in the world weigh?",
+   "unit": "kilograms",
+   "answer": 62,
+   "definition": "adults, a 2012 study",
+   "fact": "North American adults averaged 80.7 kg and Asian adults 57.7 kg.",
+   "source": {
+    "title": "Human body weight",
+    "url": "https://en.wikipedia.org/wiki/Human_body_weight"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "births-per-year",
+   "kind": "places",
+   "question": "How many babies are born in the world each year?",
+   "unit": "million babies",
+   "answer": 132,
+   "definition": "2024",
+   "fact": "About 63 million people die each year, so births still outnumber deaths about two to one.",
+   "source": {
+    "title": "World population",
+    "url": "https://en.wikipedia.org/wiki/World_population"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "paris-city-population",
+   "kind": "places",
+   "question": "What is the population of the City of Paris?",
+   "unit": "million people",
+   "answer": 2.10265,
+   "definition": "within its city limits, 2023",
+   "fact": "The city lost about five percent of its people in the ten years to 2023, which its mayor welcomed as room for green spaces.",
+   "source": {
+    "title": "Paris",
+    "url": "https://en.wikipedia.org/wiki/Paris"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "marathon-world-record",
+   "kind": "sports",
+   "question": "What is the men's marathon world record time?",
+   "unit": "minutes",
+   "answer": 119.5,
+   "fact": "Sabastian Sawe ran it at the London Marathon in April 2026, the first record-eligible marathon under two hours.",
+   "source": {
+    "title": "Marathon world record progression",
+    "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "javelin-world-record",
+   "kind": "sports",
+   "question": "How far is the men's javelin world record?",
+   "unit": "metres",
+   "answer": 98.48,
+   "fact": "Jan Železný's throw has stood for three decades; the javelin was redesigned after Uwe Hohn threw the old one 104.80 m.",
+   "source": {
+    "title": "Javelin throw",
+    "url": "https://en.wikipedia.org/wiki/Javelin_throw"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "tetris-shapes",
+   "kind": "culture",
+   "question": "How many pieces does Tetris have?",
+   "unit": "pieces",
+   "answer": 7,
+   "definition": "each kind of falling block counted once",
+   "fact": "They are all the ways to join four squares edge to edge when a mirror image counts as different, each named after a letter such as I, O or T.",
+   "source": {
+    "title": "Tetromino",
+    "url": "https://en.wikipedia.org/wiki/Tetromino"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "france-tourists",
+   "kind": "lists",
+   "question": "How many tourists from abroad visited France in 2024?",
+   "unit": "million tourists",
+   "answer": 102,
+   "fact": "That made France the most visited country in the world, ahead of Spain with 93.8 million.",
+   "source": {
+    "title": "World Tourism rankings",
+    "url": "https://en.wikipedia.org/wiki/World_Tourism_rankings"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "dog-lifespan",
+   "kind": "animals",
+   "question": "How long does a typical dog live?",
+   "unit": "years",
+   "answer": 12.7,
+   "definition": "median lifespan",
+   "fact": "It varies widely by breed, and obese dogs live about a year and a half less than dogs of a healthy weight.",
+   "source": {
+    "title": "Dog",
+    "url": "https://en.wikipedia.org/wiki/Dog"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "first-pokemon-count",
+   "kind": "culture",
+   "question": "How many species could you catch in Pokémon Red and Blue, the first games?",
+   "unit": "species",
+   "answer": 151,
+   "fact": "To catch them all, players had to trade with the other version over a Game Link Cable.",
+   "source": {
+    "title": "Pokémon Red and Blue",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red_and_Blue"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "vw-beetles-built",
+   "kind": "everyday",
+   "question": "How many of the original Volkswagen Beetles were built?",
+   "unit": "million cars",
+   "answer": 21.529464,
+   "fact": "Its production ran for 65 years, the longest of any single generation of car.",
+   "source": {
+    "title": "Volkswagen Beetle",
+    "url": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "first-hard-drive",
+   "kind": "science",
+   "question": "How many megabytes could the first computer hard disk drive store?",
+   "unit": "megabytes",
+   "answer": 3.75,
+   "fact": "IBM's 350 stored it on fifty spinning disks, each 61 cm across.",
+   "source": {
+    "title": "IBM 350",
+    "url": "https://en.wikipedia.org/wiki/IBM_350"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "siberia-population",
+   "kind": "places",
+   "question": "How many people live in Siberia?",
+   "unit": "million people",
+   "answer": 36.8,
+   "fact": "Siberia covers about three quarters of Russia, but only about a quarter of Russia's people live there.",
+   "source": {
+    "title": "Siberia",
+    "url": "https://en.wikipedia.org/wiki/Siberia"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "us-tornadoes",
+   "kind": "nature",
+   "question": "How many tornadoes does the United States get in a typical year?",
+   "unit": "tornadoes",
+   "answer": 1200,
+   "fact": "That's the most of any country by far, with Canada a distant second.",
+   "source": {
+    "title": "Tornado",
+    "url": "https://en.wikipedia.org/wiki/Tornado"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "speed-skiing-record",
+   "kind": "sports",
+   "question": "How fast has anyone gone on skis?",
+   "unit": "kilometres per hour",
+   "answer": 255.5,
+   "fact": "Simon Billy of France set the speed skiing record in 2023; the first official record was 143 km/h.",
+   "source": {
+    "title": "Speed skiing",
+    "url": "https://en.wikipedia.org/wiki/Speed_skiing"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "fastest-cricket-ball",
+   "kind": "sports",
+   "question": "How fast is the fastest ball ever bowled in international cricket?",
+   "unit": "kilometres per hour",
+   "answer": 161.3,
+   "fact": "Pakistan's Shoaib Akhtar bowled it, and only three bowlers have ever passed 100 miles per hour.",
+   "source": {
+    "title": "Shoaib Akhtar",
+    "url": "https://en.wikipedia.org/wiki/Shoaib_Akhtar"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "swiss-chocolate",
+   "kind": "food",
+   "question": "How much chocolate does the average Swiss person eat in a year?",
+   "unit": "kilograms",
+   "answer": 11.6,
+   "fact": "That's the most in the world, up from about 1 kg a year at the start of the 20th century.",
+   "source": {
+    "title": "Swiss chocolate",
+    "url": "https://en.wikipedia.org/wiki/Swiss_chocolate"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "nyc-subway-stations",
+   "kind": "places",
+   "question": "How many stations does the New York City Subway have?",
+   "unit": "stations",
+   "answer": 472,
+   "fact": "470 of them are open 24 hours a day, and counted by international rules, with linked stations as one, there are 423.",
+   "source": {
+    "title": "New York City Subway",
+    "url": "https://en.wikipedia.org/wiki/New_York_City_Subway"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "biggest-cruise-ship",
+   "kind": "everyday",
+   "question": "How many passengers can Icon of the Seas, the biggest cruise ship, carry?",
+   "unit": "passengers",
+   "answer": 7600,
+   "definition": "at maximum capacity",
+   "fact": "It has 20 decks and seven swimming pools, and a crew of 2,350 looks after them.",
+   "source": {
+    "title": "Icon of the Seas",
+    "url": "https://en.wikipedia.org/wiki/Icon_of_the_Seas"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "uk-lotto-odds",
+   "kind": "everyday",
+   "question": "How many tickets would it take to be sure of the UK Lotto jackpot?",
+   "unit": "million tickets",
+   "answer": 45.057474,
+   "definition": "one line of numbers each",
+   "fact": "The odds of a jackpot are 1 in 45,057,474, and EuroMillions is about three times longer, at 1 in 139,838,160.",
+   "source": {
+    "title": "National Lottery (United Kingdom)",
+    "url": "https://en.wikipedia.org/wiki/National_Lottery_(United_Kingdom)"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "lactose-intolerance-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of adults worldwide have trouble digesting milk sugar?",
+   "unit": "percent",
+   "answer": 65,
+   "fact": "Most mammals lose the ability after weaning, and among people of East Asian descent the share is about 90%.",
+   "source": {
+    "title": "Lactose intolerance",
+    "url": "https://en.wikipedia.org/wiki/Lactose_intolerance"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "letter-e-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of the letters in English text are the letter E?",
+   "unit": "percent",
+   "answer": 12.7,
+   "fact": "E is the most common letter, and the eight most common letters make up about 65% of all letters used.",
+   "source": {
+    "title": "Letter frequency",
+    "url": "https://en.wikipedia.org/wiki/Letter_frequency"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "madagascar-vanilla-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's vanilla does Madagascar grow?",
+   "unit": "percent",
+   "answer": 42,
+   "definition": "2023",
+   "fact": "Indonesia grows a quarter, and the whole world's harvest was just 7,433 tonnes of raw vanilla.",
+   "source": {
+    "title": "Vanilla",
+    "url": "https://en.wikipedia.org/wiki/Vanilla"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "spain-olive-oil-share",
+   "kind": "food",
+   "round": "percent",
+   "question": "How much of the world's olive oil comes from Spain?",
+   "unit": "percent",
+   "answer": 52,
+   "definition": "2023",
+   "fact": "Three quarters of Spain's olive oil comes from Andalusia, and Jaén province alone makes 70% of it.",
+   "source": {
+    "title": "Olive oil",
+    "url": "https://en.wikipedia.org/wiki/Olive_oil"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "coal-electricity-share",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the world's electricity was made from coal in 2024?",
+   "unit": "percent",
+   "answer": 34,
+   "fact": "Gas came next with 22%, and wind and solar together made 15%.",
+   "source": {
+    "title": "Electricity generation",
+    "url": "https://en.wikipedia.org/wiki/Electricity_generation"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "gold-jewellery-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "How much of the world's newly mined gold goes into jewellery?",
+   "unit": "percent",
+   "answer": 50,
+   "fact": "About 40% goes into investment and only about 10% into industry.",
+   "source": {
+    "title": "Gold",
+    "url": "https://en.wikipedia.org/wiki/Gold"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "sea-trade-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "How much of international trade is carried by sea?",
+   "unit": "percent",
+   "answer": 80,
+   "fact": "The UN trade body put it at over 80% in 2021, and ships make 2% to 3% of the world's greenhouse gas emissions.",
+   "source": {
+    "title": "Maritime transport",
+    "url": "https://en.wikipedia.org/wiki/Maritime_transport"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "mantle-volume-share",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the Earth's volume is its mantle, the rock between crust and core?",
+   "unit": "percent",
+   "answer": 84,
+   "fact": "The mantle is about 2,900 km thick and holds 67% of Earth's mass.",
+   "source": {
+    "title": "Mantle (geology)",
+    "url": "https://en.wikipedia.org/wiki/Mantle_(geology)"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "antarctic-fresh-water-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "How much of all the fresh water on Earth is in the Antarctic ice sheet?",
+   "unit": "percent",
+   "answer": 61,
+   "fact": "Its 26.5 million cubic kilometres of ice cover 98% of the continent.",
+   "source": {
+    "title": "Antarctic ice sheet",
+    "url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "flew-in-2018-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "What share of the world's people took a flight in 2018?",
+   "unit": "percent",
+   "answer": 11,
+   "fact": "By the same estimate, no more than 4% of people flew abroad.",
+   "source": {
+    "title": "Aviation",
+    "url": "https://en.wikipedia.org/wiki/Aviation"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "magna-carta-sealed",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did King John seal Magna Carta?",
+   "unit": "year",
+   "answer": 1215,
+   "fact": "He sealed it at Runnymede to make peace with rebel barons, but neither side stood by it.",
+   "source": {
+    "title": "Magna Carta",
+    "url": "https://en.wikipedia.org/wiki/Magna_Carta"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "columbus-reaches-americas",
+   "kind": "places",
+   "round": "year",
+   "question": "When did Christopher Columbus first sail to the Americas?",
+   "unit": "year",
+   "answer": 1492,
+   "fact": "He was looking for a westward route to Asia, which is why the Caribbean islands are still called the West Indies.",
+   "source": {
+    "title": "Voyages of Christopher Columbus",
+    "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "michelangelo-david-unveiled",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was Michelangelo's statue of David unveiled in Florence?",
+   "unit": "year",
+   "answer": 1504,
+   "fact": "He carved the 5.17 m marble figure in about three years, the first colossal marble statue since ancient times.",
+   "source": {
+    "title": "David (Michelangelo)",
+    "url": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "shakespeare-dies",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did William Shakespeare die?",
+   "unit": "year",
+   "answer": 1616,
+   "fact": "He died in Stratford-upon-Avon, where he was born, on 23 April, the date traditionally kept as his birthday.",
+   "source": {
+    "title": "William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "newton-principia",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Isaac Newton publish the Principia, with his laws of motion and gravity?",
+   "unit": "year",
+   "answer": 1687,
+   "fact": "The book also used his law of universal gravitation to explain the tides and the paths of comets.",
+   "source": {
+    "title": "Philosophiæ Naturalis Principia Mathematica",
+    "url": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "cook-reaches-australia",
+   "kind": "places",
+   "round": "year",
+   "question": "When did James Cook's expedition reach the east coast of Australia?",
+   "unit": "year",
+   "answer": 1770,
+   "fact": "His crew were the first known Europeans there, after six months charting the coast of New Zealand.",
+   "source": {
+    "title": "First voyage of James Cook",
+    "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "us-declaration-of-independence",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the US Declaration of Independence adopted?",
+   "unit": "year",
+   "answer": 1776,
+   "fact": "Congress adopted it on 4 July in Philadelphia, the day Americans still celebrate.",
+   "source": {
+    "title": "United States Declaration of Independence",
+    "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "storming-of-the-bastille",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did revolutionaries storm the Bastille in Paris?",
+   "unit": "year",
+   "answer": 1789,
+   "fact": "The French still mark the day, 14 July, as their national holiday.",
+   "source": {
+    "title": "Storming of the Bastille",
+    "url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "battle-of-waterloo",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the Battle of Waterloo fought?",
+   "unit": "year",
+   "answer": 1815,
+   "fact": "It was Napoleon's last battle, lost to armies led by Wellington and the Prussian Blücher.",
+   "source": {
+    "title": "Battle of Waterloo",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "great-exhibition",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was the Great Exhibition, the first world's fair, held in London?",
+   "unit": "year",
+   "answer": 1851,
+   "fact": "Darwin, Dickens and Karl Marx all visited, and it showed off the first public flush toilets.",
+   "source": {
+    "title": "Great Exhibition",
+    "url": "https://en.wikipedia.org/wiki/Great_Exhibition"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "alaska-purchase",
+   "kind": "places",
+   "round": "year",
+   "question": "When did the United States buy Alaska from Russia?",
+   "unit": "year",
+   "answer": 1867,
+   "fact": "It paid $7.22 million, about $136 million in today's money.",
+   "source": {
+    "title": "Alaska Purchase",
+    "url": "https://en.wikipedia.org/wiki/Alaska_Purchase"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "new-zealand-women-vote",
+   "kind": "places",
+   "round": "year",
+   "question": "When did New Zealand become the first country to give all women the vote?",
+   "unit": "year",
+   "answer": 1893,
+   "fact": "Kate Sheppard led the campaign, and women voted for the first time in that November's election.",
+   "source": {
+    "title": "Women's suffrage in New Zealand",
+    "url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Zealand"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "san-francisco-earthquake",
+   "kind": "nature",
+   "round": "year",
+   "question": "When did the great San Francisco earthquake strike?",
+   "unit": "year",
+   "answer": 1906,
+   "fact": "The fires that followed burned for several days and destroyed over 80% of the city.",
+   "source": {
+    "title": "1906 San Francisco earthquake",
+    "url": "https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "bleriot-channel-flight",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Louis Blériot make the first flight across the English Channel?",
+   "unit": "year",
+   "answer": 1909,
+   "fact": "The flight won him a prize offered by the Daily Mail newspaper and made him world-famous.",
+   "source": {
+    "title": "Louis Blériot",
+    "url": "https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "world-war-one-begins",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did World War I begin?",
+   "unit": "year",
+   "answer": 1914,
+   "fact": "It followed the assassination of Franz Ferdinand, heir to the throne of Austria-Hungary.",
+   "source": {
+    "title": "World War I",
+    "url": "https://en.wikipedia.org/wiki/World_War_I"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "great-gatsby-published",
+   "kind": "culture",
+   "round": "year",
+   "question": "When was F. Scott Fitzgerald's The Great Gatsby published?",
+   "unit": "year",
+   "answer": 1925,
+   "fact": "The novel is set in the Jazz Age on Long Island, near New York City.",
+   "source": {
+    "title": "The Great Gatsby",
+    "url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "transistor-invented",
+   "kind": "science",
+   "round": "year",
+   "question": "When was the transistor, the switch at the heart of every computer chip, invented?",
+   "unit": "year",
+   "answer": 1947,
+   "fact": "Bardeen, Brattain and Shockley built the first working one at Bell Labs and shared a Nobel Prize for it.",
+   "source": {
+    "title": "Transistor",
+    "url": "https://en.wikipedia.org/wiki/Transistor"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "fall-of-constantinople",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did the Ottomans capture Constantinople, today's Istanbul?",
+   "unit": "year",
+   "answer": 1453,
+   "fact": "Sultan Mehmed II took the city after a 53-day siege and made it his capital.",
+   "source": {
+    "title": "Fall of Constantinople",
+    "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-country-as-many-people-as-munich",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 2275000,
+   "question": "Name a country with about as many people as Munich",
+   "definition": "Munich's whole built-up area, 2026",
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-country-as-many-people-as-pennsylvania",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 13059432,
+   "question": "Name a country with about as many people as Pennsylvania",
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-country-as-many-people-as-moscow",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-population",
+   "target": 19100000,
+   "question": "Name a country with about as many people as Moscow",
+   "definition": "Moscow's whole built-up area, 2026",
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-us-state-as-many-people-as-luxembourg",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 690959,
+   "question": "Name a US state with about as many people as Luxembourg",
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-us-state-as-many-people-as-lisbon",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-population",
+   "target": 2650000,
+   "question": "Name a US state with about as many people as Lisbon",
+   "definition": "Lisbon's whole built-up area, 2026",
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-us-state-as-big-as-belgium",
+   "kind": "places",
+   "round": "name",
+   "list": "us-states-area",
+   "target": 30528,
+   "question": "Name a US state with about the same area as Belgium",
+   "definition": "total area, lakes and coastal water included",
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-country-as-dense-as-brazil",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 25,
+   "question": "Name a country about as densely populated as Brazil",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Brazil"
+   ],
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-country-as-dense-as-colombia",
+   "kind": "places",
+   "round": "name",
+   "list": "countries-density",
+   "target": 48,
+   "question": "Name a country about as densely populated as Colombia",
+   "definition": "people per square kilometre of land",
+   "except": [
+    "Colombia"
+   ],
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "name-city-as-many-people-as-oregon",
+   "kind": "places",
+   "round": "name",
+   "list": "cities-population",
+   "target": 4273586,
+   "question": "Name a city with about as many people as Oregon",
+   "definition": "its whole built-up area, 2026",
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "quidditch-team",
+   "kind": "culture",
+   "question": "How many players are on a Quidditch team in Harry Potter?",
+   "unit": "players",
+   "answer": 7,
+   "fact": "Three Chasers, two Beaters, a Keeper and a Seeker, all on broomsticks.",
+   "source": {
+    "title": "Quidditch",
+    "url": "https://en.wikipedia.org/wiki/Quidditch"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "elvis-age-at-death",
+   "kind": "culture",
+   "question": "How old was Elvis Presley when he died?",
+   "unit": "years",
+   "answer": 42,
+   "fact": "Years of substance abuse and unhealthy eating had badly damaged his health; he died at Graceland, his home in Memphis.",
+   "source": {
+    "title": "Elvis Presley",
+    "url": "https://en.wikipedia.org/wiki/Elvis_Presley"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "bohemian-rhapsody-length",
+   "kind": "culture",
+   "question": "How long is Queen's song Bohemian Rhapsody?",
+   "unit": "seconds",
+   "answer": 355,
+   "fact": "Record executives told the band it was far too long to ever be a hit.",
+   "source": {
+    "title": "Bohemian Rhapsody",
+    "url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "biggest-wave-surfed",
+   "kind": "sports",
+   "question": "How tall was the biggest wave ever surfed?",
+   "unit": "metres",
+   "answer": 26.2,
+   "fact": "Sebastian Steudtner rode it off Nazaré, Portugal, in 2020; the women's record, set there the same year, is 22.4 m.",
+   "source": {
+    "title": "Big wave surfing",
+    "url": "https://en.wikipedia.org/wiki/Big_wave_surfing"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "daily-urine",
+   "kind": "body",
+   "question": "How much urine does an adult produce in a day?",
+   "unit": "litres",
+   "answer": 1.4,
+   "fact": "It usually comes out in 6 to 8 trips to the toilet, and anything from 0.6 to 2.6 L is normal.",
+   "source": {
+    "title": "Urine",
+    "url": "https://en.wikipedia.org/wiki/Urine"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "us-smiths",
+   "kind": "lists",
+   "question": "How many people in the US have the surname Smith?",
+   "unit": "million people",
+   "answer": 2.369644,
+   "definition": "2020 census",
+   "fact": "It is the most common surname in the US, and the 100 most common cover 15.1% of Americans.",
+   "source": {
+    "title": "List of most common surnames in North American countries",
+    "url": "https://en.wikipedia.org/wiki/List_of_most_common_surnames_in_North_American_countries"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "shearer-premier-league-goals",
+   "kind": "lists",
+   "question": "How many goals did Alan Shearer score in the Premier League, the record?",
+   "unit": "goals",
+   "answer": 260,
+   "fact": "He scored them for Blackburn Rovers and Newcastle United, who paid a world-record £15 million for him.",
+   "source": {
+    "title": "Alan Shearer",
+    "url": "https://en.wikipedia.org/wiki/Alan_Shearer"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "wembley-seats",
+   "kind": "landmarks",
+   "question": "How many seats does Wembley Stadium have?",
+   "unit": "seats",
+   "answer": 90000,
+   "fact": "It is the biggest stadium in the UK and second in Europe, behind Barcelona's Camp Nou.",
+   "source": {
+    "title": "Wembley Stadium",
+    "url": "https://en.wikipedia.org/wiki/Wembley_Stadium"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "central-park-visitors",
+   "kind": "landmarks",
+   "question": "How many visits does New York's Central Park get in a year?",
+   "unit": "million visits",
+   "answer": 42,
+   "definition": "2016 estimate",
+   "fact": "Most are repeat visits: a Central Park Conservancy count found only 8 to 9 million different people.",
+   "source": {
+    "title": "Central Park",
+    "url": "https://en.wikipedia.org/wiki/Central_Park"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "starbucks-stores",
+   "kind": "food",
+   "question": "How many stores does Starbucks have worldwide?",
+   "unit": "stores",
+   "answer": 41607,
+   "definition": "September 2026",
+   "fact": "18,176 of them are in North America, and the company employs about 306,000 people.",
+   "source": {
+    "title": "Starbucks",
+    "url": "https://en.wikipedia.org/wiki/Starbucks"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "us-caesarean-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of births in the US are by caesarean section?",
+   "unit": "percent",
+   "answer": 32,
+   "definition": "2017",
+   "fact": "Health bodies once saw 10 to 15% as ideal, and more than 45 countries have rates below 7.5%.",
+   "source": {
+    "title": "Caesarean section",
+    "url": "https://en.wikipedia.org/wiki/Caesarean_section"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "preterm-birth-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of babies worldwide are born premature?",
+   "unit": "percent",
+   "answer": 10,
+   "definition": "2020",
+   "fact": "About 13.4 million babies were born early that year, with national rates from 4% to 16%.",
+   "source": {
+    "title": "Preterm birth",
+    "url": "https://en.wikipedia.org/wiki/Preterm_birth"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "taiga-land-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "How much of Earth's land is covered by taiga, the northern conifer forest?",
+   "unit": "percent",
+   "answer": 11.5,
+   "fact": "Only deserts and dry shrubland cover more, and the biggest stretches are in Russia and Canada.",
+   "source": {
+    "title": "Taiga",
+    "url": "https://en.wikipedia.org/wiki/Taiga"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "indy-500-seats",
+   "kind": "sports",
+   "question": "How many seats does the Indy 500's race track have?",
+   "unit": "seats",
+   "answer": 235000,
+   "definition": "permanent seating",
+   "fact": "It is regarded as the world's biggest sporting venue, and fans in the infield lift a race-day crowd to 350,000 to 400,000.",
+   "source": {
+    "title": "Indianapolis 500",
+    "url": "https://en.wikipedia.org/wiki/Indianapolis_500"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "walmart-employees",
+   "kind": "everyday",
+   "question": "How many people work for Walmart, the world's biggest private employer?",
+   "unit": "million people",
+   "answer": 2.1,
+   "fact": "When it first sold shares to the public, it had 38 stores and 1,500 employees.",
+   "source": {
+    "title": "Walmart",
+    "url": "https://en.wikipedia.org/wiki/Walmart"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "us-states-bordering-mexico",
+   "kind": "places",
+   "question": "How many states of the US border Mexico?",
+   "unit": "states",
+   "answer": 4,
+   "fact": "The border runs 3,145 km across the continent and touches six Mexican states.",
+   "source": {
+    "title": "Mexico–United States border",
+    "url": "https://en.wikipedia.org/wiki/Mexico%E2%80%93United_States_border"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "game-boy-sales",
+   "kind": "everyday",
+   "question": "How many Game Boys were sold, counting the Game Boy Color?",
+   "unit": "million consoles",
+   "answer": 118.69,
+   "fact": "Its best-selling game was Pokémon Red, Blue and Yellow, at 46 million copies.",
+   "source": {
+    "title": "Game Boy",
+    "url": "https://en.wikipedia.org/wiki/Game_Boy"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "whatsapp-price",
+   "kind": "everyday",
+   "question": "How much did Facebook pay for WhatsApp?",
+   "unit": "billion dollars",
+   "answer": 19.3,
+   "fact": "A year before the deal, WhatsApp had about 50 staff; today about 3 billion people use it every month.",
+   "source": {
+    "title": "WhatsApp",
+    "url": "https://en.wikipedia.org/wiki/WhatsApp"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "super-bowl-ad-cost",
+   "kind": "sports",
+   "question": "How much does a TV network charge for a 30-second Super Bowl advert?",
+   "unit": "million dollars",
+   "answer": 8,
+   "definition": "2026 estimate",
+   "fact": "At the first Super Bowl it cost $37,500, and now it works out at over $266,000 a second.",
+   "source": {
+    "title": "Super Bowl advertising",
+    "url": "https://en.wikipedia.org/wiki/Super_Bowl_advertising"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "queen-victoria-children",
+   "kind": "culture",
+   "question": "How many children did Queen Victoria have?",
+   "unit": "children",
+   "answer": 9,
+   "fact": "They married into royal and noble families across Europe, earning her the nickname grandmother of Europe.",
+   "source": {
+    "title": "Queen Victoria",
+    "url": "https://en.wikipedia.org/wiki/Queen_Victoria"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "oreos-per-year",
+   "kind": "food",
+   "question": "How many Oreos are made each year?",
+   "unit": "billion cookies",
+   "answer": 40,
+   "definition": "2017",
+   "fact": "That's nearly a tenth of all the Oreos sold in the cookie's first hundred years.",
+   "source": {
+    "title": "Oreo",
+    "url": "https://en.wikipedia.org/wiki/Oreo"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "honshu-share",
+   "kind": "places",
+   "round": "percent",
+   "question": "What share of Japan's people live on Honshu, its main island?",
+   "unit": "percent",
+   "answer": 81.9,
+   "definition": "2025",
+   "fact": "That's about 100.7 million people, and about 30% of all Japanese live in the Greater Tokyo Area.",
+   "source": {
+    "title": "Honshu",
+    "url": "https://en.wikipedia.org/wiki/Honshu"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "grey-cars-share",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "What share of new cars are white, black, grey or silver?",
+   "unit": "percent",
+   "answer": 80,
+   "definition": "made in 2024",
+   "fact": "Red, blue and green cars each made up 2% to 9%, and every other colour together less than 2%.",
+   "source": {
+    "title": "Car colour popularity",
+    "url": "https://en.wikipedia.org/wiki/Car_colour_popularity"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "nba-three-point-share",
+   "kind": "sports",
+   "round": "percent",
+   "question": "In the NBA, what share of three-point shots go in?",
+   "unit": "percent",
+   "answer": 37,
+   "definition": "2024-25 season",
+   "fact": "Teams tried 37.6 of them a game that season, against 2.8 in the shot's first NBA season.",
+   "source": {
+    "title": "Three-point field goal",
+    "url": "https://en.wikipedia.org/wiki/Three-point_field_goal"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "dollar-bill-cotton",
+   "kind": "everyday",
+   "round": "percent",
+   "question": "How much of a US dollar bill is cotton?",
+   "unit": "percent",
+   "answer": 75,
+   "fact": "The rest is linen, a blend that makes the notes harder to forge and longer-lasting than paper.",
+   "source": {
+    "title": "United States one-dollar bill",
+    "url": "https://en.wikipedia.org/wiki/United_States_one-dollar_bill"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "monty-hall-switch",
+   "kind": "science",
+   "round": "percent",
+   "question": "In the Monty Hall puzzle, how often does switching doors win the car?",
+   "unit": "percent",
+   "answer": 66.67,
+   "fact": "Sticking with your first door wins only a third of the time, because the host always opens a door with a goat.",
+   "source": {
+    "title": "Monty Hall problem",
+    "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "benfords-law-ones",
+   "kind": "science",
+   "round": "percent",
+   "question": "In real-world data like populations or prices, what share of numbers start with 1?",
+   "unit": "percent",
+   "answer": 30.1,
+   "fact": "If leading digits were spread evenly each would lead 11.1% of the time, but 9 leads less than 5% of the time.",
+   "source": {
+    "title": "Benford's law",
+    "url": "https://en.wikipedia.org/wiki/Benford's_law"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "trans-siberian-journey",
+   "kind": "places",
+   "question": "How long does the Trans-Siberian train take from Moscow to Vladivostok?",
+   "unit": "days",
+   "answer": 8,
+   "fact": "The 9,289 km line crosses eight time zones.",
+   "source": {
+    "title": "Trans-Siberian Railway",
+    "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "edison-patents",
+   "kind": "science",
+   "question": "How many patents did Thomas Edison hold in the US?",
+   "unit": "patents",
+   "answer": 1093,
+   "fact": "Over his adult life he averaged a new patent every 10 to 12 days.",
+   "source": {
+    "title": "Thomas Edison",
+    "url": "https://en.wikipedia.org/wiki/Thomas_Edison"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "japan-vending-machines",
+   "kind": "everyday",
+   "question": "How many people are there in Japan for each vending machine?",
+   "unit": "people",
+   "answer": 23,
+   "fact": "Japan has over 5.5 million of them, the most machines per person of any country.",
+   "source": {
+    "title": "Vending machine",
+    "url": "https://en.wikipedia.org/wiki/Vending_machine"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "most-goals-one-world-cup",
+   "kind": "sports",
+   "question": "How many goals did Just Fontaine score at one World Cup, still the record?",
+   "unit": "goals",
+   "answer": 13,
+   "fact": "The Frenchman scored them in just six matches, four of them against defending champions West Germany.",
+   "source": {
+    "title": "Just Fontaine",
+    "url": "https://en.wikipedia.org/wiki/Just_Fontaine"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "us-hot-dogs",
+   "kind": "food",
+   "question": "How many hot dogs do Americans eat in a year?",
+   "unit": "billion hot dogs",
+   "answer": 20,
+   "fact": "Costco alone sells well over a hundred million a year at its food courts.",
+   "source": {
+    "title": "Hot dog",
+    "url": "https://en.wikipedia.org/wiki/Hot_dog"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "two-dice-seven",
+   "kind": "science",
+   "round": "percent",
+   "question": "When you roll two dice, how often do they add up to 7?",
+   "unit": "percent",
+   "answer": 16.67,
+   "fact": "Seven is the most common total of two dice, which is why it matters so much in the casino game craps.",
+   "source": {
+    "title": "Craps",
+    "url": "https://en.wikipedia.org/wiki/Craps"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "us-spanish-speakers",
+   "kind": "places",
+   "round": "percent",
+   "question": "What share of people in the US speak Spanish at home?",
+   "unit": "percent",
+   "answer": 13.7,
+   "definition": "aged 5 and over, 2023",
+   "fact": "That's 43.4 million people, and about 12 million more Americans are bilingual in it.",
+   "source": {
+    "title": "Spanish language in the United States",
+    "url": "https://en.wikipedia.org/wiki/Spanish_language_in_the_United_States"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "best-solar-panel-efficiency",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the sunlight hitting the best solar panels on sale becomes electricity?",
+   "unit": "percent",
+   "answer": 24.5,
+   "definition": "2025",
+   "fact": "The best cells in laboratories reach 47.6%, using costly designs that concentrate the light.",
+   "source": {
+    "title": "Solar cell efficiency",
+    "url": "https://en.wikipedia.org/wiki/Solar_cell_efficiency"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "bakelite-invented",
+   "kind": "science",
+   "round": "year",
+   "question": "When was Bakelite, the first plastic made from synthetic parts, invented?",
+   "unit": "year",
+   "answer": 1907,
+   "fact": "Leo Baekeland made it in Yonkers, New York, and its success led to all the other synthetic plastics.",
+   "source": {
+    "title": "Bakelite",
+    "url": "https://en.wikipedia.org/wiki/Bakelite"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "neptune-discovered",
+   "kind": "space",
+   "round": "year",
+   "question": "When was the planet Neptune discovered?",
+   "unit": "year",
+   "answer": 1846,
+   "fact": "Astronomers found it where Urbain Le Verrier's sums said a planet must be tugging Uranus off course.",
+   "source": {
+    "title": "Discovery of Neptune",
+    "url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "california-gold-rush",
+   "kind": "places",
+   "round": "year",
+   "question": "When did the California Gold Rush begin?",
+   "unit": "year",
+   "answer": 1848,
+   "fact": "Hundreds of thousands of prospectors poured into California over the next seven years.",
+   "source": {
+    "title": "California gold rush",
+    "url": "https://en.wikipedia.org/wiki/California_gold_rush"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "english-websites-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of the world's top websites are written in English?",
+   "unit": "percent",
+   "answer": 49.3,
+   "definition": "top 10 million sites, December 2025",
+   "fact": "It was 55.5% in 2023, while about 26% of internet users spoke English in 2020.",
+   "source": {
+    "title": "Languages used on the Internet",
+    "url": "https://en.wikipedia.org/wiki/Languages_used_on_the_Internet"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "species-described-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "What share of Earth's species of animals, plants and fungi have been described?",
+   "unit": "percent",
+   "answer": 14,
+   "definition": "by 2011",
+   "fact": "The best estimate puts the total at 8 to 8.7 million species, most of them still unnamed.",
+   "source": {
+    "title": "Species",
+    "url": "https://en.wikipedia.org/wiki/Species"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "deja-vu-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of people say they have had déjà vu at least once?",
+   "unit": "percent",
+   "answer": 66.67,
+   "fact": "People who travel often, watch a lot of films or often remember their dreams are more likely to report it.",
+   "source": {
+    "title": "Déjà vu",
+    "url": "https://en.wikipedia.org/wiki/D%C3%A9j%C3%A0_vu"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "world-obesity-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of the world's adults were obese in 2024?",
+   "unit": "percent",
+   "answer": 16.2,
+   "fact": "That's up from 12.1% in 2012, and at least 30% of the world's people get too little exercise.",
+   "source": {
+    "title": "Obesity",
+    "url": "https://en.wikipedia.org/wiki/Obesity"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "lucid-dream-share",
+   "kind": "body",
+   "round": "percent",
+   "question": "What share of people have had a lucid dream, knowing they were dreaming?",
+   "unit": "percent",
+   "answer": 55,
+   "fact": "About 23% of those who have had one say it happens at least once a month.",
+   "source": {
+    "title": "Lucid dream",
+    "url": "https://en.wikipedia.org/wiki/Lucid_dream"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "troposphere-mass-share",
+   "kind": "nature",
+   "round": "percent",
+   "question": "How much of the atmosphere's mass is in its lowest layer, where weather happens?",
+   "unit": "percent",
+   "answer": 80,
+   "fact": "That layer, the troposphere, also holds 99% of the water vapour in the air.",
+   "source": {
+    "title": "Troposphere",
+    "url": "https://en.wikipedia.org/wiki/Troposphere"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "mandarin-native-share",
+   "kind": "culture",
+   "round": "percent",
+   "question": "What share of the world's people speak Mandarin Chinese as their first language?",
+   "unit": "percent",
+   "answer": 12.3,
+   "fact": "Spanish comes second with 6.0%, and English third with 5.1%.",
+   "source": {
+    "title": "List of languages by number of native speakers",
+    "url": "https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "giraffe-weight",
+   "kind": "animals",
+   "question": "How heavy is an adult male giraffe?",
+   "unit": "kilograms",
+   "answer": 1192,
+   "definition": "average",
+   "fact": "Females average 828 kg, and the tallest giraffes stand 5.7 m.",
+   "source": {
+    "title": "Giraffe",
+    "url": "https://en.wikipedia.org/wiki/Giraffe"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "queen-live-aid-set",
+   "kind": "culture",
+   "question": "How long was Queen's famous set at Live Aid?",
+   "unit": "minutes",
+   "answer": 21,
+   "fact": "A poll of more than 60 artists, journalists and music executives later voted it the greatest live performance in rock history.",
+   "source": {
+    "title": "Live Aid",
+    "url": "https://en.wikipedia.org/wiki/Live_Aid"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "go-board-points",
+   "kind": "culture",
+   "question": "How many points are there on a standard board for the game Go?",
+   "unit": "points",
+   "answer": 361,
+   "fact": "The board is a grid of 19 by 19 lines, and beginners often play on 9 by 9 or 13 by 13.",
+   "source": {
+    "title": "Go (game)",
+    "url": "https://en.wikipedia.org/wiki/Go_(game)"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "holdem-starting-hands",
+   "kind": "culture",
+   "question": "How many starting hands of two cards are possible in Texas hold'em poker?",
+   "unit": "starting hands",
+   "answer": 1326,
+   "fact": "Only 169 of them play differently, since no suit beats another.",
+   "source": {
+    "title": "Texas hold 'em",
+    "url": "https://en.wikipedia.org/wiki/Texas_hold_'em"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "europe-population",
+   "kind": "places",
+   "question": "How many people live in Europe?",
+   "unit": "million people",
+   "answer": 745,
+   "definition": "2021",
+   "fact": "That's about 10% of the world, and Russia alone holds 15% of Europe's people.",
+   "source": {
+    "title": "Europe",
+    "url": "https://en.wikipedia.org/wiki/Europe"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "beatles-us-number-ones",
+   "kind": "culture",
+   "question": "How many singles did the Beatles take to No. 1 in the US, the record?",
+   "unit": "singles",
+   "answer": 20,
+   "fact": "They also hold the record for the most No. 1 albums on the US chart, 19.",
+   "source": {
+    "title": "The Beatles",
+    "url": "https://en.wikipedia.org/wiki/The_Beatles"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "thriller-weeks-at-number-one",
+   "kind": "culture",
+   "question": "How many weeks did Michael Jackson's Thriller spend at No. 1 on the US album chart?",
+   "unit": "weeks",
+   "answer": 37,
+   "fact": "It was the best-selling album in the US two years running, a first, and has spent over 700 weeks on the chart.",
+   "source": {
+    "title": "Thriller (album)",
+    "url": "https://en.wikipedia.org/wiki/Thriller_(album)"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "star-wars-budget",
+   "kind": "culture",
+   "question": "How much did the first Star Wars film cost to make?",
+   "unit": "million dollars",
+   "answer": 11,
+   "fact": "The cast and crew expected a flop, yet it took $775.4 million at the box office.",
+   "source": {
+    "title": "Star Wars (film)",
+    "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "lunar-rover-speed",
+   "kind": "space",
+   "question": "How fast has anyone driven on the Moon?",
+   "unit": "kilometres per hour",
+   "answer": 18,
+   "fact": "Eugene Cernan set the unofficial record in Apollo 17's rover, which was designed for about 13 km/h.",
+   "source": {
+    "title": "Lunar Roving Vehicle",
+    "url": "https://en.wikipedia.org/wiki/Lunar_Roving_Vehicle"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "nyc-marathon-finishers",
+   "kind": "sports",
+   "question": "How many runners finished the 2025 New York City Marathon?",
+   "unit": "runners",
+   "answer": 59135,
+   "fact": "It is the largest marathon in the world, and about two million people line the course.",
+   "source": {
+    "title": "New York City Marathon",
+    "url": "https://en.wikipedia.org/wiki/New_York_City_Marathon"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "malala-nobel-age",
+   "kind": "culture",
+   "question": "How old was Malala Yousafzai when she won the Nobel Peace Prize, the youngest ever?",
+   "unit": "years",
+   "answer": 17,
+   "fact": "She shared the prize with Kailash Satyarthi of India, both campaigners for children's education.",
+   "source": {
+    "title": "Malala Yousafzai",
+    "url": "https://en.wikipedia.org/wiki/Malala_Yousafzai"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "last-harry-potter-first-day",
+   "kind": "culture",
+   "question": "How many copies did the last Harry Potter book sell in the UK in its first 24 hours?",
+   "unit": "million copies",
+   "answer": 2.7,
+   "fact": "In the United States it sold 8.3 million in the same 24 hours.",
+   "source": {
+    "title": "Harry Potter",
+    "url": "https://en.wikipedia.org/wiki/Harry_Potter"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "pregnancy-weeks",
+   "kind": "body",
+   "question": "How long does a human pregnancy last, counted from the last period?",
+   "unit": "weeks",
+   "answer": 40,
+   "fact": "That's just over nine months, and about 38 weeks after conception.",
+   "source": {
+    "title": "Pregnancy",
+    "url": "https://en.wikipedia.org/wiki/Pregnancy"
+   },
+   "easy": true,
+   "verified": true
+  },
+  {
+   "id": "general-relativity-published",
+   "kind": "science",
+   "round": "year",
+   "question": "When did Albert Einstein publish his general theory of relativity?",
+   "unit": "year",
+   "answer": 1915,
+   "fact": "It describes gravity as the bending of space and time, and it is still the accepted theory of gravity.",
+   "source": {
+    "title": "General relativity",
+    "url": "https://en.wikipedia.org/wiki/General_relativity"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "prohibition-ends",
+   "kind": "culture",
+   "round": "year",
+   "question": "When did Prohibition, the US ban on alcohol, end?",
+   "unit": "year",
+   "answer": 1933,
+   "fact": "The ban had lasted about 13 years before a new amendment to the Constitution repealed it.",
+   "source": {
+    "title": "Prohibition in the United States",
+    "url": "https://en.wikipedia.org/wiki/Prohibition_in_the_United_States"
+   },
+   "easy": false,
+   "verified": true
+  },
+  {
+   "id": "first-mcdonalds",
+   "kind": "food",
+   "round": "year",
+   "question": "When did Richard and Maurice McDonald open their first McDonald's restaurant?",
+   "unit": "year",
+   "answer": 1940,
+   "fact": "It opened in San Bernardino, California, years before Ray Kroc turned the name into a worldwide chain.",
+   "source": {
+    "title": "McDonald's",
+    "url": "https://en.wikipedia.org/wiki/McDonald's"
+   },
+   "easy": false,
+   "verified": true
   }
  ]
 }
