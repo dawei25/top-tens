@@ -1124,5 +1124,19 @@
   "category": "Science",
   "blitz": false,
   "debut": true
+ },
+ {
+  "id": "first-satellites",
+  "title": "First countries with a satellite in orbit",
+  "category": "Science",
+  "blitz": false,
+  "debut": true
+ },
+ {
+  "id": "instant-noodles",
+  "title": "Countries that eat the most instant noodles",
+  "category": "Business",
+  "blitz": true,
+  "debut": true
  }
 ]

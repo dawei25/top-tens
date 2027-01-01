@@ -183,6 +183,25 @@ export function yearsDaysValue(text: string): { value: number; display: string }
   return { value: years + days / 366, display: `${years} years, ${days} day${days === 1 ? "" : "s"}` };
 }
 
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+/**
+ * A date, "4 October 1957" or "October 4, 1957" (`dates`), as its year plus the days gone by as a fraction of a year
+ * (366, so a year's last day stays below the next year): it ranks to the day and shows as written. A cell with
+ * a time ("13 October 2020 13:36") shows its date alone.
+ */
+export function dateValue(text: string): { value: number; display: string } | null {
+  const m =
+    text.match(/\b(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})\b/) ?? text.match(/\b([A-Z][a-z]+)\s+(\d{1,2}),\s+(\d{4})\b/);
+  if (!m) return null;
+  const dayFirst = /^\d/.test(m[1]);
+  const [day, monthName, year] = dayFirst ? [Number(m[1]), m[2], Number(m[3])] : [Number(m[2]), m[1], Number(m[3])];
+  const month = MONTHS.indexOf(monthName.toLowerCase());
+  if (month < 0 || day < 1 || day > 31) return null;
+  const days = (Date.UTC(year, month, day) - Date.UTC(year, 0, 1)) / 86_400_000;
+  return { value: year + days / 366, display: m[0].replace(/\s+/g, " ") };
+}
+
 /** A low and a high figure as one range: "400–600 million", "500 million–1 billion", "600 million" if they agree. */
 export function rangeText(low: string, high: string): string {
   if (low === high) return low;
@@ -477,7 +496,9 @@ export async function readRows(topic: Topic): Promise<Row[]> {
         if (override) console.log(`     ${topic.id}: ${cellText} ${valueCell.text} → ${override.value} (${override.source})`);
         let v = topic.yearsDays
           ? yearsDaysValue(override?.value ?? valueCell.text)
-          : scaledValue(parseValue(override?.value ?? valueCell.text, topic.signed), topic.scale);
+          : topic.dates
+            ? dateValue(override?.value ?? valueCell.text)
+            : scaledValue(parseValue(override?.value ?? valueCell.text, topic.signed), topic.scale);
         if (topic.fallback && !override) {
           // A cell that disagrees with the other column by more than 2% was misread on the page ("382.936").
           const alt = convertedValue(r[fromCol], topic.fallback.factor);

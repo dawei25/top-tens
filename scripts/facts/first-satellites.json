@@ -1,0 +1,52 @@
+{
+  "Soviet Union": {
+    "text": "Sputnik 1, a metal ball 58 cm across, beeped for three weeks and burned up in January 1958 after 1,440 orbits. Sputnik is Russian for satellite.",
+    "source": "https://en.wikipedia.org/wiki/Sputnik_1",
+    "evidence": "It was a polished metal sphere 58 cm (23 in) in diameter ... It sent a radio signal back to Earth for three weeks before its three silver-zinc batteries became depleted. ... On 4 January 1958, after three months in orbit, Sputnik 1 burned up while reentering Earth's atmosphere, having completed 1,440 orbits of the Earth ... The word sputnik is Russian for satellite when interpreted in an astronomical context"
+  },
+  "United States": {
+    "text": "Explorer 1, the US's first satellite, was the first spacecraft to detect the Van Allen radiation belt around Earth.",
+    "source": "https://en.wikipedia.org/wiki/Explorer_1",
+    "evidence": "Explorer 1 was the first satellite launched by the United States ... It was the first spacecraft to detect the Van Allen radiation belt"
+  },
+  "United Kingdom": {
+    "text": "Ariel 1, built with NASA and launched from Cape Canaveral, was named after the sprite in Shakespeare's The Tempest.",
+    "source": "https://en.wikipedia.org/wiki/Ariel_1",
+    "evidence": "Its launch in 1962 made the United Kingdom the third country to operate a satellite, after the Soviet Union and the United States. It was constructed in the UK and the United States by NASA Goddard Space Flight Center and SERC ... The UK Minister of Science named the satellite after the sprite in Shakespeare's The Tempest."
+  },
+  "Canada": {
+    "text": "Alouette 1 was the first satellite built by a country other than the Soviet Union or the US. It is named after the French-Canadian folk song.",
+    "source": "https://en.wikipedia.org/wiki/Alouette_1",
+    "evidence": "Launched in 1962, it was Canada's first satellite, and the first satellite constructed by a country other than the Soviet Union or the United States. ... The name \"Alouette\" came from the French for \"skylark\" and the French-Canadian folk song of the same name."
+  },
+  "Italy": {
+    "text": "Italy had no rocket of its own, so San Marco 1 went up on a NASA Scout from Virginia. It is named after Venice's patron saint.",
+    "source": "https://en.wikipedia.org/wiki/San_Marco_1",
+    "evidence": "Italy lacked a suitable launcher and crews trained in firing orbital rockets. As a result, a cooperative plan was developed with the American space agency NASA who would provide the rockets ... San Marco (English: Saint Mark) is the patron saint of Venice"
+  },
+  "France": {
+    "text": "Astérix, launched from Algeria in 1965, made France the third country to orbit a satellite on its own rocket. It is still up there.",
+    "source": "https://en.wikipedia.org/wiki/Ast%C3%A9rix_(satellite)",
+    "evidence": "It was launched on 26 November 1965 by a Diamant A rocket from the CIEES launch site at Hammaguir, Algeria. With Astérix, France became the sixth country to have an artificial satellite and the third country to launch a satellite on its own rocket. ... Astérix continues to orbit Earth as of 2026"
+  },
+  "Australia": {
+    "text": "WRESAT went up from Woomera in South Australia on a spare American Redstone rocket, with a kangaroo logo on its side.",
+    "source": "https://en.wikipedia.org/wiki/WRESAT",
+    "evidence": "WRESAT was launched on 29 November 1967 using a modified American Redstone rocket with two upper stages, known as a Sparta, from the Woomera Test Range in South Australia. The Sparta (left over from the joint Australian-US-UK Sparta program) was donated by the United States. ... WRESAT, which bore an early forward-bounding kangaroo logo"
+  },
+  "West Germany": {
+    "text": "Azur, West Germany's first satellite, studied the Van Allen belts, solar particles and the aurorae.",
+    "source": "https://en.wikipedia.org/wiki/Azur_(satellite)",
+    "evidence": "Azur (also called GRS-A) was West Germany's first scientific satellite. Launched on 8 November 1969 it studied the Van Allen belts, solar particles, and aurorae."
+  },
+  "Japan": {
+    "text": "Ohsumi, named after the peninsula it launched from, lost power within hours but stayed in orbit for 33 years, until 2003.",
+    "source": "https://en.wikipedia.org/wiki/Ohsumi_(satellite)",
+    "evidence": "from the Kagoshima Space Center, which is located on the Ohsumi peninsula in Japan ... Although its operational life ended within hours due to power loss, Ohsumi remained in orbit for over 33 years before re-entering the atmosphere on August 2, 2003."
+  },
+  "China": {
+    "text": "Dong Fang Hong 1 broadcast the song \"The East is Red\" from orbit. At 173 kg it was heavier than any other country's first satellite.",
+    "source": "https://en.wikipedia.org/wiki/Dong_Fang_Hong_I",
+    "evidence": "At 173 kg (381 lb), it was heavier than the first satellites of other countries. The satellite carried a radio transmitter which broadcast the then de facto national anthem of the same name."
+  }
+}

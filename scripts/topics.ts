@@ -207,6 +207,11 @@ export interface Topic {
    */
   yearsDays?: boolean;
   /**
+   * The figure is a date, "4 October 1957" or "October 4, 1957": it ranks to the day (the earliest first with
+   * `lowerIsBetter`) and shows as written. Read as a number it would be the day of the month.
+   */
+  dates?: boolean;
+  /**
    * Divides the table's figures into the unit the list shows (`unit`): 1000 shows a column in thousands of TEU,
    * "51,506", as "51.5" with `unit` " million TEU". Overrides are in the table's unit.
    */
@@ -8754,11 +8759,141 @@ export const TOPICS: Topic[] = [
       "Sulphur uses", "Burning sulphur",
     ],
   },
+  // Jan 1, second round: more candidates for the week of Jan 11, from Science, Business, Culture and Food. Dropped
+  // before building: the first countries to reach orbit on their own rocket (Timeline of first orbital launches by
+  // country: 14 ranked rows, and its #10 is Italy by Vega, an ESA rocket launched from French Guiana, ten months
+  // ahead of North Korea; the first satellites by country, on any rocket, is the better list), social platforms by
+  // monthly users (List of social platforms with at least 100 million active users mixes 2023 to 2025 figures from
+  // DataReportal estimates, company reports and Statista, and #9 LinkedIn's 930 million has no citation), programming
+  // languages (TIOBE index has no ranking table; no page measures popularity in one), the largest recorded music
+  // markets (IFPI's yearly top tens give no figures since 2018, and no #11), patents by country (List of countries by
+  // patents: China, the US, Japan, South Korea, Germany, India, France, the UK, Switzerland, Italy, nine of them on
+  // science-countries), R&D spending by country (the same big economies again), best-selling book series (Jack
+  // Reacher ties four series at #10 on 200 million), the Fortune Global 500 by country (a top 10 with no #11), the
+  // most livable and the most expensive cities (EIU and Mercer: top tens only) and best-selling girl groups (claimed
+  // sales: 2NE1's 66 million above TLC and Destiny's Child).
+  {
+    id: "first-satellites",
+    debut: true,
+    category: "Science",
+    title: "First countries with a satellite in orbit",
+    noun: "countries",
+    prompt: "Name the 10 countries that first had a satellite of their own in orbit (launched on any country's rocket)",
+    page: "Timeline of first artificial satellites by country",
+    // Each country's first satellite and its launch date, whoever's rocket carried it: Sputnik 1 (4 October 1957),
+    // then the US, the UK, Canada, Italy, France, Australia, West Germany, Japan, and China (#10, Dong Fang Hong I,
+    // 24 April 1970), four years ahead of the Netherlands (#11, 30 August 1974). The table is not in date order
+    // everywhere (Tonga's 1981 row comes after Morocco's 2001): rows rank by their date.
+    tables: [1],
+    name: "Country",
+    value: "Date (UTC)",
+    dates: true,
+    lowerIsBetter: true,
+    metric: "First satellite in orbit",
+    universe: "countries",
+    // The timeline is of firsts it has a date for; a country it leaves out may have one it doesn't list, so naming one
+    // is free rather than a miss that claims it has none.
+    universeNamesOnly: true,
+    // ESRO 2B, the ten member states' joint satellite (1968), is none of theirs alone: each has its own row. Russia's
+    // row is the successor state's first (Kosmos 2175, 1992): "russia" is the Soviet Union's Sputnik (intent.ts).
+    skip: ["10 European countries Belgium Denmark France Germany Italy Netherlands Spain Sweden Switzerland United Kingdom", "Russia"],
+    // Satellites the table dates by their launch for someone else, which came to the country later (its remarks).
+    notes: {
+      Tonga: "launched as an American satellite; Tonga's from April 2002",
+      Philippines: "launched for Indonesia; bought in orbit in 1996",
+      Bermuda: "launched as an American satellite; Bermuda's from April 2013",
+      Afghanistan: "leased to Afghanistan in January 2014",
+    },
+  },
+  {
+    id: "instant-noodles",
+    debut: true,
+    category: "Business",
+    title: "Countries that eat the most instant noodles",
+    noun: "countries",
+    prompt: "Name the 10 countries that eat the most instant noodles (servings in 2025)",
+    page: "Instant noodle",
+    // The World Instant Noodles Association's global demand table, its 15 biggest markets, 2025 column: as WINA gives
+    // it (Demand Rankings, published August 6, 2026, Vietnam revised October 7, 2026), to the ten million. China's
+    // row is WINA's "China/Hong Kong". Nigeria (#10, 3.12 billion) leads Brazil (#11, 2.65 billion); Russia (#12) is
+    // next. South Korea eats the most per person, but only ninth in all.
+    tables: [0],
+    name: "Country",
+    value: "2025",
+    metric: "Instant noodle servings eaten (2025)",
+    unit: " billion servings",
+    dataAsOf: "2025 (World Instant Noodles Association)",
+    universe: "countries",
+    // WINA counts Hong Kong with China: naming it is free, not a miss with no figure. So are places where nobody lives.
+    skip: [
+      "Hong Kong", "Antarctica", "Bouvet Island", "Heard Island and McDonald Islands", "French Southern Territories",
+      "South Georgia and the South Sandwich Islands", "U.S. Minor Outlying Islands",
+    ],
+    noFigures: "WINA gives 54 markets a 2025 figure; every other country has none",
+    // WINA lists Iran, with no 2025 figure ("difficulties in obtaining data").
+    notes: { Iran: "no 2025 figure from WINA" },
+    // Every other market WINA's table gives a 2025 figure for (Iran has none for 2025), as WINA gives it: a miss shows
+    // its figure with no rank.
+    cited: {
+      Egypt: wina("1.29", 1287),
+      Taiwan: wina("0.90", 902),
+      Myanmar: wina("0.84", 839),
+      "South Africa": wina("0.68", 676),
+      "Saudi Arabia": wina("0.58", 581),
+      Australia: wina("0.57", 569),
+      "United Kingdom": wina("0.55", 546),
+      Turkey: wina("0.49", 488),
+      Germany: wina("0.46", 455),
+      Cambodia: wina("0.45", 454),
+      Bangladesh: wina("0.41", 411),
+      Uzbekistan: wina("0.39", 390),
+      Poland: wina("0.37", 373),
+      Kazakhstan: wina("0.34", 340),
+      Guatemala: wina("0.31", 312),
+      Pakistan: wina("0.29", 287),
+      "Sri Lanka": wina("0.23", 233),
+      Canada: wina("0.20", 200),
+      Peru: wina("0.18", 176),
+      Kenya: wina("0.17", 167),
+      Ethiopia: wina("0.16", 157),
+      France: wina("0.15", 154),
+      "New Zealand": wina("0.12", 115),
+      Singapore: wina("0.11", 105),
+      Spain: wina("0.10", 96),
+      Netherlands: wina("0.09", 86),
+      Sweden: wina("0.08", 75),
+      Chile: wina("0.07", 73),
+      Colombia: wina("0.07", 72),
+      "Czech Republic": wina("0.07", 72),
+      Serbia: wina("0.06", 60),
+      Hungary: wina("0.06", 55),
+      Italy: wina("0.05", 53),
+      Argentina: wina("0.04", 40),
+      Denmark: wina("0.04", 35),
+      Belgium: wina("0.03", 26),
+      Finland: wina("0.02", 20),
+      "Costa Rica": wina("0.02", 16),
+      Switzerland: wina("0.02", 15),
+    },
+  },
 ];
 
 /** A table's figures replaced from one source, by the name the table gives (`overrides`). */
 function faoFigures(source: string, values: Record<string, string>): Record<string, { value: string; source: string }> {
   return Object.fromEntries(Object.entries(values).map(([name, value]) => [name, { value, source }]));
+}
+
+/**
+ * A 2025 figure from the World Instant Noodles Association's Demand Rankings (published August 6, 2026), for a market
+ * the page's table leaves out (`cited`): shown in billions as the table writes them, from WINA's millions.
+ */
+function wina(billions: string, millions: number): { value: string; n: number; aliases: string[]; source: string } {
+  return {
+    value: `${billions} billion servings`,
+    n: millions / 1000,
+    aliases: [],
+    source: `WINA Demand Rankings, 2025: ${millions.toLocaleString("en-US")} million servings (published August 6, 2026)`,
+  };
 }
 
 /** Table indexes from..to, inclusive. */
