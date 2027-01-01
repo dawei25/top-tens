@@ -8879,33 +8879,8 @@
     "title": "Human body weight",
     "url": "https://en.wikipedia.org/wiki/Human_body_weight"
    },
-   "easy": true
-  },
-  {
-   "id": "shortest-adult",
-   "kind": "body",
-   "question": "How tall was Chandra Bahadur Dangi, the shortest adult ever recorded?",
-   "unit": "centimetres",
-   "answer": 54.6,
-   "fact": "Three of his five brothers were also under 1.22 m tall, while his sisters were of average height.",
-   "source": {
-    "title": "Chandra Bahadur Dangi",
-    "url": "https://en.wikipedia.org/wiki/Chandra_Bahadur_Dangi"
-   },
-   "easy": false
-  },
-  {
-   "id": "longest-hiccups",
-   "kind": "body",
-   "question": "How long did the longest attack of hiccups on record last?",
-   "unit": "years",
-   "answer": 68,
-   "fact": "Charles Osborne of the US hiccupped an estimated 430 million times before it stopped.",
-   "source": {
-    "title": "Hiccup",
-    "url": "https://en.wikipedia.org/wiki/Hiccup"
-   },
-   "easy": false
+   "easy": true,
+   "verified": true
   },
   {
    "id": "births-per-year",
@@ -8919,7 +8894,8 @@
     "title": "World population",
     "url": "https://en.wikipedia.org/wiki/World_population"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "paris-city-population",
@@ -8933,7 +8909,8 @@
     "title": "Paris",
     "url": "https://en.wikipedia.org/wiki/Paris"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "marathon-world-record",
@@ -8946,7 +8923,8 @@
     "title": "Marathon world record progression",
     "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "javelin-world-record",
@@ -8959,33 +8937,23 @@
     "title": "Javelin throw",
     "url": "https://en.wikipedia.org/wiki/Javelin_throw"
    },
-   "easy": false
-  },
-  {
-   "id": "rubiks-cube-stickers",
-   "kind": "culture",
-   "question": "How many stickers cover a classic Rubik's Cube?",
-   "unit": "stickers",
-   "answer": 54,
-   "fact": "Each of its six faces has nine, in white, red, blue, orange, green and yellow.",
-   "source": {
-    "title": "Rubik's Cube",
-    "url": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
-   },
-   "easy": true
+   "easy": false,
+   "verified": true
   },
   {
    "id": "tetris-shapes",
    "kind": "culture",
-   "question": "How many shapes of falling block does Tetris have?",
-   "unit": "shapes",
+   "question": "How many pieces does Tetris have?",
+   "unit": "pieces",
    "answer": 7,
-   "fact": "Each is made of four squares and named after the letter it looks most like, such as I, O and T.",
+   "definition": "each kind of falling block counted once",
+   "fact": "They are all the ways to join four squares edge to edge when a mirror image counts as different, each named after a letter such as I, O or T.",
    "source": {
     "title": "Tetromino",
     "url": "https://en.wikipedia.org/wiki/Tetromino"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "france-tourists",
@@ -8998,20 +8966,8 @@
     "title": "World Tourism rankings",
     "url": "https://en.wikipedia.org/wiki/World_Tourism_rankings"
    },
-   "easy": false
-  },
-  {
-   "id": "finland-coffee",
-   "kind": "food",
-   "question": "How much coffee does the average Finn get through in a year?",
-   "unit": "kilograms",
-   "answer": 12,
-   "fact": "Finns drink the most coffee per person in the world, ahead of Norway with 9.9 kg.",
-   "source": {
-    "title": "Coffee",
-    "url": "https://en.wikipedia.org/wiki/Coffee"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "dog-lifespan",
@@ -9025,7 +8981,8 @@
     "title": "Dog",
     "url": "https://en.wikipedia.org/wiki/Dog"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "first-pokemon-count",
@@ -9038,7 +8995,8 @@
     "title": "Pokémon Red and Blue",
     "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red_and_Blue"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "vw-beetles-built",
@@ -9051,7 +9009,8 @@
     "title": "Volkswagen Beetle",
     "url": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-hard-drive",
@@ -9064,7 +9023,8 @@
     "title": "IBM 350",
     "url": "https://en.wikipedia.org/wiki/IBM_350"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "siberia-population",
@@ -9077,7 +9037,8 @@
     "title": "Siberia",
     "url": "https://en.wikipedia.org/wiki/Siberia"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "us-tornadoes",
@@ -9090,7 +9051,8 @@
     "title": "Tornado",
     "url": "https://en.wikipedia.org/wiki/Tornado"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "speed-skiing-record",
@@ -9103,7 +9065,8 @@
     "title": "Speed skiing",
     "url": "https://en.wikipedia.org/wiki/Speed_skiing"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "fastest-cricket-ball",
@@ -9116,7 +9079,8 @@
     "title": "Shoaib Akhtar",
     "url": "https://en.wikipedia.org/wiki/Shoaib_Akhtar"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "swiss-chocolate",
@@ -9129,7 +9093,8 @@
     "title": "Swiss chocolate",
     "url": "https://en.wikipedia.org/wiki/Swiss_chocolate"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "nyc-subway-stations",
@@ -9137,12 +9102,13 @@
    "question": "How many stations does the New York City Subway have?",
    "unit": "stations",
    "answer": 472,
-   "fact": "That's among the most of any metro, though it is 423 if linked stations count as one.",
+   "fact": "470 of them are open 24 hours a day, and counted by international rules, with linked stations as one, there are 423.",
    "source": {
     "title": "New York City Subway",
     "url": "https://en.wikipedia.org/wiki/New_York_City_Subway"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "biggest-cruise-ship",
@@ -9156,7 +9122,8 @@
     "title": "Icon of the Seas",
     "url": "https://en.wikipedia.org/wiki/Icon_of_the_Seas"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "uk-lotto-odds",
@@ -9170,7 +9137,8 @@
     "title": "National Lottery (United Kingdom)",
     "url": "https://en.wikipedia.org/wiki/National_Lottery_(United_Kingdom)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "lactose-intolerance-share",
@@ -9184,7 +9152,8 @@
     "title": "Lactose intolerance",
     "url": "https://en.wikipedia.org/wiki/Lactose_intolerance"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "letter-e-share",
@@ -9198,7 +9167,8 @@
     "title": "Letter frequency",
     "url": "https://en.wikipedia.org/wiki/Letter_frequency"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "madagascar-vanilla-share",
@@ -9213,22 +9183,8 @@
     "title": "Vanilla",
     "url": "https://en.wikipedia.org/wiki/Vanilla"
    },
-   "easy": false
-  },
-  {
-   "id": "turkey-hazelnut-share",
-   "kind": "food",
-   "round": "percent",
-   "question": "How much of the world's hazelnuts does Turkey grow?",
-   "unit": "percent",
-   "answer": 57.7,
-   "definition": "2023",
-   "fact": "Italy and the United States are the next biggest growers, out of 1.13 million tonnes in all.",
-   "source": {
-    "title": "Hazelnut",
-    "url": "https://en.wikipedia.org/wiki/Hazelnut"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "spain-olive-oil-share",
@@ -9243,7 +9199,8 @@
     "title": "Olive oil",
     "url": "https://en.wikipedia.org/wiki/Olive_oil"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "coal-electricity-share",
@@ -9257,21 +9214,8 @@
     "title": "Electricity generation",
     "url": "https://en.wikipedia.org/wiki/Electricity_generation"
    },
-   "easy": false
-  },
-  {
-   "id": "bat-share-of-mammals",
-   "kind": "animals",
-   "round": "percent",
-   "question": "What share of all mammal species are bats?",
-   "unit": "percent",
-   "answer": 20,
-   "fact": "Only rodents are a bigger group of mammals, and well over a thousand species of bat are known.",
-   "source": {
-    "title": "Bat",
-    "url": "https://en.wikipedia.org/wiki/Bat"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "gold-jewellery-share",
@@ -9285,7 +9229,8 @@
     "title": "Gold",
     "url": "https://en.wikipedia.org/wiki/Gold"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "sea-trade-share",
@@ -9294,27 +9239,13 @@
    "question": "How much of international trade is carried by sea?",
    "unit": "percent",
    "answer": 80,
-   "fact": "That's the UN trade body's figure for 2020, and ships make 2% to 3% of the world's greenhouse gas emissions.",
+   "fact": "The UN trade body put it at over 80% in 2021, and ships make 2% to 3% of the world's greenhouse gas emissions.",
    "source": {
     "title": "Maritime transport",
     "url": "https://en.wikipedia.org/wiki/Maritime_transport"
    },
-   "easy": false
-  },
-  {
-   "id": "cavendish-banana-share",
-   "kind": "food",
-   "round": "percent",
-   "question": "How much of the world's bananas are Cavendish, the supermarket kind?",
-   "unit": "percent",
-   "answer": 47,
-   "definition": "at the turn of the century",
-   "fact": "It makes up about 99% of the bananas exported to rich countries, and Panama disease could wipe it out.",
-   "source": {
-    "title": "Cavendish banana",
-    "url": "https://en.wikipedia.org/wiki/Cavendish_banana"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "mantle-volume-share",
@@ -9328,7 +9259,8 @@
     "title": "Mantle (geology)",
     "url": "https://en.wikipedia.org/wiki/Mantle_(geology)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "antarctic-fresh-water-share",
@@ -9337,12 +9269,13 @@
    "question": "How much of all the fresh water on Earth is in the Antarctic ice sheet?",
    "unit": "percent",
    "answer": 61,
-   "fact": "The ice covers 98% of the continent and is over 2 km thick on average.",
+   "fact": "Its 26.5 million cubic kilometres of ice cover 98% of the continent.",
    "source": {
     "title": "Antarctic ice sheet",
     "url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "flew-in-2018-share",
@@ -9356,21 +9289,8 @@
     "title": "Aviation",
     "url": "https://en.wikipedia.org/wiki/Aviation"
    },
-   "easy": false
-  },
-  {
-   "id": "battle-of-hastings",
-   "kind": "culture",
-   "round": "year",
-   "question": "When was the Battle of Hastings fought?",
-   "unit": "year",
-   "answer": 1066,
-   "fact": "William of Normandy's victory over King Harold began the Norman Conquest of England.",
-   "source": {
-    "title": "Battle of Hastings",
-    "url": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
-   },
-   "easy": true
+   "easy": false,
+   "verified": true
   },
   {
    "id": "magna-carta-sealed",
@@ -9384,7 +9304,8 @@
     "title": "Magna Carta",
     "url": "https://en.wikipedia.org/wiki/Magna_Carta"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "columbus-reaches-americas",
@@ -9398,7 +9319,8 @@
     "title": "Voyages of Christopher Columbus",
     "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "michelangelo-david-unveiled",
@@ -9412,7 +9334,8 @@
     "title": "David (Michelangelo)",
     "url": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "shakespeare-dies",
@@ -9426,35 +9349,8 @@
     "title": "William Shakespeare",
     "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
    },
-   "easy": false
-  },
-  {
-   "id": "mayflower-voyage",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did the Mayflower carry the Pilgrims to America?",
-   "unit": "year",
-   "answer": 1620,
-   "fact": "The Pilgrims landed at Cape Cod in November, and only about half of them survived the first winter.",
-   "source": {
-    "title": "Mayflower",
-    "url": "https://en.wikipedia.org/wiki/Mayflower"
-   },
-   "easy": false
-  },
-  {
-   "id": "great-fire-of-london",
-   "kind": "places",
-   "round": "year",
-   "question": "When did the Great Fire of London happen?",
-   "unit": "year",
-   "answer": 1666,
-   "fact": "It started in a bakery in Pudding Lane and burned for four days, gutting the medieval City inside the old Roman wall.",
-   "source": {
-    "title": "Great Fire of London",
-    "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
-   },
-   "easy": true
+   "easy": false,
+   "verified": true
   },
   {
    "id": "newton-principia",
@@ -9468,7 +9364,8 @@
     "title": "Philosophiæ Naturalis Principia Mathematica",
     "url": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "cook-reaches-australia",
@@ -9482,21 +9379,8 @@
     "title": "First voyage of James Cook",
     "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"
    },
-   "easy": false
-  },
-  {
-   "id": "boston-tea-party",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did the Boston Tea Party take place?",
-   "unit": "year",
-   "answer": 1773,
-   "fact": "The protest against a British tax on tea helped lead to the American Revolutionary War, which broke out sixteen months later.",
-   "source": {
-    "title": "Boston Tea Party",
-    "url": "https://en.wikipedia.org/wiki/Boston_Tea_Party"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "us-declaration-of-independence",
@@ -9510,7 +9394,8 @@
     "title": "United States Declaration of Independence",
     "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "storming-of-the-bastille",
@@ -9524,21 +9409,8 @@
     "title": "Storming of the Bastille",
     "url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"
    },
-   "easy": true
-  },
-  {
-   "id": "pride-and-prejudice-published",
-   "kind": "culture",
-   "round": "year",
-   "question": "When was Jane Austen's Pride and Prejudice published?",
-   "unit": "year",
-   "answer": 1813,
-   "fact": "She wrote its first draft, called First Impressions, at 21, and sold the rights for £110.",
-   "source": {
-    "title": "Pride and Prejudice",
-    "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
-   },
-   "easy": false
+   "easy": true,
+   "verified": true
   },
   {
    "id": "battle-of-waterloo",
@@ -9552,7 +9424,8 @@
     "title": "Battle of Waterloo",
     "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "great-exhibition",
@@ -9566,7 +9439,8 @@
     "title": "Great Exhibition",
     "url": "https://en.wikipedia.org/wiki/Great_Exhibition"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "alaska-purchase",
@@ -9580,21 +9454,8 @@
     "title": "Alaska Purchase",
     "url": "https://en.wikipedia.org/wiki/Alaska_Purchase"
    },
-   "easy": false
-  },
-  {
-   "id": "first-sherlock-holmes-story",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did Sherlock Holmes first appear in print?",
-   "unit": "year",
-   "answer": 1887,
-   "fact": "Arthur Conan Doyle introduced Holmes and Dr Watson in the novel A Study in Scarlet.",
-   "source": {
-    "title": "A Study in Scarlet",
-    "url": "https://en.wikipedia.org/wiki/A_Study_in_Scarlet"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "new-zealand-women-vote",
@@ -9608,21 +9469,8 @@
     "title": "Women's suffrage in New Zealand",
     "url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Zealand"
    },
-   "easy": false
-  },
-  {
-   "id": "dracula-published",
-   "kind": "culture",
-   "round": "year",
-   "question": "When was Bram Stoker's Dracula published?",
-   "unit": "year",
-   "answer": 1897,
-   "fact": "The story is told entirely through letters, diary entries and newspaper articles.",
-   "source": {
-    "title": "Dracula",
-    "url": "https://en.wikipedia.org/wiki/Dracula"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "san-francisco-earthquake",
@@ -9631,12 +9479,13 @@
    "question": "When did the great San Francisco earthquake strike?",
    "unit": "year",
    "answer": 1906,
-   "fact": "The magnitude 7.9 quake shook the coast from Eureka in the north to the Salinas Valley in the south.",
+   "fact": "The fires that followed burned for several days and destroyed over 80% of the city.",
    "source": {
     "title": "1906 San Francisco earthquake",
     "url": "https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "bleriot-channel-flight",
@@ -9650,7 +9499,8 @@
     "title": "Louis Blériot",
     "url": "https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "world-war-one-begins",
@@ -9664,7 +9514,8 @@
     "title": "World War I",
     "url": "https://en.wikipedia.org/wiki/World_War_I"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "great-gatsby-published",
@@ -9678,63 +9529,8 @@
     "title": "The Great Gatsby",
     "url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
    },
-   "easy": false
-  },
-  {
-   "id": "sydney-harbour-bridge-opens",
-   "kind": "landmarks",
-   "round": "year",
-   "question": "When did the Sydney Harbour Bridge open?",
-   "unit": "year",
-   "answer": 1932,
-   "fact": "Nicknamed the Coathanger, it was designed and built by Dorman Long of Middlesbrough, in England.",
-   "source": {
-    "title": "Sydney Harbour Bridge",
-    "url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
-   },
-   "easy": false
-  },
-  {
-   "id": "monopoly-first-sold",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did Parker Brothers first sell Monopoly?",
-   "unit": "year",
-   "answer": 1935,
-   "fact": "The original board used the streets of Atlantic City, New Jersey.",
-   "source": {
-    "title": "Monopoly (game)",
-    "url": "https://en.wikipedia.org/wiki/Monopoly_(game)"
-   },
-   "easy": false
-  },
-  {
-   "id": "wizard-of-oz-film",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did the film The Wizard of Oz, starring Judy Garland, come out?",
-   "unit": "year",
-   "answer": 1939,
-   "fact": "It was celebrated for its early Technicolor, yet it made no profit until it was re-released a decade later.",
-   "source": {
-    "title": "The Wizard of Oz (1939 film)",
-    "url": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz_(1939_film)"
-   },
-   "easy": false
-  },
-  {
-   "id": "world-war-two-ends",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did World War II end?",
-   "unit": "year",
-   "answer": 1945,
-   "fact": "Nearly all of the world's countries were drawn into it over six years of fighting.",
-   "source": {
-    "title": "World War II",
-    "url": "https://en.wikipedia.org/wiki/World_War_II"
-   },
-   "easy": true
+   "easy": false,
+   "verified": true
   },
   {
    "id": "transistor-invented",
@@ -9748,49 +9544,8 @@
     "title": "Transistor",
     "url": "https://en.wikipedia.org/wiki/Transistor"
    },
-   "easy": false
-  },
-  {
-   "id": "spider-man-debut",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did Spider-Man first appear in a comic book?",
-   "unit": "year",
-   "answer": 1962,
-   "fact": "Stan Lee and Steve Ditko created him for the comic Amazing Fantasy #15.",
-   "source": {
-    "title": "Spider-Man",
-    "url": "https://en.wikipedia.org/wiki/Spider-Man"
-   },
-   "easy": false
-  },
-  {
-   "id": "england-win-world-cup",
-   "kind": "sports",
-   "round": "year",
-   "question": "When did England win the men's football World Cup?",
-   "unit": "year",
-   "answer": 1966,
-   "fact": "Geoff Hurst scored a hat-trick as England beat West Germany 4-2 after extra time, at home.",
-   "source": {
-    "title": "1966 FIFA World Cup",
-    "url": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup"
-   },
-   "easy": true
-  },
-  {
-   "id": "titanic-wreck-found",
-   "kind": "culture",
-   "round": "year",
-   "question": "When was the wreck of the Titanic found?",
-   "unit": "year",
-   "answer": 1985,
-   "fact": "It lies about 3,800 m down off Newfoundland, broken into two main pieces.",
-   "source": {
-    "title": "Wreck of the Titanic",
-    "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "fall-of-constantinople",
@@ -9804,7 +9559,8 @@
     "title": "Fall of Constantinople",
     "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "name-country-as-many-people-as-munich",
@@ -9815,8 +9571,7 @@
    "question": "Name a country with about as many people as Munich",
    "definition": "Munich's whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "Target is Munich's figure on cities-population (2,275,000). Best answers Albania, Moldova, Slovenia, Gambia; try Slovenia, Latvia, North Macedonia, Lithuania, Jamaica. Nearest list question: as many people as Hawaii, 1.59x. Fixture list has exactly 3 good answers."
+   "verified": true
   },
   {
    "id": "name-country-as-many-people-as-pennsylvania",
@@ -9826,8 +9581,7 @@
    "target": 13059432,
    "question": "Name a country with about as many people as Pennsylvania",
    "easy": false,
-   "verified": false,
-   "note": "Target is Pennsylvania's figure on us-states-population. Best answers Benin, Burundi, Tunisia, Belgium; try Belgium, Cuba, Bolivia, Greece, Sweden, Portugal, Czechia. Nearest: about 10 million people, 1.31x."
+   "verified": true
   },
   {
    "id": "name-country-as-many-people-as-moscow",
@@ -9838,22 +9592,7 @@
    "question": "Name a country with about as many people as Moscow",
    "definition": "Moscow's whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "Target is Moscow's figure on cities-population (19,100,000). Best answers Romania, Senegal, Guatemala, Ecuador; try Netherlands, Chile, Kazakhstan, Romania, Syria. Nearest: as many people as Australia, 1.46x. City as Zimbabwe (16.2M) is 1.18x: check the two don't read as mirrors."
-  },
-  {
-   "id": "name-country-as-many-people-as-south-africa",
-   "kind": "places",
-   "round": "name",
-   "list": "countries-population",
-   "target": 63522380,
-   "question": "Name a country with about as many people as South Africa",
-   "except": [
-    "South Africa"
-   ],
-   "easy": false,
-   "verified": false,
-   "note": "Best answers Italy, France, United Kingdom, Tanzania. Nearest: as many people as Germany, 1.31x, one best answer shared (check it reads as a new question)."
+   "verified": true
   },
   {
    "id": "name-us-state-as-many-people-as-luxembourg",
@@ -9863,8 +9602,7 @@
    "target": 690959,
    "question": "Name a US state with about as many people as Luxembourg",
    "easy": false,
-   "verified": false,
-   "note": "Target is Luxembourg's figure on countries-population. Five good answers: Alaska, Vermont, North Dakota, Wyoming, South Dakota. Nearest: about 1 million people, 1.45x."
+   "verified": true
   },
   {
    "id": "name-us-state-as-many-people-as-lisbon",
@@ -9875,19 +9613,7 @@
    "question": "Name a US state with about as many people as Lisbon",
    "definition": "Lisbon's whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "Target is Lisbon's figure on cities-population (2,650,000). Best answers Mississippi, Kansas, Arkansas, Iowa. Nearest: as many people as Rome, 1.30x, one best answer shared; as Copenhagen 1.45x."
-  },
-  {
-   "id": "name-us-state-as-many-people-as-denmark",
-   "kind": "places",
-   "round": "name",
-   "list": "us-states-population",
-   "target": 6038638,
-   "question": "Name a US state with about as many people as Denmark",
-   "easy": false,
-   "verified": false,
-   "note": "Target is Denmark's figure on countries-population. Best answers Colorado, Wisconsin, Minnesota, Maryland. Sits between about 5 million (1.21x) and as Hong Kong (1.24x), no best answer shared."
+   "verified": true
   },
   {
    "id": "name-us-state-as-big-as-belgium",
@@ -9898,50 +9624,7 @@
    "question": "Name a US state with about the same area as Belgium",
    "definition": "total area, lakes and coastal water included",
    "easy": false,
-   "verified": false,
-   "note": "Target is Belgium's figure on countries-area. Best answers Maryland, Hawaii, Massachusetts, Vermont. Nearest: as big as Wales, 1.44x, two best answers shared."
-  },
-  {
-   "id": "name-us-state-as-big-as-italy",
-   "kind": "places",
-   "round": "name",
-   "list": "us-states-area",
-   "target": 302068,
-   "question": "Name a US state with about the same area as Italy",
-   "definition": "total area, lakes and coastal water included",
-   "easy": false,
-   "verified": false,
-   "note": "Target is Italy's figure on countries-area. Best answers Arizona, New Mexico, Nevada, Colorado. Close to as big as Germany (1.18x, two best answers shared) and as the UK (1.23x): judge whether it reads as new. A country question with Italy's area exists too."
-  },
-  {
-   "id": "name-country-as-dense-as-france",
-   "kind": "places",
-   "round": "name",
-   "list": "countries-density",
-   "target": 122,
-   "question": "Name a country about as densely populated as France",
-   "definition": "people per square kilometre of land",
-   "except": [
-    "France"
-   ],
-   "easy": false,
-   "verified": false,
-   "note": "Best answers Sierra Leone, Azerbaijan, Poland, Ethiopia; try Poland, Turkey, Portugal, Austria, Hungary, Egypt. Between about 100 per km2 (1.22x) and as dense as China (1.24x)."
-  },
-  {
-   "id": "name-country-as-dense-as-germany",
-   "kind": "places",
-   "round": "name",
-   "list": "countries-density",
-   "target": 242,
-   "question": "Name a country about as densely populated as Germany",
-   "definition": "people per square kilometre of land",
-   "except": [
-    "Germany"
-   ],
-   "easy": false,
-   "verified": false,
-   "note": "Best answers São Tomé and Príncipe, Dominican Republic, Uganda, Liechtenstein; try the UK, Italy, Switzerland, Nigeria, Pakistan, North Korea. Between as dense as Italy (1.20x) and about 300 per km2 (1.24x)."
+   "verified": true
   },
   {
    "id": "name-country-as-dense-as-brazil",
@@ -9955,8 +9638,7 @@
     "Brazil"
    ],
    "easy": false,
-   "verified": false,
-   "note": "Best answers Sweden, Sudan, Peru, Chile; try New Zealand, Finland, Algeria, Sweden. Between about 30 per km2 (1.20x) and as dense as Argentina (1.47x)."
+   "verified": true
   },
   {
    "id": "name-country-as-dense-as-colombia",
@@ -9970,23 +9652,7 @@
     "Colombia"
    ],
    "easy": false,
-   "verified": false,
-   "note": "Best answers DR Congo, Montenegro, Djibouti, Lithuania; try South Africa, Iran, Morocco, the US. Between as dense as the US (1.30x) and as Mexico (1.40x)."
-  },
-  {
-   "id": "name-country-as-dense-as-greece",
-   "kind": "places",
-   "round": "name",
-   "list": "countries-density",
-   "target": 78,
-   "question": "Name a country about as densely populated as Greece",
-   "definition": "people per square kilometre of land",
-   "except": [
-    "Greece"
-   ],
-   "easy": false,
-   "verified": false,
-   "note": "Best answers Guinea-Bissau, Samoa, Tunisia, Tanzania; try Ireland, Spain, Cuba, Kenya. 1.16x from as dense as Mexico (no best answer shared) and 1.28x from about 100 per km2: judge whether it reads as new."
+   "verified": true
   },
   {
    "id": "name-city-as-many-people-as-oregon",
@@ -9997,71 +9663,7 @@
    "question": "Name a city with about as many people as Oregon",
    "definition": "its whole built-up area, 2026",
    "easy": false,
-   "verified": false,
-   "note": "Target is Oregon's figure on us-states-population. Best answers Medan, Lucknow, Faisalabad, Dakar; try Berlin, Sydney, Barcelona, Montreal, Seattle, Naples, Athens. Nearest: as many people as New Zealand, 1.25x. Fixture list has 4 good answers."
-  },
-  {
-   "id": "name-city-as-many-people-as-florida",
-   "kind": "places",
-   "round": "name",
-   "list": "cities-population",
-   "target": 23462518,
-   "question": "Name a city with about as many people as Florida",
-   "definition": "its whole built-up area, 2026",
-   "easy": false,
-   "verified": false,
-   "note": "Target is Florida's figure on us-states-population. Best answers Dhaka, Cairo, São Paulo, New York City. 1.17x from about 20 million people (no best answer shared) and 1.35x from as Texas: judge whether it reads as new."
-  },
-  {
-   "id": "name-country-as-big-as-texas",
-   "kind": "places",
-   "round": "name",
-   "list": "countries-area",
-   "target": 695662,
-   "question": "Name a country with about the same area as Texas",
-   "definition": "Texas's total area, water included",
-   "easy": false,
-   "verified": false,
-   "note": "Target is Texas's figure on us-states-area. Best answers Myanmar, Afghanistan, South Sudan, France (France counts its overseas regions here: 643,801). 1.13x from as big as Turkey, no best answer shared: judge whether it reads as new."
-  },
-  {
-   "id": "name-us-state-as-many-people-as-dublin",
-   "kind": "places",
-   "round": "name",
-   "list": "us-states-population",
-   "target": 1570000,
-   "question": "Name a US state with about as many people as Dublin",
-   "definition": "Dublin's whole built-up area, 2026",
-   "easy": false,
-   "verified": false,
-   "note": "Target is Dublin's figure on cities-population (1,570,000). Best answers Hawaii, New Hampshire, Maine, West Virginia. 1.17x from as many people as Copenhagen (one best answer shared) and 1.57x from about 1 million: judge whether it reads as new."
-  },
-  {
-   "id": "name-country-as-many-people-as-russia",
-   "kind": "places",
-   "round": "name",
-   "list": "countries-population",
-   "target": 146028325,
-   "question": "Name a country with about as many people as Russia",
-   "except": [
-    "Russia"
-   ],
-   "easy": false,
-   "verified": false,
-   "note": "Best answers Mexico, Bangladesh, Japan, DR Congo; try Japan, Mexico, Ethiopia, Philippines, Egypt. 1.19x from as many people as Japan (two best answers shared) and 1.37x from about 200 million: judge whether it reads as new."
-  },
-  {
-   "id": "pool-balls",
-   "kind": "culture",
-   "question": "How many balls are on the table at the start of a game of eight-ball pool?",
-   "unit": "balls",
-   "answer": 16,
-   "fact": "Seven solids, seven stripes and the black 8 ball, plus the white cue ball.",
-   "source": {
-    "title": "Eight-ball",
-    "url": "https://en.wikipedia.org/wiki/Eight-ball"
-   },
-   "easy": true
+   "verified": true
   },
   {
    "id": "quidditch-team",
@@ -10074,20 +9676,8 @@
     "title": "Quidditch",
     "url": "https://en.wikipedia.org/wiki/Quidditch"
    },
-   "easy": true
-  },
-  {
-   "id": "harry-potter-films",
-   "kind": "culture",
-   "question": "How many films were made from the Harry Potter books?",
-   "unit": "films",
-   "answer": 8,
-   "fact": "The seventh and last book was split into two films, shot back to back.",
-   "source": {
-    "title": "Harry Potter (film series)",
-    "url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)"
-   },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "elvis-age-at-death",
@@ -10100,20 +9690,8 @@
     "title": "Elvis Presley",
     "url": "https://en.wikipedia.org/wiki/Elvis_Presley"
    },
-   "easy": true
-  },
-  {
-   "id": "henry-viii-marriages",
-   "kind": "culture",
-   "question": "How many wives did Henry VIII have?",
-   "unit": "wives",
-   "answer": 6,
-   "fact": "His marriages led to his break with the Catholic Church and the founding of the Church of England.",
-   "source": {
-    "title": "Henry VIII",
-    "url": "https://en.wikipedia.org/wiki/Henry_VIII"
-   },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "bohemian-rhapsody-length",
@@ -10126,72 +9704,8 @@
     "title": "Bohemian Rhapsody",
     "url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
    },
-   "easy": true
-  },
-  {
-   "id": "brazil-world-cup-wins",
-   "kind": "sports",
-   "question": "How many titles have Brazil won at the men's football World Cup?",
-   "unit": "titles",
-   "answer": 5,
-   "fact": "That's more than any other country, and Brazil have qualified for every World Cup they entered.",
-   "source": {
-    "title": "Brazil national football team",
-    "url": "https://en.wikipedia.org/wiki/Brazil_national_football_team"
-   },
-   "easy": true
-  },
-  {
-   "id": "michael-jordan-titles",
-   "kind": "sports",
-   "question": "How many championships did Michael Jordan win in the NBA?",
-   "unit": "championships",
-   "answer": 6,
-   "fact": "He won all of them with the Chicago Bulls, over 15 seasons in the NBA.",
-   "source": {
-    "title": "Michael Jordan",
-    "url": "https://en.wikipedia.org/wiki/Michael_Jordan"
-   },
-   "easy": true
-  },
-  {
-   "id": "twenty20-balls",
-   "kind": "sports",
-   "question": "How many balls can each team face in a Twenty20 cricket match?",
-   "unit": "balls",
-   "answer": 120,
-   "fact": "Each side bats for at most 20 overs, and batters wait on a bench in view of the crowd instead of in a dressing room.",
-   "source": {
-    "title": "Twenty20",
-    "url": "https://en.wikipedia.org/wiki/Twenty20"
-   },
-   "easy": false
-  },
-  {
-   "id": "apollo-17-moon-stay",
-   "kind": "space",
-   "question": "How long did the last astronauts on the Moon spend on its surface?",
-   "unit": "hours",
-   "answer": 75,
-   "fact": "Apollo 17's Cernan and Schmitt made three moonwalks and drove a lunar rover, the longest stay of any Moon landing.",
-   "source": {
-    "title": "Apollo 17",
-    "url": "https://en.wikipedia.org/wiki/Apollo_17"
-   },
-   "easy": false
-  },
-  {
-   "id": "iss-length",
-   "kind": "space",
-   "question": "How long is the International Space Station, end to end?",
-   "unit": "metres",
-   "answer": 109,
-   "fact": "That's a yard short of an American football field, with about as much room inside as a Boeing 747.",
-   "source": {
-    "title": "International Space Station",
-    "url": "https://en.wikipedia.org/wiki/International_Space_Station"
-   },
-   "easy": false
+   "easy": true,
+   "verified": true
   },
   {
    "id": "biggest-wave-surfed",
@@ -10199,12 +9713,13 @@
    "question": "How tall was the biggest wave ever surfed?",
    "unit": "metres",
    "answer": 26.2,
-   "fact": "Sebastian Steudtner rode it off Nazaré, Portugal, in 2020.",
+   "fact": "Sebastian Steudtner rode it off Nazaré, Portugal, in 2020; the women's record, set there the same year, is 22.4 m.",
    "source": {
     "title": "Big wave surfing",
     "url": "https://en.wikipedia.org/wiki/Big_wave_surfing"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "daily-urine",
@@ -10217,7 +9732,8 @@
     "title": "Urine",
     "url": "https://en.wikipedia.org/wiki/Urine"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "us-smiths",
@@ -10231,7 +9747,8 @@
     "title": "List of most common surnames in North American countries",
     "url": "https://en.wikipedia.org/wiki/List_of_most_common_surnames_in_North_American_countries"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "shearer-premier-league-goals",
@@ -10244,20 +9761,8 @@
     "title": "Alan Shearer",
     "url": "https://en.wikipedia.org/wiki/Alan_Shearer"
    },
-   "easy": false
-  },
-  {
-   "id": "barry-bonds-home-runs",
-   "kind": "lists",
-   "question": "How many home runs did Barry Bonds hit, the Major League Baseball record?",
-   "unit": "home runs",
-   "answer": 762,
-   "fact": "He also holds the record for a single season, 73.",
-   "source": {
-    "title": "Barry Bonds",
-    "url": "https://en.wikipedia.org/wiki/Barry_Bonds"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "wembley-seats",
@@ -10270,21 +9775,23 @@
     "title": "Wembley Stadium",
     "url": "https://en.wikipedia.org/wiki/Wembley_Stadium"
    },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "central-park-visitors",
    "kind": "landmarks",
-   "question": "How many people visit New York's Central Park in a year?",
-   "unit": "million people",
+   "question": "How many visits does New York's Central Park get in a year?",
+   "unit": "million visits",
    "answer": 42,
    "definition": "2016 estimate",
-   "fact": "It is the most visited urban park in the US, yet only the sixth-largest park in New York City.",
+   "fact": "Most are repeat visits: a Central Park Conservancy count found only 8 to 9 million different people.",
    "source": {
     "title": "Central Park",
     "url": "https://en.wikipedia.org/wiki/Central_Park"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "starbucks-stores",
@@ -10298,7 +9805,8 @@
     "title": "Starbucks",
     "url": "https://en.wikipedia.org/wiki/Starbucks"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "us-caesarean-share",
@@ -10313,36 +9821,8 @@
     "title": "Caesarean section",
     "url": "https://en.wikipedia.org/wiki/Caesarean_section"
    },
-   "easy": false
-  },
-  {
-   "id": "hormuz-oil-share",
-   "kind": "places",
-   "round": "percent",
-   "question": "How much of the world's seaborne oil trade passes through the Strait of Hormuz?",
-   "unit": "percent",
-   "answer": 25,
-   "definition": "2023 to 2025",
-   "fact": "It is the Persian Gulf's only sea passage to the open ocean, and a fifth of the world's liquefied natural gas goes through it too.",
-   "source": {
-    "title": "Strait of Hormuz",
-    "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
-   },
-   "easy": false
-  },
-  {
-   "id": "california-almond-share",
-   "kind": "food",
-   "round": "percent",
-   "question": "How much of the world's almonds come from California?",
-   "unit": "percent",
-   "answer": 80,
-   "fact": "Almond orchards need so much water that California's almond growing may not be sustainable.",
-   "source": {
-    "title": "Almond",
-    "url": "https://en.wikipedia.org/wiki/Almond"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "preterm-birth-share",
@@ -10357,7 +9837,8 @@
     "title": "Preterm birth",
     "url": "https://en.wikipedia.org/wiki/Preterm_birth"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "taiga-land-share",
@@ -10371,21 +9852,23 @@
     "title": "Taiga",
     "url": "https://en.wikipedia.org/wiki/Taiga"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "indy-500-seats",
    "kind": "sports",
-   "question": "How many seats does the Indianapolis Motor Speedway have?",
+   "question": "How many seats does the Indy 500's race track have?",
    "unit": "seats",
    "answer": 235000,
-   "definition": "permanent seating, roughly",
-   "fact": "Fans in the infield lift a typical race-day crowd for the Indianapolis 500 to between 350,000 and 400,000.",
+   "definition": "permanent seating",
+   "fact": "It is regarded as the world's biggest sporting venue, and fans in the infield lift a race-day crowd to 350,000 to 400,000.",
    "source": {
     "title": "Indianapolis 500",
     "url": "https://en.wikipedia.org/wiki/Indianapolis_500"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "walmart-employees",
@@ -10393,51 +9876,13 @@
    "question": "How many people work for Walmart, the world's biggest private employer?",
    "unit": "million people",
    "answer": 2.1,
-   "fact": "When it first sold shares to the public, Walmart had 38 stores.",
+   "fact": "When it first sold shares to the public, it had 38 stores and 1,500 employees.",
    "source": {
     "title": "Walmart",
     "url": "https://en.wikipedia.org/wiki/Walmart"
    },
-   "easy": false
-  },
-  {
-   "id": "bitcoin-cap",
-   "kind": "everyday",
-   "question": "How many bitcoins will ever exist?",
-   "unit": "million bitcoins",
-   "answer": 21,
-   "fact": "The reward for mining new coins keeps halving, so the last one should be mined around the year 2140.",
-   "source": {
-    "title": "Bitcoin",
-    "url": "https://en.wikipedia.org/wiki/Bitcoin"
-   },
-   "easy": false
-  },
-  {
-   "id": "dartboard-sections",
-   "kind": "sports",
-   "question": "How many sections with numbers are there on a standard dartboard?",
-   "unit": "sections",
-   "answer": 20,
-   "fact": "Each scores its own number, and thin rings inside every section double or treble it.",
-   "source": {
-    "title": "Darts",
-    "url": "https://en.wikipedia.org/wiki/Darts"
-   },
-   "easy": true
-  },
-  {
-   "id": "chinese-zodiac-animals",
-   "kind": "culture",
-   "question": "How many animals are there in the Chinese zodiac?",
-   "unit": "animals",
-   "answer": 12,
-   "fact": "Each year of the repeating cycle takes an animal, said to shape the personality of people born in it.",
-   "source": {
-    "title": "Chinese zodiac",
-    "url": "https://en.wikipedia.org/wiki/Chinese_zodiac"
-   },
-   "easy": true
+   "easy": false,
+   "verified": true
   },
   {
    "id": "us-states-bordering-mexico",
@@ -10450,21 +9895,8 @@
     "title": "Mexico–United States border",
     "url": "https://en.wikipedia.org/wiki/Mexico%E2%80%93United_States_border"
    },
-   "easy": true
-  },
-  {
-   "id": "everything-i-do-weeks",
-   "kind": "culture",
-   "question": "How long did Bryan Adams's Everything I Do stay at No. 1 in the UK?",
-   "unit": "weeks",
-   "answer": 16,
-   "definition": "weeks in a row",
-   "fact": "It was the longest unbroken run at the top of the UK chart, beating the old record of 11 weeks.",
-   "source": {
-    "title": "(Everything I Do) I Do It for You",
-    "url": "https://en.wikipedia.org/wiki/(Everything_I_Do)_I_Do_It_for_You"
-   },
-   "easy": false
+   "easy": true,
+   "verified": true
   },
   {
    "id": "game-boy-sales",
@@ -10477,98 +9909,8 @@
     "title": "Game Boy",
     "url": "https://en.wikipedia.org/wiki/Game_Boy"
    },
-   "easy": false
-  },
-  {
-   "id": "fifty-pence-sides",
-   "kind": "everyday",
-   "question": "How many sides does a British 50p coin have?",
-   "unit": "sides",
-   "answer": 7,
-   "fact": "It was the world's first coin with this many sides, a shape chosen as a compromise between too radical and too round.",
-   "source": {
-    "title": "Fifty pence (British coin)",
-    "url": "https://en.wikipedia.org/wiki/Fifty_pence_(British_coin)"
-   },
-   "easy": true
-  },
-  {
-   "id": "tiger-woods-masters",
-   "kind": "sports",
-   "question": "How many titles has Tiger Woods won at the Masters?",
-   "unit": "titles",
-   "answer": 5,
-   "fact": "His wins came over 22 years, the last of them in 2019.",
-   "source": {
-    "title": "Tiger Woods",
-    "url": "https://en.wikipedia.org/wiki/Tiger_Woods"
-   },
-   "easy": true
-  },
-  {
-   "id": "mens-400m-record",
-   "kind": "sports",
-   "question": "What is the men's 400 m world record time?",
-   "unit": "seconds",
-   "answer": 43.03,
-   "fact": "Wayde van Niekerk of South Africa set it at the Rio de Janeiro Olympics in 2016.",
-   "source": {
-    "title": "400 metres",
-    "url": "https://en.wikipedia.org/wiki/400_metres"
-   },
-   "easy": false
-  },
-  {
-   "id": "triple-jump-record",
-   "kind": "sports",
-   "question": "How far is the men's triple jump world record?",
-   "unit": "metres",
-   "answer": 18.29,
-   "fact": "Britain's Jonathan Edwards set it more than 30 years ago, and nobody has beaten it since.",
-   "source": {
-    "title": "Triple jump",
-    "url": "https://en.wikipedia.org/wiki/Triple_jump"
-   },
-   "easy": false
-  },
-  {
-   "id": "womens-100m-record",
-   "kind": "sports",
-   "question": "What is the women's 100 m world record time?",
-   "unit": "seconds",
-   "answer": 10.49,
-   "fact": "Florence Griffith Joyner of the US set it, and no woman has run faster since.",
-   "source": {
-    "title": "Women's 100 metres world record progression",
-    "url": "https://en.wikipedia.org/wiki/Women's_100_metres_world_record_progression"
-   },
-   "easy": false
-  },
-  {
-   "id": "mojang-price",
-   "kind": "culture",
-   "question": "How much did Microsoft pay for Mojang, the studio behind Minecraft?",
-   "unit": "billion dollars",
-   "answer": 2.5,
-   "fact": "Minecraft's creator, Markus Persson, and the other two bosses left Mojang once the deal was done.",
-   "source": {
-    "title": "Mojang Studios",
-    "url": "https://en.wikipedia.org/wiki/Mojang_Studios"
-   },
-   "easy": false
-  },
-  {
-   "id": "lucasfilm-price",
-   "kind": "culture",
-   "question": "How much did Disney pay for Lucasfilm, the company behind Star Wars?",
-   "unit": "billion dollars",
-   "answer": 4.05,
-   "fact": "About half was paid in cash and half in Disney shares, worth about $6 billion today.",
-   "source": {
-    "title": "Lucasfilm",
-    "url": "https://en.wikipedia.org/wiki/Lucasfilm"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "whatsapp-price",
@@ -10581,12 +9923,13 @@
     "title": "WhatsApp",
     "url": "https://en.wikipedia.org/wiki/WhatsApp"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "super-bowl-ad-cost",
    "kind": "sports",
-   "question": "How much does a 30-second advert during the Super Bowl cost?",
+   "question": "How much does a TV network charge for a 30-second Super Bowl advert?",
    "unit": "million dollars",
    "answer": 8,
    "definition": "2026 estimate",
@@ -10595,33 +9938,8 @@
     "title": "Super Bowl advertising",
     "url": "https://en.wikipedia.org/wiki/Super_Bowl_advertising"
    },
-   "easy": false
-  },
-  {
-   "id": "powerball-record-jackpot",
-   "kind": "everyday",
-   "question": "What is the biggest Powerball lottery jackpot ever won?",
-   "unit": "billion dollars",
-   "answer": 2.04,
-   "fact": "Edwin Castro won it with a single ticket.",
-   "source": {
-    "title": "Powerball",
-    "url": "https://en.wikipedia.org/wiki/Powerball"
-   },
-   "easy": false
-  },
-  {
-   "id": "bitcoin-pizza",
-   "kind": "everyday",
-   "question": "How many bitcoins did Laszlo Hanyecz pay for two pizzas, the first bitcoin purchase?",
-   "unit": "bitcoins",
-   "answer": 10000,
-   "fact": "They were worth about $41 at the time, and the day is still marked as Bitcoin Pizza Day.",
-   "source": {
-    "title": "Bitcoin Pizza Day",
-    "url": "https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "queen-victoria-children",
@@ -10634,20 +9952,8 @@
     "title": "Queen Victoria",
     "url": "https://en.wikipedia.org/wiki/Queen_Victoria"
    },
-   "easy": false
-  },
-  {
-   "id": "nokia-3310-sales",
-   "kind": "everyday",
-   "question": "How many Nokia 3310s were sold?",
-   "unit": "million phones",
-   "answer": 126,
-   "fact": "It is one of the most successful phones ever made, with a cult following for its durability and long battery life.",
-   "source": {
-    "title": "Nokia 3310",
-    "url": "https://en.wikipedia.org/wiki/Nokia_3310"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "oreos-per-year",
@@ -10655,12 +9961,14 @@
    "question": "How many Oreos are made each year?",
    "unit": "billion cookies",
    "answer": 40,
+   "definition": "2017",
    "fact": "That's nearly a tenth of all the Oreos sold in the cookie's first hundred years.",
    "source": {
     "title": "Oreo",
     "url": "https://en.wikipedia.org/wiki/Oreo"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "honshu-share",
@@ -10675,7 +9983,8 @@
     "title": "Honshu",
     "url": "https://en.wikipedia.org/wiki/Honshu"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "grey-cars-share",
@@ -10690,7 +9999,8 @@
     "title": "Car colour popularity",
     "url": "https://en.wikipedia.org/wiki/Car_colour_popularity"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "nba-three-point-share",
@@ -10705,7 +10015,8 @@
     "title": "Three-point field goal",
     "url": "https://en.wikipedia.org/wiki/Three-point_field_goal"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "dollar-bill-cotton",
@@ -10719,7 +10030,8 @@
     "title": "United States one-dollar bill",
     "url": "https://en.wikipedia.org/wiki/United_States_one-dollar_bill"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "monty-hall-switch",
@@ -10733,7 +10045,8 @@
     "title": "Monty Hall problem",
     "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "benfords-law-ones",
@@ -10747,60 +10060,8 @@
     "title": "Benford's law",
     "url": "https://en.wikipedia.org/wiki/Benford's_law"
    },
-   "easy": false
-  },
-  {
-   "id": "gunpowder-plot",
-   "kind": "culture",
-   "round": "year",
-   "question": "When did Guy Fawkes and the Gunpowder Plot try to blow up Parliament?",
-   "unit": "year",
-   "answer": 1605,
-   "fact": "The plotters planned to blow up the House of Lords at the State Opening of Parliament, on 5 November.",
-   "source": {
-    "title": "Gunpowder Plot",
-    "url": "https://en.wikipedia.org/wiki/Gunpowder_Plot"
-   },
-   "easy": false
-  },
-  {
-   "id": "ireland-eurovision-wins",
-   "kind": "culture",
-   "question": "How many wins does Ireland have at Eurovision, a joint record?",
-   "unit": "wins",
-   "answer": 7,
-   "fact": "Sweden has the same number, and Ireland is the only country to have won three contests in a row.",
-   "source": {
-    "title": "Ireland in the Eurovision Song Contest",
-    "url": "https://en.wikipedia.org/wiki/Ireland_in_the_Eurovision_Song_Contest"
-   },
-   "easy": false
-  },
-  {
-   "id": "mahjong-tiles",
-   "kind": "culture",
-   "question": "How many tiles are in a typical set of mahjong?",
-   "unit": "tiles",
-   "answer": 144,
-   "fact": "The tiles carry Chinese characters and symbols, and the four players sit as the winds East, South, West and North.",
-   "source": {
-    "title": "Mahjong",
-    "url": "https://en.wikipedia.org/wiki/Mahjong"
-   },
-   "easy": false
-  },
-  {
-   "id": "alpe-dhuez-hairpins",
-   "kind": "sports",
-   "question": "How many hairpin bends are on the road up Alpe d'Huez, the Tour de France climb?",
-   "unit": "hairpin bends",
-   "answer": 21,
-   "fact": "Each bend is named after a stage winner, and the climb rises over 13.8 km.",
-   "source": {
-    "title": "Alpe d'Huez",
-    "url": "https://en.wikipedia.org/wiki/Alpe_d'Huez"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "trans-siberian-journey",
@@ -10813,20 +10074,8 @@
     "title": "Trans-Siberian Railway",
     "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
    },
-   "easy": false
-  },
-  {
-   "id": "stephensons-rocket-speed",
-   "kind": "science",
-   "question": "How fast could Stephenson's Rocket, the famous early steam locomotive, go?",
-   "unit": "kilometres per hour",
-   "answer": 48,
-   "fact": "It ran on the Liverpool and Manchester Railway and is now on display in London's Science Museum.",
-   "source": {
-    "title": "Stephenson's Rocket",
-    "url": "https://en.wikipedia.org/wiki/Stephenson's_Rocket"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "edison-patents",
@@ -10839,7 +10088,8 @@
     "title": "Thomas Edison",
     "url": "https://en.wikipedia.org/wiki/Thomas_Edison"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "japan-vending-machines",
@@ -10847,51 +10097,13 @@
    "question": "How many people are there in Japan for each vending machine?",
    "unit": "people",
    "answer": 23,
-   "fact": "That's the highest ratio of any country: they sell everything from toilet paper to hot meals.",
+   "fact": "Japan has over 5.5 million of them, the most machines per person of any country.",
    "source": {
     "title": "Vending machine",
     "url": "https://en.wikipedia.org/wiki/Vending_machine"
    },
-   "easy": false
-  },
-  {
-   "id": "grand-national-fences",
-   "kind": "sports",
-   "question": "How many fences do the horses jump in the Grand National?",
-   "unit": "fences",
-   "answer": 30,
-   "fact": "They go round the Aintree course twice, about 7 km in all.",
-   "source": {
-    "title": "Grand National",
-    "url": "https://en.wikipedia.org/wiki/Grand_National"
-   },
-   "easy": false
-  },
-  {
-   "id": "darts-maximum",
-   "kind": "sports",
-   "question": "What is the highest score possible with three darts?",
-   "unit": "points",
-   "answer": 180,
-   "fact": "It takes all three darts in the treble 20, and referees announce it in exuberant style.",
-   "source": {
-    "title": "Darts",
-    "url": "https://en.wikipedia.org/wiki/Darts"
-   },
-   "easy": true
-  },
-  {
-   "id": "empire-state-floors",
-   "kind": "landmarks",
-   "question": "How many floors does the Empire State Building have?",
-   "unit": "floors",
-   "answer": 102,
-   "fact": "Visitors can go up to observatories on the 80th and 86th floors, as well as the very top one.",
-   "source": {
-    "title": "Empire State Building",
-    "url": "https://en.wikipedia.org/wiki/Empire_State_Building"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "most-goals-one-world-cup",
@@ -10904,20 +10116,8 @@
     "title": "Just Fontaine",
     "url": "https://en.wikipedia.org/wiki/Just_Fontaine"
    },
-   "easy": false
-  },
-  {
-   "id": "golden-gate-vehicles",
-   "kind": "landmarks",
-   "question": "How many vehicles cross the Golden Gate Bridge each day?",
-   "unit": "vehicles",
-   "answer": 112000,
-   "fact": "Drivers pay a toll of $10.50, or $10.25 with an electronic FasTrak tag.",
-   "source": {
-    "title": "Golden Gate Bridge",
-    "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "us-hot-dogs",
@@ -10930,20 +10130,8 @@
     "title": "Hot dog",
     "url": "https://en.wikipedia.org/wiki/Hot_dog"
    },
-   "easy": false
-  },
-  {
-   "id": "england-wales-pubs",
-   "kind": "food",
-   "question": "How many pubs were open in England and Wales in 2023?",
-   "unit": "pubs",
-   "answer": 39404,
-   "fact": "They were closing at a rate of about two a day.",
-   "source": {
-    "title": "Pub",
-    "url": "https://en.wikipedia.org/wiki/Pub"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "two-dice-seven",
@@ -10957,21 +10145,8 @@
     "title": "Craps",
     "url": "https://en.wikipedia.org/wiki/Craps"
    },
-   "easy": false
-  },
-  {
-   "id": "shootout-first-kicker",
-   "kind": "sports",
-   "round": "percent",
-   "question": "In a penalty shoot-out, how often does the team that kicks first win?",
-   "unit": "percent",
-   "answer": 60,
-   "fact": "The side kicking second is thought to feel more pressure when it falls behind.",
-   "source": {
-    "title": "Penalty shoot-out (association football)",
-    "url": "https://en.wikipedia.org/wiki/Penalty_shoot-out_(association_football)"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "us-spanish-speakers",
@@ -10979,13 +10154,15 @@
    "round": "percent",
    "question": "What share of people in the US speak Spanish at home?",
    "unit": "percent",
-   "answer": 14,
-   "fact": "That's about 45 million people, and counting those who learned it the total is about 59 million.",
+   "answer": 13.7,
+   "definition": "aged 5 and over, 2023",
+   "fact": "That's 43.4 million people, and about 12 million more Americans are bilingual in it.",
    "source": {
     "title": "Spanish language in the United States",
     "url": "https://en.wikipedia.org/wiki/Spanish_language_in_the_United_States"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "best-solar-panel-efficiency",
@@ -11000,7 +10177,8 @@
     "title": "Solar cell efficiency",
     "url": "https://en.wikipedia.org/wiki/Solar_cell_efficiency"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "bakelite-invented",
@@ -11014,7 +10192,8 @@
     "title": "Bakelite",
     "url": "https://en.wikipedia.org/wiki/Bakelite"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "neptune-discovered",
@@ -11028,7 +10207,8 @@
     "title": "Discovery of Neptune",
     "url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "california-gold-rush",
@@ -11042,21 +10222,8 @@
     "title": "California gold rush",
     "url": "https://en.wikipedia.org/wiki/California_gold_rush"
    },
-   "easy": false
-  },
-  {
-   "id": "brief-history-of-time",
-   "kind": "science",
-   "round": "year",
-   "question": "When was Stephen Hawking's A Brief History of Time first published?",
-   "unit": "year",
-   "answer": 1988,
-   "fact": "The book has sold more than 25 million copies in 40 languages.",
-   "source": {
-    "title": "A Brief History of Time",
-    "url": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "english-websites-share",
@@ -11071,21 +10238,8 @@
     "title": "Languages used on the Internet",
     "url": "https://en.wikipedia.org/wiki/Languages_used_on_the_Internet"
    },
-   "easy": false
-  },
-  {
-   "id": "airline-seats-filled",
-   "kind": "everyday",
-   "round": "percent",
-   "question": "What share of airline seats worldwide were filled by passengers in 2015?",
-   "unit": "percent",
-   "answer": 79.7,
-   "fact": "An airline can fill every seat by slashing its prices, but then the flight may lose money.",
-   "source": {
-    "title": "Passenger load factor",
-    "url": "https://en.wikipedia.org/wiki/Passenger_load_factor"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "species-described-share",
@@ -11100,7 +10254,8 @@
     "title": "Species",
     "url": "https://en.wikipedia.org/wiki/Species"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "deja-vu-share",
@@ -11109,12 +10264,13 @@
    "question": "What share of people say they have had déjà vu at least once?",
    "unit": "percent",
    "answer": 66.67,
-   "fact": "It can also be a sign of the aura that comes before an epileptic seizure.",
+   "fact": "People who travel often, watch a lot of films or often remember their dreams are more likely to report it.",
    "source": {
     "title": "Déjà vu",
     "url": "https://en.wikipedia.org/wiki/D%C3%A9j%C3%A0_vu"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "world-obesity-share",
@@ -11128,7 +10284,8 @@
     "title": "Obesity",
     "url": "https://en.wikipedia.org/wiki/Obesity"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "lucid-dream-share",
@@ -11142,21 +10299,8 @@
     "title": "Lucid dream",
     "url": "https://en.wikipedia.org/wiki/Lucid_dream"
    },
-   "easy": false
-  },
-  {
-   "id": "imaginary-friend-share",
-   "kind": "culture",
-   "round": "percent",
-   "question": "What share of 7-year-olds have had an imaginary friend?",
-   "unit": "percent",
-   "answer": 65,
-   "fact": "Psychologists see them as a normal part of growing up, a way for children to practise getting on with others.",
-   "source": {
-    "title": "Imaginary friend",
-    "url": "https://en.wikipedia.org/wiki/Imaginary_friend"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "troposphere-mass-share",
@@ -11170,21 +10314,8 @@
     "title": "Troposphere",
     "url": "https://en.wikipedia.org/wiki/Troposphere"
    },
-   "easy": false
-  },
-  {
-   "id": "o-positive-share",
-   "kind": "body",
-   "round": "percent",
-   "question": "What share of the world's people have blood type O positive?",
-   "unit": "percent",
-   "answer": 38.4,
-   "fact": "A positive comes next at 27.3%, and AB negative is the rarest of all.",
-   "source": {
-    "title": "Blood type distribution by country",
-    "url": "https://en.wikipedia.org/wiki/Blood_type_distribution_by_country"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "mandarin-native-share",
@@ -11198,22 +10329,8 @@
     "title": "List of languages by number of native speakers",
     "url": "https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers"
    },
-   "easy": false
-  },
-  {
-   "id": "us-cheese-share",
-   "kind": "food",
-   "round": "percent",
-   "question": "How much of the world's cheese is made in the United States?",
-   "unit": "percent",
-   "answer": 28,
-   "definition": "from cow's milk, 2022",
-   "fact": "Germany, France, Italy and the Netherlands come next, out of 22.6 million tonnes in all.",
-   "source": {
-    "title": "Cheese",
-    "url": "https://en.wikipedia.org/wiki/Cheese"
-   },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "giraffe-weight",
@@ -11227,7 +10344,8 @@
     "title": "Giraffe",
     "url": "https://en.wikipedia.org/wiki/Giraffe"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "queen-live-aid-set",
@@ -11235,12 +10353,13 @@
    "question": "How long was Queen's famous set at Live Aid?",
    "unit": "minutes",
    "answer": 21,
-   "fact": "A poll of more than 60 artists later voted it the greatest live performance in the history of rock.",
+   "fact": "A poll of more than 60 artists, journalists and music executives later voted it the greatest live performance in rock history.",
    "source": {
     "title": "Live Aid",
     "url": "https://en.wikipedia.org/wiki/Live_Aid"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "go-board-points",
@@ -11248,12 +10367,13 @@
    "question": "How many points are there on a standard board for the game Go?",
    "unit": "points",
    "answer": 361,
-   "fact": "A full set has one more black stone than white, because Black moves first.",
+   "fact": "The board is a grid of 19 by 19 lines, and beginners often play on 9 by 9 or 13 by 13.",
    "source": {
     "title": "Go (game)",
     "url": "https://en.wikipedia.org/wiki/Go_(game)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "holdem-starting-hands",
@@ -11266,7 +10386,8 @@
     "title": "Texas hold 'em",
     "url": "https://en.wikipedia.org/wiki/Texas_hold_'em"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "europe-population",
@@ -11280,7 +10401,8 @@
     "title": "Europe",
     "url": "https://en.wikipedia.org/wiki/Europe"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "beatles-us-number-ones",
@@ -11293,7 +10415,8 @@
     "title": "The Beatles",
     "url": "https://en.wikipedia.org/wiki/The_Beatles"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "thriller-weeks-at-number-one",
@@ -11306,7 +10429,8 @@
     "title": "Thriller (album)",
     "url": "https://en.wikipedia.org/wiki/Thriller_(album)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "star-wars-budget",
@@ -11319,7 +10443,8 @@
     "title": "Star Wars (film)",
     "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "lunar-rover-speed",
@@ -11332,7 +10457,8 @@
     "title": "Lunar Roving Vehicle",
     "url": "https://en.wikipedia.org/wiki/Lunar_Roving_Vehicle"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "nyc-marathon-finishers",
@@ -11345,7 +10471,8 @@
     "title": "New York City Marathon",
     "url": "https://en.wikipedia.org/wiki/New_York_City_Marathon"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "malala-nobel-age",
@@ -11358,7 +10485,8 @@
     "title": "Malala Yousafzai",
     "url": "https://en.wikipedia.org/wiki/Malala_Yousafzai"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "last-harry-potter-first-day",
@@ -11371,46 +10499,8 @@
     "title": "Harry Potter",
     "url": "https://en.wikipedia.org/wiki/Harry_Potter"
    },
-   "easy": false
-  },
-  {
-   "id": "pentagon-staff",
-   "kind": "landmarks",
-   "question": "How many staff, military and civilian, work in the Pentagon?",
-   "unit": "staff",
-   "answer": 23000,
-   "fact": "About 3,000 more people work there in support jobs, along 28 km of corridors.",
-   "source": {
-    "title": "The Pentagon",
-    "url": "https://en.wikipedia.org/wiki/The_Pentagon"
-   },
-   "easy": false
-  },
-  {
-   "id": "slinky-sales",
-   "kind": "everyday",
-   "question": "How many Slinkys were sold in the toy's first 60 years?",
-   "unit": "million slinkys",
-   "answer": 300,
-   "fact": "The first 400 sold out in 90 minutes at a Philadelphia department store.",
-   "source": {
-    "title": "Slinky",
-    "url": "https://en.wikipedia.org/wiki/Slinky"
-   },
-   "easy": false
-  },
-  {
-   "id": "chessboard-squares",
-   "kind": "culture",
-   "question": "How many squares are there on a chessboard?",
-   "unit": "squares",
-   "answer": 64,
-   "fact": "They alternate light and dark, and each player's near right-hand corner square is always a light one.",
-   "source": {
-    "title": "Chessboard",
-    "url": "https://en.wikipedia.org/wiki/Chessboard"
-   },
-   "easy": true
+   "easy": false,
+   "verified": true
   },
   {
    "id": "pregnancy-weeks",
@@ -11423,87 +10513,8 @@
     "title": "Pregnancy",
     "url": "https://en.wikipedia.org/wiki/Pregnancy"
    },
-   "easy": true
-  },
-  {
-   "id": "rugby-union-players",
-   "kind": "sports",
-   "question": "How many players does each team have on the pitch in rugby union?",
-   "unit": "players",
-   "answer": 15,
-   "fact": "They split into eight forwards and seven backs, two more forwards than in rugby league.",
-   "source": {
-    "title": "Rugby union",
-    "url": "https://en.wikipedia.org/wiki/Rugby_union"
-   },
-   "easy": true
-  },
-  {
-   "id": "nba-game-minutes",
-   "kind": "sports",
-   "question": "How long is an NBA basketball game, not counting stoppages?",
-   "unit": "minutes",
-   "answer": 48,
-   "fact": "It's four quarters of 12 minutes; international games under FIBA rules play quarters of 10.",
-   "source": {
-    "title": "Basketball",
-    "url": "https://en.wikipedia.org/wiki/Basketball"
-   },
-   "easy": true
-  },
-  {
-   "id": "declaration-signers",
-   "kind": "culture",
-   "question": "How many delegates signed the US Declaration of Independence?",
-   "unit": "delegates",
-   "answer": 56,
-   "fact": "Congress ordered that every one of its members should sign the engrossed parchment copy.",
-   "source": {
-    "title": "United States Declaration of Independence",
-    "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
-   },
-   "easy": false
-  },
-  {
-   "id": "great-exhibition-visitors",
-   "kind": "culture",
-   "question": "How many people visited the Great Exhibition in London's Crystal Palace?",
-   "unit": "million people",
-   "answer": 6,
-   "fact": "That was a third of the population of England and Wales at the time, and Queen Victoria herself went 37 times.",
-   "source": {
-    "title": "Great Exhibition",
-    "url": "https://en.wikipedia.org/wiki/Great_Exhibition"
-   },
-   "easy": false
-  },
-  {
-   "id": "name-us-state-as-big-as-florida",
-   "kind": "places",
-   "round": "name",
-   "list": "us-states-area",
-   "target": 170312,
-   "question": "Name a US state with about the same area as Florida",
-   "definition": "total area, lakes and coastal water included",
-   "except": [
-    "Florida"
-   ],
-   "easy": false,
-   "verified": false,
-   "note": "Florida is on this list, so it is the except. Best answers Wisconsin, Missouri, Oklahoma, North Dakota (21 good answers). 1.28x from as big as England and 1.43x from as the UK, no best answer shared. A country question with Florida as its yardstick exists (same yardstick, another list, as with the UK): judge whether it reads as new."
-  },
-  {
-   "id": "nfl-teams",
-   "kind": "sports",
-   "question": "How many teams play in the NFL, American football's top league?",
-   "unit": "teams",
-   "answer": 32,
-   "fact": "They are split evenly into two conferences, the AFC and the NFC, whose champions meet in the Super Bowl.",
-   "source": {
-    "title": "National Football League",
-    "url": "https://en.wikipedia.org/wiki/National_Football_League"
-   },
-   "easy": true
+   "easy": true,
+   "verified": true
   },
   {
    "id": "general-relativity-published",
@@ -11517,7 +10528,8 @@
     "title": "General relativity",
     "url": "https://en.wikipedia.org/wiki/General_relativity"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "prohibition-ends",
@@ -11531,7 +10543,8 @@
     "title": "Prohibition in the United States",
     "url": "https://en.wikipedia.org/wiki/Prohibition_in_the_United_States"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   },
   {
    "id": "first-mcdonalds",
@@ -11545,7 +10558,8 @@
     "title": "McDonald's",
     "url": "https://en.wikipedia.org/wiki/McDonald's"
    },
-   "easy": false
+   "easy": false,
+   "verified": true
   }
  ]
 }

@@ -3683,5 +3683,995 @@
     "verdict": "keep",
     "why": "Played: South Korea/Korea, Lebanon, Rwanda, Israel (Isreal to confirm), India, Taiwan, Belgium, Philippines, Sri Lanka, Burundi, Haiti lock; Holland and the Netherlands read as the yardstick, Hong Kong and Amsterdam say city. Target is 541 on the page's Netherlands row; 1.23x from India, none of its best four.",
     "judgedAt": "2026-12-14"
+  },
+  "average-adult-weight": {
+    "verdict": "keep",
+    "why": "Reason from yourself (your own weight); 62.0 kg is still the page's World figure, from the 2012 study the definition names (its data are older, so the question stays dated by that study). Readings: adults worldwide or everyone (the question says adult): one.",
+    "judgedAt": "2027-01-01"
+  },
+  "shortest-adult": {
+    "verdict": "drop",
+    "why": "Near-copy: tallest-person asks the same record, a human's height, from the other end; and the fact (his brothers' heights) doesn't explain the 54.6 cm.",
+    "judgedAt": "2027-01-01"
+  },
+  "longest-hiccups": {
+    "verdict": "drop",
+    "why": "No way in: 68 years is a record you know or don't; nothing a player knows points past days or months.",
+    "judgedAt": "2027-01-01"
+  },
+  "births-per-year": {
+    "verdict": "keep",
+    "why": "Fermi from two anchors (8 billion people over a lifetime of about 70 years gives ~115 million); 132 million a year (2024) and 63 million deaths checked on World population. Readings: births worldwide in a year: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "paris-city-population": {
+    "verdict": "keep",
+    "why": "Familiar city, a way in (Paris is compact: 20 arrondissements you can walk across; London's 9.8 million covers far more ground), a surprising reveal; 2,102,650 (Jan 2023) and the 5% fall checked. Readings: city or metro, settled by 'within its city limits'.",
+    "judgedAt": "2027-01-01"
+  },
+  "marathon-world-record": {
+    "verdict": "keep",
+    "why": "A way in from the two-hour barrier (the sub-2 exhibition run was famous; 42 km at about 21 km/h); 1:59:30 by Sabastian Sawe, London, 26 April 2026 checked (119.5 minutes). Readings: the men's record-eligible time: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "javelin-world-record": {
+    "verdict": "keep",
+    "why": "The one throw among the athletics records: a way in from a football pitch (about 100 m); 98.48 m (Zelezny, 1996) and the redesign after Hohn's 104.80 m checked. Readings: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "rubiks-cube-stickers": {
+    "verdict": "drop",
+    "why": "Reveal not worth it: anyone who pictures the cube counts 6 x 9 exactly and learns nothing (a product of stated numbers is fine in itself); same page as rubiks-cube-moves besides.",
+    "judgedAt": "2027-01-01"
+  },
+  "tetris-shapes": {
+    "verdict": "fix",
+    "why": "Readings: 'shapes' is 7 pieces, or 5 if a mirror image is the same shape (L and J, S and Z), as the page's free tetrominoes are: question now asks for pieces, each kind once; fact now says why seven. 7 one-sided tetrominoes checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "france-tourists": {
+    "verdict": "keep",
+    "why": "A way in from France's 68 million people and its place as the top destination; 102.0 million for 2024 checked in the arrivals table, Spain 93.8. Readings: international arrivals in 2024: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "finland-coffee": {
+    "verdict": "drop",
+    "why": "Repeated template: czech-beer and italian-pasta in the bank, and swiss-chocolate here (11.6 kg against 12 kg), all ask the top consumer per person; and it reads two ways (kilograms of beans, or of coffee drunk: a litre a day is 365 kg).",
+    "judgedAt": "2027-01-01"
+  },
+  "dog-lifespan": {
+    "verdict": "keep",
+    "why": "Reason from dogs you have known; median 12.7 years and the obesity line checked. Readings: typical or median lifespan, settled by the definition.",
+    "judgedAt": "2027-01-01"
+  },
+  "first-pokemon-count": {
+    "verdict": "keep",
+    "why": "Widely known to 18-35s ('the original 151'), and 'gotta catch 'em all' gives the scale to the rest; 151 and the Link Cable trading checked. first-pokemon-games asks the year: another measure.",
+    "judgedAt": "2027-01-01"
+  },
+  "vw-beetles-built": {
+    "verdict": "keep",
+    "why": "A way in (the iconic car, sold for decades, best sellers run to millions); 21,529,464 and the 65-year run checked. Readings: the original Type 1, not the New Beetle: 'original' says so.",
+    "judgedAt": "2027-01-01"
+  },
+  "first-hard-drive": {
+    "verdict": "keep",
+    "why": "A way in from floppy disks (1.44 MB) and a 1950s machine the size of a cabinet; 3.75 MB on fifty 61 cm disks checked (IBM 350). A surprising reveal. Readings: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "siberia-population": {
+    "verdict": "keep",
+    "why": "Fermi from Russia's 146 million and Siberia's emptiness; 36.8 million, three quarters of the land and a quarter of the people checked. Readings: the geographic region (the page's figure): one.",
+    "judgedAt": "2027-01-01"
+  },
+  "us-tornadoes": {
+    "verdict": "keep",
+    "why": "A loose way in (tornado season on the news, dozens in an outbreak) to within 3x; about 1,200 a year, Canada second checked. Readings: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "speed-skiing-record": {
+    "verdict": "keep",
+    "why": "A way in from a downhill racer's 130 km/h or a motorway; 255.5 km/h (Simon Billy, 2023) and the first official 143 km/h checked. Readings: speed on skis, the speed-skiing record: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "fastest-cricket-ball": {
+    "verdict": "keep",
+    "why": "A way in from the 100 mph barrier or a baseball pitch; 161.3 km/h (Shoaib Akhtar) and the three bowlers past 100 mph checked. Readings: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "swiss-chocolate": {
+    "verdict": "keep",
+    "why": "The one top-consumer question here: reason from bars a week (100 g each); 11.6 kg checked, with the rise from 1 kg to about 12 kg over the 20th century, so the undated figure is stable. Readings: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "nyc-subway-stations": {
+    "verdict": "fix",
+    "why": "A way in (about 25 services, a few dozen stops each); 472 (the MTA count) against 423 by international rules is 1.1x, fine. The fact's 'among the most of any metro' isn't on the page: now the 24-hour stations and the 423.",
+    "judgedAt": "2027-01-01"
+  },
+  "biggest-cruise-ship": {
+    "verdict": "keep",
+    "why": "A way in from an airliner's few hundred and a ship like a small town; 7,600 at maximum (5,610 at double occupancy), crew 2,350, 20 decks and seven pools checked. Readings: passengers only, at maximum: settled.",
+    "judgedAt": "2027-01-01"
+  },
+  "uk-lotto-odds": {
+    "verdict": "keep",
+    "why": "Players everywhere have a sense of jackpot odds ('tens of millions') to within 3x; 1 in 45,057,474 and EuroMillions 1 in 139,838,160 checked. The wording avoids 'the odds' as a term. Readings: one line each, every combination: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "lactose-intolerance-share": {
+    "verdict": "keep",
+    "why": "A way in (most of the world is Asian and many Asians can't drink milk) and a surprising majority; 'around 65% of adults' (malabsorption) checked; the page's 80% 'some form as they age' is a looser measure than 'trouble digesting'. Readings: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "letter-e-share": {
+    "verdict": "keep",
+    "why": "Check it yourself: count the Es in a sentence (1 in 26 would be under 4%); 12.7% and the top eight at 65% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "madagascar-vanilla-share": {
+    "verdict": "keep",
+    "why": "One of two production shares kept (with olive oil): 'Madagascar vanilla' is on the bottle, a way in; 42% of 7,433 t (2023), Indonesia 25% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "turkey-hazelnut-share": {
+    "verdict": "drop",
+    "why": "Repeated template (production shares: brazil-coffee and china-tea in the bank, five more here), and no way in: nothing tells a player Turkey grows hazelnuts, let alone over half.",
+    "judgedAt": "2027-01-01"
+  },
+  "spain-olive-oil-share": {
+    "verdict": "keep",
+    "why": "Production share kept: a way in from the handful of Mediterranean growers (Spain, Italy, Greece); 52% of 1.6 Mt (2023), Andalusia 75% and Jaen 70% of Spain's checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "coal-electricity-share": {
+    "verdict": "keep",
+    "why": "A way in (coal is shrinking but still big; gas, hydro, nuclear, wind and solar share the rest); 34% of 30,850 TWh in 2024, gas 22%, wind 8% and solar 7% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "bat-share-of-mammals": {
+    "verdict": "drop",
+    "why": "Near-copy: rodent-share-of-mammals asks the same share of mammal species for the one bigger group, which this fact names; and no way in (most would guess a few percent).",
+    "judgedAt": "2027-01-01"
+  },
+  "gold-jewellery-share": {
+    "verdict": "keep",
+    "why": "A way in (gold goes to rings, bars and electronics: split it three ways); 50% jewellery, 40% investment, 10% industry checked. Same page as all-gold-cube, another measure.",
+    "judgedAt": "2027-01-01"
+  },
+  "sea-trade-share": {
+    "verdict": "fix",
+    "why": "A way in (container ships carry most goods across oceans); 'over 80%' checked, but the page credits UNCTAD in 2021, not 2020: fact corrected.",
+    "judgedAt": "2027-01-01"
+  },
+  "cavendish-banana-share": {
+    "verdict": "drop",
+    "why": "Stale and a trap: the share is from 1998-2000 ('at the turn of the century'), and the label 'the supermarket kind' steers players to its 99% of exports, so it plays as a gotcha.",
+    "judgedAt": "2027-01-01"
+  },
+  "mantle-volume-share": {
+    "verdict": "keep",
+    "why": "A way in from the textbook cutaway (core about half the radius, so an eighth of the volume); 84% of volume, 67% of mass, 2,900 km checked. A good reveal: volume grows with the cube.",
+    "judgedAt": "2027-01-01"
+  },
+  "antarctic-fresh-water-share": {
+    "verdict": "fix",
+    "why": "A way in (most fresh water is ice, most ice is Antarctica); 61% checked. The fact's 'over 2 km thick on average' gave away antarctic-ice-thickness (1.9 km): now the ice's volume and cover.",
+    "judgedAt": "2027-01-01"
+  },
+  "flew-in-2018-share": {
+    "verdict": "keep",
+    "why": "A way in (most of the world is poor; frequent flyers make most trips) and a surprising reveal; 11%, up to 4% abroad checked (2018 in the question).",
+    "judgedAt": "2027-01-01"
+  },
+  "battle-of-hastings": {
+    "verdict": "drop",
+    "why": "Two battles in one batch: Waterloo stays (Napoleon is known everywhere, a way in from the French Revolution); Hastings is a British school date, recall in the UK and little to go on elsewhere.",
+    "judgedAt": "2027-01-01"
+  },
+  "magna-carta-sealed": {
+    "verdict": "keep",
+    "why": "The one British medieval date kept: a way in from King John (Robin Hood's villain) and the forgiving scale 800 years back; 15 June 1215 at Runnymede, the peace with rebel barons and 'neither side stood by their commitments' checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "columbus-reaches-americas": {
+    "verdict": "keep",
+    "why": "An easy opener with a way in ('in 1492 Columbus sailed the ocean blue'); 3 August 1492 and the West Indies naming checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "michelangelo-david-unveiled": {
+    "verdict": "keep",
+    "why": "A way in from the Renaissance (Leonardo, the Sistine ceiling); 1501-1504, installed June 1504, 5.17 m, first colossal marble since antiquity checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "shakespeare-dies": {
+    "verdict": "keep",
+    "why": "A way in from the Elizabethan age (the Globe around 1600); died 23 April 1616, born c. 23 April 1564 checked. Same page as shakespeare-plays, another measure.",
+    "judgedAt": "2027-01-01"
+  },
+  "mayflower-voyage": {
+    "verdict": "drop",
+    "why": "Same voyage as mayflower-crossing (65 days), whose fact also lands at Cape Cod; and a US school date.",
+    "judgedAt": "2027-01-01"
+  },
+  "great-fire-of-london": {
+    "verdict": "drop",
+    "why": "A British school date: 1666 is recall in the UK and there is little to place it by elsewhere, so it is easy only for the British.",
+    "judgedAt": "2027-01-01"
+  },
+  "newton-principia": {
+    "verdict": "keep",
+    "why": "A way in from Newton's apple and the 1600s (Galileo before him); 1687 and the tides and comets in Book 3 checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "cook-reaches-australia": {
+    "verdict": "keep",
+    "why": "A way in (Captain Cook, 18th century, before Australia's 1788 settlement and near American independence); April 1770, first known Europeans on the east coast after six months charting New Zealand checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "boston-tea-party": {
+    "verdict": "drop",
+    "why": "Beside the Declaration's year (kept) each gives the other away: two American Revolution years three apart; the Declaration is the better known.",
+    "judgedAt": "2027-01-01"
+  },
+  "us-declaration-of-independence": {
+    "verdict": "keep",
+    "why": "An easy opener (the Fourth of July, 1776 is widely known); adopted 4 July 1776 in Philadelphia checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "storming-of-the-bastille": {
+    "verdict": "keep",
+    "why": "An easy opener (the French Revolution, Bastille Day); 14 July 1789 and the national holiday checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "pride-and-prejudice-published": {
+    "verdict": "drop",
+    "why": "Four novel years in one batch: a publication year you only recall (the owner's dislike); Gatsby stays, with the Jazz Age as its way in.",
+    "judgedAt": "2027-01-01"
+  },
+  "battle-of-waterloo": {
+    "verdict": "keep",
+    "why": "The one battle kept: a way in from Napoleon and the French Revolution (1789 plus a career); 18 June 1815, Napoleon's last, Wellington and Blucher checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "great-exhibition": {
+    "verdict": "keep",
+    "why": "One of the pair kept: 'the first world's fair' labels it and the Victorian age is a way in; 1 May to 15 October 1851, first of the world's fairs, Darwin, Dickens and Marx, the first public flush toilets checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "alaska-purchase": {
+    "verdict": "keep",
+    "why": "A loose way in (1800s, Russia's colonial age; after the US Civil War) on a forgiving scale; 1867 and $7.22 million (about $136 million in 2025) checked. The price is a good reveal.",
+    "judgedAt": "2027-01-01"
+  },
+  "first-sherlock-holmes-story": {
+    "verdict": "drop",
+    "why": "Novel-year template (a publication year you only recall) and the same character as sherlock-holmes-stories.",
+    "judgedAt": "2027-01-01"
+  },
+  "new-zealand-women-vote": {
+    "verdict": "keep",
+    "why": "A way in (women won the vote in the UK and US around 1920, so the first country came before); Electoral Act 19 September 1893, first vote 28 November checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "dracula-published": {
+    "verdict": "drop",
+    "why": "Novel-year template: a publication year you only recall.",
+    "judgedAt": "2027-01-01"
+  },
+  "san-francisco-earthquake": {
+    "verdict": "fix",
+    "why": "A way in (early 1900s, black-and-white ruins); 1906 checked. The fact (from Eureka to the Salinas Valley) places nothing a player knows: now the fires and the city destroyed.",
+    "judgedAt": "2027-01-01"
+  },
+  "bleriot-channel-flight": {
+    "verdict": "keep",
+    "why": "A way in from the Wright brothers (first flight a few years before); 1909 and the Daily Mail prize checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "world-war-one-begins": {
+    "verdict": "keep",
+    "why": "An easy opener, the better of the two world-war dates (WWII's end goes); 28 July 1914 and Franz Ferdinand checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "great-gatsby-published": {
+    "verdict": "keep",
+    "why": "The one novel year kept: the Jazz Age and Prohibition give the decade; published 10 April 1925 checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "sydney-harbour-bridge-opens": {
+    "verdict": "drop",
+    "why": "Same shape as golden-gate-opens (a famous bridge's opening year, 1937, five years apart); recall, and the fact (its builder) doesn't place the year.",
+    "judgedAt": "2027-01-01"
+  },
+  "monopoly-first-sold": {
+    "verdict": "drop",
+    "why": "Same game and page as monopoly-board-spaces; recall, and the fact (Atlantic City streets) doesn't place the year.",
+    "judgedAt": "2027-01-01"
+  },
+  "wizard-of-oz-film": {
+    "verdict": "drop",
+    "why": "A release year you only recall (the owner's dislike).",
+    "judgedAt": "2027-01-01"
+  },
+  "world-war-two-ends": {
+    "verdict": "drop",
+    "why": "Beside WWI's start, the plainer of the two: 1945 is known to nearly everyone, so it scores 100 across the board and teaches nothing.",
+    "judgedAt": "2027-01-01"
+  },
+  "transistor-invented": {
+    "verdict": "keep",
+    "why": "A way in (computers after WWII, chips by the 1960s), labelled for 18-35s; 1947 at Bell Labs and the 1956 Nobel checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "spider-man-debut": {
+    "verdict": "drop",
+    "why": "A release year you only recall; Amazing Fantasy #15 doesn't place it.",
+    "judgedAt": "2027-01-01"
+  },
+  "england-win-world-cup": {
+    "verdict": "drop",
+    "why": "Regional: an English football date; outside England there is little to place it by beyond 'long ago'.",
+    "judgedAt": "2027-01-01"
+  },
+  "titanic-wreck-found": {
+    "verdict": "drop",
+    "why": "Fifth Titanic question: the bank has its sinking year, its speed, its lifeboats and the film's length.",
+    "judgedAt": "2027-01-01"
+  },
+  "fall-of-constantinople": {
+    "verdict": "keep",
+    "why": "A way in (the end of the Middle Ages, before Columbus) on a forgiving scale; 29 May 1453 after a 53-day siege, Mehmed II's new capital checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-many-people-as-munich": {
+    "verdict": "keep",
+    "why": "Played: Slovenia, Latvia, Lithuania, Macedonia/North Macedonia, Albania, Moldova, Jamaica, Botswana, The Gambia, Bahrain, Kosovo, Namibia, Lesotho lock; Munich and Hamburg say city, Bavaria part of Germany, Texas US state. Target is Munich's 2,275,000 on the cities list; 1.59x from Hawaii, none of its best four.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-many-people-as-pennsylvania": {
+    "verdict": "keep",
+    "why": "Played: Belgium, Cuba, Bolivia, Greece, Sweden, Portugal, Czechia, Tunisia, Haiti, Jordan, Rwanda, UAE, Dominican Republic, Honduras lock; Pennsylvania and Ohio say US state, Philadelphia city, Flanders part of Belgium. Target is Pennsylvania's 13,059,432; 1.31x from 10 million, none of its best four.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-many-people-as-moscow": {
+    "verdict": "keep",
+    "why": "Played: Netherlands/Holland, Chile, Kazakhstan, Romania, Syria, Ecuador, Guatemala, Senegal, Sri Lanka, Taiwan, Zambia, Cambodia, North Korea lock; Moscow and Saint Petersburg say city, Siberia part of Russia. Target is Moscow's 19,100,000 on the cities list; 1.46x from Australia; not a mirror of city-as-Zimbabwe (neither's best four has the other).",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-many-people-as-south-africa": {
+    "verdict": "drop",
+    "why": "Near-copy: 1.27x from name-country-50m-people and 1.31x from Germany's, with 16 of its 19 good answers shared with the 50 million round (Italy, France, UK, Thailand, Kenya...).",
+    "judgedAt": "2027-01-01"
+  },
+  "name-us-state-as-many-people-as-luxembourg": {
+    "verdict": "keep",
+    "why": "Played: Alaska, Vermont, Wyoming, North Dakota, South Dakota lock; Delaware, Montana, Rhode Island lock as near misses; DC says city, Luxembourg country, Puerto Rico and Guam territory. Target is Luxembourg's 690,959; 1.45x from 1 million, 5 good answers.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-us-state-as-many-people-as-lisbon": {
+    "verdict": "keep",
+    "why": "Played: Mississippi, Kansas, Arkansas, Iowa, Nevada, New Mexico, Utah, Connecticut, Nebraska, Idaho lock; Lisbon says city, Portugal country, Puerto Rico territory. Target is Lisbon's 2,650,000 on the cities list; 1.30x from Rome, one of its best four (Iowa).",
+    "judgedAt": "2027-01-01"
+  },
+  "name-us-state-as-many-people-as-denmark": {
+    "verdict": "drop",
+    "why": "Near-copy: sits between name-us-state-5m-people (1.21x) and as-Hong-Kong (1.24x), sharing 14 of its 16 good answers with the first.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-us-state-as-big-as-belgium": {
+    "verdict": "keep",
+    "why": "Played: Maryland, Hawaii, Massachusetts, Vermont, New Hampshire, New Jersey lock; Connecticut, Delaware, Rhode Island, West Virginia lock far off; Belgium says country, DC city. Target is Belgium's 30,528 km2; 1.44x from Wales, two of its best four (the small states are few).",
+    "judgedAt": "2027-01-01"
+  },
+  "name-us-state-as-big-as-italy": {
+    "verdict": "drop",
+    "why": "Near-copy: 1.18x from name-us-state-as-big-as-germany and 1.24x from as-the-UK, sharing 9 and 11 of its 13 good answers; a country round with Italy's area exists too.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-dense-as-france": {
+    "verdict": "drop",
+    "why": "Near-copy: between the 100-per-km2 round (1.22x) and as-dense-as-China (1.24x), sharing 37 of its 49 good answers with the first.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-dense-as-germany": {
+    "verdict": "drop",
+    "why": "Near-copy: between as-dense-as-Italy (1.20x) and the 300-per-km2 round (1.24x), sharing 26 and 27 of its 33 good answers.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-dense-as-brazil": {
+    "verdict": "keep",
+    "why": "Played: Sweden, Finland, New Zealand, Chile, Peru, Algeria, Venezuela, Estonia, Latvia, Laos, Zambia, Angola lock; Brazil reads as the yardstick, Greenland territory, Amazon not ours. Target is 25 on the page's Brazil row; 1.20x from the 30-per-km2 round but only 17 of 25 good answers shared.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-dense-as-colombia": {
+    "verdict": "keep",
+    "why": "Played: South Africa, Iran, Morocco, USA/US, Mexico, Ukraine, Bulgaria, Belarus, Lithuania, Georgia, Madagascar, Croatia, Panama, DRC lock; Congo offers both, Colombia reads as the yardstick, Bogota city. Target is 48 on the page's Colombia row; 1.30x from the US round, 1.40x from Mexico's.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-dense-as-greece": {
+    "verdict": "drop",
+    "why": "Near-copy: 1.16x from as-dense-as-Mexico and 1.28x from the 100-per-km2 round, sharing 38 of its 52 good answers with each.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-city-as-many-people-as-oregon": {
+    "verdict": "keep",
+    "why": "Played: Berlin, Sydney, Melbourne, Barcelona, Montreal, Seattle, Naples, Athens, Phoenix, Cape Town, Rome, Medellin, Casablanca, Ankara, Rangoon/Yangon lock; Oregon and California say US state, Tasmania part of Australia, Brooklyn part of NYC. Target is Oregon's 4,273,586; 1.25x from New Zealand, none of its best four.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-city-as-many-people-as-florida": {
+    "verdict": "drop",
+    "why": "Near-copy: 1.17x from name-city-20m-people, sharing 21 of its 22 good answers.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-big-as-texas": {
+    "verdict": "drop",
+    "why": "Near-copy: 1.13x from name-country-as-big-as-turkey, sharing 19 of its 24 good answers.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-us-state-as-many-people-as-dublin": {
+    "verdict": "drop",
+    "why": "Near-copy: 1.17x from as-many-people-as-Copenhagen, sharing 7 of its 9 good answers.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-country-as-many-people-as-russia": {
+    "verdict": "drop",
+    "why": "Near-copy: 1.19x from as-many-people-as-Japan, sharing 7 of its 8 good answers.",
+    "judgedAt": "2027-01-01"
+  },
+  "pool-balls": {
+    "verdict": "drop",
+    "why": "Reveal not worth it: counting the rack gives 15 or 16 at once and the answer teaches nothing.",
+    "judgedAt": "2027-01-01"
+  },
+  "quidditch-team": {
+    "verdict": "keep",
+    "why": "An easy opener for the Harry Potter generation: check it yourself by naming the positions (Harry the Seeker, Ron the Keeper, the twins as Beaters); seven, three Chasers, two Beaters checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "harry-potter-films": {
+    "verdict": "drop",
+    "why": "A freebie: seven books, the last split in two, is known to nearly everyone; nothing to learn, and the bank has first-harry-potter-book.",
+    "judgedAt": "2027-01-01"
+  },
+  "elvis-age-at-death": {
+    "verdict": "keep",
+    "why": "An easy opener: reason from the 1950s star and the 1970s Vegas years; 8 January 1935 to 16 August 1977, aged 42, at Graceland checked. A surprising reveal (only 42).",
+    "judgedAt": "2027-01-01"
+  },
+  "henry-viii-marriages": {
+    "verdict": "drop",
+    "why": "Pure recall: the six wives are the famous fact itself, and the fact (the break with Rome) adds nothing.",
+    "judgedAt": "2027-01-01"
+  },
+  "bohemian-rhapsody-length": {
+    "verdict": "keep",
+    "why": "An easy opener: songs run 3 to 4 minutes and this one is famously long; 5:55 and the executives' 'too long' checked. Seconds because 355 s has no exact minutes; '6 min' typed converts.",
+    "judgedAt": "2027-01-01"
+  },
+  "brazil-world-cup-wins": {
+    "verdict": "drop",
+    "why": "Pure recall (the five stars on the shirt) with nothing to reason from for a non-fan; world-cup-winning-countries covers the ground.",
+    "judgedAt": "2027-01-01"
+  },
+  "michael-jordan-titles": {
+    "verdict": "drop",
+    "why": "Pure recall (the 'six rings'): nothing to reason from and no reveal.",
+    "judgedAt": "2027-01-01"
+  },
+  "twenty20-balls": {
+    "verdict": "drop",
+    "why": "No way in without cricket: the answer is the name's 20 overs times six balls, which only followers know, and the fact (the bench) is beside the point.",
+    "judgedAt": "2027-01-01"
+  },
+  "apollo-17-moon-stay": {
+    "verdict": "drop",
+    "why": "Two readings: time on the surface (75 hours) or time out walking (22 hours over three moonwalks), 3.4x apart; lunar-rover-speed stays as the Apollo 17 question.",
+    "judgedAt": "2027-01-01"
+  },
+  "iss-length": {
+    "verdict": "drop",
+    "why": "Third ISS question beside iss-orbit-time and iss-first-crew, and a size question.",
+    "judgedAt": "2027-01-01"
+  },
+  "biggest-wave-surfed": {
+    "verdict": "fix",
+    "why": "A way in from buildings (3 m a storey; Nazare's giants on video); 26.2 m (Steudtner, 2020) checked. The fact only said who and where: now the women's record for scale.",
+    "judgedAt": "2027-01-01"
+  },
+  "daily-urine": {
+    "verdict": "keep",
+    "why": "Reason from yourself (6 to 8 trips, a bladder's 300-500 ml); 1.4 L a day, 0.6 to 2.6 L normal, 6 to 8 urinations checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "us-smiths": {
+    "verdict": "keep",
+    "why": "Fermi from 330 million Americans and the commonest name (about 1 in 100); 2,369,644 in the 2020 census and the top 100's 15.1% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "shearer-premier-league-goals": {
+    "verdict": "keep",
+    "why": "Fermi for football's global audience (about 20 a season over a long career); 260 goals and the world-record £15 million fee checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "barry-bonds-home-runs": {
+    "verdict": "drop",
+    "why": "Regional: outside baseball there's no sense of a season's home runs to build from, and the fact is another record, not context.",
+    "judgedAt": "2027-01-01"
+  },
+  "wembley-seats": {
+    "verdict": "keep",
+    "why": "An easy opener from other big stadiums (50,000 to 100,000); 90,000 seats, the UK's biggest and second in Europe to Camp Nou checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "central-park-visitors": {
+    "verdict": "fix",
+    "why": "Readings: visits (42 million) or different people (8 to 9 million, the page's 2011 count), 5x apart: now asks for visits, and the fact gives the other figure.",
+    "judgedAt": "2027-01-01"
+  },
+  "starbucks-stores": {
+    "verdict": "keep",
+    "why": "Fermi (one in every town and every few city blocks; the US alone has thousands); 41,607 (September 2026), 18,176 in North America and 306,000 staff checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "us-caesarean-share": {
+    "verdict": "keep",
+    "why": "A way in ('one in three' is often heard) and a reveal (10-15% once thought ideal); about 32% as of 2017 checked (33% in 2012, consistent).",
+    "judgedAt": "2027-01-01"
+  },
+  "hormuz-oil-share": {
+    "verdict": "drop",
+    "why": "Political: the strait is at the centre of the 2026 strikes on Iran and its closure (the page's recent history), and apart from that news it isn't a familiar subject.",
+    "judgedAt": "2027-01-01"
+  },
+  "california-almond-share": {
+    "verdict": "drop",
+    "why": "Production-share template, and undated: 'about 80%' with no year, for a share that moves with droughts.",
+    "judgedAt": "2027-01-01"
+  },
+  "preterm-birth-share": {
+    "verdict": "keep",
+    "why": "A way in (someone you know was born early; about 1 in 10); 13.4 million, about 10% in 2020, national 4-16% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "taiga-land-share": {
+    "verdict": "keep",
+    "why": "A way in (most of Russia and Canada, labelled for players); 17 million km2, 11.5% of land, second only to deserts checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "indy-500-seats": {
+    "verdict": "fix",
+    "why": "Familiar race, a surprising reveal (the world's biggest sporting venue); 'permanent seating capacity is roughly 235,000' checked. Question now names the track by its race (the Indianapolis Motor Speedway means little to most), and 'roughly' is gone from the definition; fact from the page.",
+    "judgedAt": "2027-01-01"
+  },
+  "walmart-employees": {
+    "verdict": "fix",
+    "why": "Fermi (about 10,000 stores with a few hundred staff each); 2.1 million checked. The fact now gives the staff then, from the same line.",
+    "judgedAt": "2027-01-01"
+  },
+  "bitcoin-cap": {
+    "verdict": "drop",
+    "why": "No way in: a design limit you know or don't; nothing in everyday life points to 21 million.",
+    "judgedAt": "2027-01-01"
+  },
+  "dartboard-sections": {
+    "verdict": "drop",
+    "why": "A freebie: anyone who has seen a board knows the numbers run 1 to 20, and the reveal adds nothing.",
+    "judgedAt": "2027-01-01"
+  },
+  "chinese-zodiac-animals": {
+    "verdict": "drop",
+    "why": "A freebie: the twelve-year cycle is widely known, so most score 100 and learn nothing.",
+    "judgedAt": "2027-01-01"
+  },
+  "us-states-bordering-mexico": {
+    "verdict": "keep",
+    "why": "An easy opener, check it yourself on the mental map (California, Arizona, New Mexico, Texas); four states, 3,145 km, six Mexican states checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "everything-i-do-weeks": {
+    "verdict": "drop",
+    "why": "Repeated template (weeks at No. 1) beside thriller-weeks-at-number-one, and UK-chart recall with no way in.",
+    "judgedAt": "2027-01-01"
+  },
+  "game-boy-sales": {
+    "verdict": "keep",
+    "why": "The one gadget-sales question kept: a way in (every 90s kid had one; consoles sell tens of millions); 118.69 million with the Color, Pokemon 46 million checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "fifty-pence-sides": {
+    "verdict": "drop",
+    "why": "Regional: a British coin; outside the UK there's nothing to picture, so it's easy only for the British.",
+    "judgedAt": "2027-01-01"
+  },
+  "tiger-woods-masters": {
+    "verdict": "drop",
+    "why": "Pure recall: no way in and no reveal.",
+    "judgedAt": "2027-01-01"
+  },
+  "mens-400m-record": {
+    "verdict": "drop",
+    "why": "Repeated template (athletics records: long jump and high jump in the bank, five here); marathon and javelin stay.",
+    "judgedAt": "2027-01-01"
+  },
+  "triple-jump-record": {
+    "verdict": "drop",
+    "why": "Near-copy of long-jump-record (a jump's world record, same measure) and the athletics template.",
+    "judgedAt": "2027-01-01"
+  },
+  "womens-100m-record": {
+    "verdict": "drop",
+    "why": "Athletics template, and dull: anchored on Bolt's 9.58, nearly everyone lands within 10% and learns little.",
+    "judgedAt": "2027-01-01"
+  },
+  "mojang-price": {
+    "verdict": "drop",
+    "why": "Repeated template ($-billion takeovers): WhatsApp stays with the better reveal; this fact (the bosses left) doesn't explain the price.",
+    "judgedAt": "2027-01-01"
+  },
+  "lucasfilm-price": {
+    "verdict": "drop",
+    "why": "Takeover template: WhatsApp stays, and star-wars-budget covers Star Wars.",
+    "judgedAt": "2027-01-01"
+  },
+  "whatsapp-price": {
+    "verdict": "keep",
+    "why": "The one takeover kept: a way in (tech buys run to billions) and a reveal (about 50 staff a year before, 3 billion users now); US$19.3 billion checked. Readings: the price Facebook paid, the whole deal: one.",
+    "judgedAt": "2027-01-01"
+  },
+  "super-bowl-ad-cost": {
+    "verdict": "fix",
+    "why": "Readings: the airtime an advertiser buys, or the cost of making the ad too: now says it's what the network charges. $8 million (2026 estimate) and $37,500 in 1967 checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "powerball-record-jackpot": {
+    "verdict": "drop",
+    "why": "Money read two ways (the $2.04 billion headline is paid over 29 years; the cash prize was about half), US-only, and the fact names a private winner.",
+    "judgedAt": "2027-01-01"
+  },
+  "bitcoin-pizza": {
+    "verdict": "drop",
+    "why": "No way in: nothing lets a player place bitcoin's 2010 price; a story you know or don't.",
+    "judgedAt": "2027-01-01"
+  },
+  "queen-victoria-children": {
+    "verdict": "keep",
+    "why": "A way in (big Victorian families, 'grandmother of Europe'); nine children married across Europe checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "nokia-3310-sales": {
+    "verdict": "drop",
+    "why": "Repeated template beside game-boy-sales (a 1990s gadget's lifetime sales, 126 against 119 million), and the fact ('one of the most successful phones') doesn't explain the number.",
+    "judgedAt": "2027-01-01"
+  },
+  "oreos-per-year": {
+    "verdict": "fix",
+    "why": "Fermi (hundreds of millions of eaters, dozens each); 'by 2017, more than 40 billion' a year and the 450 billion in 100 years checked: the definition now dates it.",
+    "judgedAt": "2027-01-01"
+  },
+  "honshu-share": {
+    "verdict": "keep",
+    "why": "A way in (the main island holds Tokyo, Osaka and Kyoto); 100.7 million, 81.9% (2025) and Greater Tokyo's 30% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "grey-cars-share": {
+    "verdict": "keep",
+    "why": "Check it yourself: look at any car park; 80% white, black, grey or silver (2024), red, blue and green 2-9% each checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "nba-three-point-share": {
+    "verdict": "keep",
+    "why": "A way in (even pros miss most long shots); 37% in 2024-25, 37.6 attempts a game against 2.8 in 1979-80 checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "dollar-bill-cotton": {
+    "verdict": "keep",
+    "why": "A way in (a note survives the washing machine, unlike paper) and a surprising reveal; 75% cotton, 25% linen checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "monty-hall-switch": {
+    "verdict": "keep",
+    "why": "Fun to figure out: the famous puzzle, reason it through (the classic wrong answer, 50%, still scores); 2/3 switching, 1/3 sticking checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "benfords-law-ones": {
+    "verdict": "keep",
+    "why": "A reveal worth it (Benford's law) with a way in (counts grow through 1s before reaching 9s); 30.1% for 1, 4.6% for 9 checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "gunpowder-plot": {
+    "verdict": "drop",
+    "why": "A British date: recall in the UK; elsewhere Guy Fawkes is a mask, not a year.",
+    "judgedAt": "2027-01-01"
+  },
+  "ireland-eurovision-wins": {
+    "verdict": "drop",
+    "why": "Regional (Eurovision means little outside Europe) and recall.",
+    "judgedAt": "2027-01-01"
+  },
+  "mahjong-tiles": {
+    "verdict": "drop",
+    "why": "Same shape as dominoes-set (tiles in a game's set), no way in for non-players, and the fact doesn't explain 144.",
+    "judgedAt": "2027-01-01"
+  },
+  "alpe-dhuez-hairpins": {
+    "verdict": "drop",
+    "why": "Obscure case: one particular road up one mountain, known to cycling fans only.",
+    "judgedAt": "2027-01-01"
+  },
+  "trans-siberian-journey": {
+    "verdict": "keep",
+    "why": "A way in ('a week on the train' lore; about 9,000 km at train speeds); 'taking eight days' and eight time zones checked (the page's timetable says 6 days 4 hours: 1.3x, within tolerance).",
+    "judgedAt": "2027-01-01"
+  },
+  "stephensons-rocket-speed": {
+    "verdict": "drop",
+    "why": "Same shape as benz-motorwagen-speed (how fast the famous first machine went), British-leaning, and the fact (where it's shown) is beside the point.",
+    "judgedAt": "2027-01-01"
+  },
+  "edison-patents": {
+    "verdict": "keep",
+    "why": "A way in (the light bulb, the phonograph, film: a lifetime of inventions) and a reveal (one every 10-12 days); 1,093 US patents checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "japan-vending-machines": {
+    "verdict": "fix",
+    "why": "A way in (one on every street corner in Japan); one for every 23 people checked. The fact's toilet paper and hot meals aren't on the page: now the 5.5 million machines.",
+    "judgedAt": "2027-01-01"
+  },
+  "grand-national-fences": {
+    "verdict": "drop",
+    "why": "Regional: a British horse race, nothing to reason from elsewhere.",
+    "judgedAt": "2027-01-01"
+  },
+  "darts-maximum": {
+    "verdict": "drop",
+    "why": "Near-copy: fewest-darts-501's fact already says three darts score at most three treble 20s; recall for darts fans.",
+    "judgedAt": "2027-01-01"
+  },
+  "empire-state-floors": {
+    "verdict": "drop",
+    "why": "Third Empire State Building question (build time, lightning strikes).",
+    "judgedAt": "2027-01-01"
+  },
+  "most-goals-one-world-cup": {
+    "verdict": "keep",
+    "why": "Fermi (a tournament is 6 or 7 matches; a great striker scores about one a game, the record more); 13 in six matches at 1958, four against West Germany checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "golden-gate-vehicles": {
+    "verdict": "drop",
+    "why": "A dull administrative number (daily traffic) beside golden-gate-opens, and the fact (the toll) is beside the point.",
+    "judgedAt": "2027-01-01"
+  },
+  "us-hot-dogs": {
+    "verdict": "keep",
+    "why": "Fermi (330 million people, about one a week); 20 billion a year and Costco's 135 million checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "england-wales-pubs": {
+    "verdict": "drop",
+    "why": "Regional and administrative: a count of pubs in England and Wales on one date.",
+    "judgedAt": "2027-01-01"
+  },
+  "two-dice-seven": {
+    "verdict": "keep",
+    "why": "Check it yourself: 6 of the 36 rolls make 7; 1/6 (16.67%) checked in the page's table.",
+    "judgedAt": "2027-01-01"
+  },
+  "shootout-first-kicker": {
+    "verdict": "drop",
+    "why": "One clear answer fails: the page gives 60% (one economist's data), 51.48% (InStat, over 2,000 shoot-outs) and no advantage at all (a 2024 study).",
+    "judgedAt": "2027-01-01"
+  },
+  "us-spanish-speakers": {
+    "verdict": "fix",
+    "why": "A way in (about a fifth of Americans are Hispanic, not all speak it at home); the lead's undated 'about 14%' now the page's dated figure, 13.7% in 2023 (43.4 million aged 5+), and the fact matches.",
+    "judgedAt": "2027-01-01"
+  },
+  "best-solar-panel-efficiency": {
+    "verdict": "keep",
+    "why": "A way in (panels are said to turn about a fifth of sunlight into power); 24.5% for the best modules (2025) and the 47.6% lab record checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "bakelite-invented": {
+    "verdict": "keep",
+    "why": "Labelled for 18-35s ('the first plastic made from synthetic parts'); a way in (plastic came before WWII's boom, after the 1800s); 1907 in Yonkers checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "neptune-discovered": {
+    "verdict": "keep",
+    "why": "A way in (telescopes, the 1800s; Pluto came later) on a forgiving scale; 23-24 September 1846 at Le Verrier's position checked. The fact is a good reveal.",
+    "judgedAt": "2027-01-01"
+  },
+  "california-gold-rush": {
+    "verdict": "keep",
+    "why": "A way in (the Wild West; the San Francisco 49ers are named after the peak year); 24 January 1848 and 300,000 over seven years checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "brief-history-of-time": {
+    "verdict": "drop",
+    "why": "A release year you only recall (the book-year template).",
+    "judgedAt": "2027-01-01"
+  },
+  "english-websites-share": {
+    "verdict": "keep",
+    "why": "A way in (English dominates the web but most users aren't native speakers); 49.3% of the top 10 million (3 Dec 2025), 55.5% in 2023, 25.9% of users in 2020 checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "airline-seats-filled": {
+    "verdict": "drop",
+    "why": "A dull business metric from 2015, and the fact is generic (filling seats by cutting prices).",
+    "judgedAt": "2027-01-01"
+  },
+  "species-described-share": {
+    "verdict": "keep",
+    "why": "A way in (new species turn up every year; insects and fungi are mostly unknown) and a reveal; 8 to 8.7 million eukaryotes, about 14% described by 2011 checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "deja-vu-share": {
+    "verdict": "fix",
+    "why": "Reason from yourself and friends; 'approximately two-thirds' checked. The fact (seizure auras) was beside the number: now who reports it more, from the lead.",
+    "judgedAt": "2027-01-01"
+  },
+  "world-obesity-share": {
+    "verdict": "keep",
+    "why": "A way in (the US near 40%, much of the world far lower); 12.1% in 2012 to 16.2% in 2024, 30% inactive checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "lucid-dream-share": {
+    "verdict": "keep",
+    "why": "Reason from yourself; 55% of 24,282 people in a 2016 meta-analysis and 23% monthly checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "imaginary-friend-share": {
+    "verdict": "drop",
+    "why": "Third 'share who have had X' beside deja vu and lucid dreams with nearly the same answer, and the figure rests on an undated 'Kutner (n.d.)'.",
+    "judgedAt": "2027-01-01"
+  },
+  "troposphere-mass-share": {
+    "verdict": "keep",
+    "why": "A way in (the air thins fast: a third of the pressure on Everest); 80% of the mass, 99% of the water vapour checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "o-positive-share": {
+    "verdict": "drop",
+    "why": "One clear answer fails: the page's only world figure sits in a row whose other cells can't be right (B+ 8.1%, O- 13.1%, AB- 0.01% of the world), so 38.4% and the fact's 27.3% aren't reliable.",
+    "judgedAt": "2027-01-01"
+  },
+  "mandarin-native-share": {
+    "verdict": "keep",
+    "why": "Fermi (China's 1.4 billion of 8 billion, not all native Mandarin); 12.3%, Spanish 6.0%, English 5.1% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "us-cheese-share": {
+    "verdict": "drop",
+    "why": "Production-share template, the weakest: 'from cow's milk' is a technicality and there's no way in.",
+    "judgedAt": "2027-01-01"
+  },
+  "giraffe-weight": {
+    "verdict": "keep",
+    "why": "A way in from a horse (about 500 kg) and the giraffe's height; male 1,192 kg, female 828 kg, 5.7 m checked. The how tall / how heavy share is 5%.",
+    "judgedAt": "2027-01-01"
+  },
+  "queen-live-aid-set": {
+    "verdict": "fix",
+    "why": "A way in (a day of many acts: each gets a short set); twenty-one minutes checked. The poll was of artists, journalists and executives, not 60 artists: fact corrected.",
+    "judgedAt": "2027-01-01"
+  },
+  "go-board-points": {
+    "verdict": "fix",
+    "why": "A way in (picture the board: a grid much finer than chess's 8 x 8); 19 x 19, 361 points checked. The fact (stones) didn't explain the number: now the grid.",
+    "judgedAt": "2027-01-01"
+  },
+  "holdem-starting-hands": {
+    "verdict": "keep",
+    "why": "Check it yourself: 52 x 51 / 2; 1,326 and the 169 that play differently checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "europe-population": {
+    "verdict": "keep",
+    "why": "Fermi (the EU's 450 million plus Russia, the UK and Ukraine); 745 million (2021), about 10% of the world, Russia 15% checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "beatles-us-number-ones": {
+    "verdict": "keep",
+    "why": "A way in (hit after hit over seven years); 20 Hot 100 No. 1s and 19 No. 1 albums checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "thriller-weeks-at-number-one": {
+    "verdict": "keep",
+    "why": "The one weeks-at-No.-1 question kept: a way in from the best-selling album ever; 37 weeks, best seller of 1983 and 1984, 715 weeks on the chart checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "star-wars-budget": {
+    "verdict": "keep",
+    "why": "A way in (today's blockbusters cost $200 million; 1977 was far cheaper) and a reveal; $11 million, $775.4 million, 'the cast and crew believed the film would be a failure' checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "lunar-rover-speed": {
+    "verdict": "keep",
+    "why": "A way in (a buggy on the Moon: jogging to cycling speed); 18.0 km/h by Cernan and the 13 km/h design checked (the page also says 10 km/h in one place; the fact uses its 13).",
+    "judgedAt": "2027-01-01"
+  },
+  "nyc-marathon-finishers": {
+    "verdict": "keep",
+    "why": "A way in from big city races (tens of thousands); 59,135 finishers in 2025 and nearly two million spectators checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "malala-nobel-age": {
+    "verdict": "keep",
+    "why": "A way in (shot as a schoolgirl, the prize soon after); 17 in 2014, the youngest laureate, shared with Kailash Satyarthi checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "last-harry-potter-first-day": {
+    "verdict": "keep",
+    "why": "Fermi (67 million Britons, queues at midnight) and a reveal (8.3 million in the US the same day); about 2.7 million checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "pentagon-staff": {
+    "verdict": "drop",
+    "why": "Same page as pentagon-corridors, and its fact gives that answer away (28 km of corridors); a headcount is dull besides.",
+    "judgedAt": "2027-01-01"
+  },
+  "slinky-sales": {
+    "verdict": "drop",
+    "why": "Sales template beside the Beetle and the Game Boy with a weak way in; the fact is about day one, not the 300 million.",
+    "judgedAt": "2027-01-01"
+  },
+  "chessboard-squares": {
+    "verdict": "drop",
+    "why": "A freebie: 8 x 8 is known to nearly everyone, nothing to learn.",
+    "judgedAt": "2027-01-01"
+  },
+  "pregnancy-weeks": {
+    "verdict": "keep",
+    "why": "An easy opener: nine months is about 39 weeks, and the reveal teaches why it's 40 (counted from the last period); ~40 weeks, 38 after conception checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "rugby-union-players": {
+    "verdict": "drop",
+    "why": "Regional recall: rugby is a handful of countries' game; elsewhere there's nothing to reason from.",
+    "judgedAt": "2027-01-01"
+  },
+  "nba-game-minutes": {
+    "verdict": "drop",
+    "why": "Recall with a thin reveal, and a third NBA question (shot clock, three-pointers); its 48 is 4 x 12 from the page, fine in itself.",
+    "judgedAt": "2027-01-01"
+  },
+  "declaration-signers": {
+    "verdict": "drop",
+    "why": "Same page and subject as the Declaration's year (kept as an opener); a US-school count with a thin fact.",
+    "judgedAt": "2027-01-01"
+  },
+  "great-exhibition-visitors": {
+    "verdict": "drop",
+    "why": "Same subject as great-exhibition (kept): one question on the fair is enough.",
+    "judgedAt": "2027-01-01"
+  },
+  "name-us-state-as-big-as-florida": {
+    "verdict": "drop",
+    "why": "Near-copy: the same yardstick as name-country-as-big-as-florida, and 1.28x from the England round with 15 of its 21 good answers shared.",
+    "judgedAt": "2027-01-01"
+  },
+  "nfl-teams": {
+    "verdict": "drop",
+    "why": "Regional recall (an American league's size); the reveal (two conferences) is for fans.",
+    "judgedAt": "2027-01-01"
+  },
+  "general-relativity-published": {
+    "verdict": "keep",
+    "why": "A way in (Einstein, E = mc2 in 1905, the WWI years); published 1915, still the accepted theory of gravity checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "prohibition-ends": {
+    "verdict": "keep",
+    "why": "A way in (gangsters and the Jazz Age of the 1920s; the Depression); 1920 to 1933, repealed by the Twenty-first Amendment checked.",
+    "judgedAt": "2027-01-01"
+  },
+  "first-mcdonalds": {
+    "verdict": "keep",
+    "why": "A way in (fast food boomed after WWII; Ray Kroc's chain in the 1950s); 15 May 1940 in San Bernardino checked.",
+    "judgedAt": "2027-01-01"
   }
 }
