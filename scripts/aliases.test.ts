@@ -3440,6 +3440,25 @@ describe("aliases as built: what players type", () => {
       expect(has("broadway", "The Phantom of the Opera", "POTO")).toBe(true);
       expect(has("broadway", "42nd Street", "Forty-Second Street")).toBe(true);
     });
+    it.each([
+      // With the retrain (Jan 1, second): the new forms find their country on lists that don't carry them yet, to
+      // confirm; "hati" as a stored slip of Haiti.
+      ["countries-population", "helvetia", "near? Switzerland"],
+      ["countries-population", "british honduras", "near? Belize"],
+      ["countries-population", "dominican rep", "near? Dominican Republic"],
+      ["countries-population", "st barts", "near? Saint Barthélemy"],
+      ["countries-population", "hati", "near? Haiti"],
+      // What strayCountries named, each the reading the country's usual name has there.
+      ["populous-islands", "haiti", "correct Hispaniola"],
+      ["populous-islands", "hati", "correct? Hispaniola"],
+      ["populous-islands", "dominican rep", "correct? Hispaniola"],
+      ["stock-exchanges", "switzerland", "near? SIX Swiss Exchange"],
+      ["stock-exchanges", "helvetia", "near? SIX Swiss Exchange"],
+      // spain-cities' bus company is no name now.
+      ["spain-cities", "guaguas municipales", "unknown"],
+    ])("%s: %s -> %s (retrained lexicon)", (id, guess, want) => {
+      expect(read(id, guess)).toBe(want);
+    });
   });
 
   describe("list judge, spain-cities (Jan 1)", () => {
