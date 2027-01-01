@@ -37,6 +37,25 @@ are live on those 10 only; a full `npm run build:puzzles` before launch applies 
       data agent put them back as topic aliases). Before rebuilding an existing list, compare its old and new built
       files' aliases below #10 and restore what dropped, or rebuild the cache first with a slow full run
       (`npm run build:puzzles`, one fetcher at a time, about 10 minutes per 400 requests).
+- [ ] **Jan 1 judges and coverage audit: what's left** (fixes that didn't need a rebuild are built; aliases.test.ts
+      "coverage audit, Jan 11 lists" and "list judge, spain-cities (Jan 1)").
+      - **Matcher (coordinator, `src/game/match.ts`), each with a bank-wide compare before merging:** a title with a
+        year after it ("akira 1988", "spirited away 2001") could drop the year when the rest names an answer (careful:
+        "blade runner 2049", "1917"); "conan movie" is unknown though "conan" works; "evangelion 1.0" offers Thrice
+        Upon a Time; a make's short form ("vw") could read as the make when the make has more than 4 entries; "chili"
+        on a country list could offer Chile as Fathom does; "okla city"; on spain-cities "mallorca" and "gran canaria"
+        could offer Palma and Las Palmas (not as aliases); "X, country" goes outside the region (`kindLead`, europe-cities'
+        "guadalajara" is Mexico's).
+      - **universe-elements (before Jan 23):** show a labelled figure for the common misses from the page's "Most
+        abundant nuclides in the Solar System" table (aluminium 58 ppm and sodium 33 ppm are single-isotope, so whole
+        elements; calcium-40 and argon-36 as "about"); a hydrogen fact about stars or the Big Bang (it repeats the
+        crust and body lists); "nickle" as a slip.
+      - **life-expectancy-countries:** the blue-zone places ("ikaria" offers Italy) as `knownNames`, then a retrain.
+      - **broadway (free play):** its running shows' counts are from Oct 25 (Chicago 11,808, live 11,879); below #10
+        five shows changed places. Drop the "Spooky Mormon Hell Dream" alias (a song). Refetch at its next rebuild;
+        The Book of Mormon passes Oh! Calcutta! (#8/#9) around Mar 20, 2027.
+      - **americas-population (free play):** South Georgia and Bouvet Island say "isn't in the Americas", but the UN
+        regions put both in South America: make them free.
 - [ ] **films-gross: Avengers: Doomsday** (missed guesses, Dec 25-29). Released Dec 18, 2026 and at $1.25 billion by
       Dec 24, it isn't in the built list. Refetch the page and rebuild films-gross alone when it next runs (compare ranks
       11+ aliases, above), and check the top 10 against #11.
