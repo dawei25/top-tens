@@ -2,6 +2,14 @@
 
 Newest first. One entry per cycle of the loop in `docs/IMPROVE.md`.
 
+## 2027-01-01, weekly lineup (Jan 11-17), scheduled on the owner's word
+
+- The owner answered the standing question: "just schedule it". The week went in the same day as proposed, n=84 to
+  90, with the Blitz fill (instant-noodles, americas-population, broadway, billionaire-countries, us-metros,
+  happiest-countries, tiktok-accounts). The Sunday Jan 3 check-in is cancelled. From now on the weekly run schedules
+  its week and sends the doc for information (docs/IMPROVE.md, Weekly lineup; the weekly task's prompt updated).
+- Checked before scheduling: state-capitals' old give-away ("capital of ohio") stays fixed.
+
 ## 2027-01-01, weekly lineup (Jan 11-17), proposed
 
 - Supabase is back (the owner resumed it between Dec 25 and 27; a daily keep-alive now calls it). Since Dec 5: 0

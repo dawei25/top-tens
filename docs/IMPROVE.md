@@ -4,12 +4,13 @@ The coordinator session runs this once a week (Fridays, 10:21 Hong Kong time). E
 lists and the way lists are built, so quality compounds instead of being fixed one complaint at a time. Log every
 cycle in `docs/IMPROVE_LOG.md`.
 
-## Weekly lineup (the owner approves)
+## Weekly lineup (scheduled, sent to the owner for information)
 
 Today's list is always fresh: a new topic is built as a `debut` list, runs first as Today's list, and joins free play
-the day after. Every Friday the coordinator sets the coming week (Monday to Sunday) and the owner approves it (owner,
-2026-11-05: "set the next week's daily list and daily blitz topics, and then you send me a concise report ... I will
-approve or disapprove ... I'll tell you which specific ones to swap out ... efficient and organized"):
+the day after. Every Friday the coordinator sets and schedules the coming week (Monday to Sunday). Until Jan 1 the
+owner approved it (owner, 2026-11-05: "set the next week's daily list and daily blitz topics, and then you send me a
+concise report ... I will approve or disapprove ... I'll tell you which specific ones to swap out ... efficient and
+organized"):
 
 1. **Pick the week:** 7 Today's lists, within the variety rule (step 1 below), the schedule checks (no category three
    days running, nothing twice) and his taste in `docs/OWNER_PICKS.md` (no two similar lists in one week). Today's lists
@@ -20,12 +21,12 @@ approve or disapprove ... I'll tell you which specific ones to swap out ... effi
 3. **Report** as one short Claude doc, "TENtacle lineup, week of <Monday>": a table with one row per day (date,
    Today's list, a one-line why, the judge's expected score for a casual player) and the spares. Send the link
    with a push notification.
-4. **He approves or names swaps.** If he hasn't answered by Sunday 18:00 Hong Kong time, schedule the lineup as
-   proposed (owner, 2026-11-05); he can still swap any day after tomorrow. Swap from the spares (or build new ones), then
-   schedule the week
-   (`public/puzzles/daily.json`), verify, push. Never change today or tomorrow.
-5. **Log** each day's pick and his call in `docs/OWNER_PICKS.md`. When he keeps nearly everything for several weeks
-   running, propose that the lineup no longer needs his approval.
+4. **Schedule it the same day** (owner, 2027-01-01: "just schedule it", after five weeks of Sunday fallbacks; from
+   Nov 5 to Dec 27 he approved each week, with a Sunday 18:00 HKT fallback). Write the week to
+   `public/puzzles/daily.json`, fill the Blitz column (`scripts/schedule.ts --blitz --write`), verify, push, then send
+   the doc for information. He can still swap any day after tomorrow: swap from the spares (or build new ones),
+   verify, push. Never change today or tomorrow. No Sunday check-in.
+5. **Log** each day's pick in `docs/OWNER_PICKS.md`, and any swap he asks for with his reason.
 
 ## Each cycle
 

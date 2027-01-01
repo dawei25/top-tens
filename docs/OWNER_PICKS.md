@@ -1,7 +1,8 @@
 # The owner's topic picks
 
-Each week the coordinator sets the next week's Today's lists and Blitzes and sends the owner a short lineup to
-approve; he names any to swap (docs/IMPROVE.md, Weekly lineup). Every pick and pass is logged here with his reason, and with what the judge
+Each week the coordinator sets the next week's Today's lists and Blitzes, schedules them, and sends the owner a short
+lineup for information; he can still swap any day after tomorrow (owner, Jan 1: "just schedule it", after five
+weeks of Sunday fallbacks; before that he approved each week, Nov 5 rule) (docs/IMPROVE.md, Weekly lineup). Every pick and pass is logged here with his reason, and with what the judge
 predicted, so the judge's taste can be measured against his and, once they agree reliably, the choice can be
 automated. Judges read this file before scoring a candidate (docs/JUDGE.md).
 
@@ -105,6 +106,13 @@ measure of how well the picks match his taste.
 | Jan 4 | Fri 8 | diplomatic-missions / us-states-area | no answer, scheduled as proposed | new list; the weakest pick (mostly big powers), late in the week as its judge asked; casual 8 |
 | Jan 4 | Sat 9 | tech-companies / instagram | no answer, scheduled as proposed | five weeks after market-cap-peak; casual 7 |
 | Jan 4 | Sun 10 | us-cities-1900 / landlocked-countries | no answer, scheduled as proposed | new list; the other US list, opposite end of the week from us-counties; casual 7 (5 outside the US). Spares: potato-countries, state-capitals, anime-films, f1-wins-by-country. His answer on whether he still wants to approve each week: none yet (fifth fallback in a row) |
+| Jan 11 | Mon 11 | population-2100 / instant-noodles | scheduled on his word (Jan 1: "just schedule it") | new list, fixed to WPP 2024 for every row (Bangladesh #10); casual 8. From now on weeks are scheduled when proposed, the doc is for information |
+| Jan 11 | Tue 12 | diamond-countries / americas-population | scheduled on his word | new list; Australia's note (Argyle closed 2020); casual 8 (6 going by reputation) |
+| Jan 11 | Wed 13 | university-endowments / broadway | scheduled on his word | new list; before NACUBO's fiscal 2026 figures (mid-February); casual 7 (6 outside the US) |
+| Jan 11 | Thu 14 | f1-wins-by-country / billionaire-countries | scheduled on his word | refreshed after the 2026 finale (Italy past Australia); casual 7 |
+| Jan 11 | Fri 15 | anime-films / us-metros | scheduled on his word | ten days after film-directors; casual 6 |
+| Jan 11 | Sat 16 | potato-countries / happiest-countries | scheduled on his word | ten days after fish-countries; casual 6 to 7 |
+| Jan 11 | Sun 17 | state-capitals / tiktok-accounts | scheduled on his word | a week after us-cities-1900; casual 8. Spares: spain-cities (from Jan 21), universe-elements (from Jan 23), oldest-populations, fortune500-states |
 
 Players' signals (not the owner's): painters (Nov 17 daily) drew one note and one down, too hard: "obscure for the
 average player; free play, not a daily". One player, so logged, not acted on; judges should weigh it for art lists.
