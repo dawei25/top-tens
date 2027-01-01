@@ -8940,8 +8940,8 @@
    "kind": "sports",
    "question": "What is the men's marathon world record time?",
    "unit": "minutes",
-   "answer": 120.58,
-   "fact": "Kelvin Kiptum ran it at the Chicago Marathon in October 2023, just 35 seconds outside two hours.",
+   "answer": 119.5,
+   "fact": "Sabastian Sawe ran it at the London Marathon in April 2026, the first record-eligible marathon under two hours.",
    "source": {
     "title": "Marathon world record progression",
     "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression"
@@ -10537,7 +10537,7 @@
    "question": "What is the women's 100 m world record time?",
    "unit": "seconds",
    "answer": 10.49,
-   "fact": "Florence Griffith Joyner set it in 1988, and no woman has run faster since.",
+   "fact": "Florence Griffith Joyner of the US set it, and no woman has run faster since.",
    "source": {
     "title": "Women's 100 metres world record progression",
     "url": "https://en.wikipedia.org/wiki/Women's_100_metres_world_record_progression"
@@ -10760,6 +10760,301 @@
    "source": {
     "title": "Gunpowder Plot",
     "url": "https://en.wikipedia.org/wiki/Gunpowder_Plot"
+   },
+   "easy": false
+  },
+  {
+   "id": "ireland-eurovision-wins",
+   "kind": "culture",
+   "question": "How many wins does Ireland have at Eurovision, a joint record?",
+   "unit": "wins",
+   "answer": 7,
+   "fact": "Sweden has the same number, and Ireland is the only country to have won three contests in a row.",
+   "source": {
+    "title": "Ireland in the Eurovision Song Contest",
+    "url": "https://en.wikipedia.org/wiki/Ireland_in_the_Eurovision_Song_Contest"
+   },
+   "easy": false
+  },
+  {
+   "id": "mahjong-tiles",
+   "kind": "culture",
+   "question": "How many tiles are in a typical set of mahjong?",
+   "unit": "tiles",
+   "answer": 144,
+   "fact": "The tiles carry Chinese characters and symbols, and the four players sit as the winds East, South, West and North.",
+   "source": {
+    "title": "Mahjong",
+    "url": "https://en.wikipedia.org/wiki/Mahjong"
+   },
+   "easy": false
+  },
+  {
+   "id": "alpe-dhuez-hairpins",
+   "kind": "sports",
+   "question": "How many hairpin bends are on the road up Alpe d'Huez, the Tour de France climb?",
+   "unit": "hairpin bends",
+   "answer": 21,
+   "fact": "Each bend is named after a stage winner, and the climb rises over 13.8 km.",
+   "source": {
+    "title": "Alpe d'Huez",
+    "url": "https://en.wikipedia.org/wiki/Alpe_d'Huez"
+   },
+   "easy": false
+  },
+  {
+   "id": "trans-siberian-journey",
+   "kind": "places",
+   "question": "How long does the Trans-Siberian train take from Moscow to Vladivostok?",
+   "unit": "days",
+   "answer": 8,
+   "fact": "The 9,289 km line crosses eight time zones.",
+   "source": {
+    "title": "Trans-Siberian Railway",
+    "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
+   },
+   "easy": false
+  },
+  {
+   "id": "stephensons-rocket-speed",
+   "kind": "science",
+   "question": "How fast could Stephenson's Rocket, the famous early steam locomotive, go?",
+   "unit": "kilometres per hour",
+   "answer": 48,
+   "fact": "It ran on the Liverpool and Manchester Railway and is now on display in London's Science Museum.",
+   "source": {
+    "title": "Stephenson's Rocket",
+    "url": "https://en.wikipedia.org/wiki/Stephenson's_Rocket"
+   },
+   "easy": false
+  },
+  {
+   "id": "edison-patents",
+   "kind": "science",
+   "question": "How many patents did Thomas Edison hold in the US?",
+   "unit": "patents",
+   "answer": 1093,
+   "fact": "Over his adult life he averaged a new patent every 10 to 12 days.",
+   "source": {
+    "title": "Thomas Edison",
+    "url": "https://en.wikipedia.org/wiki/Thomas_Edison"
+   },
+   "easy": false
+  },
+  {
+   "id": "japan-vending-machines",
+   "kind": "everyday",
+   "question": "How many people are there in Japan for each vending machine?",
+   "unit": "people",
+   "answer": 23,
+   "fact": "That's the highest ratio of any country: they sell everything from toilet paper to hot meals.",
+   "source": {
+    "title": "Vending machine",
+    "url": "https://en.wikipedia.org/wiki/Vending_machine"
+   },
+   "easy": false
+  },
+  {
+   "id": "grand-national-fences",
+   "kind": "sports",
+   "question": "How many fences do the horses jump in the Grand National?",
+   "unit": "fences",
+   "answer": 30,
+   "fact": "They go round the Aintree course twice, about 7 km in all.",
+   "source": {
+    "title": "Grand National",
+    "url": "https://en.wikipedia.org/wiki/Grand_National"
+   },
+   "easy": false
+  },
+  {
+   "id": "darts-maximum",
+   "kind": "sports",
+   "question": "What is the highest score possible with three darts?",
+   "unit": "points",
+   "answer": 180,
+   "fact": "It takes all three darts in the treble 20, and referees announce it in exuberant style.",
+   "source": {
+    "title": "Darts",
+    "url": "https://en.wikipedia.org/wiki/Darts"
+   },
+   "easy": true
+  },
+  {
+   "id": "empire-state-floors",
+   "kind": "landmarks",
+   "question": "How many floors does the Empire State Building have?",
+   "unit": "floors",
+   "answer": 102,
+   "fact": "Visitors can go up to observatories on the 80th and 86th floors, as well as the very top one.",
+   "source": {
+    "title": "Empire State Building",
+    "url": "https://en.wikipedia.org/wiki/Empire_State_Building"
+   },
+   "easy": false
+  },
+  {
+   "id": "most-goals-one-world-cup",
+   "kind": "sports",
+   "question": "How many goals did Just Fontaine score at one World Cup, still the record?",
+   "unit": "goals",
+   "answer": 13,
+   "fact": "The Frenchman scored them in just six matches, four of them against defending champions West Germany.",
+   "source": {
+    "title": "Just Fontaine",
+    "url": "https://en.wikipedia.org/wiki/Just_Fontaine"
+   },
+   "easy": false
+  },
+  {
+   "id": "golden-gate-vehicles",
+   "kind": "landmarks",
+   "question": "How many vehicles cross the Golden Gate Bridge each day?",
+   "unit": "vehicles",
+   "answer": 112000,
+   "fact": "Drivers heading into San Francisco pay a toll of about $10.",
+   "source": {
+    "title": "Golden Gate Bridge",
+    "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+   },
+   "easy": false
+  },
+  {
+   "id": "us-hot-dogs",
+   "kind": "food",
+   "question": "How many hot dogs do Americans eat in a year?",
+   "unit": "billion hot dogs",
+   "answer": 20,
+   "fact": "Costco alone sells well over a hundred million a year at its food courts.",
+   "source": {
+    "title": "Hot dog",
+    "url": "https://en.wikipedia.org/wiki/Hot_dog"
+   },
+   "easy": false
+  },
+  {
+   "id": "england-wales-pubs",
+   "kind": "food",
+   "question": "How many pubs were open in England and Wales in 2023?",
+   "unit": "pubs",
+   "answer": 39404,
+   "fact": "They were closing at a rate of about two a day.",
+   "source": {
+    "title": "Pub",
+    "url": "https://en.wikipedia.org/wiki/Pub"
+   },
+   "easy": false
+  },
+  {
+   "id": "two-dice-seven",
+   "kind": "science",
+   "round": "percent",
+   "question": "When you roll two dice, how often do they add up to 7?",
+   "unit": "percent",
+   "answer": 16.67,
+   "fact": "Seven is the most common total of two dice, which is why it matters so much in the casino game craps.",
+   "source": {
+    "title": "Craps",
+    "url": "https://en.wikipedia.org/wiki/Craps"
+   },
+   "easy": false
+  },
+  {
+   "id": "shootout-first-kicker",
+   "kind": "sports",
+   "round": "percent",
+   "question": "In a penalty shoot-out, how often does the team that kicks first win?",
+   "unit": "percent",
+   "answer": 60,
+   "fact": "The side kicking second is thought to feel more pressure when it falls behind.",
+   "source": {
+    "title": "Penalty shoot-out (association football)",
+    "url": "https://en.wikipedia.org/wiki/Penalty_shoot-out_(association_football)"
+   },
+   "easy": false
+  },
+  {
+   "id": "us-spanish-speakers",
+   "kind": "places",
+   "round": "percent",
+   "question": "What share of people in the US speak Spanish at home?",
+   "unit": "percent",
+   "answer": 14,
+   "fact": "That's about 45 million people, and counting those who learned it the total is about 59 million.",
+   "source": {
+    "title": "Spanish language in the United States",
+    "url": "https://en.wikipedia.org/wiki/Spanish_language_in_the_United_States"
+   },
+   "easy": false
+  },
+  {
+   "id": "best-solar-panel-efficiency",
+   "kind": "science",
+   "round": "percent",
+   "question": "How much of the sunlight hitting the best solar panels on sale becomes electricity?",
+   "unit": "percent",
+   "answer": 24.5,
+   "definition": "2025",
+   "fact": "The best cells in laboratories reach 47.6%, using costly designs that concentrate the light.",
+   "source": {
+    "title": "Solar cell efficiency",
+    "url": "https://en.wikipedia.org/wiki/Solar_cell_efficiency"
+   },
+   "easy": false
+  },
+  {
+   "id": "bakelite-invented",
+   "kind": "science",
+   "round": "year",
+   "question": "When was Bakelite, the first plastic made from synthetic parts, invented?",
+   "unit": "year",
+   "answer": 1907,
+   "fact": "Leo Baekeland made it in Yonkers, New York, and its success led to all the other synthetic plastics.",
+   "source": {
+    "title": "Bakelite",
+    "url": "https://en.wikipedia.org/wiki/Bakelite"
+   },
+   "easy": false
+  },
+  {
+   "id": "neptune-discovered",
+   "kind": "space",
+   "round": "year",
+   "question": "When was the planet Neptune discovered?",
+   "unit": "year",
+   "answer": 1846,
+   "fact": "Astronomers found it where Urbain Le Verrier's sums said a planet must be tugging Uranus off course.",
+   "source": {
+    "title": "Discovery of Neptune",
+    "url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune"
+   },
+   "easy": false
+  },
+  {
+   "id": "california-gold-rush",
+   "kind": "places",
+   "round": "year",
+   "question": "When did the California Gold Rush begin?",
+   "unit": "year",
+   "answer": 1848,
+   "fact": "Hundreds of thousands of prospectors poured into California over the next seven years.",
+   "source": {
+    "title": "California gold rush",
+    "url": "https://en.wikipedia.org/wiki/California_gold_rush"
+   },
+   "easy": false
+  },
+  {
+   "id": "brief-history-of-time",
+   "kind": "science",
+   "round": "year",
+   "question": "When was Stephen Hawking's A Brief History of Time first published?",
+   "unit": "year",
+   "answer": 1988,
+   "fact": "The book has sold more than 25 million copies in 40 languages.",
+   "source": {
+    "title": "A Brief History of Time",
+    "url": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time"
    },
    "easy": false
   }
