@@ -8682,10 +8682,11 @@ export const TOPICS: Topic[] = [
       "Sant Boi de Llobregat": ["Sant Boi"],
       "Roquetas de Mar": ["Roquetas"],
     },
-    // Redirects that name a district, a club, a company, a building, the people, or describe the city; and San
-    // Sebastián de los Reyes' short form, which is San Sebastián's name.
+    // Redirects that name a district, a club, a company, a building, the people, or describe the city; San
+    // Sebastián de los Reyes' short form, which is San Sebastián's name; and "Guadalajara, Spain": known to the lexicon,
+    // it put europe-cities' Guadalajara (Mexico's, elsewhere) in the box for "guadalajara, spain" (matcher `kindLead`).
     junkAliases: [
-      "Immigration to Madrid", "Madrileña", "Madrileño", "Madrilenian", "Capital of Spain", "Madrid capital", "Barcelonan",
+      "Guadalajara, Spain", "Immigration to Madrid", "Madrileña", "Madrileño", "Madrilenian", "Capital of Spain", "Madrid capital", "Barcelonan",
       "Capital of Catalonia", "Second city of Spain", "Club de Tenis Valencia", "Ruzafa", "Russafa", "Sevillian", "Sevici",
       "Sevillanos", "Sevillano", "Sevillan", "Pedregalego", "Empresa Malagueña de Transportes", "Malaga capital",
       "Malaga Institute of Technology", "Ayuntamiento de Málaga", "Banys Àrabs", "San Sebastián",
